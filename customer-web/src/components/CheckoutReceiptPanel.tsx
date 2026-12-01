@@ -54,7 +54,7 @@ export function CheckoutReceiptPanel({
         </div>
         <div className="rounded-3xl border border-orange-100 bg-orange-50 p-4">
           <p className="text-[10px] font-bold text-orange-500">
-            إجمالي المنتجات
+            {receipt.deliveryFeeInMinorUnits > 0 ? 'الإجمالي مع التوصيل' : 'إجمالي فاتورة المحل'}
           </p>
           <p className="mt-1 text-lg font-black text-orange-700">
             {formatJod(receipt.totalInMinorUnits)}

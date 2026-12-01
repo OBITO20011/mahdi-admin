@@ -538,7 +538,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "ee276c80ce1f6df7a36c093a3fbaf44fd12d75c0c2bdba854003ec19fee5bd60",
+      "after": "980339e48f38aaa360645d27c8c72deddbf7594b25e2691de778f2c917ce0bca",
       "inverse": [
         {
           "start": 2,
@@ -569,6 +569,27 @@
           ]
         },
         {
+          "start": 521,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573\""
+          ]
+        },
+        {
+          "start": 533,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188\""
+          ]
+        },
+        {
+          "start": 553,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
           "start": 697,
           "afterCount": 1,
           "beforeLines": [
@@ -580,6 +601,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1153,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
+          ]
+        },
+        {
+          "start": 1173,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 1177,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
@@ -609,10 +651,24 @@
           "beforeLines": []
         },
         {
+          "start": 1469,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
+          ]
+        },
+        {
           "start": 1489,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
+          ]
+        },
+        {
+          "start": 1517,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
@@ -641,6 +697,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f8327326237190a0e63557ba2e8ca9f9804fd13ce180084528a1b059b9e3bd03\""
+          ]
+        },
+        {
+          "start": 1649,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
@@ -680,7 +743,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "e509aefef91683aabf6ebea10c1ca407c5a3aeea2a3ce8b80abb2dfef9fe278f",
+      "after": "50b56d810fa4273049d8e6f25aa8611f1cc73bbc37e771a93601add7e9edfd5b",
       "inverse": [
         {
           "start": 2,
@@ -711,6 +774,27 @@
           ]
         },
         {
+          "start": 521,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573\""
+          ]
+        },
+        {
+          "start": 533,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188\""
+          ]
+        },
+        {
+          "start": 553,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
           "start": 697,
           "afterCount": 1,
           "beforeLines": [
@@ -722,6 +806,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1153,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
+          ]
+        },
+        {
+          "start": 1173,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 1177,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
@@ -751,10 +856,24 @@
           "beforeLines": []
         },
         {
+          "start": 1469,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
+          ]
+        },
+        {
           "start": 1489,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
+          ]
+        },
+        {
+          "start": 1517,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
@@ -783,6 +902,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f8327326237190a0e63557ba2e8ca9f9804fd13ce180084528a1b059b9e3bd03\""
+          ]
+        },
+        {
+          "start": 1649,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
@@ -822,7 +948,7 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "cc34337f062a7513e77057efc4e613b78d3301904c550cce57e681eabea7c4b6",
+      "after": "88dd8ede5ab5f92a141d02ef4ff1381e1b26f181d9a295f5358bf12b4363f2ed",
       "inverse": [
         {
           "start": 231,
@@ -839,6 +965,27 @@
           ]
         },
         {
+          "start": 519,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573\""
+          ]
+        },
+        {
+          "start": 531,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188\""
+          ]
+        },
+        {
+          "start": 551,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
           "start": 695,
           "afterCount": 1,
           "beforeLines": [
@@ -850,6 +997,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1151,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
+          ]
+        },
+        {
+          "start": 1171,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 1175,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
@@ -879,10 +1047,24 @@
           "beforeLines": []
         },
         {
+          "start": 1467,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
+          ]
+        },
+        {
           "start": 1487,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
+          ]
+        },
+        {
+          "start": 1515,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
@@ -911,6 +1093,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f8327326237190a0e63557ba2e8ca9f9804fd13ce180084528a1b059b9e3bd03\""
+          ]
+        },
+        {
+          "start": 1647,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
@@ -981,7 +1170,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "ec7f46193a9fcd3ed817a671f1db2e7e067be5bee09d0dbc2d1b72f13a2b3866",
+      "after": "20c809484d058e94c89dd9e2e76f4a376f58f43b1b44707189bd3b294a631349",
       "inverse": [
         {
           "start": 2,
@@ -1972,6 +2161,27 @@
           ]
         },
         {
+          "start": 80752,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573\""
+          ]
+        },
+        {
+          "start": 80764,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188\""
+          ]
+        },
+        {
+          "start": 80784,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
           "start": 80928,
           "afterCount": 1,
           "beforeLines": [
@@ -1983,6 +2193,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 81384,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
+          ]
+        },
+        {
+          "start": 81404,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 81408,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
@@ -2012,10 +2243,24 @@
           "beforeLines": []
         },
         {
+          "start": 81700,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
+          ]
+        },
+        {
           "start": 81720,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
+          ]
+        },
+        {
+          "start": 81748,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
@@ -2044,6 +2289,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f8327326237190a0e63557ba2e8ca9f9804fd13ce180084528a1b059b9e3bd03\""
+          ]
+        },
+        {
+          "start": 81880,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
@@ -2100,7 +2352,7 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "ffbe11cdd4af94b58abb43aae698c7007f694a908e1035d9aae080c399e8f748",
+      "after": "b703627eeeab9070cb654a7e75126e9be3cc7670a56ce46e21c301ea3c622fc8",
       "inverse": [
         {
           "start": 231,
@@ -2117,6 +2369,27 @@
           ]
         },
         {
+          "start": 519,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573\""
+          ]
+        },
+        {
+          "start": 531,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188\""
+          ]
+        },
+        {
+          "start": 551,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
           "start": 695,
           "afterCount": 1,
           "beforeLines": [
@@ -2128,6 +2401,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1151,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
+          ]
+        },
+        {
+          "start": 1171,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 1175,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
@@ -2157,10 +2451,24 @@
           "beforeLines": []
         },
         {
+          "start": 1467,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
+          ]
+        },
+        {
           "start": 1487,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
+          ]
+        },
+        {
+          "start": 1515,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
@@ -2189,6 +2497,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f8327326237190a0e63557ba2e8ca9f9804fd13ce180084528a1b059b9e3bd03\""
+          ]
+        },
+        {
+          "start": 1647,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
@@ -2665,7 +2980,7 @@
     },
     "tests/december-ui-audit.test.ts": {
       "before": null,
-      "after": "703f5e6e57784a8fb0b7cf0640d0a7c50cb06e5e5831715e5e675412935b19b4"
+      "after": "35b594cc1f067d6c678dd5c846cd662fa9ad86ad3e5563e30ec9f02b743f9744"
     },
     "tests/on225-owner-fixes-e.test.ts": {
       "before": "6988f136cd4699db25fea5421a7b68e555d59b167790efefaf8997fe46b9a500",
@@ -2789,6 +3104,316 @@
           ]
         }
       ]
+    },
+    "customer-web/src/components/CheckoutReceiptPanel.tsx": {
+      "before": "d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2",
+      "after": "7ef49ce32b09daca05f49cbaa103a55ae956dd4314ca8296fc3bdad2cebc730e",
+      "inverse": [
+        {
+          "start": 56,
+          "afterCount": 1,
+          "beforeLines": [
+            "            إجمالي المنتجات"
+          ]
+        }
+      ]
+    },
+    "customer-web/src/components/OrderTrackingModal.tsx": {
+      "before": "db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168",
+      "after": "82b3257e2275399d38724547e5816dada70dda7e27a94d133679cf9c017da5d8",
+      "inverse": [
+        {
+          "start": 418,
+          "afterCount": 1,
+          "beforeLines": [
+            "                  الإجمالي: <b>{formatJod(result.totalInMinorUnits)}</b>"
+          ]
+        }
+      ]
+    },
+    "customer-web/src/receipts/ReceiptDocument.tsx": {
+      "before": "b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d",
+      "after": "076c7b2cd0930ed584eb8fe045104103fc7cb4b708b8ac04a155b2ffe5360b3e",
+      "inverse": [
+        {
+          "start": 46,
+          "afterCount": 2,
+          "beforeLines": [
+            "  @page { size:80mm auto; margin:4mm; }",
+            "  html,body { background:#fff!important; }"
+          ]
+        }
+      ]
+    },
+    "e2e/package-d-pos.spec.ts": {
+      "before": "23771ace64fd853fc37a2591029e516f2bd60eccc9d5167d0d86e2cbe3119e84",
+      "after": "17b10c83deb2bc91f12567bf2a0ec3ff7587aab563e39d57e15abf4fd9b0d2cf",
+      "inverse": [
+        {
+          "start": 62,
+          "afterCount": 3,
+          "beforeLines": []
+        },
+        {
+          "start": 66,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-cash.spec.ts": {
+      "before": "b6d66d81366077ffd6d6f01c2faaaa33e3861dc5011cc893ab46a943715da0d4",
+      "after": "e0ab783053aa2ae3fecef4a4e1d1521ff41c68e3e26150a436544b189e1b8601",
+      "inverse": [
+        {
+          "start": 190,
+          "afterCount": 3,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-trial-sale-receipts.spec.ts": {
+      "before": "caa6c793f11775093c54ff706d807646e2da3f0fc512629c6db7851cf4ae06b3",
+      "after": "8064cdd00329d5c063e49e2e45901b1dbcedd772d9dd575e4f0c2fee1d9ab695",
+      "inverse": [
+        {
+          "start": 45,
+          "afterCount": 19,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/orders/OrderDetailModal.tsx": {
+      "before": "f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573",
+      "after": "17fe9ddc2b53331c503e6f3e00d3de6a4ad8e5bb67849f56adfdcf94ecc4d22d",
+      "inverse": [
+        {
+          "start": 24,
+          "afterCount": 1,
+          "beforeLines": [
+            "import { getOrderStatus, PAYMENT_METHOD_LABELS } from './orderStatus';"
+          ]
+        },
+        {
+          "start": 1182,
+          "afterCount": 1,
+          "beforeLines": [
+            "                      {entry.reason}"
+          ]
+        }
+      ]
+    },
+    "src/features/orders/orderStatus.ts": {
+      "before": "c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188",
+      "after": "ba55fc0afa8179af82c651737b4cbd2b74548804cd930aefc78b2b90bbb1c166",
+      "inverse": [
+        {
+          "start": 15,
+          "afterCount": 12,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/pos/PosParcelBuilder.tsx": {
+      "before": "72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1",
+      "after": "74f10f97257f1abe7e55ec5d03607b6a17db71970849cc21a91cca6767df3556",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 1,
+          "beforeLines": [
+            "import {useState} from 'react';"
+          ]
+        },
+        {
+          "start": 14,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 18,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 34,
+          "afterCount": 5,
+          "beforeLines": []
+        },
+        {
+          "start": 40,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/index.css": {
+      "before": "f843e63b85d5749a9834208dd0ac6d0284564251fc2fa87560a2a80fb8cd2292",
+      "after": "5aa696b7fe474695c3420c688e18582460e2d44ed246c8c9c82736a2e00666a6",
+      "inverse": [
+        {
+          "start": 10,
+          "afterCount": 11,
+          "beforeLines": [
+            "html.theme-dark { color-scheme: dark; }"
+          ]
+        }
+      ]
+    },
+    "src/stores/appStorePreferences.ts": {
+      "before": "cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620",
+      "after": "122e2520802d6486d40000720c98a65f7af209cf1b648f922a9b9cdf5c389cec",
+      "inverse": [
+        {
+          "start": 91,
+          "afterCount": 20,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/stores/useAppStore.ts": {
+      "before": "98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c",
+      "after": "d699c95515faf7807b959f0ae54f86ac70c961bb8dd341c13f37866b58f033dc",
+      "inverse": [
+        {
+          "start": 51,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 104,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 213,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 316,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 325,
+          "afterCount": 8,
+          "beforeLines": []
+        },
+        {
+          "start": 337,
+          "afterCount": 4,
+          "beforeLines": [
+            "    if (branches.length > 0) {",
+            "      this.state.activeBranch =",
+            "        branches.find((branch) => branch.id === this.state.activeBranch?.id) ??",
+            "        branches[0];",
+            "    }"
+          ]
+        },
+        {
+          "start": 466,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 468,
+          "afterCount": 2,
+          "beforeLines": [
+            "      const center = await fetchExpenseShiftCenterFromSupabase(",
+            "        this.state.activeBranch.id",
+            "      );"
+          ]
+        },
+        {
+          "start": 651,
+          "afterCount": 12,
+          "beforeLines": []
+        },
+        {
+          "start": 666,
+          "afterCount": 2,
+          "beforeLines": [
+            "      this.state.activeBranch = branch;"
+          ]
+        },
+        {
+          "start": 687,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 1606,
+          "afterCount": 3,
+          "beforeLines": [
+            "        this.state.activeBranch = br;"
+          ]
+        },
+        {
+          "start": 1691,
+          "afterCount": 3,
+          "beforeLines": [
+            "      this.state.activeBranch = br;"
+          ]
+        }
+      ]
+    },
+    "src/stores/useAuthStore.ts": {
+      "before": "ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4",
+      "after": "6d456485e06a508178950de2c11b6a5a45c89db2ffd88fa6b11c941068546968",
+      "inverse": [
+        {
+          "start": 518,
+          "afterCount": 1,
+          "beforeLines": [
+            "      branchId: result.profile?.branch_id || storeEngine.getState().activeBranch?.id || '',"
+          ]
+        }
+      ]
+    },
+    "src/styles/design-tokens.css": {
+      "before": "f5b4fcebb59ce3c5f80bbd6dfc4568b7d7606cb6739b9d6a801503a88ddb7ba8",
+      "after": "cd08f37d000f38d6366d98224c19c965dd6e71d08b07c5d9b29cafcf4d2fd9c4",
+      "inverse": [
+        {
+          "start": 47,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 84,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "tests/app-store-boundaries-characterization.test.ts": {
+      "before": "e21f0018a7af0c3c4375e3ac83b38fcf3c8835f5e612f63873d809d9c2aab6c1",
+      "after": "e0683214c1e40dd4f6823e20e97e5e9882d8e38773e7b920f14a586446a6bb63",
+      "inverse": [
+        {
+          "start": 5,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 390,
+          "afterCount": 10,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/ui-audit-branch-harness.html": {
+      "before": null,
+      "after": "834caf660b8b04ce425185f416e99f43be27f6df0af09c48ae2a50f218731ada"
+    },
+    "e2e/ui-audit-branch-harness.tsx": {
+      "before": null,
+      "after": "1ebe0c4495039d4c46c7c1974c2d2ba4b8e0d17dcc0431c6cd2569e3e29bae7b"
+    },
+    "e2e/ui-audit-branch.spec.ts": {
+      "before": null,
+      "after": "04462ca367181691256f33790232c6107a32639d63b7dd4e9f168949ace10c9f"
     }
   },
   "heroMedia": {

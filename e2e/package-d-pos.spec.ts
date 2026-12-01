@@ -60,7 +60,11 @@ test('POS parcel builder requires exact allowed composition and edits one instan
   const dialog = page.getByRole('dialog', {name: 'تركيب طرد: عائلة الاختبار'});
   const add = dialog.getByRole('button', {name: 'إضافة الطرد المكتمل'});
   await expect(add).toBeDisabled();
+  await dialog.getByLabel('كمية نكهة أ').fill('6');
+  await expect(add).toBeDisabled();
+  await expect(dialog.getByText('المتاح من نكهة أ 5 فقط')).toBeVisible();
   await dialog.getByLabel('كمية نكهة أ').fill('2'); await expect(add).toBeDisabled();
+  await expect(dialog.getByText('المتاح من نكهة أ 5 فقط')).toHaveCount(0);
   await dialog.getByLabel('كمية نكهة ب').fill('2'); await expect(add).toBeDisabled();
   await dialog.getByLabel('كمية نكهة ب').fill('1'); await expect(add).toBeEnabled();
   await add.click(); await expect(dialog).toHaveCount(0);

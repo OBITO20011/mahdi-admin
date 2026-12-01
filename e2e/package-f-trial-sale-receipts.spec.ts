@@ -45,6 +45,25 @@ for(const width of [390,1440])for(const source of ['pos','website'])test(`D inte
   expect(writes).toEqual([]);
 });
 
+test('dark-theme saved receipt prints on white paper without changing the screen theme', async ({page,browserName},testInfo) => {
+  await page.goto('/e2e/trial-d-receipt-harness.html?website');
+  await page.evaluate(() => document.documentElement.classList.add('theme-dark'));
+  const html = page.locator('html');
+  await expect(html).toHaveCSS('color-scheme','dark');
+  await page.getByRole('button',{name:'طباعة الوصل',exact:true}).click();
+  const receipt = page.getByTestId('sale-receipt-document');
+  await page.emulateMedia({media:'print',colorScheme:'dark'});
+  await expect(html).toHaveCSS('color-scheme','light');
+  await expect(html).toHaveCSS('background-color','rgb(255, 255, 255)');
+  await expect(receipt).toBeVisible();
+  if (browserName === 'chromium') {
+    const pdf = await page.pdf({path:testInfo.outputPath('receipt-dark.pdf'),printBackground:true,preferCSSPageSize:true});
+    expect(pdf.subarray(0,4).toString()).toBe('%PDF');
+  }
+  await page.emulateMedia({media:'screen'});
+  await expect(html).toHaveCSS('color-scheme','dark');
+});
+
 test('D missing saved public link still permits reprint without creating a token',async({page})=>{
   const requests:string[]=[];
   await page.route('**/rest/v1/**',route=>{requests.push(route.request().url());return route.fulfill({status:403,json:{message:'No writes or link creation'}});});

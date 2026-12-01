@@ -517,7 +517,7 @@
     },
     {
       "file": "src/features/orders/OrderDetailModal.tsx",
-      "sha256": "f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573"
+      "sha256": "17fe9ddc2b53331c503e6f3e00d3de6a4ad8e5bb67849f56adfdcf94ecc4d22d"
     },
     {
       "file": "src/features/orders/OrderReturnBadge.tsx",
@@ -529,7 +529,7 @@
     },
     {
       "file": "src/features/orders/orderStatus.ts",
-      "sha256": "c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188"
+      "sha256": "ba55fc0afa8179af82c651737b4cbd2b74548804cd930aefc78b2b90bbb1c166"
     },
     {
       "file": "src/features/orders/useOrderReturnStates.ts",
@@ -549,7 +549,7 @@
     },
     {
       "file": "src/features/pos/PosParcelBuilder.tsx",
-      "sha256": "72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1"
+      "sha256": "74f10f97257f1abe7e55ec5d03607b6a17db71970849cc21a91cca6767df3556"
     },
     {
       "file": "src/features/pos/PosProductCard.tsx",
@@ -1149,7 +1149,7 @@
     },
     {
       "file": "src/stores/appStorePreferences.ts",
-      "sha256": "cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620"
+      "sha256": "122e2520802d6486d40000720c98a65f7af209cf1b648f922a9b9cdf5c389cec"
     },
     {
       "file": "src/stores/modalTypes.ts",
@@ -1169,11 +1169,11 @@
     },
     {
       "file": "src/stores/useAppStore.ts",
-      "sha256": "98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c"
+      "sha256": "d699c95515faf7807b959f0ae54f86ac70c961bb8dd341c13f37866b58f033dc"
     },
     {
       "file": "src/stores/useAuthStore.ts",
-      "sha256": "ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4"
+      "sha256": "6d456485e06a508178950de2c11b6a5a45c89db2ffd88fa6b11c941068546968"
     },
     {
       "file": "src/types/adminAssistant.ts",
@@ -1465,7 +1465,7 @@
     },
     {
       "file": "customer-web/src/components/CheckoutReceiptPanel.tsx",
-      "sha256": "d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2"
+      "sha256": "7ef49ce32b09daca05f49cbaa103a55ae956dd4314ca8296fc3bdad2cebc730e"
     },
     {
       "file": "customer-web/src/components/DeferredDialog.tsx",
@@ -1513,7 +1513,7 @@
     },
     {
       "file": "customer-web/src/components/OrderTrackingModal.tsx",
-      "sha256": "db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168"
+      "sha256": "82b3257e2275399d38724547e5816dada70dda7e27a94d133679cf9c017da5d8"
     },
     {
       "file": "customer-web/src/components/orderTrackingPresentation.ts",
@@ -1645,7 +1645,7 @@
     },
     {
       "file": "customer-web/src/receipts/ReceiptDocument.tsx",
-      "sha256": "b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d"
+      "sha256": "076c7b2cd0930ed584eb8fe045104103fc7cb4b708b8ac04a155b2ffe5360b3e"
     },
     {
       "file": "customer-web/src/services/catalog.service.ts",

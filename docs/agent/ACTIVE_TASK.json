@@ -2,41 +2,42 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Owner-approved addendum to draft 139: order receipt proof and signed damage display",
-  "baselineSha": "fe6a13a4c70e0029bfaac01dbc0975db5fb1ba86",
+  "objective": "Owner-approved UI audit items 6–12 on draft PR 139",
+  "baselineSha": "d457c1c07940c3a7be5bb19e4533e7f01a1e798e",
   "branch": "codex/ui-audit-226",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-01T22:48:59.060Z",
-  "checkpointedAt": "2026-12-01T22:53:20.529Z",
+  "startedAt": "2026-12-01T23:27:41.887Z",
+  "checkpointedAt": "2026-12-01T23:37:49.854Z",
   "inProgress": [],
   "completed": [
-    "Confirmed the shared receipt formatter covers the website drawer and preserved configurably composed cartons.",
-    "Separated proven shop breakage and supplier-hold reclassification from restock recovery. Used the report’s signed per-reason amount minus its already-included amount.",
-    "Confirmed the existing website, POS and cash-shift identifiers are database-owned. Kept writes and RPCs untouched.",
-    "Verified no access call-site changes and kept the historical source projections byte-exact."
+    "Delivered print color isolation, plain system status notes, honest website order totals, and the parcel stock hint.",
+    "Restored validated per-account branch preferences. Reused the owner setup-status read and ignored stale finance responses from previous branches.",
+    "Confirmed that exchange numbers and the statement sequence/running balance are database-owned."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "20 focused UI and report tests",
-    "14 report-browser cases on Chromium and WebKit",
-    "222 history check and 8 offline provenance and continuity tests"
+    "30 targeted report, preference, history and continuity cases",
+    "10 loopback Chromium/WebKit cases",
+    "Typecheck",
+    "PDF page pixels and exact 222 source projection"
   ],
   "testsRemaining": [
-    "Full exact-head GitHub Actions on draft PR 139"
+    "Full exact-head CI on draft PR 139"
   ],
   "findings": [
-    "Amman date prefixes for ORD, POS and SHF require a post-launch writer change."
+    "Local dark receipt PDF changed from dark to white page edges. Hardware print untested.",
+    "ORD/POS/SHF business-date prefixes, the exchange number, and statement movements require post-launch database changes."
   ],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
     "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Verify full CI on the PR 139 addendum head and deliver to the owner for review.",
-  "workingTreeFingerprint": "D20D491E0BA2EC5DFCB8D71DF41A1C5BD038F0BFBF33A1E2216DF0673235338F",
-  "filesTouchedCount": 12,
-  "filesTouchedManifestSha256": "4aba2de0efd0a779a65e95f1221e0afd75e614a20aa731e4e38dd178a2088f28"
+  "nextExactAction": "Verify full exact-head CI on draft 139 and return the 12-item owner report.",
+  "workingTreeFingerprint": "8CE90DB2913E91478F186F5BC964A97DE0641E545ED888EA0A8D3689BF49FE08",
+  "filesTouchedCount": 25,
+  "filesTouchedManifestSha256": "6116e0fc75ff904a72597d6a7ce5d9f67bc687a0d89674285134b6574d34af92"
 }

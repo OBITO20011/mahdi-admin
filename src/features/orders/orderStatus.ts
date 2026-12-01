@@ -13,6 +13,18 @@ export function getPaymentLabel(order: OperationalOrderListItem): { label: strin
   if (order.paymentStatus === 'partially_paid') return { label: `متبقي ${(order.amountDue || 0).toFixed(3)}`, tone: 'warn' };
   return { label: 'غير مدفوع', tone: 'bad' };
 }
+/** Translate known system notes at display time, leaving operator notes intact. */
+const systemStatusNotes = new Map([
+  ['بيع POS V2 مكتمل وخصم ذري للوحدات الأساسية', 'تم البيع من الكاشير وخُصم المخزون'],
+  ['إنشاء طلب عميل V2 وحجز المكونات ذريًا', 'وصل طلب من الموقع وحُجزت الكمية'],
+  ['إكمال طلب V2 واستهلاك الحجز ذريًا', 'تم تسليم الطلب وخُصمت الكمية المحجوزة'],
+  ['انتهت صلاحية طلب V2 وتم تحرير الحجز.', 'انتهت مهلة الطلب وأُلغي حجز الكمية'],
+  ['تم إلغاء طلب V2 وتحرير الحجز.', 'أُلغي الطلب وأُلغي حجز الكمية'],
+  ['طلب دون تتبع مخزون', 'وصل طلب من الموقع دون تتبع المخزون'],
+  ['تسليم دون تتبع مخزون', 'تم تسليم الطلب دون تتبع المخزون'],
+]);
+export const orderStatusNote = (note: string) => systemStatusNotes.get(note.trim()) ?? note;
+
 export const orderSourceLabel = (source?: string) => source === 'pos' ? 'نقطة البيع' : source === 'website' ? 'المتجر' : source || 'غير مسجّل';
 export function getOrderStatus(status: OrderStatus | string): { label: string; tone: UiTone; border: string } {
   const badges: Record<string, { label: string; tone: UiTone; border: string }> = {

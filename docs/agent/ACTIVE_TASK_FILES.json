@@ -2,52 +2,104 @@
   "schemaVersion": 1,
   "files": [
     {
-      "code": " M",
+      "code": "A ",
+      "path": "e2e/ui-audit-branch-harness.html"
+    },
+    {
+      "code": "A ",
+      "path": "e2e/ui-audit-branch-harness.tsx"
+    },
+    {
+      "code": "A ",
+      "path": "e2e/ui-audit-branch.spec.ts"
+    },
+    {
+      "code": "M ",
+      "path": "customer-web/src/components/CheckoutReceiptPanel.tsx"
+    },
+    {
+      "code": "M ",
+      "path": "customer-web/src/components/OrderTrackingModal.tsx"
+    },
+    {
+      "code": "M ",
+      "path": "customer-web/src/receipts/ReceiptDocument.tsx"
+    },
+    {
+      "code": "M ",
       "path": "docs/operations/SERVICE_ACCESS_AFTER_226.json"
     },
     {
-      "code": " M",
+      "code": "M ",
       "path": "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json"
     },
     {
-      "code": " M",
+      "code": "M ",
       "path": "docs/operations/SERVICE_ACCESS_INVENTORY.json"
     },
     {
-      "code": " M",
+      "code": "M ",
       "path": "docs/operations/TABLE_ACCESS_AFTER_226.json"
     },
     {
-      "code": " M",
+      "code": "M ",
       "path": "docs/operations/TABLE_ACCESS_INVENTORY.json"
     },
     {
-      "code": " M",
-      "path": "e2e/phase6-package-a.spec.ts"
+      "code": "M ",
+      "path": "e2e/package-d-pos.spec.ts"
     },
     {
-      "code": " M",
+      "code": "M ",
+      "path": "e2e/package-f-cash.spec.ts"
+    },
+    {
+      "code": "M ",
+      "path": "e2e/package-f-trial-sale-receipts.spec.ts"
+    },
+    {
+      "code": "M ",
       "path": "scripts/audit/storefront-search-source-pins.json"
     },
     {
-      "code": " M",
-      "path": "src/features/reports/DamageLossReportSection.tsx"
+      "code": "M ",
+      "path": "src/features/orders/OrderDetailModal.tsx"
     },
     {
-      "code": " M",
-      "path": "src/utils/reportProfitSteps.ts"
+      "code": "M ",
+      "path": "src/features/orders/orderStatus.ts"
     },
     {
-      "code": " M",
+      "code": "M ",
+      "path": "src/features/pos/PosParcelBuilder.tsx"
+    },
+    {
+      "code": "M ",
+      "path": "src/index.css"
+    },
+    {
+      "code": "M ",
+      "path": "src/stores/appStorePreferences.ts"
+    },
+    {
+      "code": "M ",
+      "path": "src/stores/useAppStore.ts"
+    },
+    {
+      "code": "M ",
+      "path": "src/stores/useAuthStore.ts"
+    },
+    {
+      "code": "M ",
+      "path": "src/styles/design-tokens.css"
+    },
+    {
+      "code": "M ",
+      "path": "tests/app-store-boundaries-characterization.test.ts"
+    },
+    {
+      "code": "M ",
       "path": "tests/december-ui-audit.test.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/on225-owner-trial-fixes.test.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/on225-review-display-fixes.test.ts"
     }
   ]
 }

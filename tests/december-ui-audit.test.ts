@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {createElement} from 'react';
+import React, {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {ReceiptDocument} from '../customer-web/src/receipts/ReceiptDocument';
 import {receiptDocumentShareText, receiptLineDescription} from '../customer-web/src/receipts/commercialReceipt';
@@ -14,6 +14,11 @@ import {OrderCommercialSummary} from '../src/features/orders/OrderCommercialSumm
 import {DamageLossReportSection} from '../src/features/reports/DamageLossReportSection';
 import {damageProfitEffects, reportProfitSteps} from '../src/utils/reportProfitSteps';
 import type {DamageLosses} from '../src/types/reports';
+import {orderStatusNote} from '../src/features/orders/orderStatus';
+import {CheckoutReceiptPanel} from '../customer-web/src/components/CheckoutReceiptPanel';
+import {buildWhatsAppOrderMessage} from '../customer-web/src/utils/checkout';
+import {driverPaidDeliveryMessage} from '../customer-web/src/utils/ownerCheckoutRules';
+import type {GuestOrderReceipt} from '../customer-web/src/types/checkout';
 
 const source = (file: string) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 
@@ -115,4 +120,44 @@ test('shop breakage and supplier reclassification remain separate and reconcile 
   assert.doesNotMatch(card, /زاد الربح/u);
   assert.deepEqual(damageProfitEffects({...losses, reasons:losses.reasons.slice(0,1)}),
     {total:109, shopBreakage:0, supplierHold:0, other:109});
+});
+
+test('the status history translates only known technical notes and preserves operator comments', () => {
+  assert.equal(orderStatusNote('بيع POS V2 مكتمل وخصم ذري للوحدات الأساسية'), 'تم البيع من الكاشير وخُصم المخزون');
+  assert.equal(orderStatusNote('إنشاء طلب عميل V2 وحجز المكونات ذريًا'), 'وصل طلب من الموقع وحُجزت الكمية');
+  assert.equal(orderStatusNote('إكمال طلب V2 واستهلاك الحجز ذريًا'), 'تم تسليم الطلب وخُصمت الكمية المحجوزة');
+  assert.equal(orderStatusNote(' اتصل بالقسم V2 عند الوصول '), ' اتصل بالقسم V2 عند الوصول ');
+  assert.match(source('src/features/orders/OrderDetailModal.tsx'), /orderStatusNote\(entry.reason\)/u);
+});
+
+test('guest order success, tracking and WhatsApp use an order total rather than a product subtotal', () => {
+  const receipt: GuestOrderReceipt = {
+    success:true, id:'order', orderNumber:'ORD-TEST', customerId:'customer', customerAddressId:'address',
+    customerReused:false, idempotentReplay:false, subtotalInMinorUnits:6000, discountInMinorUnits:0,
+    totalInMinorUnits:7000, deliveryFeeInMinorUnits:1000, deliveryZone:'inside_ramtha',
+    promotionCode:'', status:'new', paymentMethod:'cash_on_delivery', message:'',
+  };
+  const render = (receipt: GuestOrderReceipt) => {
+    Object.defineProperty(globalThis,'React',{value:React,configurable:true});
+    try {
+      return renderToStaticMarkup(createElement(CheckoutReceiptPanel, {
+        receipt, whatsappUrl:'#', storeWhatsAppNumber:'', onClose:() => undefined, onTrackOrder:() => undefined,
+      }));
+    } finally {
+      Reflect.deleteProperty(globalThis,'React');
+    }
+  };
+  const saved = render(receipt);
+  assert.match(saved, /الإجمالي مع التوصيل<\/p><p[^>]*>[\s\S]*?7\.000/u);
+  assert.doesNotMatch(saved, /إجمالي المنتجات/u);
+  const direct = {...receipt, totalInMinorUnits:6000, deliveryFeeInMinorUnits:0};
+  assert.match(render(direct), /إجمالي فاتورة المحل<\/p><p[^>]*>[\s\S]*?6\.000/u);
+  const message = (receipt: GuestOrderReceipt) => driverPaidDeliveryMessage(
+    buildWhatsAppOrderMessage({receipt,items:[],paymentMethod:receipt.paymentMethod}), receipt.deliveryFeeInMinorUnits,
+  );
+  assert.match(message(receipt), /أجرة التوصيل: .*1\.000/u);
+  assert.match(message(receipt), /الإجمالي المطلوب: .*7\.000/u);
+  assert.match(message(direct), /تُدفع لعامل التوصيل مباشرة/u);
+  assert.match(message(direct), /إجمالي فاتورة المحل: .*6\.000/u);
+  assert.match(source('customer-web/src/components/OrderTrackingModal.tsx'), /إجمالي الطلب: <b>\{formatJod\(result.totalInMinorUnits\)\}/u);
 });
