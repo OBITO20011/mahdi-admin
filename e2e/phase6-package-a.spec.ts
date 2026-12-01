@@ -56,7 +56,7 @@ test('التقرير بسيط، والتكلفة في تفاصيل؛ الدقة 
   }
   await expect(cards.filter({has: page.getByText('الربح', {exact: true})})).toContainText(signed);
   await expect(main.getByText('تكلفة الاستبدال', {exact: true})).toBeVisible();
-  await expect(main.getByText('استرجاع التكلفة', {exact: true})).toBeVisible();
+  await expect(main.getByText('تكلفة البضاعة المرتجعة إلى المخزون', {exact: true})).toBeVisible();
   await expect(main.getByText('ذمم الموردين', {exact: true})).toBeVisible();
 });
 

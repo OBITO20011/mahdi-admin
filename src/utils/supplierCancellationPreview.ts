@@ -1,3 +1,10 @@
+export function supplierCancellationErrorMessage(message: string): string {
+  if (/\bPHASE2_RECEIPT_REVERSAL_UNSAFE\b/u.test(message)) {
+    return 'لا يمكن إلغاء السند. تغيّر المخزون أو تكلفة البضاعة بعد الاستلام.';
+  }
+  return message;
+}
+
 export interface SupplierCancellationPreview {
   receiptId: string;
   receiptNumber: string;

@@ -37,7 +37,7 @@ import { OwnerWithdrawalsReportSection } from './OwnerWithdrawalsReportSection';
 import type {AftercareIntegrityStatus} from '../../types/monitoring';
 import {getAftercareIntegrityStatus} from '../../services/supabase/monitoring.service';
 import {aftercareIntegrityWarning} from '../../utils/aftercareIntegrity';
-import {reportProfitSteps} from '../../utils/reportProfitSteps';
+import {reportProfitSteps, RESTOCK_RECOVERY_LABEL} from '../../utils/reportProfitSteps';
 import {Card, FormFields, UiButton, DataTable, Th, Tr, Td, formatJod, formatUiDate} from '../../components/ui';
 
 const pad = (value: number) => String(value).padStart(2, '0');
@@ -496,7 +496,7 @@ const FullReportsCenterView: React.FC = () => {
               {report.balances.supplierAdvances !== undefined && <MetricCard label="دفعات مقدّمة للموردين" value={money(report.balances.supplierAdvances)} hint="أرصدة سالبة منفصلة؛ لا تُخصم من ذمم موردين آخرين" icon={Truck} tone="emerald" />}
               <MetricCard label="تكلفة البيع الأصلية" value={money(report.sales.cogs)} hint="COGS التاريخي لا يعاد تسعيره" icon={Boxes} tone="blue" />
               <MetricCard label="تكلفة الاستبدال" value={money(report.sales.replacementCost)} hint="من تكلفة الإصدار المحفوظة" icon={Boxes} tone="amber" />
-              <MetricCard label="استرجاع التكلفة" value={money(report.sales.restockRecovery)} hint="للمخزون القابل للبيع فقط، بتكلفة القطعة الحالية التاريخية" icon={PackageCheck} tone="emerald" />
+              <MetricCard label={RESTOCK_RECOVERY_LABEL} value={money(report.sales.restockRecovery)} hint="تكلفة البضاعة المرتجعة القابلة للبيع التي أُعيدت إلى المخزون" icon={PackageCheck} tone="emerald" />
               <MetricCard label="خفض الذمم بالمرتجعات" value={money(report.sales.debtReduction)} hint="ليس حركة كاش أو CliQ" icon={Users} tone="cyan" />
               <MetricCard label="هامش البيع الأصلي" value={money(report.sales.grossProfit)} hint="البضاعة بعد الخصم ناقص تكلفتها؛ دون التوصيل" icon={TrendingUp} tone="emerald" />
               <MetricCard label="هامش ما بعد البيع" value={money(report.sales.aftercareAdjustedMargin)} hint="يشمل التوصيل؛ قبل المصاريف" icon={TrendingUp} tone="violet" />

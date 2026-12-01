@@ -2,42 +2,40 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Owner-approved storefront search responsiveness, HTTP cancellation, tests, local benchmark and draft PR",
-  "baselineSha": "16a5f18db1df96f4e63bfd38ed68ed0ff439b98f",
-  "branch": "codex/storefront-search-speed",
+  "objective": "Owner-approved pre-go-live UI audit corrections on ceiling 226",
+  "baselineSha": "8c1bc1d262b35f22eff1576bf26104a3b4360a5c",
+  "branch": "codex/ui-audit-226",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-11-26T16:49:08.553Z",
-  "checkpointedAt": "2026-11-26T17:29:50.327Z",
+  "startedAt": "2026-12-01T21:59:22.347Z",
+  "checkpointedAt": "2026-12-01T22:10:59.723Z",
   "inProgress": [],
   "completed": [
-    "Bound search results to the latest input, connected browser cancellation to the existing catalog reads, and kept a trailing debounce at 200 ms.",
-    "Verified mobile Chromium and WebKit searches and regenerated current local access evidence.",
-    "Measured three isolated Lighthouse search rounds and repaired the exact history projection so it works with subprocesses denied."
+    "Scoped the work to the presentation on ceiling 226. Fixed the receipt unit, reversal refusal, profit labels, and CRM website-order labels.",
+    "Verified that saved cash-shift and POS identifiers are generated in the database. The direct-receipt preview returns payment and supplier balance data without reversal eligibility.",
+    "Confirmed complete table and service call inventory equality. Bound the prior local access evidence to the current UI sources and retained exact historical projections."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "Customer lint and 242 unit tests",
-    "Mobile Chromium and WebKit search tests 4/4",
-    "Browser case partition",
-    "Admin lint",
-    "226 local access: 193 table and 768 service probes",
-    "Isolated Lighthouse mobile comparison: three rounds",
-    "Offline historical projection for 222 and 223"
+    "18 focused tests including exact receipt and CRM history and offline early references",
+    "18 loopback-only Chromium and WebKit cases",
+    "Admin and storefront type/lint checks"
   ],
   "testsRemaining": [
-    "Exact-head GitHub quality and secret scanning"
+    "Exact head GitHub Actions across full quality and all release protection jobs"
   ],
-  "findings": [],
+  "findings": [
+    "Amman date in stored identifiers requires a post-launch writer change."
+  ],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
-    "No hosted ERP access, deployment, merge, demo reset, Docker restart, final freeze or M01 change."
+    "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Verify full exact-head GitHub CI, share the existing local search benchmark, and await owner review in the open draft.",
-  "workingTreeFingerprint": "160479ED9DA2916B1A9A5CB717F933B869D1DAD4E3C9EFEA9F60B407BD4E972A",
-  "filesTouchedCount": 3,
-  "filesTouchedManifestSha256": "b7517470b1bfe87ecb67cb4b2f56cbb495ba3a8b727f19db38047cc1d2783564"
+  "nextExactAction": "Verify full exact-head CI on the draft and deliver for owner review.",
+  "workingTreeFingerprint": "6A8866B6FB185958C19CE6545388B81D26F059241DECD3B87D0C5EAFD1B8BFC3",
+  "filesTouchedCount": 17,
+  "filesTouchedManifestSha256": "7d7a9ba50f5309efe392e1268cd96aa18cc27669284586ab60b0dcb141d091fc"
 }

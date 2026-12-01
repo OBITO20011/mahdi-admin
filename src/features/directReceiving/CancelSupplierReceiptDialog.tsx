@@ -5,7 +5,7 @@ import { SupplierReceipt } from '../../types/directReceiving';
 import { CURRENCY } from '../../constants';
 import { Modal } from '../../components/common/Modal';
 import { cancelSupplierReceiptInSupabase, previewSupplierReceiptCancellation } from '../../services/supabase/directReceiving.service';
-import type {SupplierCancellationPreview} from '../../utils/supplierCancellationPreview';
+import {supplierCancellationErrorMessage, type SupplierCancellationPreview} from '../../utils/supplierCancellationPreview';
 import { useAppStoreActions } from '../../stores/useAppStore';
 
 interface CancelSupplierReceiptDialogProps {
@@ -35,7 +35,7 @@ export const CancelSupplierReceiptDialog: React.FC<
       void previewSupplierReceiptCancellation(receipt.id).then(data => {
         if (active) setPreview(data);
       }).catch((error: unknown) => {
-        if (active) setPreviewError(error instanceof Error ? error.message : 'تعذر تحميل معاينة الإلغاء.');
+        if (active) setPreviewError(error instanceof Error ? supplierCancellationErrorMessage(error.message) : 'تعذر تحميل معاينة الإلغاء.');
       }).finally(() => { if (active) setIsLoading(false); });
     }
     return () => { active = false; };
@@ -66,7 +66,7 @@ export const CancelSupplierReceiptDialog: React.FC<
 
       if (!result.success) {
         setToast(
-          result.error ||
+          supplierCancellationErrorMessage(result.error ?? '') ||
             'تعذر إلغاء السند. قد تكون البضاعة بيعت أو حُجزت لطلب زبون.',
           'error'
         );
@@ -86,7 +86,7 @@ export const CancelSupplierReceiptDialog: React.FC<
       onClose();
     } catch (error: unknown) {
       setPreview(null);
-      setPreviewError(error instanceof Error ? error.message : 'تعذر التحقق من الإلغاء. أعد فتح السند.');
+      setPreviewError(error instanceof Error ? supplierCancellationErrorMessage(error.message) : 'تعذر التحقق من الإلغاء. أعد فتح السند.');
     } finally {
       setIsSubmitting(false);
     }
@@ -175,8 +175,7 @@ export const CancelSupplierReceiptDialog: React.FC<
         </div>
 
         <p className="rounded-xl border border-nw-border bg-nw-warn-bg p-2.5 text-[10px] leading-5 text-nw-warn">
-          للحماية: إذا تم بيع الكمية أو حجزها لطلب زبون فلن يسمح Supabase
-          بإلغاء السند.
+          قد يتعذر إلغاء السند إذا تغيّر المخزون أو تكلفة البضاعة بعد الاستلام.
         </p>
 
         <div className="flex items-center justify-end gap-2 border-t border-nw-border pt-3">

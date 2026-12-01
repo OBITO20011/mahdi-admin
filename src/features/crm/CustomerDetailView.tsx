@@ -255,11 +255,11 @@ export const CustomerDetailView: React.FC<CustomerDetailViewProps> = ({
       <MobileTabSection value="summary" primary={false}><div className="grid grid-cols-3 gap-2">
         <div className="rounded-2xl border border-nw-info bg-nw-info-bg p-3">
           <ShoppingBag className="mb-1 h-4 w-4 text-nw-info" />
-          <span className="block text-[9px] text-nw-muted">كل الطلبات</span>
+          <span className="block text-[9px] text-nw-muted">كل طلبات الموقع</span>
           <b className="text-nw-info">{stats.totalOrders}</b>
         </div>
         <div className="rounded-2xl border border-nw-ok bg-nw-ok-bg p-3">
-          <span className="block text-[9px] text-nw-muted">مبيعات مكتملة</span>
+          <span className="block text-[9px] text-nw-muted">قيمة طلبات الموقع المكتملة</span>
           <b className="text-nw-ok">
             <MoneyText amount={stats.totalSpending} />
           </b>
