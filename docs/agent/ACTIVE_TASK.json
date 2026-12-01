@@ -7,7 +7,7 @@
   "branch": "codex/ui-audit-226",
   "phase": "ON226_PARCEL_INTEGRITY",
   "startedAt": "2026-12-01T21:59:22.347Z",
-  "checkpointedAt": "2026-12-01T22:10:59.723Z",
+  "checkpointedAt": "2026-12-01T22:15:46.579Z",
   "inProgress": [],
   "completed": [
     "Scoped the work to the presentation on ceiling 226. Fixed the receipt unit, reversal refusal, profit labels, and CRM website-order labels.",
@@ -34,8 +34,8 @@
   "prohibitions": [
     "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Verify full exact-head CI on the draft and deliver for owner review.",
-  "workingTreeFingerprint": "6A8866B6FB185958C19CE6545388B81D26F059241DECD3B87D0C5EAFD1B8BFC3",
-  "filesTouchedCount": 17,
-  "filesTouchedManifestSha256": "7d7a9ba50f5309efe392e1268cd96aa18cc27669284586ab60b0dcb141d091fc"
+  "nextExactAction": "Verify exact-head full PR CI after binding the reviewed UI branch and test metadata to historical source pins.",
+  "workingTreeFingerprint": "A5E177BEE355D3E4F3819E5DE9379285FB2FA42425FCA0FBB4744ABD6C0411B4",
+  "filesTouchedCount": 1,
+  "filesTouchedManifestSha256": "8574ec6fc127b98e9519644c6175fb43511ae96db2faa0a490ed14a4f890fc1d"
 }

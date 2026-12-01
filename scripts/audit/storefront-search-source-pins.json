@@ -525,7 +525,7 @@
     },
     "docs/agent/project-state.json": {
       "before": "3b07a95ad005e2cc96d83bf729d60d19dfc04cacbf1a4e17d8f1230a0ccc8100",
-      "after": "9370a50bfd6a4ef3b6d9125dee9ab17ac9dedcff73389b9192a082bb229f34b8",
+      "after": "e574ed0e12804c97eda49613670b9f7299c3cb3cdacf722d2b119d3d39e623bb",
       "inverse": [
         {
           "start": 3,
@@ -2619,6 +2619,79 @@
           "afterCount": 1,
           "beforeLines": [
             "  await expect(main.getByText('استرجاع التكلفة', {exact: true})).toBeVisible();"
+          ]
+        }
+      ]
+    },
+    "tests/december-ui-audit.test.ts": {
+      "before": null,
+      "after": "f8c2f140ccf49c6a1ee56336098fac7d20148d845331cac3c7c0b8e9afb37424"
+    },
+    "tests/on225-owner-fixes-e.test.ts": {
+      "before": "6988f136cd4699db25fea5421a7b68e555d59b167790efefaf8997fe46b9a500",
+      "after": "1ae1409fac87aea7be98e7d67e66b60048da883c77a6d809ed20b7c780ec36cc",
+      "inverse": [
+        {
+          "start": 9,
+          "afterCount": 1,
+          "beforeLines": [
+            "  const steps=reportProfitSteps({grossSales:50.8,returnEntitlement:13.9,netSales:36.9,cogs:18.55,netProfit:18.35},0)!;"
+          ]
+        },
+        {
+          "start": 16,
+          "afterCount": 1,
+          "beforeLines": [
+            "  const loss=reportProfitSteps({grossSales:0.3,returnEntitlement:0.1,netSales:0.2,cogs:0.5,netProfit:-0.333},0.033)!;"
+          ]
+        },
+        {
+          "start": 19,
+          "afterCount": 2,
+          "beforeLines": [
+            "  assert.equal(reportProfitSteps({grossSales:Number.NaN,returnEntitlement:0,netSales:0,cogs:0,netProfit:0},0),null);",
+            "  assert.equal(reportProfitSteps({grossSales:0,returnEntitlement:0,netSales:0,cogs:Number.NaN,netProfit:0},0),null);"
+          ]
+        }
+      ]
+    },
+    "tests/on225-review-display-fixes.test.ts": {
+      "before": "4fb71a730b8cbc16b8372bed382cf2cf5c0aa4047ab94fc7e8f9c94f43f0a465",
+      "after": "7913581ac32f91622b64ce4cee017c5a27b4632be5acb04082188740bba06bfe",
+      "inverse": [
+        {
+          "start": 10,
+          "afterCount": 16,
+          "beforeLines": [
+            "test('review A: goods cost is the server COGS; damage and replacement get their own line', () => {",
+            "  // Codex reproduction: no sales, COGS 0, damage 5.000, no expenses, profit −5.000.",
+            "  const damageOnly=reportProfitSteps({grossSales:0,returnEntitlement:0,netSales:0,cogs:0,netProfit:-5},0)!;",
+            "  assert.equal(damageOnly.find(step=>step.key==='cost')!.amount,0);",
+            "  const adjustments=damageOnly.find(step=>step.key==='adjustments')!;",
+            "  assert.deepEqual([adjustments.label,adjustments.sign,adjustments.amount],['التلف والاستبدال (صافي)','−',5]);",
+            "  // A recovered past loss adds back to profit: «+», never a negative cost line.",
+            "  const recovered=reportProfitSteps({grossSales:10,returnEntitlement:0,netSales:10,cogs:6,netProfit:5},0)!;",
+            "  const back=recovered.find(step=>step.key==='adjustments')!;",
+            "  assert.deepEqual([back.sign,back.amount],['+',1]);",
+            "  assert.ok(recovered.every(step=>step.amount>=0||step.key==='profit'));",
+            "  // Every case still adds up exactly to the server profit.",
+            "  for(const steps of [damageOnly,recovered,reportProfitSteps({grossSales:0.3,returnEntitlement:0.1,netSales:0.2,cogs:0.1,netProfit:0.067},0.033)!]){",
+            "    const profit=steps.at(-1)!;",
+            "    assert.equal(steps.slice(0,-1).reduce((sum,step)=>sum+signed(step),0),fils(profit.amount));"
+          ]
+        },
+        {
+          "start": 27,
+          "afterCount": 1,
+          "beforeLines": [
+            "  // The view prints the sign for every line except the first one."
+          ]
+        },
+        {
+          "start": 30,
+          "afterCount": 3,
+          "beforeLines": [
+            "  assert.match(view,/\\{step\\.key==='gross'\\?'':`\\$\\{step\\.sign\\} `\\}/);"
           ]
         }
       ]
