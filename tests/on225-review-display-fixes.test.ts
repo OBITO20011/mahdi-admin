@@ -16,11 +16,11 @@ test('review A: the profit explanation displays recovery, replacement and the si
     {key:'cost',label:'تكلفة البضاعة المباعة',amount:4,sign:'−'},
     {key:'restock',label:'تكلفة البضاعة المرتجعة إلى المخزون',amount:1.636,sign:'+'},
     {key:'replacement',label:'تكلفة الاستبدال',amount:0.5,sign:'−'},
-    {key:'damage',label:'أثر التلف على الربح',amount:0.6,sign:'−'},
+    {key:'damage',label:'صافي تسويات التلف',amount:0.6,sign:'−'},
   ]);
   assert.ok(!steps.some(step=>step.key==='adjustments'));
   const reverse=reportProfitSteps({...sales,netProfit:5.737,damageLosses:{...sales.damageLosses,additional:-0.6}},1)!;
-  assert.deepEqual(reverse.find(step=>step.key==='damage'),{key:'damage',label:'أثر التلف على الربح',amount:0.6,sign:'+'});
+  assert.deepEqual(reverse.find(step=>step.key==='damage'),{key:'damage',label:'صافي تسويات التلف',amount:0.6,sign:'+'});
   assert.deepEqual(reverse.find(step=>step.key==='adjustments'),{key:'adjustments',label:'تسويات أخرى (صافي)',amount:0.001,sign:'+'});
   for(const rows of [steps,reverse]){
     assert.equal(rows.slice(0,-1).reduce((sum,step)=>sum+signed(step),0),fils(rows.at(-1)!.amount));

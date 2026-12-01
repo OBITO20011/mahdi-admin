@@ -538,7 +538,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "135630f7119498eaeb852396370b81fa1ecd6114014278ec966a33ca1b0a0edc",
+      "after": "ee276c80ce1f6df7a36c093a3fbaf44fd12d75c0c2bdba854003ec19fee5bd60",
       "inverse": [
         {
           "start": 2,
@@ -566,6 +566,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 697,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
@@ -673,7 +680,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "78078db4adce8babfa7b6f6b8ddc0ac2b0a1b09edfcda31ecd47240978166b7d",
+      "after": "e509aefef91683aabf6ebea10c1ca407c5a3aeea2a3ce8b80abb2dfef9fe278f",
       "inverse": [
         {
           "start": 2,
@@ -701,6 +708,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 697,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
@@ -808,7 +822,7 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "09a334d83c76787f14aab53abf9df4c704a5729a6af75cc8c57d8063068a4650",
+      "after": "cc34337f062a7513e77057efc4e613b78d3301904c550cce57e681eabea7c4b6",
       "inverse": [
         {
           "start": 231,
@@ -822,6 +836,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 695,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
@@ -960,7 +981,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "3a34293d5754b1bff660fc2269c3f1eaf6daf89997229f653834a700ccf417a6",
+      "after": "ec7f46193a9fcd3ed817a671f1db2e7e067be5bee09d0dbc2d1b72f13a2b3866",
       "inverse": [
         {
           "start": 2,
@@ -1951,6 +1972,13 @@
           ]
         },
         {
+          "start": 80928,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
+          ]
+        },
+        {
           "start": 80936,
           "afterCount": 1,
           "beforeLines": [
@@ -2072,7 +2100,7 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "2ae55633247b7c7122134139fb4deefbc0c24be5f760d14aeb48b27f36e194c9",
+      "after": "ffbe11cdd4af94b58abb43aae698c7007f694a908e1035d9aae080c399e8f748",
       "inverse": [
         {
           "start": 231,
@@ -2086,6 +2114,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 695,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
@@ -2552,7 +2587,7 @@
     },
     "src/utils/reportProfitSteps.ts": {
       "before": "625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3",
-      "after": "1443c06fa7c79db6420f3d7f31cb9e30244266d5a0a436de8df54b8259438003",
+      "after": "1225c893bf7b6d766e9bf83f4919ad6b88f278de027c1cb54c3dd9a58f56cb02",
       "inverse": [
         {
           "start": 0,
@@ -2576,7 +2611,7 @@
         },
         {
           "start": 4,
-          "afterCount": 5,
+          "afterCount": 8,
           "beforeLines": [
             "export function reportProfitSteps(sales:{grossSales:number;returnEntitlement:number;netSales:number;cogs:number;netProfit:number},expensesTotal:number):ReportProfitStep[]|null {",
             "  const values=[sales.grossSales,sales.returnEntitlement,sales.netSales,sales.cogs,sales.netProfit,expensesTotal];",
@@ -2593,8 +2628,8 @@
           ]
         },
         {
-          "start": 11,
-          "afterCount": 34,
+          "start": 14,
+          "afterCount": 54,
           "beforeLines": []
         }
       ]
@@ -2612,7 +2647,7 @@
     },
     "e2e/phase6-package-a.spec.ts": {
       "before": "c8981d0b60ece15e9bff82e6e0afeb7f8f706edbe78f6a1ca701347d67c7b871",
-      "after": "684acb56cadd999c2767e5145f9f198ea9344aeab166edeb8767b3d09089d85c",
+      "after": "443f0cb32ca2e9f7ac668559a661755ea5914eede578533ec74e0c96bdf9ecae",
       "inverse": [
         {
           "start": 58,
@@ -2620,12 +2655,17 @@
           "beforeLines": [
             "  await expect(main.getByText('استرجاع التكلفة', {exact: true})).toBeVisible();"
           ]
+        },
+        {
+          "start": 60,
+          "afterCount": 37,
+          "beforeLines": []
         }
       ]
     },
     "tests/december-ui-audit.test.ts": {
       "before": null,
-      "after": "f8c2f140ccf49c6a1ee56336098fac7d20148d845331cac3c7c0b8e9afb37424"
+      "after": "703f5e6e57784a8fb0b7cf0640d0a7c50cb06e5e5831715e5e675412935b19b4"
     },
     "tests/on225-owner-fixes-e.test.ts": {
       "before": "6988f136cd4699db25fea5421a7b68e555d59b167790efefaf8997fe46b9a500",
@@ -2657,7 +2697,7 @@
     },
     "tests/on225-review-display-fixes.test.ts": {
       "before": "4fb71a730b8cbc16b8372bed382cf2cf5c0aa4047ab94fc7e8f9c94f43f0a465",
-      "after": "7913581ac32f91622b64ce4cee017c5a27b4632be5acb04082188740bba06bfe",
+      "after": "956613c3c77547e41855b0b189dcc64673b5f201e0a653afbbf4e539eafc6f29",
       "inverse": [
         {
           "start": 10,
@@ -2692,6 +2732,60 @@
           "afterCount": 3,
           "beforeLines": [
             "  assert.match(view,/\\{step\\.key==='gross'\\?'':`\\$\\{step\\.sign\\} `\\}/);"
+          ]
+        }
+      ]
+    },
+    "src/features/reports/DamageLossReportSection.tsx": {
+      "before": "60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b",
+      "after": "6af98ae55a3152400c4137afe13315819c8caa036fff8ba5dd032d8f405a8ee4",
+      "inverse": [
+        {
+          "start": 2,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 14,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 19,
+          "afterCount": 3,
+          "beforeLines": [
+            "      {/* Owner 2026-11-20: one plain line first. Net profit already subtracts `additional`,",
+            "          so its effect on profit is the opposite sign: + raises profit, − lowers it. */}",
+            "      {(()=>{const effect=losses.additional===0?0:-losses.additional;return <div data-testid=\"report-damage-plain\" className=\"space-y-1 rounded-xl border border-nw-border p-3 text-sm\">",
+            "        <p className=\"m-0 font-bold\">أثر التلف على الربح في هذه الفترة: <bdi dir=\"ltr\" className={effect<0?'text-nw-bad':effect>0?'text-nw-ok':''}>{effect>0?'+':''}<MoneyText amount={effect} currency /></bdi> — {effect<0?'نقص الربح':effect>0?'زاد الربح (استُرجعت خسارة محسوبة سابقاً)':'لا يوجد أثر إضافي'}</p>"
+          ]
+        },
+        {
+          "start": 23,
+          "afterCount": 1,
+          "beforeLines": [
+            "      </div>;})()}"
+          ]
+        }
+      ]
+    },
+    "tests/on225-owner-trial-fixes.test.ts": {
+      "before": "e721ea2e2b24445a34de2ded2d8a86036ae072770e0f228c0227d8df2abf65b2",
+      "after": "c64dcfb51fababa450a41148d9d2a435eca4cc96ef3822956f5bd3e2a9849b65",
+      "inverse": [
+        {
+          "start": 54,
+          "afterCount": 1,
+          "beforeLines": [
+            "test('damage report leads with one plain profit line whose sign follows profit',()=>{"
+          ]
+        },
+        {
+          "start": 56,
+          "afterCount": 3,
+          "beforeLines": [
+            " assert.match(section,/const effect=losses\\.additional===0\\?0:-losses\\.additional/u);",
+            " assert.match(section,/أثر التلف على الربح في هذه الفترة/u);"
           ]
         }
       ]

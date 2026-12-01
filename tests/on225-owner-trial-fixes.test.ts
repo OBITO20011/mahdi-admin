@@ -52,10 +52,11 @@ test('receiving can add loose packets (or a parcel) of the same product as its o
  assert.match(modal,/فرط لنفس الصنف/u);
 });
 
-test('damage report leads with one plain profit line whose sign follows profit',()=>{
+test('damage report shows shop breakage before the signed net adjustments',()=>{
  const section=raw('src/features/reports/DamageLossReportSection.tsx');
- assert.match(section,/const effect=losses\.additional===0\?0:-losses\.additional/u);
- assert.match(section,/أثر التلف على الربح في هذه الفترة/u);
+ assert.match(section,/damageProfitEffects\(losses\)/u);
+ assert.ok(section.indexOf('{SHOP_BREAKAGE_LABEL}:') < section.indexOf('صافي تسويات التلف بعد الاسترداد وإعادة التصنيف'));
+ assert.doesNotMatch(section,/زاد الربح/u);
  assert.match(section,/تفاصيل للمحاسب/u);
  assert.doesNotMatch(section,/'إعادة تصنيف عيب إلى معلّق'/u);
 });

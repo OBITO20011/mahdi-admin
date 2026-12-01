@@ -3,7 +3,51 @@
   "files": [
     {
       "code": " M",
+      "path": "docs/operations/SERVICE_ACCESS_AFTER_226.json"
+    },
+    {
+      "code": " M",
+      "path": "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json"
+    },
+    {
+      "code": " M",
+      "path": "docs/operations/SERVICE_ACCESS_INVENTORY.json"
+    },
+    {
+      "code": " M",
+      "path": "docs/operations/TABLE_ACCESS_AFTER_226.json"
+    },
+    {
+      "code": " M",
+      "path": "docs/operations/TABLE_ACCESS_INVENTORY.json"
+    },
+    {
+      "code": " M",
+      "path": "e2e/phase6-package-a.spec.ts"
+    },
+    {
+      "code": " M",
       "path": "scripts/audit/storefront-search-source-pins.json"
+    },
+    {
+      "code": " M",
+      "path": "src/features/reports/DamageLossReportSection.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/utils/reportProfitSteps.ts"
+    },
+    {
+      "code": " M",
+      "path": "tests/december-ui-audit.test.ts"
+    },
+    {
+      "code": " M",
+      "path": "tests/on225-owner-trial-fixes.test.ts"
+    },
+    {
+      "code": " M",
+      "path": "tests/on225-review-display-fixes.test.ts"
     }
   ]
 }

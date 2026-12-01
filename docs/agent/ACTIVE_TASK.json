@@ -2,40 +2,41 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Owner-approved pre-go-live UI audit corrections on ceiling 226",
-  "baselineSha": "8c1bc1d262b35f22eff1576bf26104a3b4360a5c",
+  "objective": "Owner-approved addendum to draft 139: order receipt proof and signed damage display",
+  "baselineSha": "fe6a13a4c70e0029bfaac01dbc0975db5fb1ba86",
   "branch": "codex/ui-audit-226",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-01T21:59:22.347Z",
-  "checkpointedAt": "2026-12-01T22:15:46.579Z",
+  "startedAt": "2026-12-01T22:48:59.060Z",
+  "checkpointedAt": "2026-12-01T22:53:20.529Z",
   "inProgress": [],
   "completed": [
-    "Scoped the work to the presentation on ceiling 226. Fixed the receipt unit, reversal refusal, profit labels, and CRM website-order labels.",
-    "Verified that saved cash-shift and POS identifiers are generated in the database. The direct-receipt preview returns payment and supplier balance data without reversal eligibility.",
-    "Confirmed complete table and service call inventory equality. Bound the prior local access evidence to the current UI sources and retained exact historical projections."
+    "Confirmed the shared receipt formatter covers the website drawer and preserved configurably composed cartons.",
+    "Separated proven shop breakage and supplier-hold reclassification from restock recovery. Used the report’s signed per-reason amount minus its already-included amount.",
+    "Confirmed the existing website, POS and cash-shift identifiers are database-owned. Kept writes and RPCs untouched.",
+    "Verified no access call-site changes and kept the historical source projections byte-exact."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "18 focused tests including exact receipt and CRM history and offline early references",
-    "18 loopback-only Chromium and WebKit cases",
-    "Admin and storefront type/lint checks"
+    "20 focused UI and report tests",
+    "14 report-browser cases on Chromium and WebKit",
+    "222 history check and 8 offline provenance and continuity tests"
   ],
   "testsRemaining": [
-    "Exact head GitHub Actions across full quality and all release protection jobs"
+    "Full exact-head GitHub Actions on draft PR 139"
   ],
   "findings": [
-    "Amman date in stored identifiers requires a post-launch writer change."
+    "Amman date prefixes for ORD, POS and SHF require a post-launch writer change."
   ],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
     "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Verify exact-head full PR CI after binding the reviewed UI branch and test metadata to historical source pins.",
-  "workingTreeFingerprint": "A5E177BEE355D3E4F3819E5DE9379285FB2FA42425FCA0FBB4744ABD6C0411B4",
-  "filesTouchedCount": 1,
-  "filesTouchedManifestSha256": "8574ec6fc127b98e9519644c6175fb43511ae96db2faa0a490ed14a4f890fc1d"
+  "nextExactAction": "Verify full CI on the PR 139 addendum head and deliver to the owner for review.",
+  "workingTreeFingerprint": "D20D491E0BA2EC5DFCB8D71DF41A1C5BD038F0BFBF33A1E2216DF0673235338F",
+  "filesTouchedCount": 12,
+  "filesTouchedManifestSha256": "4aba2de0efd0a779a65e95f1221e0afd75e614a20aa731e4e38dd178a2088f28"
 }

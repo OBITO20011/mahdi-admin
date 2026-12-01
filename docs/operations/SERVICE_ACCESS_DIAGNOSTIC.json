@@ -695,7 +695,7 @@
     },
     {
       "file": "src/features/reports/DamageLossReportSection.tsx",
-      "sha256": "60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b"
+      "sha256": "6af98ae55a3152400c4137afe13315819c8caa036fff8ba5dd032d8f405a8ee4"
     },
     {
       "file": "src/features/reports/OwnerWithdrawalsReportSection.tsx",
@@ -1379,7 +1379,7 @@
     },
     {
       "file": "src/utils/reportProfitSteps.ts",
-      "sha256": "1443c06fa7c79db6420f3d7f31cb9e30244266d5a0a436de8df54b8259438003"
+      "sha256": "1225c893bf7b6d766e9bf83f4919ad6b88f278de027c1cb54c3dd9a58f56cb02"
     },
     {
       "file": "src/utils/returnedOrdersSearch.ts",
