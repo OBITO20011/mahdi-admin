@@ -14,7 +14,8 @@ import {OrderCommercialSummary} from '../src/features/orders/OrderCommercialSumm
 import {DamageLossReportSection} from '../src/features/reports/DamageLossReportSection';
 import {damageProfitEffects, reportProfitSteps} from '../src/utils/reportProfitSteps';
 import type {DamageLosses} from '../src/types/reports';
-import {orderActionMessage, orderStatusNote} from '../src/features/orders/orderStatus';
+import {orderStatusNote} from '../src/features/orders/orderStatus';
+import {orderActionMessage} from '../src/utils/orderActionMessage';
 import {CheckoutReceiptPanel} from '../customer-web/src/components/CheckoutReceiptPanel';
 import {buildWhatsAppOrderMessage} from '../customer-web/src/utils/checkout';
 import {driverPaidDeliveryMessage} from '../customer-web/src/utils/ownerCheckoutRules';

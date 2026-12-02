@@ -2,27 +2,27 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Owner-approved item 25: plain Arabic order and POS toast copy",
-  "baselineSha": "2b9eef3d751dd7a4db8aea0238534e7bb9b1a445",
+  "objective": "Keep order notification copy out of the protected pre-login UI path in draft PR 141",
+  "baselineSha": "56a013678b860a42addf67d184009bc993d5313a",
   "branch": "codex/ui-toast-copy",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-02T06:11:19.447Z",
-  "checkpointedAt": "2026-12-02T06:18:05.580Z",
+  "startedAt": "2026-12-02T06:32:39.241Z",
+  "checkpointedAt": "2026-12-02T06:34:25.680Z",
   "inProgress": [],
   "completed": [
-    "Translated order and POS notifications at display time, including safe recovery guidance and plain Arabic for technical errors.",
-    "Kept all database calls, stored notes and contract behavior unchanged."
+    "Moved display-only order copy to a utility outside protected order screens after reproducing a WebKit pre-auth module-path regression.",
+    "Kept the existing status-history translations and identical table/service access call inventory."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "12 December UI audit tests, admin typecheck, scoped ESLint",
-    "Exact source history and current table/service access inventories"
+    "WebKit pre-login regression case reproduced before and passed after; 12 UI audit cases, admin typecheck and scoped ESLint passed",
+    "Exact historical source projection passed"
   ],
   "testsRemaining": [
-    "Full GitHub CI on the new draft"
+    "Full GitHub CI on the final draft head"
   ],
   "findings": [],
   "blockers": [],
@@ -30,8 +30,8 @@
   "prohibitions": [
     "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Verify full CI on the item 25 draft and report the exact head.",
-  "workingTreeFingerprint": "CA82A2C18F62694470A46280CE890A1AB2A76AA4C9B0A7D4CAC891ED76BE59CC",
-  "filesTouchedCount": 13,
-  "filesTouchedManifestSha256": "de9d60dad8088695f14a3469c96d2780a0936b8838a45f3c946b8ef5216d26f1"
+  "nextExactAction": "Verify complete GitHub CI on the final item 25 draft head and leave it unmerged.",
+  "workingTreeFingerprint": "836FD050AA64252A95EA3F1C77BF58EB25025954B407809B254DAD1294433DFD",
+  "filesTouchedCount": 11,
+  "filesTouchedManifestSha256": "d14929c06e41c6b57fbbca5110f1c1ef74215cf416c38b29e7880c900fc21620"
 }

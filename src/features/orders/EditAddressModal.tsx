@@ -12,7 +12,7 @@ import { JORDAN_GOVERNORATES } from '../../constants';
 import { updateOrderDeliveryAddressInSupabase } from '../../services/supabase/orders.service';
 import { useAppStoreActions } from '../../stores/useAppStore';
 import { Order } from '../../types';
-import { orderActionMessage } from './orderStatus';
+import { orderActionMessage } from '../../utils/orderActionMessage';
 
 interface EditAddressModalProps {
   order: Order;

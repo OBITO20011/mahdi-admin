@@ -3,10 +3,6 @@
   "files": [
     {
       "code": " M",
-      "path": "docs/agent/project-state.json"
-    },
-    {
-      "code": " M",
       "path": "docs/operations/SERVICE_ACCESS_AFTER_226.json"
     },
     {
@@ -39,19 +35,15 @@
     },
     {
       "code": " M",
-      "path": "src/features/pos/PosView.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/services/supabase/orders.service.ts"
-    },
-    {
-      "code": " M",
       "path": "src/stores/useAppStore.ts"
     },
     {
       "code": " M",
       "path": "tests/december-ui-audit.test.ts"
+    },
+    {
+      "code": "??",
+      "path": "src/utils/orderActionMessage.ts"
     }
   ]
 }
