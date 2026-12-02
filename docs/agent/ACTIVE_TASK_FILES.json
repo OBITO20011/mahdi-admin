@@ -11,18 +11,6 @@
     },
     {
       "code": " M",
-      "path": "customer-web/src/services/checkoutRecoveryCoordinator.ts"
-    },
-    {
-      "code": " M",
-      "path": "customer-web/src/utils/checkoutErrorMessage.ts"
-    },
-    {
-      "code": " M",
-      "path": "docs/agent/project-state.json"
-    },
-    {
-      "code": " M",
       "path": "docs/operations/SERVICE_ACCESS_AFTER_226.json"
     },
     {
@@ -43,47 +31,11 @@
     },
     {
       "code": " M",
-      "path": "e2e/customer-checkout-isolated.spec.ts"
-    },
-    {
-      "code": " M",
       "path": "e2e/customer-checkout-simplification.spec.ts"
     },
     {
       "code": " M",
-      "path": "e2e/package-f-cheques-harness.tsx"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-cheques.spec.ts"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-orders-harness.tsx"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-orders.spec.ts"
-    },
-    {
-      "code": " M",
       "path": "scripts/audit/storefront-search-source-pins.json"
-    },
-    {
-      "code": " M",
-      "path": "src/features/cheques/ChequesView.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/orders/OrderDetailModal.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/stores/useAppStore.ts"
-    },
-    {
-      "code": "??",
-      "path": "customer-web/tests/checkout-rejection-copy.test.ts"
     }
   ]
 }

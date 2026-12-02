@@ -2,29 +2,28 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Owner-approved customer checkout and admin UI audit fixes 19–24",
-  "baselineSha": "6984307949672c012e9dae47d0ef231dbbd982ba",
+  "objective": "Owner-approved follow-up for partial checkout stock shortage and review warning on draft PR 140",
+  "baselineSha": "0bde4d387f135a41f29b0547b72738b322673d1b",
   "branch": "codex/checkout-attempt-ui-round3",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-02T02:39:45.184Z",
-  "checkpointedAt": "2026-12-02T03:00:43.428Z",
+  "startedAt": "2026-12-02T03:45:52.250Z",
+  "checkpointedAt": "2026-12-02T04:04:17.660Z",
   "inProgress": [],
   "completed": [
-    "Start a fresh checkout after a durably reconciled prior success; keep unknown outcomes and idempotent gateway retries on the original attempt.",
-    "Explain stock rejection from confirmed availability and apply a refreshed cart only within the existing storage lock and matching attempt.",
-    "Translate promotion refusals and simplify driver-phone, delivery-success, and cheque wording."
+    "Diagnose partial stock refusal against the submitted attempt even when the live cart already reflects the shortage.",
+    "Require a new review if catalog refresh changes the cart lines or prices before submission."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "12 browser cases on desktop Chromium and mobile WebKit",
-    "244 storefront unit tests, admin and storefront types, and focused ESLint",
-    "Exact history projection and unchanged service access call inventory"
+    "8 isolated Playwright tests across desktop Chromium and mobile WebKit, including both partial 4-to-2 cases",
+    "244 storefront unit tests, storefront types and focused ESLint",
+    "Exact history projection and unchanged service/table access calls"
   ],
   "testsRemaining": [
-    "Full GitHub quality CI on the new draft"
+    "Full GitHub CI on the updated draft"
   ],
   "findings": [],
   "blockers": [],
@@ -32,8 +31,8 @@
   "prohibitions": [
     "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Verify full CI on the new draft; leave it unmerged for review.",
-  "workingTreeFingerprint": "309A8FF91FEAB0093D0FCD5D0539E560C71799B61CB609E65D3DB2406F838486",
-  "filesTouchedCount": 21,
-  "filesTouchedManifestSha256": "194b10ce21f357f895fc7b5f2b0390bc0d5c2ef38afa2c445952450de7c609c7"
+  "nextExactAction": "Verify complete GitHub CI on the updated draft PR 140 and report the partial-stock proof.",
+  "workingTreeFingerprint": "DBEF70E001F5E466B1586B126EC351DCD8606A8CD5FB3EF2FBDD4DAAB0D6EC20",
+  "filesTouchedCount": 9,
+  "filesTouchedManifestSha256": "68f3a3b4df4f7c7d542d1e40556c01b92b8855c79bed7a7430a9f0fd74788bd8"
 }

@@ -1429,7 +1429,7 @@
     },
     {
       "file": "customer-web/src/App.tsx",
-      "sha256": "cd76c9f9e0052ccdf22142b37b20695a9263eaf1cd0deeeef8bd126beaddaa93"
+      "sha256": "2d0c06cf2e342dd2c821a74b0ea862cc3544a72ef6339b6341057ae8da63563d"
     },
     {
       "file": "customer-web/src/components/AboutStorePage.tsx",
@@ -1461,7 +1461,7 @@
     },
     {
       "file": "customer-web/src/components/CheckoutModal.tsx",
-      "sha256": "18fa4ad42a7ac4d4bb7ed0dcf231b28d7036d1bcedeca22c1fceb08e94622545"
+      "sha256": "e82a3d6a521023747d1a03b0b9d5b7120860f22ece10513fdd7c04071c03bae0"
     },
     {
       "file": "customer-web/src/components/CheckoutProgress.tsx",
@@ -5609,7 +5609,7 @@
     },
     {
       "file": "customer-web/src/App.tsx",
-      "line": 2081,
+      "line": 2083,
       "reason": "JavaScript Array/typed-array, not Supabase"
     },
     {

@@ -152,6 +152,7 @@ function Field({ label, required, error, children }: FieldProps) {
   );
 }
 
+const CHECKOUT_REVIEW_CHANGED = 'تغيّرت السلة أثناء المراجعة. راجع الكميات والأسعار المحدّثة قبل الإرسال.';
 const inputClassName =
   'w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100';
 
@@ -199,6 +200,7 @@ export function CheckoutModal({
   const [deliveryZone, setDeliveryZone] = useState<DeliveryZone>('inside_ramtha');
   const [saveCustomerDetails, setSaveCustomerDetails] = useState(false);
   const [isReviewing, setIsReviewing] = useState(false);
+  const [reviewedLineSignature, setReviewedLineSignature] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState('');
   const [turnstileResetSignal, setTurnstileResetSignal] = useState(0);
   const [turnstileStatus, setTurnstileStatus] = useState<TurnstileStatus>('loading');
@@ -208,6 +210,10 @@ export function CheckoutModal({
       return snapshot.attempt.status === 'VALID' ? snapshot.attempt.attempt : null;
     }
   );
+
+  const currentLineSignature = useMemo(() => JSON.stringify(buildGuestOrderV2Lines(items)), [items]);
+  const reviewChanged = isReviewing && pendingAttempt?.serverState !== 'UNKNOWN' &&
+    reviewedLineSignature !== null && currentLineSignature !== reviewedLineSignature;
 
   const displayedItems = receipt || pendingAttempt?.serverState === 'UNKNOWN'
     ? submittedItems
@@ -291,6 +297,7 @@ export function CheckoutModal({
         setDeliveryZone(attempt.request.deliveryZone);
         setPromotionInput(attempt.request.promotionCode || '');
         setSubmittedItems(attempt.submittedItems);
+        setReviewedLineSignature(JSON.stringify(buildGuestOrderV2Lines(attempt.submittedItems)));
         setIsReviewing(true);
         setSubmitError(
           'حالة محاولة سابقة غير معروفة. أعد التحقق الأمني ثم اضغط «التحقق من نفس الطلب»؛ لن ننشئ مفتاحًا جديدًا.'
@@ -600,12 +607,13 @@ export function CheckoutModal({
   const handleReview = (event: FormEvent) => {
     event.preventDefault();
     if (!validateForReview()) return;
+    setReviewedLineSignature(currentLineSignature);
     setIsReviewing(true);
   };
 
   const handleSubmit = async () => {
     const recoveryAttempt = pendingAttempt?.serverState === 'UNKNOWN' ? pendingAttempt : null;
-    if (!recoveryAttempt && !validateForReview()) return;
+    if (!recoveryAttempt && (reviewChanged || !validateForReview())) return;
     if (!turnstileToken) {
       setSubmitError('أكمل التحقق الأمني قبل إرسال الطلب.');
       return;
@@ -622,6 +630,12 @@ export function CheckoutModal({
           activePromotionQuote?.code,
           form.phone
         );
+        // A catalog response may change the cart while the quote is in flight.
+        const currentCart = coordinator.read().cart.envelope;
+        if (!currentCart || JSON.stringify(buildGuestOrderV2Lines(currentCart.items)) !== reviewedLineSignature) {
+          setSubmitError(CHECKOUT_REVIEW_CHANGED);
+          return;
+        }
         const request = {
           contractVersion: 'phase3-customer-reservation-v2' as const,
           idempotencyKey: crypto.randomUUID(),
@@ -638,7 +652,7 @@ export function CheckoutModal({
             totalInMinorUnits: authoritativeQuote.totalInMinorUnits + selectedDeliveryFee,
           },
         };
-        attempt = await coordinator.prepare(request, items);
+        attempt = await coordinator.prepare(request, currentCart.items);
         setPendingAttempt(attempt);
       }
       const outcome = await coordinator.submit(attempt.attemptId, turnstileToken);
@@ -852,6 +866,11 @@ export function CheckoutModal({
         ) : isReviewing ? (
           <div className="flex min-h-0 flex-1 flex-col">
             <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-7">
+              {reviewChanged && (
+                <p role="alert" className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm font-bold text-amber-900">
+                  {CHECKOUT_REVIEW_CHANGED}
+                </p>
+              )}
               <div className="grid gap-5 lg:grid-cols-[1fr_0.9fr]">
                 <section className="rounded-3xl border border-slate-200 bg-white p-4 sm:p-5">
                   <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
@@ -929,7 +948,7 @@ export function CheckoutModal({
                 </section>
               </div>
 
-              {submitError && (
+              {submitError && !(reviewChanged && submitError === CHECKOUT_REVIEW_CHANGED) && (
                 <div role="alert" className="mt-5 flex items-start gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-3 text-[11px] font-bold leading-5 text-rose-700">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span className="whitespace-pre-line">{checkoutErrorMessage(submitError, pendingAttempt !== null)}</span>
@@ -939,9 +958,9 @@ export function CheckoutModal({
 
             <footer className="grid gap-3 border-t border-slate-100 bg-slate-50 p-5 sm:grid-cols-[0.6fr_1.4fr] sm:px-7">
               <button type="button" onClick={() => setIsReviewing(false)} disabled={isSubmitting || pendingAttempt?.serverState === 'UNKNOWN'} className="rounded-2xl border border-slate-200 bg-white px-5 py-4 text-xs font-black text-slate-700 disabled:opacity-50">
-                {pendingAttempt?.serverState === 'UNKNOWN' ? 'البيانات مقفلة لهذه المحاولة' : 'تعديل البيانات'}
+                {pendingAttempt?.serverState === 'UNKNOWN' ? 'البيانات مقفلة لهذه المحاولة' : reviewChanged ? 'مراجعة السلة المحدّثة' : 'تعديل البيانات'}
               </button>
-              <button type="button" onClick={() => void handleSubmit()} disabled={isSubmitting || !turnstileToken || turnstileStatus !== 'verified'} className="flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-4 text-sm font-black text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-700 disabled:bg-slate-300">
+              <button type="button" onClick={() => void handleSubmit()} disabled={isSubmitting || reviewChanged || !turnstileToken || turnstileStatus !== 'verified'} className="flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-4 text-sm font-black text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-700 disabled:bg-slate-300">
                 {isSubmitting ? <><LoaderCircle className="h-5 w-5 animate-spin" /> جارٍ التحقق من الطلب...</> : turnstileStatus === 'loading' || turnstileStatus === 'waiting' ? <><LoaderCircle className="h-5 w-5 animate-spin" /> جارٍ تجهيز التحقق الأمني...</> : <><CheckCircle2 className="h-5 w-5" /> {pendingAttempt?.serverState === 'UNKNOWN' ? 'التحقق من نفس الطلب' : 'تأكيد وحفظ الطلب في الإدارة'}</>}
               </button>
             </footer>

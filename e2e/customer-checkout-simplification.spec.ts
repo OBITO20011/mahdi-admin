@@ -35,7 +35,12 @@ const product = {
   flavorSortOrder: 0,
 };
 
-async function mockStorefront(page: Page, catalog = [product], snapshot = () => catalog) {
+async function mockStorefront(
+  page: Page,
+  catalog = [product],
+  snapshot = () => catalog,
+  catalogPage = () => catalog
+) {
   await page.route('**/rest/v1/rpc/get_public_storefront_settings', async (route) => {
     await route.fulfill({
       contentType: 'application/json',
@@ -52,7 +57,7 @@ async function mockStorefront(page: Page, catalog = [product], snapshot = () => 
   });
   await page.route('**/rest/v1/rpc/get_public_storefront_catalog_page', async (route) => {
     const ids = route.request().postDataJSON().p_product_ids as string[] | null;
-    const products = ids ? snapshot().filter(item => ids.includes(item.id)) : catalog;
+    const products = ids ? snapshot().filter(item => ids.includes(item.id)) : catalogPage();
     await route.fulfill({
       contentType: 'application/json',
       body: JSON.stringify({
@@ -375,6 +380,94 @@ test('anonymous order rejection uses the current cart snapshot to explain deplet
   await expect(review.getByText('الكمية المطلوبة لم تعد متوفرة. حدّث السلة وحاول مرة أخرى.')).toBeVisible();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('nawasrah-wholesale-cart-v1') || 'null'));
   expect(saved.items).toEqual([]);
+});
+
+const partialStockProduct = {
+  ...product,
+  nameAr: 'عصير فحص',
+  unitNameAr: 'باكيت',
+  salePackagePriceInMinorUnits: 900,
+  salePriceInMinorUnits: 900,
+  availableQuantity: 4,
+  availableSalePackages: 4,
+};
+
+async function reviewFourPackets(page: Page) {
+  await page.goto(customerBaseUrl + '/#catalog');
+  await page.getByRole('button', { name: 'إضافة عصير فحص إلى السلة' }).click();
+  await page.getByRole('button', { name: /فتح السلة/ }).click();
+  const increase = page.getByRole('button', { name: 'زيادة كمية عصير فحص' });
+  for (let quantity = 2; quantity <= 4; quantity++) await increase.click();
+  await page.getByRole('button', { name: 'إتمام الطلب بدون تسجيل دخول' }).click();
+  const review = await reviewCheckout(page);
+  await expect(review.getByText('4 باكيت', { exact: true })).toBeVisible();
+  await expect(review.getByText('4.600 د.أ', { exact: true })).toBeVisible();
+  return review;
+}
+
+test('catalog refresh before confirmation explains a partial stock change and requires a new review', async ({ page }) => {
+  let inventory = [partialStockProduct];
+  await mockStorefront(page, inventory, () => inventory, () => inventory);
+  await mockCheckoutSubmission(page);
+  const sentQuantities: number[] = [];
+  await page.route('**/functions/v1/submit-guest-order', route => {
+    sentQuantities.push(route.request().postDataJSON().items[0].parcel_quantity);
+    return route.fulfill({ status: 400, json: { code: 'order_rejected', error: 'تعذر إكمال الطلب بهذه البيانات.' } });
+  });
+
+  await page.clock.install();
+  const review = await reviewFourPackets(page);
+  inventory = [{ ...partialStockProduct, availableQuantity: 2, availableSalePackages: 2 }];
+  await page.clock.fastForward(91_000);
+  await expect(review.getByText('2 باكيت', { exact: true })).toBeVisible();
+  await expect(review.getByText('2.800 د.أ', { exact: true })).toBeVisible();
+  await expect(review.getByRole('alert')).toContainText('تغيّرت السلة أثناء المراجعة');
+  const confirm = review.getByRole('button', { name: 'تأكيد وحفظ الطلب في الإدارة' });
+  await expect(confirm).toBeDisabled();
+  expect(sentQuantities).toEqual([]);
+
+  await review.getByRole('button', { name: 'مراجعة السلة المحدّثة' }).click();
+  await checkoutDialog(page).getByRole('button', { name: 'مراجعة الطلب قبل الإرسال' }).click();
+  await expect(confirm).toBeEnabled();
+  await confirm.click();
+  await expect(review.getByRole('alert')).toContainText('تعذر إكمال الطلب بهذه البيانات.');
+  expect(sentQuantities).toEqual([2]);
+});
+
+test('partial stock rejection compares the submitted four packets when the current cart already shows two', async ({ page }) => {
+  let inventory = [partialStockProduct];
+  await mockStorefront(page, inventory, () => inventory);
+  await mockCheckoutSubmission(page);
+  await page.addInitScript(() => {
+    // Model a cart refresh becoming visible at the rejection boundary, before
+    // the caller reads the updated cart. The persisted attempt still holds 4.
+    const reflectNewStock = () => {
+      const attempt = JSON.parse(localStorage.getItem('nawasrah-checkout-attempt-v1') || 'null');
+      if (attempt?.serverState !== 'REJECTED') return;
+      const cartKey = 'nawasrah-wholesale-cart-v1';
+      const cart = JSON.parse(localStorage.getItem(cartKey) || 'null');
+      if (cart?.items[0]?.quantity !== 4) return;
+      cart.items[0].quantity = 2;
+      cart.items[0].maxAvailablePackages = 2;
+      cart.revision += 1;
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      window.removeEventListener('nawasrah-commerce-state', reflectNewStock);
+    };
+    window.addEventListener('nawasrah-commerce-state', reflectNewStock);
+  });
+  let sentQuantity = 0;
+  await page.route('**/functions/v1/submit-guest-order', route => {
+    sentQuantity = route.request().postDataJSON().items[0].parcel_quantity;
+    inventory = [{ ...partialStockProduct, availableQuantity: 2, availableSalePackages: 2 }];
+    return route.fulfill({ status: 400, json: {
+      code: 'order_rejected', error: 'تعذر إكمال الطلب بهذه البيانات. راجع الكميات وحاول مرة أخرى.',
+    } });
+  });
+  const review = await reviewFourPackets(page);
+  await review.getByRole('button', { name: 'تأكيد وحفظ الطلب في الإدارة' }).click();
+  await expect(review.getByText('2 باكيت', { exact: true })).toBeVisible();
+  await expect(review.getByText('الكمية المطلوبة لم تعد متوفرة. حدّث السلة وحاول مرة أخرى.')).toBeVisible();
+  expect(sentQuantity).toBe(4);
 });
 
 test('promotion refusal explains repeat use and keeps the ambiguous reason in Arabic', async ({page}) => {

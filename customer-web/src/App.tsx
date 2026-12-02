@@ -1236,7 +1236,9 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
     if (snapshot.reviewReason || snapshot.journalPending || attempt?.attemptId !== attemptId ||
       attempt.serverState !== 'REJECTED' || !snapshot.cart.envelope) return false;
     try {
-      return (await refreshCartSnapshot(snapshot.cart.envelope.items, attemptId)).quantityUnavailable;
+      // The catalogue can already have reduced the live cart by the time
+      // this handler runs. Diagnose the failed quantities from the attempt.
+      return (await refreshCartSnapshot(attempt.submittedItems, attemptId)).quantityUnavailable;
     } catch (error) {
       return error instanceof CartQuantityUnavailableError;
     }
