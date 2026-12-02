@@ -60,6 +60,14 @@ if(params.has('independent-prices')){
  const packet={id:'88888888-8888-4888-8888-000000000121',name_ar:'باكيت',code:'PKT'},parcel={id:'88888888-8888-4888-8888-000000000122',name_ar:'طرد',code:'SALE-CARTON'};
  Object.assign(rows[0],{base_unit:packet,purchase_unit:parcel,sale_unit:parcel,units_per_purchase_unit:20,units_per_sale_unit:20,default_sale_price_in_minor_units:17000,sale_price_in_minor_units:900,wholesale_price_in_minor_units:900,parcel_only:false});
 }
+const parcelAudit=params.get('parcel-unit-audit');
+if(parcelAudit==='same'||parcelAudit==='single'){
+ const packet={id:'88888888-8888-4888-8888-000000000121',name_ar:'باكيت',code:'PKT'};
+ const count=parcelAudit==='same'?5:1;
+ Object.assign(rows[0],{base_unit:packet,purchase_unit:packet,sale_unit:packet,
+  units_per_purchase_unit:count,units_per_sale_unit:count,parcel_only:false,
+  default_sale_price_in_minor_units:1000*count,sale_price_in_minor_units:1000});
+}
 const products=rows.map(mapAdminProductRecord);
 const auth=authStoreEngine as unknown as {state:AuthState;getState:()=>AuthState;initAuth:()=>Promise<void>};
 auth.state={...auth.getState(),user:{id:'88888888-8888-4888-8888-000000000098'} as NonNullable<AuthState['user']>,roleName:params.has('not-owner')?'sales':'owner',roles:params.has('not-owner')?['sales']:['owner'],isAuthenticated:true,isLoading:false};auth.initAuth=async()=>undefined;
@@ -77,6 +85,12 @@ storeEngine.setCurrentUser({id:'fixture-owner',name:'مهدي',role:'Owner',them
 const original=supabase.rpc.bind(supabase);
 const client=supabase as unknown as {rpc:(name:string,args?:Record<string,unknown>)=>unknown};
 client.rpc=(name,args)=>{
+ if(parcelAudit&&name==='get_product_pricing_context225'){
+  const id=args?.p_product_id;
+  return Promise.resolve({error:null,data:{contractVersion:'on-independent-prices225-v1',mode:'full',
+   productId:id,requestedProductId:id,updatedAt:'2026-12-01T15:00:00Z',parcelEnabled:true,
+   originalUnitPrice:null,originalParcelPrice:null,currentWacInMinorUnitsExact:'0'}});
+ }
  // Existing product-editor cases have never-enabled counters. Counter cases
  // opt into the original transport and explicitly bind their own API fixture.
  if(name==='lite3_counter_context223'&&!params.has('counter-quantity')){

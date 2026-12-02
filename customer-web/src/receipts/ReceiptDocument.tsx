@@ -44,8 +44,8 @@ function ReceiptExactAmount({label,amount}:{label:string;amount:string}){
  return <div style={{display:'flex',justifyContent:'space-between',gap:12}}><dt>{label}</dt><dd style={{margin:0,fontWeight:700}}><bdi dir="ltr">{formatExactMinorJod(amount)}</bdi></dd></div>;
 }
 export function ReceiptPrintStyle(){return <style>{`@media print {
-  @page { size:80mm auto; margin:4mm; }
-  html,body { background:#fff!important; }
+  @page { size:80mm auto; margin:4mm; background:#fff; }
+  html,body { color-scheme:light!important;background:#fff!important;color:#111827!important; }
   body * { visibility:hidden!important; }
   .pos-receipt-print,.pos-receipt-print * { visibility:visible!important; }
   .pos-receipt-print { position:absolute!important;inset:0!important;width:72mm!important;margin:0 auto!important;padding:3mm!important;border:0!important;box-shadow:none!important;color:#111827!important;background:#fff!important;direction:rtl!important; }

@@ -21,6 +21,12 @@ export function ammanDateTimeInput(now = new Date()): string {
   return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 }
 
+/** Displays a saved instant in Amman, without changing a date-only field. */
+export function formatAmmanDateTime(value: string): string {
+  const instant = new Date(value);
+  return Number.isFinite(instant.getTime()) ? ammanDateTimeInput(instant).replace('T', ' ') : '—';
+}
+
 /** Converts an Amman `datetime-local` value to an ISO instant; undefined when invalid. */
 export function ammanDateTimeInputToIso(value: string): string | undefined {
   const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::\d{2}(?:\.\d{1,3})?)?$/u.exec(value.trim());

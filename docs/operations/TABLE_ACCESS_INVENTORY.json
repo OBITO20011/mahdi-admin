@@ -57,7 +57,7 @@
     },
     {
       "file": "src/components/modals/AllModals.tsx",
-      "sha256": "f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e"
+      "sha256": "63667159298e54e3a1f1f714f8bb8965c9e15eefc84fb1b78e9aa13a46024618"
     },
     {
       "file": "src/components/modals/BrandsModal.tsx",
@@ -229,7 +229,7 @@
     },
     {
       "file": "src/features/crm/CustomerDetailView.tsx",
-      "sha256": "ea21d8dcaa23d424b05ab1807ded05df8e95b53eabcc6f5ad21c78a6c393cdb8"
+      "sha256": "0e4bc34a82c055d763283543ba9e03d30b67002d137cf2c48ab0bda8a454c380"
     },
     {
       "file": "src/features/crm/CustomerEditModal.tsx",
@@ -277,7 +277,7 @@
     },
     {
       "file": "src/features/directReceiving/CancelSupplierReceiptDialog.tsx",
-      "sha256": "3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280"
+      "sha256": "28ead85838fcdc3f07fc39d2051b5e1ca5b16f74b7bf8f90e8a99c2f495ca9b1"
     },
     {
       "file": "src/features/directReceiving/CreateDirectReceiptModal.tsx",
@@ -317,7 +317,7 @@
     },
     {
       "file": "src/features/goLive/GoLiveSetupView.tsx",
-      "sha256": "4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4"
+      "sha256": "d8e05e8743185f498ef5260d727ca3a9378e32edef85cb40937ff4d3d1e8d60d"
     },
     {
       "file": "src/features/goLive/importDisplayText.ts",
@@ -353,7 +353,7 @@
     },
     {
       "file": "src/features/inventory/InventoryOpeningSetupModal.tsx",
-      "sha256": "ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6"
+      "sha256": "605d38479bf7e03201b36468c3b4301af509dd249ad7437496d368fdd082f783"
     },
     {
       "file": "src/features/inventory/InventoryView.tsx",
@@ -517,7 +517,7 @@
     },
     {
       "file": "src/features/orders/OrderDetailModal.tsx",
-      "sha256": "f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573"
+      "sha256": "17fe9ddc2b53331c503e6f3e00d3de6a4ad8e5bb67849f56adfdcf94ecc4d22d"
     },
     {
       "file": "src/features/orders/OrderReturnBadge.tsx",
@@ -529,7 +529,7 @@
     },
     {
       "file": "src/features/orders/orderStatus.ts",
-      "sha256": "c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188"
+      "sha256": "ba55fc0afa8179af82c651737b4cbd2b74548804cd930aefc78b2b90bbb1c166"
     },
     {
       "file": "src/features/orders/useOrderReturnStates.ts",
@@ -549,7 +549,7 @@
     },
     {
       "file": "src/features/pos/PosParcelBuilder.tsx",
-      "sha256": "72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1"
+      "sha256": "74f10f97257f1abe7e55ec5d03607b6a17db71970849cc21a91cca6767df3556"
     },
     {
       "file": "src/features/pos/PosProductCard.tsx",
@@ -608,6 +608,10 @@
       "sha256": "f3cb90d37d02b5fa9309cb7af0bb2cc8e7b51b659111e9a7cd86f9bc5631afa6"
     },
     {
+      "file": "src/features/products/parcelUnitMessages.ts",
+      "sha256": "82d6a514ad6c630ae607377b284e35fe9717f3fab1d743bdea4a6026ae244056"
+    },
+    {
       "file": "src/features/products/PriceLossPrompt225.tsx",
       "sha256": "beb19af06067dc02f36830c8ee19fc818c9081f322548d6a8fd21ff2db67bc3c"
     },
@@ -625,7 +629,7 @@
     },
     {
       "file": "src/features/products/ProductFormModal.tsx",
-      "sha256": "132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911"
+      "sha256": "8296c08823580dd826f7e9d177cefaf7850288d4016dd0d6777bde85de06db2a"
     },
     {
       "file": "src/features/products/ProductFormParcelCapability.tsx",
@@ -693,7 +697,7 @@
     },
     {
       "file": "src/features/reports/DamageLossReportSection.tsx",
-      "sha256": "60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b"
+      "sha256": "6af98ae55a3152400c4137afe13315819c8caa036fff8ba5dd032d8f405a8ee4"
     },
     {
       "file": "src/features/reports/OwnerWithdrawalsReportSection.tsx",
@@ -701,7 +705,7 @@
     },
     {
       "file": "src/features/reports/ReportsCenterView.tsx",
-      "sha256": "788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c"
+      "sha256": "5308a39b91e2be3937a037ec963ce1ecabbb21693ff43b70fdd0d58ab86fd9a1"
     },
     {
       "file": "src/features/reports/SalesOnlyReportsView.tsx",
@@ -1149,11 +1153,11 @@
     },
     {
       "file": "src/stores/appStorePreferences.ts",
-      "sha256": "cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620"
+      "sha256": "122e2520802d6486d40000720c98a65f7af209cf1b648f922a9b9cdf5c389cec"
     },
     {
       "file": "src/stores/modalTypes.ts",
-      "sha256": "5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add"
+      "sha256": "26fbd78d1b1522762d942e33979d12e3a2133a4f0694d012d01808f1c6276c1c"
     },
     {
       "file": "src/stores/referenceData.storeSlice.ts",
@@ -1169,11 +1173,11 @@
     },
     {
       "file": "src/stores/useAppStore.ts",
-      "sha256": "98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c"
+      "sha256": "d699c95515faf7807b959f0ae54f86ac70c961bb8dd341c13f37866b58f033dc"
     },
     {
       "file": "src/stores/useAuthStore.ts",
-      "sha256": "ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4"
+      "sha256": "6d456485e06a508178950de2c11b6a5a45c89db2ffd88fa6b11c941068546968"
     },
     {
       "file": "src/types/adminAssistant.ts",
@@ -1229,7 +1233,7 @@
     },
     {
       "file": "src/utils/ammanTime.ts",
-      "sha256": "7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee"
+      "sha256": "6fb7992a9964842b56aa64a58a2908d00f85bcbeb1aeb46806a02bdf8085d694"
     },
     {
       "file": "src/utils/businessError.ts",
@@ -1377,7 +1381,7 @@
     },
     {
       "file": "src/utils/reportProfitSteps.ts",
-      "sha256": "625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3"
+      "sha256": "1225c893bf7b6d766e9bf83f4919ad6b88f278de027c1cb54c3dd9a58f56cb02"
     },
     {
       "file": "src/utils/returnedOrdersSearch.ts",
@@ -1401,7 +1405,7 @@
     },
     {
       "file": "src/utils/supplierCancellationPreview.ts",
-      "sha256": "ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31"
+      "sha256": "8c71c2429a2aa219d607d53e24d234297df5cd8480c6f95647bcc82166f98d30"
     },
     {
       "file": "src/utils/supplierCredit215.ts",
@@ -1465,7 +1469,7 @@
     },
     {
       "file": "customer-web/src/components/CheckoutReceiptPanel.tsx",
-      "sha256": "d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2"
+      "sha256": "7ef49ce32b09daca05f49cbaa103a55ae956dd4314ca8296fc3bdad2cebc730e"
     },
     {
       "file": "customer-web/src/components/DeferredDialog.tsx",
@@ -1513,7 +1517,7 @@
     },
     {
       "file": "customer-web/src/components/OrderTrackingModal.tsx",
-      "sha256": "db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168"
+      "sha256": "82b3257e2275399d38724547e5816dada70dda7e27a94d133679cf9c017da5d8"
     },
     {
       "file": "customer-web/src/components/orderTrackingPresentation.ts",
@@ -1645,7 +1649,7 @@
     },
     {
       "file": "customer-web/src/receipts/ReceiptDocument.tsx",
-      "sha256": "b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d"
+      "sha256": "076c7b2cd0930ed584eb8fe045104103fc7cb4b708b8ac04a155b2ffe5360b3e"
     },
     {
       "file": "customer-web/src/services/catalog.service.ts",
@@ -5468,12 +5472,12 @@
     },
     {
       "file": "src/features/products/ProductFormModal.tsx",
-      "line": 499,
+      "line": 503,
       "reason": "JavaScript Array/typed-array, not Supabase"
     },
     {
       "file": "src/features/products/ProductFormModal.tsx",
-      "line": 1484,
+      "line": 1498,
       "reason": "JavaScript Array/typed-array, not Supabase"
     },
     {

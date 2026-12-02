@@ -22,7 +22,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { MoneyText, StatusBadge, UiButton, formatUiDate } from '../../components/ui';
-import { getOrderStatus, PAYMENT_METHOD_LABELS } from './orderStatus';
+import { getOrderStatus, orderStatusNote, PAYMENT_METHOD_LABELS } from './orderStatus';
 import { OrderCommercialSummary } from './OrderCommercialSummary';
 import { useDialogFocus } from '../../hooks/useDialogFocus';
 import { CURRENCY } from '../../constants';
@@ -1180,7 +1180,7 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                   </span>
                   {entry.reason && (
                     <p className="text-[10px] text-nw-muted">
-                      {entry.reason}
+                      {orderStatusNote(entry.reason)}
                     </p>
                   )}
                 </div>

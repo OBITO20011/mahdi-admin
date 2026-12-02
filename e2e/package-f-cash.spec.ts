@@ -188,6 +188,9 @@ for(const theme of ['light','dark'])test(`real report adapter ${theme} preserves
   const dialog=page.getByRole('dialog',{name:'تقرير الإغلاق اليومي',exact:true});await expect(dialog).toContainText('تفصيل كميات المرتجعات');await expect(dialog).toContainText('1,073.000');
   await checkLayout(page);await axe(page);
   await page.evaluate(()=>{window.print=()=>{document.body.dataset.printed='true';};});await dialog.getByRole('button',{name:'طباعة أو حفظ التقرير PDF',exact:true}).click();await expect(page.locator('body')).toHaveAttribute('data-printed','true');
+  await page.emulateMedia({media:'print',colorScheme:'dark'});
+  await expect(page.locator('html')).toHaveCSS('color-scheme','light');
+  await expect(page.locator('html')).toHaveCSS('background-color','rgb(255, 255, 255)');
 });
 
 test('shared cash flow prints collapsed zero and CliQ evidence with the same server expected amount',async({page})=>{

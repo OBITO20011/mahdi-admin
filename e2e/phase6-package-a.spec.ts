@@ -56,8 +56,45 @@ test('التقرير بسيط، والتكلفة في تفاصيل؛ الدقة 
   }
   await expect(cards.filter({has: page.getByText('الربح', {exact: true})})).toContainText(signed);
   await expect(main.getByText('تكلفة الاستبدال', {exact: true})).toBeVisible();
-  await expect(main.getByText('استرجاع التكلفة', {exact: true})).toBeVisible();
+  await expect(main.getByText('تكلفة البضاعة المرتجعة إلى المخزون', {exact: true})).toBeVisible();
   await expect(main.getByText('ذمم الموردين', {exact: true})).toBeVisible();
+});
+
+test('التلف في المحل ظاهر منفصلاً عن إعادة التصنيف وصافي الربح يبقى 2.200', async ({page}) => {
+  const reason = (code:string, amount:number, included:number) => ({
+    code, count:1, quantity:1, amountInMinorUnits:amount, alreadyIncludedInMinorUnits:included,
+    grossInMinorUnits:Math.max(amount,0), recoveredInMinorUnits:Math.max(-amount,0),
+  });
+  const damageLosses = {contractVersion:215, grossInMinorUnits:1637, recoveredInMinorUnits:873,
+    totalInMinorUnits:764, alreadyIncludedInMinorUnits:873, additionalInMinorUnits:-109, reasons:[
+      reason('shop_breakage',764,0), reason('customer_return_final',873,873),
+      reason('customer_return_supplier_hold',-873,0),
+    ]};
+  const auditedReport = {...report, sales:{...report.sales, grossSalesInMinorUnits:10000,
+    netSalesInMinorUnits:6182, returnEntitlementInMinorUnits:3818, cogsInMinorUnits:8000,
+    grossProfitInMinorUnits:2000, replacementCostInMinorUnits:0, restockRecoveryInMinorUnits:4909,
+    aftercareAdjustedMarginInMinorUnits:3091, netProfitInMinorUnits:2200, damageLosses},
+    expenses:{totalInMinorUnits:1000},
+  };
+  await page.route('**/rest/v1/rpc/get_operational_business_report', route => route.fulfill({json:auditedReport}));
+  await page.goto('/e2e/phase6-package-a-harness.html');
+  const expected = [
+    ['restock','+ تكلفة البضاعة المرتجعة إلى المخزون','4.909'],
+    ['shop-breakage','− تلف في المحل','0.764'],
+    ['supplier-hold','+ إعادة تصنيف بضاعة معيبة لدى المورد','0.873'],
+  ];
+  for (const [key,label,amount] of expected) {
+    const row = page.getByTestId('report-profit-step-' + key);
+    await expect(row.locator('dt')).toHaveText(label);
+    await expect(row.locator('dd')).toContainText(amount);
+  }
+  await expect(page.getByTestId('report-profit-step-adjustments')).toHaveCount(0);
+  await expect(page.getByTestId('report-profit-step-profit')).toContainText('2.200');
+  const card = page.getByTestId('report-damage-plain');
+  await expect(card.locator('p').first()).toContainText('تلف في المحل: 0.764');
+  await expect(card.locator('p').nth(1)).toContainText('صافي تسويات التلف بعد الاسترداد وإعادة التصنيف');
+  await expect(card.locator('p').nth(1)).toContainText('0.109');
+  await expect(card).not.toContainText('زاد الربح');
 });
 
 test('لا يعرض التقرير القديم الناقص كأرقام صحيحة', async ({page}) => {

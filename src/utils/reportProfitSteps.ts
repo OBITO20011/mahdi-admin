@@ -1,23 +1,67 @@
-/** Owner trial item 15 (design A): "how the profit was calculated" box.
- * Every line is a server value except the «التلف والاستبدال» line, which is the exact remainder
- * (net sales − goods cost − expenses − server net profit), so the lines always add up to the
- * server profit. The goods-cost line is the server COGS alone (Codex review 2026-11-23 #1):
- * damage, replacement and recovered cost live in the remainder line, shown only when non-zero,
- * with «+» when it adds back to profit. Works in integer fils to avoid float drift. */
-export interface ReportProfitStep {key:'gross'|'returns'|'cost'|'adjustments'|'expenses'|'profit';label:string;amount:number;sign:'+'|'−'|'='}
+import type {DamageLosses, OperationalBusinessReport} from '../types/reports';
 
-const fils=(value:number)=>Math.round(value*1000);
+export const RESTOCK_RECOVERY_LABEL = 'تكلفة البضاعة المرتجعة إلى المخزون';
 
-export function reportProfitSteps(sales:{grossSales:number;returnEntitlement:number;netSales:number;cogs:number;netProfit:number},expensesTotal:number):ReportProfitStep[]|null {
-  const values=[sales.grossSales,sales.returnEntitlement,sales.netSales,sales.cogs,sales.netProfit,expensesTotal];
-  if(!values.every(Number.isFinite))return null;
-  const adjustments=fils(sales.netSales)-fils(sales.cogs)-fils(expensesTotal)-fils(sales.netProfit);
-  return [
-    {key:'gross',label:'إجمالي المبيعات',amount:sales.grossSales,sign:'+'},
-    {key:'returns',label:'المرتجعات',amount:sales.returnEntitlement,sign:'−'},
-    {key:'cost',label:'تكلفة البضاعة المباعة',amount:sales.cogs,sign:'−'},
-    ...(adjustments===0?[]:[{key:'adjustments' as const,label:'التلف والاستبدال (صافي)',amount:Math.abs(adjustments)/1000,sign:adjustments>0?'−' as const:'+' as const}]),
-    {key:'expenses',label:'المصاريف',amount:expensesTotal,sign:'−'},
-    {key:'profit',label:'صافي الربح',amount:sales.netProfit,sign:'='},
+export const SHOP_BREAKAGE_LABEL = 'تلف في المحل';
+export const SUPPLIER_HOLD_LABEL = 'إعادة تصنيف بضاعة معيبة لدى المورد';
+
+export interface ReportProfitStep {
+  key: 'gross' | 'returns' | 'cost' | 'restock' | 'replacement' | 'shop-breakage' | 'supplier-hold' | 'damage' | 'adjustments' | 'expenses' | 'profit';
+  label: string;
+  amount: number;
+  sign: '+' | '−' | '=';
+}
+
+const fils = (value: number) => Math.round(value * 1000);
+
+/** Signed display effects in fils. Costs already included by the report cannot be counted twice. */
+export function damageProfitEffects(losses?: DamageLosses) {
+  const additional = fils(losses?.additional ?? 0);
+  const total = additional === 0 ? 0 : -additional;
+  const effects = (losses?.reasons ?? []).map(row => ({
+    code: row.code,
+    amount: fils(row.alreadyIncluded) - fils(row.amount),
+  }));
+  const splitIsProven = effects.every(row => Number.isSafeInteger(row.amount))
+    && effects.reduce((sum, row) => sum + row.amount, 0) === total;
+  if (!splitIsProven) return {total, shopBreakage: 0, supplierHold: 0, other: total};
+
+  const forReason = (code: string) => effects.reduce((sum, row) => sum + (row.code === code ? row.amount : 0), 0);
+  const shopBreakage = forReason('shop_breakage');
+  const supplierHold = forReason('customer_return_supplier_hold');
+  return {total, shopBreakage, supplierHold, other: total - shopBreakage - supplierHold};
+}
+
+type ProfitInputs = Pick<OperationalBusinessReport['sales'],
+  'grossSales' | 'returnEntitlement' | 'cogs' | 'restockRecovery' | 'replacementCost' | 'damageLosses' | 'netProfit'>;
+
+export function reportProfitSteps(sales: ProfitInputs, expensesTotal: number): ReportProfitStep[] | null {
+  const damage = damageProfitEffects(sales.damageLosses);
+  const values = [sales.grossSales, sales.returnEntitlement, sales.cogs,
+    sales.restockRecovery, sales.replacementCost, expensesTotal, sales.netProfit];
+  if (!values.every(Number.isFinite) || !Number.isSafeInteger(damage.total)) return null;
+
+  // Display the server's components and reconcile any unexplained remainder to its published profit.
+  const [gross, returns, cost, restock, replacement, expenses, profit] = values.map(fils);
+  const adjustments = profit - (gross - returns - cost + restock - replacement + damage.total - expenses);
+  const steps: ReportProfitStep[] = [
+    {key:'gross', label:'إجمالي المبيعات', amount:sales.grossSales, sign:'+'},
+    {key:'returns', label:'المرتجعات', amount:sales.returnEntitlement, sign:'−'},
+    {key:'cost', label:'تكلفة البضاعة المباعة', amount:sales.cogs, sign:'−'},
   ];
+
+  const addEffect = (key: ReportProfitStep['key'], label: string, effect: number) => {
+    if (effect !== 0) steps.push({key, label, amount:Math.abs(effect) / 1000, sign:effect > 0 ? '+' : '−'});
+  };
+  addEffect('restock', RESTOCK_RECOVERY_LABEL, restock);
+  addEffect('replacement', 'تكلفة الاستبدال', -replacement);
+  addEffect('shop-breakage', SHOP_BREAKAGE_LABEL, damage.shopBreakage);
+  addEffect('supplier-hold', SUPPLIER_HOLD_LABEL, damage.supplierHold);
+  addEffect('damage', damage.shopBreakage || damage.supplierHold ? 'تسويات التلف الأخرى' : 'صافي تسويات التلف', damage.other);
+  addEffect('adjustments', 'تسويات أخرى (صافي)', adjustments);
+  steps.push(
+    {key:'expenses', label:'المصاريف', amount:expensesTotal, sign:'−'},
+    {key:'profit', label:'صافي الربح', amount:sales.netProfit, sign:'='},
+  );
+  return steps;
 }

@@ -8,7 +8,17 @@
 
 /* Package F: both themes read the same semantic palette; no class-name patches. */
 :root { color-scheme: light; }
-html.theme-dark { color-scheme: dark; }
+@media not print {
+  html.theme-dark { color-scheme: dark; }
+}
+@media print {
+  @page { background-color: #fff; }
+  html, body {
+    color-scheme: light !important;
+    background: var(--nw-print-surface) !important;
+    color: var(--nw-print-text) !important;
+  }
+}
 html, body, #root { min-height: 100%; }
 body {
   margin: 0;

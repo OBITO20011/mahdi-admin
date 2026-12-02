@@ -35,7 +35,7 @@ export interface ModalPayloadMap {
   profile_settings: ModalPayloadContract<null, 'none'>;
   storefront_settings: ModalPayloadContract<null, 'none'>;
   parcel_configuration: ModalPayloadContract<{familyProductId:string}|null, 'optional'>;
-  inventory_opening_setup: ModalPayloadContract<null, 'none'>;
+  inventory_opening_setup: ModalPayloadContract<{ onApplied: () => Promise<void> } | null, 'optional'>;
   promotion_codes: ModalPayloadContract<null, 'none'>;
   view_order: ModalPayloadContract<Order, 'required'>;
   add_expense: ModalPayloadContract<null, 'none'>;

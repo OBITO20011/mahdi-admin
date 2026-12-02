@@ -227,7 +227,7 @@ export const AllModals: React.FC<{operatingMode?:OperatingMode;modeVerified?:boo
         maxHeight="max-h-[96vh]"
         maxWidth="max-w-5xl"
       >
-        <InventoryOpeningSetupModal onClose={closeModal} />
+        <InventoryOpeningSetupModal onClose={closeModal} onApplied={modalData && 'onApplied' in modalData ? modalData.onApplied : undefined} />
       </Modal>
 
       {/* Promotion codes */}

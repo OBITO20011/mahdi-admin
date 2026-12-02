@@ -525,7 +525,7 @@
     },
     "docs/agent/project-state.json": {
       "before": "3b07a95ad005e2cc96d83bf729d60d19dfc04cacbf1a4e17d8f1230a0ccc8100",
-      "after": "9370a50bfd6a4ef3b6d9125dee9ab17ac9dedcff73389b9192a082bb229f34b8",
+      "after": "e574ed0e12804c97eda49613670b9f7299c3cb3cdacf722d2b119d3d39e623bb",
       "inverse": [
         {
           "start": 3,
@@ -538,7 +538,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "2494f4f6e9f9bc2343dde901101b1ea9ceaa59a38f20e2b7c2fb4dc060750f00",
+      "after": "8e8815962413e2aa570754c51e9cc10f574d59fc5b16ab5ef46b13416aec3540",
       "inverse": [
         {
           "start": 2,
@@ -555,40 +555,185 @@
           ]
         },
         {
-          "start": 1429,
+          "start": 61,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 233,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ea21d8dcaa23d424b05ab1807ded05df8e95b53eabcc6f5ad21c78a6c393cdb8\""
+          ]
+        },
+        {
+          "start": 281,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 321,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4\""
+          ]
+        },
+        {
+          "start": 357,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6\""
+          ]
+        },
+        {
+          "start": 521,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573\""
+          ]
+        },
+        {
+          "start": 533,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188\""
+          ]
+        },
+        {
+          "start": 553,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 612,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 633,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 701,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
+          ]
+        },
+        {
+          "start": 709,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1157,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
+          ]
+        },
+        {
+          "start": 1161,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
+          ]
+        },
+        {
+          "start": 1177,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 1181,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
+          ]
+        },
+        {
+          "start": 1237,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
+          ]
+        },
+        {
+          "start": 1385,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
+          ]
+        },
+        {
+          "start": 1409,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
+          ]
+        },
+        {
+          "start": 1433,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1442,
+          "start": 1448,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1489,
+          "start": 1473,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
+          ]
+        },
+        {
+          "start": 1493,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1537,
+          "start": 1521,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
+          ]
+        },
+        {
+          "start": 1541,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1569,
+          "start": 1573,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1573,
+          "start": 1577,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
@@ -598,30 +743,37 @@
           "start": 1653,
           "afterCount": 1,
           "beforeLines": [
+            "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
+          ]
+        },
+        {
+          "start": 1657,
+          "afterCount": 1,
+          "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1669,
+          "start": 1673,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1716,
+          "start": 1720,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1761,
+          "start": 1765,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 56348,
+          "start": 56352,
           "afterCount": 1,
           "beforeLines": [
             "  \"endedAt\": \"2026-11-25T20:32:28.750Z\""
@@ -631,7 +783,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "cc7688d3978d647a55b8c0dd0610613d7d57b0e88aea349549ff3c16238c8257",
+      "after": "cda4a0c9d2869896beaa479adb4270c58268d455f8eca98eb69a88b6d59e45fc",
       "inverse": [
         {
           "start": 2,
@@ -648,40 +800,185 @@
           ]
         },
         {
-          "start": 1429,
+          "start": 61,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 233,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ea21d8dcaa23d424b05ab1807ded05df8e95b53eabcc6f5ad21c78a6c393cdb8\""
+          ]
+        },
+        {
+          "start": 281,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 321,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4\""
+          ]
+        },
+        {
+          "start": 357,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6\""
+          ]
+        },
+        {
+          "start": 521,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573\""
+          ]
+        },
+        {
+          "start": 533,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188\""
+          ]
+        },
+        {
+          "start": 553,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 612,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 633,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 701,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
+          ]
+        },
+        {
+          "start": 709,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1157,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
+          ]
+        },
+        {
+          "start": 1161,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
+          ]
+        },
+        {
+          "start": 1177,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 1181,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
+          ]
+        },
+        {
+          "start": 1237,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
+          ]
+        },
+        {
+          "start": 1385,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
+          ]
+        },
+        {
+          "start": 1409,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
+          ]
+        },
+        {
+          "start": 1433,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1442,
+          "start": 1448,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1489,
+          "start": 1473,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
+          ]
+        },
+        {
+          "start": 1493,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1537,
+          "start": 1521,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
+          ]
+        },
+        {
+          "start": 1541,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1569,
+          "start": 1573,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1573,
+          "start": 1577,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
@@ -691,30 +988,37 @@
           "start": 1653,
           "afterCount": 1,
           "beforeLines": [
+            "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
+          ]
+        },
+        {
+          "start": 1657,
+          "afterCount": 1,
+          "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1669,
+          "start": 1673,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1716,
+          "start": 1720,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1761,
+          "start": 1765,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 56348,
+          "start": 56352,
           "afterCount": 1,
           "beforeLines": [
             "  \"endedAt\": \"2026-11-25T20:32:28.750Z\","
@@ -724,43 +1028,188 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "934c5f8ec4010c4162182a621bbd0d98eac35b411ee344367a8af445e3019da6",
+      "after": "c3bc93c1a601c62f290db70b8bb3b41793f986ae5d7758315b9401b07a4d38d4",
       "inverse": [
         {
-          "start": 1427,
+          "start": 59,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 231,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ea21d8dcaa23d424b05ab1807ded05df8e95b53eabcc6f5ad21c78a6c393cdb8\""
+          ]
+        },
+        {
+          "start": 279,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 319,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4\""
+          ]
+        },
+        {
+          "start": 355,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6\""
+          ]
+        },
+        {
+          "start": 519,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573\""
+          ]
+        },
+        {
+          "start": 531,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188\""
+          ]
+        },
+        {
+          "start": 551,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 610,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 631,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 699,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
+          ]
+        },
+        {
+          "start": 707,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1155,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
+          ]
+        },
+        {
+          "start": 1159,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
+          ]
+        },
+        {
+          "start": 1175,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 1179,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
+          ]
+        },
+        {
+          "start": 1235,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
+          ]
+        },
+        {
+          "start": 1383,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
+          ]
+        },
+        {
+          "start": 1407,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
+          ]
+        },
+        {
+          "start": 1431,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1440,
+          "start": 1446,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1487,
+          "start": 1471,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
+          ]
+        },
+        {
+          "start": 1491,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1535,
+          "start": 1519,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
+          ]
+        },
+        {
+          "start": 1539,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1567,
+          "start": 1571,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1571,
+          "start": 1575,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
@@ -770,30 +1219,37 @@
           "start": 1651,
           "afterCount": 1,
           "beforeLines": [
+            "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
+          ]
+        },
+        {
+          "start": 1655,
+          "afterCount": 1,
+          "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1667,
+          "start": 1671,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1714,
+          "start": 1718,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1759,
+          "start": 1763,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 5836,
+          "start": 5840,
           "afterCount": 0,
           "beforeLines": [
             "      \"line\": 10,",
@@ -809,7 +1265,7 @@
           ]
         },
         {
-          "start": 5840,
+          "start": 5844,
           "afterCount": 2,
           "beforeLines": [
             "      \"dynamic\": \"originals[name]\",",
@@ -817,14 +1273,14 @@
           ]
         },
         {
-          "start": 5846,
+          "start": 5850,
           "afterCount": 11,
           "beforeLines": [
             "      \"line\": 16,"
           ]
         },
         {
-          "start": 5861,
+          "start": 5865,
           "afterCount": 1,
           "beforeLines": [
             "      \"source\": \"rpc(name,args)\","
@@ -834,7 +1290,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "4f008ed49473208562d1075a960d5b87bf6ff61a0a5a74db05b52446fc4e1073",
+      "after": "7334aadc60f0b40152b734e5692791ab1d508e6e40386ea466a9902b2ba2a160",
       "inverse": [
         {
           "start": 2,
@@ -1811,40 +2267,185 @@
           "beforeLines": []
         },
         {
-          "start": 81660,
+          "start": 80292,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 80464,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ea21d8dcaa23d424b05ab1807ded05df8e95b53eabcc6f5ad21c78a6c393cdb8\""
+          ]
+        },
+        {
+          "start": 80512,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 80552,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4\""
+          ]
+        },
+        {
+          "start": 80588,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6\""
+          ]
+        },
+        {
+          "start": 80752,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573\""
+          ]
+        },
+        {
+          "start": 80764,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188\""
+          ]
+        },
+        {
+          "start": 80784,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 80843,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 80864,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 80932,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
+          ]
+        },
+        {
+          "start": 80940,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 81388,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
+          ]
+        },
+        {
+          "start": 81392,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
+          ]
+        },
+        {
+          "start": 81408,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 81412,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
+          ]
+        },
+        {
+          "start": 81468,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
+          ]
+        },
+        {
+          "start": 81616,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
+          ]
+        },
+        {
+          "start": 81640,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
+          ]
+        },
+        {
+          "start": 81664,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 81673,
+          "start": 81677,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 81720,
+          "start": 81704,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
+          ]
+        },
+        {
+          "start": 81724,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 81768,
+          "start": 81752,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
+          ]
+        },
+        {
+          "start": 81772,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 81800,
+          "start": 81804,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 81804,
+          "start": 81808,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
@@ -1854,30 +2455,37 @@
           "start": 81884,
           "afterCount": 1,
           "beforeLines": [
+            "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
+          ]
+        },
+        {
+          "start": 81888,
+          "afterCount": 1,
+          "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 81900,
+          "start": 81904,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 81947,
+          "start": 81951,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 81992,
+          "start": 81996,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 82068,
+          "start": 82072,
           "afterCount": 4,
           "beforeLines": [
             "    \"orderId\": \"765944a3-db27-4365-8ff8-a4dc1f0e4b81\",",
@@ -1887,14 +2495,14 @@
           ]
         },
         {
-          "start": 82074,
+          "start": 82078,
           "afterCount": 1,
           "beforeLines": [
             "      \"b5e03e4f-7764-4126-a87a-0952503b89b0\""
           ]
         },
         {
-          "start": 87999,
+          "start": 88003,
           "afterCount": 1,
           "beforeLines": [
             "  \"endedAt\": \"2026-11-25T20:30:23.004Z\""
@@ -1904,43 +2512,188 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "3468e1ea37292ba553ab562406f81490b659d7ce2c6c1ac2f84fa40ca0670871",
+      "after": "4ad300f1c0b015d3ef9b710e30cc0079c106d66574a2581ef26acb993fc113e6",
       "inverse": [
         {
-          "start": 1427,
+          "start": 59,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 231,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ea21d8dcaa23d424b05ab1807ded05df8e95b53eabcc6f5ad21c78a6c393cdb8\""
+          ]
+        },
+        {
+          "start": 279,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 319,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4\""
+          ]
+        },
+        {
+          "start": 355,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6\""
+          ]
+        },
+        {
+          "start": 519,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573\""
+          ]
+        },
+        {
+          "start": 531,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188\""
+          ]
+        },
+        {
+          "start": 551,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 610,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 631,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 699,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
+          ]
+        },
+        {
+          "start": 707,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1155,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
+          ]
+        },
+        {
+          "start": 1159,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
+          ]
+        },
+        {
+          "start": 1175,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 1179,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
+          ]
+        },
+        {
+          "start": 1235,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
+          ]
+        },
+        {
+          "start": 1383,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
+          ]
+        },
+        {
+          "start": 1407,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
+          ]
+        },
+        {
+          "start": 1431,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1440,
+          "start": 1446,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1487,
+          "start": 1471,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
+          ]
+        },
+        {
+          "start": 1491,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1535,
+          "start": 1519,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
+          ]
+        },
+        {
+          "start": 1539,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1567,
+          "start": 1571,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1571,
+          "start": 1575,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
@@ -1950,51 +2703,72 @@
           "start": 1651,
           "afterCount": 1,
           "beforeLines": [
+            "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
+          ]
+        },
+        {
+          "start": 1655,
+          "afterCount": 1,
+          "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1667,
+          "start": 1671,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1714,
+          "start": 1718,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1759,
+          "start": 1763,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 5597,
+          "start": 5474,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 499,"
+          ]
+        },
+        {
+          "start": 5479,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 1484,"
+          ]
+        },
+        {
+          "start": 5601,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1082,"
           ]
         },
         {
-          "start": 5602,
+          "start": 5606,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1088,"
           ]
         },
         {
-          "start": 5607,
+          "start": 5611,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1859,"
           ]
         },
         {
-          "start": 5611,
+          "start": 5615,
           "afterCount": 2,
           "beforeLines": [
             "      \"file\": \"customer-web/src/App.tsx\",",
@@ -2234,6 +3008,908 @@
           "afterCount": 1,
           "beforeLines": [
             " assert.deepEqual(pathsBeforeHandover213(pathsBeforeSalesOnlyPhase3(changed)).filter(f=>!['scripts/audit/trial-brand-hunks.json','scripts/audit/trial-owner-w-hunks.json','scripts/audit/trial-owner-r-hunks.json',approvedR,approvedMobileVideo].includes(f)),[]);"
+          ]
+        }
+      ]
+    },
+    "src/features/crm/CustomerDetailView.tsx": {
+      "before": "ea21d8dcaa23d424b05ab1807ded05df8e95b53eabcc6f5ad21c78a6c393cdb8",
+      "after": "0e4bc34a82c055d763283543ba9e03d30b67002d137cf2c48ab0bda8a454c380",
+      "inverse": [
+        {
+          "start": 257,
+          "afterCount": 1,
+          "beforeLines": [
+            "          <span className=\"block text-[9px] text-nw-muted\">كل الطلبات</span>"
+          ]
+        },
+        {
+          "start": 261,
+          "afterCount": 1,
+          "beforeLines": [
+            "          <span className=\"block text-[9px] text-nw-muted\">مبيعات مكتملة</span>"
+          ]
+        }
+      ]
+    },
+    "src/features/directReceiving/CancelSupplierReceiptDialog.tsx": {
+      "before": "3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280",
+      "after": "28ead85838fcdc3f07fc39d2051b5e1ca5b16f74b7bf8f90e8a99c2f495ca9b1",
+      "inverse": [
+        {
+          "start": 7,
+          "afterCount": 1,
+          "beforeLines": [
+            "import type {SupplierCancellationPreview} from '../../utils/supplierCancellationPreview';"
+          ]
+        },
+        {
+          "start": 37,
+          "afterCount": 1,
+          "beforeLines": [
+            "        if (active) setPreviewError(error instanceof Error ? error.message : 'تعذر تحميل معاينة الإلغاء.');"
+          ]
+        },
+        {
+          "start": 68,
+          "afterCount": 1,
+          "beforeLines": [
+            "          result.error ||"
+          ]
+        },
+        {
+          "start": 88,
+          "afterCount": 1,
+          "beforeLines": [
+            "      setPreviewError(error instanceof Error ? error.message : 'تعذر التحقق من الإلغاء. أعد فتح السند.');"
+          ]
+        },
+        {
+          "start": 177,
+          "afterCount": 1,
+          "beforeLines": [
+            "          للحماية: إذا تم بيع الكمية أو حجزها لطلب زبون فلن يسمح Supabase",
+            "          بإلغاء السند."
+          ]
+        }
+      ]
+    },
+    "src/features/reports/ReportsCenterView.tsx": {
+      "before": "788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c",
+      "after": "5308a39b91e2be3937a037ec963ce1ecabbb21693ff43b70fdd0d58ab86fd9a1",
+      "inverse": [
+        {
+          "start": 39,
+          "afterCount": 1,
+          "beforeLines": [
+            "import {reportProfitSteps} from '../../utils/reportProfitSteps';"
+          ]
+        },
+        {
+          "start": 498,
+          "afterCount": 1,
+          "beforeLines": [
+            "              <MetricCard label=\"استرجاع التكلفة\" value={money(report.sales.restockRecovery)} hint=\"للمخزون القابل للبيع فقط، بتكلفة القطعة الحالية التاريخية\" icon={PackageCheck} tone=\"emerald\" />"
+          ]
+        }
+      ]
+    },
+    "src/utils/reportProfitSteps.ts": {
+      "before": "625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3",
+      "after": "1225c893bf7b6d766e9bf83f4919ad6b88f278de027c1cb54c3dd9a58f56cb02",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 1,
+          "beforeLines": [
+            "/** Owner trial item 15 (design A): \"how the profit was calculated\" box.",
+            " * Every line is a server value except the «التلف والاستبدال» line, which is the exact remainder",
+            " * (net sales − goods cost − expenses − server net profit), so the lines always add up to the",
+            " * server profit. The goods-cost line is the server COGS alone (Codex review 2026-11-23 #1):",
+            " * damage, replacement and recovered cost live in the remainder line, shown only when non-zero,",
+            " * with «+» when it adds back to profit. Works in integer fils to avoid float drift. */",
+            "export interface ReportProfitStep {key:'gross'|'returns'|'cost'|'adjustments'|'expenses'|'profit';label:string;amount:number;sign:'+'|'−'|'='}"
+          ]
+        },
+        {
+          "start": 2,
+          "afterCount": 1,
+          "beforeLines": [
+            "const fils=(value:number)=>Math.round(value*1000);"
+          ]
+        },
+        {
+          "start": 4,
+          "afterCount": 8,
+          "beforeLines": [
+            "export function reportProfitSteps(sales:{grossSales:number;returnEntitlement:number;netSales:number;cogs:number;netProfit:number},expensesTotal:number):ReportProfitStep[]|null {",
+            "  const values=[sales.grossSales,sales.returnEntitlement,sales.netSales,sales.cogs,sales.netProfit,expensesTotal];",
+            "  if(!values.every(Number.isFinite))return null;",
+            "  const adjustments=fils(sales.netSales)-fils(sales.cogs)-fils(expensesTotal)-fils(sales.netProfit);",
+            "  return [",
+            "    {key:'gross',label:'إجمالي المبيعات',amount:sales.grossSales,sign:'+'},",
+            "    {key:'returns',label:'المرتجعات',amount:sales.returnEntitlement,sign:'−'},",
+            "    {key:'cost',label:'تكلفة البضاعة المباعة',amount:sales.cogs,sign:'−'},",
+            "    ...(adjustments===0?[]:[{key:'adjustments' as const,label:'التلف والاستبدال (صافي)',amount:Math.abs(adjustments)/1000,sign:adjustments>0?'−' as const:'+' as const}]),",
+            "    {key:'expenses',label:'المصاريف',amount:expensesTotal,sign:'−'},",
+            "    {key:'profit',label:'صافي الربح',amount:sales.netProfit,sign:'='},",
+            "  ];"
+          ]
+        },
+        {
+          "start": 14,
+          "afterCount": 54,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/utils/supplierCancellationPreview.ts": {
+      "before": "ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31",
+      "after": "8c71c2429a2aa219d607d53e24d234297df5cd8480c6f95647bcc82166f98d30",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 7,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/phase6-package-a.spec.ts": {
+      "before": "c8981d0b60ece15e9bff82e6e0afeb7f8f706edbe78f6a1ca701347d67c7b871",
+      "after": "443f0cb32ca2e9f7ac668559a661755ea5914eede578533ec74e0c96bdf9ecae",
+      "inverse": [
+        {
+          "start": 58,
+          "afterCount": 1,
+          "beforeLines": [
+            "  await expect(main.getByText('استرجاع التكلفة', {exact: true})).toBeVisible();"
+          ]
+        },
+        {
+          "start": 60,
+          "afterCount": 37,
+          "beforeLines": []
+        }
+      ]
+    },
+    "tests/december-ui-audit.test.ts": {
+      "before": null,
+      "after": "752fd0a745898c11e0a2a1d883282f118d866fef6c7c9ec700d0c35662ffa410"
+    },
+    "tests/on225-owner-fixes-e.test.ts": {
+      "before": "6988f136cd4699db25fea5421a7b68e555d59b167790efefaf8997fe46b9a500",
+      "after": "1ae1409fac87aea7be98e7d67e66b60048da883c77a6d809ed20b7c780ec36cc",
+      "inverse": [
+        {
+          "start": 9,
+          "afterCount": 1,
+          "beforeLines": [
+            "  const steps=reportProfitSteps({grossSales:50.8,returnEntitlement:13.9,netSales:36.9,cogs:18.55,netProfit:18.35},0)!;"
+          ]
+        },
+        {
+          "start": 16,
+          "afterCount": 1,
+          "beforeLines": [
+            "  const loss=reportProfitSteps({grossSales:0.3,returnEntitlement:0.1,netSales:0.2,cogs:0.5,netProfit:-0.333},0.033)!;"
+          ]
+        },
+        {
+          "start": 19,
+          "afterCount": 2,
+          "beforeLines": [
+            "  assert.equal(reportProfitSteps({grossSales:Number.NaN,returnEntitlement:0,netSales:0,cogs:0,netProfit:0},0),null);",
+            "  assert.equal(reportProfitSteps({grossSales:0,returnEntitlement:0,netSales:0,cogs:Number.NaN,netProfit:0},0),null);"
+          ]
+        }
+      ]
+    },
+    "tests/on225-review-display-fixes.test.ts": {
+      "before": "4fb71a730b8cbc16b8372bed382cf2cf5c0aa4047ab94fc7e8f9c94f43f0a465",
+      "after": "956613c3c77547e41855b0b189dcc64673b5f201e0a653afbbf4e539eafc6f29",
+      "inverse": [
+        {
+          "start": 10,
+          "afterCount": 16,
+          "beforeLines": [
+            "test('review A: goods cost is the server COGS; damage and replacement get their own line', () => {",
+            "  // Codex reproduction: no sales, COGS 0, damage 5.000, no expenses, profit −5.000.",
+            "  const damageOnly=reportProfitSteps({grossSales:0,returnEntitlement:0,netSales:0,cogs:0,netProfit:-5},0)!;",
+            "  assert.equal(damageOnly.find(step=>step.key==='cost')!.amount,0);",
+            "  const adjustments=damageOnly.find(step=>step.key==='adjustments')!;",
+            "  assert.deepEqual([adjustments.label,adjustments.sign,adjustments.amount],['التلف والاستبدال (صافي)','−',5]);",
+            "  // A recovered past loss adds back to profit: «+», never a negative cost line.",
+            "  const recovered=reportProfitSteps({grossSales:10,returnEntitlement:0,netSales:10,cogs:6,netProfit:5},0)!;",
+            "  const back=recovered.find(step=>step.key==='adjustments')!;",
+            "  assert.deepEqual([back.sign,back.amount],['+',1]);",
+            "  assert.ok(recovered.every(step=>step.amount>=0||step.key==='profit'));",
+            "  // Every case still adds up exactly to the server profit.",
+            "  for(const steps of [damageOnly,recovered,reportProfitSteps({grossSales:0.3,returnEntitlement:0.1,netSales:0.2,cogs:0.1,netProfit:0.067},0.033)!]){",
+            "    const profit=steps.at(-1)!;",
+            "    assert.equal(steps.slice(0,-1).reduce((sum,step)=>sum+signed(step),0),fils(profit.amount));"
+          ]
+        },
+        {
+          "start": 27,
+          "afterCount": 1,
+          "beforeLines": [
+            "  // The view prints the sign for every line except the first one."
+          ]
+        },
+        {
+          "start": 30,
+          "afterCount": 3,
+          "beforeLines": [
+            "  assert.match(view,/\\{step\\.key==='gross'\\?'':`\\$\\{step\\.sign\\} `\\}/);"
+          ]
+        }
+      ]
+    },
+    "src/features/reports/DamageLossReportSection.tsx": {
+      "before": "60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b",
+      "after": "6af98ae55a3152400c4137afe13315819c8caa036fff8ba5dd032d8f405a8ee4",
+      "inverse": [
+        {
+          "start": 2,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 14,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 19,
+          "afterCount": 3,
+          "beforeLines": [
+            "      {/* Owner 2026-11-20: one plain line first. Net profit already subtracts `additional`,",
+            "          so its effect on profit is the opposite sign: + raises profit, − lowers it. */}",
+            "      {(()=>{const effect=losses.additional===0?0:-losses.additional;return <div data-testid=\"report-damage-plain\" className=\"space-y-1 rounded-xl border border-nw-border p-3 text-sm\">",
+            "        <p className=\"m-0 font-bold\">أثر التلف على الربح في هذه الفترة: <bdi dir=\"ltr\" className={effect<0?'text-nw-bad':effect>0?'text-nw-ok':''}>{effect>0?'+':''}<MoneyText amount={effect} currency /></bdi> — {effect<0?'نقص الربح':effect>0?'زاد الربح (استُرجعت خسارة محسوبة سابقاً)':'لا يوجد أثر إضافي'}</p>"
+          ]
+        },
+        {
+          "start": 23,
+          "afterCount": 1,
+          "beforeLines": [
+            "      </div>;})()}"
+          ]
+        }
+      ]
+    },
+    "tests/on225-owner-trial-fixes.test.ts": {
+      "before": "e721ea2e2b24445a34de2ded2d8a86036ae072770e0f228c0227d8df2abf65b2",
+      "after": "c64dcfb51fababa450a41148d9d2a435eca4cc96ef3822956f5bd3e2a9849b65",
+      "inverse": [
+        {
+          "start": 54,
+          "afterCount": 1,
+          "beforeLines": [
+            "test('damage report leads with one plain profit line whose sign follows profit',()=>{"
+          ]
+        },
+        {
+          "start": 56,
+          "afterCount": 3,
+          "beforeLines": [
+            " assert.match(section,/const effect=losses\\.additional===0\\?0:-losses\\.additional/u);",
+            " assert.match(section,/أثر التلف على الربح في هذه الفترة/u);"
+          ]
+        }
+      ]
+    },
+    "customer-web/src/components/CheckoutReceiptPanel.tsx": {
+      "before": "d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2",
+      "after": "7ef49ce32b09daca05f49cbaa103a55ae956dd4314ca8296fc3bdad2cebc730e",
+      "inverse": [
+        {
+          "start": 56,
+          "afterCount": 1,
+          "beforeLines": [
+            "            إجمالي المنتجات"
+          ]
+        }
+      ]
+    },
+    "customer-web/src/components/OrderTrackingModal.tsx": {
+      "before": "db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168",
+      "after": "82b3257e2275399d38724547e5816dada70dda7e27a94d133679cf9c017da5d8",
+      "inverse": [
+        {
+          "start": 418,
+          "afterCount": 1,
+          "beforeLines": [
+            "                  الإجمالي: <b>{formatJod(result.totalInMinorUnits)}</b>"
+          ]
+        }
+      ]
+    },
+    "customer-web/src/receipts/ReceiptDocument.tsx": {
+      "before": "b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d",
+      "after": "076c7b2cd0930ed584eb8fe045104103fc7cb4b708b8ac04a155b2ffe5360b3e",
+      "inverse": [
+        {
+          "start": 46,
+          "afterCount": 2,
+          "beforeLines": [
+            "  @page { size:80mm auto; margin:4mm; }",
+            "  html,body { background:#fff!important; }"
+          ]
+        }
+      ]
+    },
+    "e2e/package-d-pos.spec.ts": {
+      "before": "23771ace64fd853fc37a2591029e516f2bd60eccc9d5167d0d86e2cbe3119e84",
+      "after": "17b10c83deb2bc91f12567bf2a0ec3ff7587aab563e39d57e15abf4fd9b0d2cf",
+      "inverse": [
+        {
+          "start": 62,
+          "afterCount": 3,
+          "beforeLines": []
+        },
+        {
+          "start": 66,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-cash.spec.ts": {
+      "before": "b6d66d81366077ffd6d6f01c2faaaa33e3861dc5011cc893ab46a943715da0d4",
+      "after": "e0ab783053aa2ae3fecef4a4e1d1521ff41c68e3e26150a436544b189e1b8601",
+      "inverse": [
+        {
+          "start": 190,
+          "afterCount": 3,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-trial-sale-receipts.spec.ts": {
+      "before": "caa6c793f11775093c54ff706d807646e2da3f0fc512629c6db7851cf4ae06b3",
+      "after": "8064cdd00329d5c063e49e2e45901b1dbcedd772d9dd575e4f0c2fee1d9ab695",
+      "inverse": [
+        {
+          "start": 45,
+          "afterCount": 19,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/orders/OrderDetailModal.tsx": {
+      "before": "f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573",
+      "after": "17fe9ddc2b53331c503e6f3e00d3de6a4ad8e5bb67849f56adfdcf94ecc4d22d",
+      "inverse": [
+        {
+          "start": 24,
+          "afterCount": 1,
+          "beforeLines": [
+            "import { getOrderStatus, PAYMENT_METHOD_LABELS } from './orderStatus';"
+          ]
+        },
+        {
+          "start": 1182,
+          "afterCount": 1,
+          "beforeLines": [
+            "                      {entry.reason}"
+          ]
+        }
+      ]
+    },
+    "src/features/orders/orderStatus.ts": {
+      "before": "c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188",
+      "after": "ba55fc0afa8179af82c651737b4cbd2b74548804cd930aefc78b2b90bbb1c166",
+      "inverse": [
+        {
+          "start": 15,
+          "afterCount": 12,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/pos/PosParcelBuilder.tsx": {
+      "before": "72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1",
+      "after": "74f10f97257f1abe7e55ec5d03607b6a17db71970849cc21a91cca6767df3556",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 1,
+          "beforeLines": [
+            "import {useState} from 'react';"
+          ]
+        },
+        {
+          "start": 14,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 18,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 34,
+          "afterCount": 5,
+          "beforeLines": []
+        },
+        {
+          "start": 40,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/index.css": {
+      "before": "f843e63b85d5749a9834208dd0ac6d0284564251fc2fa87560a2a80fb8cd2292",
+      "after": "5aa696b7fe474695c3420c688e18582460e2d44ed246c8c9c82736a2e00666a6",
+      "inverse": [
+        {
+          "start": 10,
+          "afterCount": 11,
+          "beforeLines": [
+            "html.theme-dark { color-scheme: dark; }"
+          ]
+        }
+      ]
+    },
+    "src/stores/appStorePreferences.ts": {
+      "before": "cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620",
+      "after": "122e2520802d6486d40000720c98a65f7af209cf1b648f922a9b9cdf5c389cec",
+      "inverse": [
+        {
+          "start": 91,
+          "afterCount": 20,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/stores/useAppStore.ts": {
+      "before": "98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c",
+      "after": "d699c95515faf7807b959f0ae54f86ac70c961bb8dd341c13f37866b58f033dc",
+      "inverse": [
+        {
+          "start": 51,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 104,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 213,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 316,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 325,
+          "afterCount": 8,
+          "beforeLines": []
+        },
+        {
+          "start": 337,
+          "afterCount": 4,
+          "beforeLines": [
+            "    if (branches.length > 0) {",
+            "      this.state.activeBranch =",
+            "        branches.find((branch) => branch.id === this.state.activeBranch?.id) ??",
+            "        branches[0];",
+            "    }"
+          ]
+        },
+        {
+          "start": 466,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 468,
+          "afterCount": 2,
+          "beforeLines": [
+            "      const center = await fetchExpenseShiftCenterFromSupabase(",
+            "        this.state.activeBranch.id",
+            "      );"
+          ]
+        },
+        {
+          "start": 651,
+          "afterCount": 12,
+          "beforeLines": []
+        },
+        {
+          "start": 666,
+          "afterCount": 2,
+          "beforeLines": [
+            "      this.state.activeBranch = branch;"
+          ]
+        },
+        {
+          "start": 687,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 1606,
+          "afterCount": 3,
+          "beforeLines": [
+            "        this.state.activeBranch = br;"
+          ]
+        },
+        {
+          "start": 1691,
+          "afterCount": 3,
+          "beforeLines": [
+            "      this.state.activeBranch = br;"
+          ]
+        }
+      ]
+    },
+    "src/stores/useAuthStore.ts": {
+      "before": "ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4",
+      "after": "6d456485e06a508178950de2c11b6a5a45c89db2ffd88fa6b11c941068546968",
+      "inverse": [
+        {
+          "start": 518,
+          "afterCount": 1,
+          "beforeLines": [
+            "      branchId: result.profile?.branch_id || storeEngine.getState().activeBranch?.id || '',"
+          ]
+        }
+      ]
+    },
+    "src/styles/design-tokens.css": {
+      "before": "f5b4fcebb59ce3c5f80bbd6dfc4568b7d7606cb6739b9d6a801503a88ddb7ba8",
+      "after": "cd08f37d000f38d6366d98224c19c965dd6e71d08b07c5d9b29cafcf4d2fd9c4",
+      "inverse": [
+        {
+          "start": 47,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 84,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "tests/app-store-boundaries-characterization.test.ts": {
+      "before": "e21f0018a7af0c3c4375e3ac83b38fcf3c8835f5e612f63873d809d9c2aab6c1",
+      "after": "e0683214c1e40dd4f6823e20e97e5e9882d8e38773e7b920f14a586446a6bb63",
+      "inverse": [
+        {
+          "start": 5,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 390,
+          "afterCount": 10,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/ui-audit-branch-harness.html": {
+      "before": null,
+      "after": "834caf660b8b04ce425185f416e99f43be27f6df0af09c48ae2a50f218731ada"
+    },
+    "e2e/ui-audit-branch-harness.tsx": {
+      "before": null,
+      "after": "1ebe0c4495039d4c46c7c1974c2d2ba4b8e0d17dcc0431c6cd2569e3e29bae7b"
+    },
+    "e2e/ui-audit-branch.spec.ts": {
+      "before": null,
+      "after": "04462ca367181691256f33790232c6107a32639d63b7dd4e9f168949ace10c9f"
+    },
+    "docs/operations/GO_LIVE_CUTOVER_OFF_ARCHIVE_AR.md": {
+      "before": "f512259040b95e4253e7b2ba816ad54ed78b74c3d32be8f7a7f55d5370949778",
+      "after": "dd0f4020e6f139c1a8bcbfdaa6b25ab4eeff26333fe7510f3953812f9fd5ab0e",
+      "inverse": [
+        {
+          "start": 276,
+          "afterCount": 1,
+          "beforeLines": [
+            "| 3.1أ الوحدات قبل الأقسام والاستيراد | المنتجات ← الطرود والوحدات؛ طابق باكيت(PKT)، صندوق(BOX)، شرنك(SHRINK)، كرتونة(CTN)، كيس(BAG)، علبة(CAN)، ربطة(BUNDLE)، شوال(SACK). كانت الثماني موجودة في البروفة؛ أضف الناقص فقط بمعامل1. طرد(SALE-CARTON) اختياري لإضافة طرد لاحقاً ولا يستخدمه الملف الحالي | ثمانية أكواد فريدة؛ لا تبديل لوحدات النظام الموجودة | كود غير موجود/مكرر أو اسم خاطئ:راجع القائمة؛ لا كود بديل أو تخمين محتوى |"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-go-live-harness.tsx": {
+      "before": "f22bbf08c590645399ef6a95919651c7607cf77fd24d1194e665f7c98ee88d2d",
+      "after": "7304b6d4a2eb35de8f1a6872c8ccc1d153e369ee37f9843f92fc39923ae00ab4",
+      "inverse": [
+        {
+          "start": 8,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 48,
+          "afterCount": 2,
+          "beforeLines": [
+            "const status=()=>({success:true,finished:state.finished,finishedAt:state.finished?'2026-10-15T09:30:00Z':null,finishedByName:'أحمد',"
+          ]
+        },
+        {
+          "start": 87,
+          "afterCount": 1,
+          "beforeLines": [
+            "  if(name==='get_inventory_opening_setup')return ok({success:true,warehouse:{id:'golive-warehouse',name:'المستودع الرئيسي'},recentSessions:[],products:["
+          ]
+        },
+        {
+          "start": 137,
+          "afterCount": 1,
+          "beforeLines": [
+            "    state.finished=true;return ok({success:true,finishedAt:'2026-10-15T09:30:00Z'});"
+          ]
+        },
+        {
+          "start": 154,
+          "afterCount": 1,
+          "beforeLines": [
+            "  <main data-testid=\"go-live-scroll\" className=\"min-h-0 flex-1 overflow-y-auto\"><GoLiveSetupView operatingMode={params.has('sales-only')?'sales-only':'full'}/></main><div className=\"lg:hidden\"><BottomTabs/></div></div></div>);"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-go-live-setup.spec.ts": {
+      "before": "ed7c0b7b076a5cf7a76187d5d3c5386c30cce35e152742debbce6edd3aefca17",
+      "after": "8ec66697536be28aca725461b483c743ceb12e0e8bce959aa89880d55df569cf",
+      "inverse": [
+        {
+          "start": 132,
+          "afterCount": 34,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/components/modals/AllModals.tsx": {
+      "before": "f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e",
+      "after": "63667159298e54e3a1f1f714f8bb8965c9e15eefc84fb1b78e9aa13a46024618",
+      "inverse": [
+        {
+          "start": 229,
+          "afterCount": 1,
+          "beforeLines": [
+            "        <InventoryOpeningSetupModal onClose={closeModal} />"
+          ]
+        }
+      ]
+    },
+    "src/features/goLive/GoLiveSetupView.tsx": {
+      "before": "4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4",
+      "after": "d8e05e8743185f498ef5260d727ca3a9378e32edef85cb40937ff4d3d1e8d60d",
+      "inverse": [
+        {
+          "start": 9,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 32,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 610,
+          "afterCount": 2,
+          "beforeLines": [
+            "            <p className=\"m-0 mt-1 text-[13px] text-nw-text\">قاعدة البيانات ترفض الآن أي إدخال افتتاحي جديد. يبقى للمالك عكس رصيد خاطئ بسبب مكتوب، وباقي التصحيحات بالعمليات العادية (الجرد، الدفعات، الاستلام).",
+            "              {status.finishedAt && <> التاريخ: <bdi dir=\"ltr\">{status.finishedAt.slice(0, 16).replace('T', ' ')}</bdi></>}</p>"
+          ]
+        },
+        {
+          "start": 627,
+          "afterCount": 1,
+          "beforeLines": [
+            "              manualLabel=\"إدخال يدوي\" manual={null} onManual={() => openModal('inventory_opening_setup')}"
+          ]
+        },
+        {
+          "start": 654,
+          "afterCount": 1,
+          "beforeLines": [
+            "            <SectionHeader title=\"إنهاء بداية التشغيل\" hint={salesOnly?'تُقفل أرصدة بداية التشغيل. إعادة المحاسبة لاحقاً من أداة جرد التفعيل المستقلة.':'خطوة نهائية لا رجعة فيها: بعدها ترفض قاعدة البيانات أي رصيد افتتاحي أو عكسه أو استيراده.'} />"
+          ]
+        }
+      ]
+    },
+    "src/features/inventory/InventoryOpeningSetupModal.tsx": {
+      "before": "ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6",
+      "after": "605d38479bf7e03201b36468c3b4301af509dd249ad7437496d368fdd082f783",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 1,
+          "beforeLines": [
+            "import {DISPLAY_LOCALE} from '../../components/ui/uiFormat';"
+          ]
+        },
+        {
+          "start": 32,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 108,
+          "afterCount": 1,
+          "beforeLines": [
+            "> = ({ onClose }) => {"
+          ]
+        },
+        {
+          "start": 405,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 713,
+          "afterCount": 1,
+          "beforeLines": [
+            "                    {new Date(session.createdAt).toLocaleString(DISPLAY_LOCALE)}"
+          ]
+        }
+      ]
+    },
+    "src/features/products/ProductFormModal.tsx": {
+      "before": "132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911",
+      "after": "8296c08823580dd826f7e9d177cefaf7850288d4016dd0d6777bde85de06db2a",
+      "inverse": [
+        {
+          "start": 1,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 468,
+          "afterCount": 3,
+          "beforeLines": []
+        },
+        {
+          "start": 472,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 476,
+          "afterCount": 1,
+          "beforeLines": [
+            "      :parcelMethodSelected&&unit===salePackage?'اختر للطرد وحدة تختلف عن وحدة المحتوى.'",
+            "      :!parcelMethodSelected||accountingParcelEnabled?independentParcelPriceError(validUnitsPerSalePackage,singleFils,parcelFils):null"
+          ]
+        },
+        {
+          "start": 1124,
+          "afterCount": 10,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/stores/modalTypes.ts": {
+      "before": "5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add",
+      "after": "26fbd78d1b1522762d942e33979d12e3a2133a4f0694d012d01808f1c6276c1c",
+      "inverse": [
+        {
+          "start": 37,
+          "afterCount": 1,
+          "beforeLines": [
+            "  inventory_opening_setup: ModalPayloadContract<null, 'none'>;"
+          ]
+        }
+      ]
+    },
+    "src/utils/ammanTime.ts": {
+      "before": "7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee",
+      "after": "6fb7992a9964842b56aa64a58a2908d00f85bcbeb1aeb46806a02bdf8085d694",
+      "inverse": [
+        {
+          "start": 23,
+          "afterCount": 6,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/products/parcelUnitMessages.ts": {
+      "before": null,
+      "after": "82d6a514ad6c630ae607377b284e35fe9717f3fab1d743bdea4a6026ae244056"
+    },
+    "tests/product-parcel-unit-messages.test.ts": {
+      "before": null,
+      "after": "bfd3dca35d60f900d1959a92506fc1d8415a305ba48f6ae434f1d5fba3440f95"
+    },
+    "e2e/package-f-products-harness.tsx": {
+      "before": "40ffdf7ebd5e0a4f9d9bac6cc5e148ba84545be49faad95709094f41dfd63062",
+      "after": "9f2cb609a4f6603f303966ea85d5d98d998f7aca479ca5d955daea6a64851274",
+      "inverse": [
+        {
+          "start": 62,
+          "afterCount": 8,
+          "beforeLines": []
+        },
+        {
+          "start": 87,
+          "afterCount": 6,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-products.spec.ts": {
+      "before": "5a55d0e015349535b3db12ce3aa1a5e345f7be7ebac3de1df455adfbb45db690",
+      "after": "1acc55823dcb51fbf5e557f51c98b4c0edada5b3ad2dd8718ec66af818d341d9",
+      "inverse": [
+        {
+          "start": 128,
+          "afterCount": 24,
+          "beforeLines": []
+        }
+      ]
+    },
+    "tests/on225-product-form-checkbox.test.ts": {
+      "before": "ac75f47e07194dde58b466a2e7e1fb8f38e66dcc4c0cbf902f14c2413823dd9d",
+      "after": "eb6448289a4266cd50bcd573f2bbe87822515b50156b10f402e57091d990d26c",
+      "inverse": [
+        {
+          "start": 8,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 13,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 27,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.equal(current.slice(0,current.indexOf('      <Card padded={false} className=\"space-y-3')),before.slice(0,before.indexOf('      <Card padded={false} className=\"space-y-3')));"
+          ]
+        },
+        {
+          "start": 41,
+          "afterCount": 2,
+          "beforeLines": [
+            " assert.ok(step);assert.equal(step.baseline,baseline);assert.equal(step.before,hash(before));assert.equal(step.after,hash(current));",
+            " assert.equal(pin.after,hash(current));"
+          ]
+        },
+        {
+          "start": 45,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.equal(sourceBeforeOn225OwnerFixes(file,current),original);"
+          ]
+        },
+        {
+          "start": 47,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "tests/on-cutover225-documentation.test.ts": {
+      "before": "17ee08b203c53b117f576faefe41771e0d13ef10089f4c881d8e05e6db925aa2",
+      "after": "ffb47371959ed84dc8791cc3d9412a1de6422f5f0ea6049ce28bcc69ef35f7c3",
+      "inverse": [
+        {
+          "start": 6,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 53,
+          "afterCount": 3,
+          "beforeLines": [
+            "  assert.equal(read(archive),canonicalLf(historical.toString('utf8')),archive);"
           ]
         }
       ]

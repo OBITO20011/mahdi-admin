@@ -8,26 +8,29 @@ const source=(path:string)=>readFileSync(new URL(`../${path}`,import.meta.url),'
 const fils=(value:number)=>Math.round(value*1000);
 const signed=(step:{amount:number;sign:string})=>step.sign==='+'||step.sign==='='?fils(step.amount):-fils(step.amount);
 
-test('review A: goods cost is the server COGS; damage and replacement get their own line', () => {
-  // Codex reproduction: no sales, COGS 0, damage 5.000, no expenses, profit −5.000.
-  const damageOnly=reportProfitSteps({grossSales:0,returnEntitlement:0,netSales:0,cogs:0,netProfit:-5},0)!;
-  assert.equal(damageOnly.find(step=>step.key==='cost')!.amount,0);
-  const adjustments=damageOnly.find(step=>step.key==='adjustments')!;
-  assert.deepEqual([adjustments.label,adjustments.sign,adjustments.amount],['التلف والاستبدال (صافي)','−',5]);
-  // A recovered past loss adds back to profit: «+», never a negative cost line.
-  const recovered=reportProfitSteps({grossSales:10,returnEntitlement:0,netSales:10,cogs:6,netProfit:5},0)!;
-  const back=recovered.find(step=>step.key==='adjustments')!;
-  assert.deepEqual([back.sign,back.amount],['+',1]);
-  assert.ok(recovered.every(step=>step.amount>=0||step.key==='profit'));
-  // Every case still adds up exactly to the server profit.
-  for(const steps of [damageOnly,recovered,reportProfitSteps({grossSales:0.3,returnEntitlement:0.1,netSales:0.2,cogs:0.1,netProfit:0.067},0.033)!]){
-    const profit=steps.at(-1)!;
-    assert.equal(steps.slice(0,-1).reduce((sum,step)=>sum+signed(step),0),fils(profit.amount));
+test('review A: the profit explanation displays recovery, replacement and the signed damage effect separately', () => {
+  const sales={grossSales:10,returnEntitlement:1,cogs:4,restockRecovery:1.636,replacementCost:0.5,netProfit:4.536,
+    damageLosses:{total:0.6,additional:0.6,alreadyIncluded:0,reasons:[]}};
+  const steps=reportProfitSteps(sales,1)!;
+  assert.deepEqual(steps.slice(2,6),[
+    {key:'cost',label:'تكلفة البضاعة المباعة',amount:4,sign:'−'},
+    {key:'restock',label:'تكلفة البضاعة المرتجعة إلى المخزون',amount:1.636,sign:'+'},
+    {key:'replacement',label:'تكلفة الاستبدال',amount:0.5,sign:'−'},
+    {key:'damage',label:'صافي تسويات التلف',amount:0.6,sign:'−'},
+  ]);
+  assert.ok(!steps.some(step=>step.key==='adjustments'));
+  const reverse=reportProfitSteps({...sales,netProfit:5.737,damageLosses:{...sales.damageLosses,additional:-0.6}},1)!;
+  assert.deepEqual(reverse.find(step=>step.key==='damage'),{key:'damage',label:'صافي تسويات التلف',amount:0.6,sign:'+'});
+  assert.deepEqual(reverse.find(step=>step.key==='adjustments'),{key:'adjustments',label:'تسويات أخرى (صافي)',amount:0.001,sign:'+'});
+  for(const rows of [steps,reverse]){
+    assert.equal(rows.slice(0,-1).reduce((sum,step)=>sum+signed(step),0),fils(rows.at(-1)!.amount));
   }
-  // The view prints the sign for every line except the first one.
+
   const view=source('src/features/reports/ReportsCenterView.tsx');
   assert.match(view,/reportProfitSteps\(report\.sales, report\.expenses\.total\)/);
-  assert.match(view,/\{step\.key==='gross'\?'':`\$\{step\.sign\} `\}/);
+  assert.match(view,/RESTOCK_RECOVERY_LABEL\} value=\{money\(report\.sales\.restockRecovery\)\}/);
+  assert.match(view,/window\.print\(\)/);
+  assert.doesNotMatch(source('src/features/shifts/ShiftClosingReportModal.tsx'),/التلف والاستبدال|استرجاع التكلفة/u);
 });
 
 test('review B: shift profit is labelled as the whole day and re-read with the shift report', () => {

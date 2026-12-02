@@ -416,7 +416,7 @@ export function OrderTrackingModal({
                   الطلب: <b dir="ltr">{result.orderNumber}</b>
                 </span>
                 <span>
-                  الإجمالي: <b>{formatJod(result.totalInMinorUnits)}</b>
+                  إجمالي الطلب: <b>{formatJod(result.totalInMinorUnits)}</b>
                 </span>
                 <span>
                   الأصناف: <b>{result.itemCount}</b>

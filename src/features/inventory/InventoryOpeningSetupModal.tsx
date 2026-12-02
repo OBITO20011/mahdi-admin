@@ -1,4 +1,4 @@
-import {DISPLAY_LOCALE} from '../../components/ui/uiFormat';
+import { formatAmmanDateTime } from '../../utils/ammanTime';
 import {WarehouseChoice} from '../../components/ui/WarehouseChoice';
 import {SupplierReplacementSummary} from './SupplierReplacementSummary';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -30,6 +30,7 @@ import {
 
 interface InventoryOpeningSetupModalProps {
   onClose: () => void;
+  onApplied?: () => Promise<void>;
 }
 
 interface OpeningEntry {
@@ -105,7 +106,7 @@ const findHeaderIndex = (headers: string[], candidates: string[]) =>
 
 export const InventoryOpeningSetupModal: React.FC<
   InventoryOpeningSetupModalProps
-> = ({ onClose }) => {
+> = ({ onClose, onApplied }) => {
   const {
     warehouses,
     activeBranch,
@@ -402,6 +403,7 @@ export const InventoryOpeningSetupModal: React.FC<
         idempotencyKey,
       });
       await Promise.all([
+        onApplied?.(),
         refreshProductsFromSupabase(),
         refreshInventoryMovementsFromSupabase(),
       ]);
@@ -709,7 +711,7 @@ export const InventoryOpeningSetupModal: React.FC<
                 </div>
                 <div className="text-left text-[9px] text-nw-muted">
                   <span className="block">
-                    {new Date(session.createdAt).toLocaleString(DISPLAY_LOCALE)}
+                    {formatAmmanDateTime(session.createdAt)}
                   </span>
                   <span>الإجمالي: {session.totalActualQuantity}</span>
                 </div>

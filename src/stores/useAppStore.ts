@@ -49,6 +49,7 @@ import {
 } from '../services/supabase/products.service';
 import {readOnPriceContext225,type AccountingPrice225Write} from '../services/supabase/onPrices225.service';
 import {fetchOperatingMode} from '../services/supabase/operatingMode.service';
+import {fetchGoLiveStatus} from '../services/supabase/goLive.service';
 import {
   adjustInventoryStockInSupabase,
   fetchInventoryMovementsFromSupabase,
@@ -101,6 +102,8 @@ import {
   type ActiveTab,
   type ThemeMode,
   loadPersistedAppPreferences,
+  readPreferredBranch,
+  rememberPreferredBranch,
   serializeAppPreferences,
   writePersistedAppPreferences,
 } from './appStorePreferences';
@@ -208,6 +211,7 @@ class StoreEngine {
   private ordersRefreshPromise: Promise<void> | null = null;
   private movementsRefreshRequestId = 0;
   private financeRefreshPromise: Promise<void> | null = null;
+  private branchRevision = 0;
   private readonly referenceDataSlice: ReferenceDataStoreSlice;
   private readonly stockNotificationsSlice: StockNotificationsStoreSlice;
 
@@ -310,6 +314,7 @@ class StoreEngine {
 
   public async refreshReferenceDataFromSupabase(): Promise<void> {
     if (!isSupabaseConfigured) return;
+    const userId = this.state.currentUser.id;
     const [categories, brands, units, branches, warehouses] = await Promise.all([
       fetchCategoriesFromSupabase(),
       fetchBrandsFromSupabase(),
@@ -318,15 +323,22 @@ class StoreEngine {
       fetchWarehousesFromSupabase(),
     ]);
 
+    if (userId !== this.state.currentUser.id) return;
+    const byId = (id: string | null) => branches.find(branch => branch.id === id);
+    const preferred = () => byId(this.state.activeBranch.id) ?? byId(readPreferredBranch(userId));
+    let mainBranchId: string | null = null;
+    if (!preferred() && branches.length > 1 && this.state.currentUser.role === 'Owner') {
+      mainBranchId = (await fetchGoLiveStatus().catch(() => null))?.mainBranchId ?? null;
+      if (userId !== this.state.currentUser.id) return;
+    }
     this.state.categories = categories;
     this.state.brands = brands;
     this.state.units = units;
     this.state.branches = branches;
-    if (branches.length > 0) {
-      this.state.activeBranch =
-        branches.find((branch) => branch.id === this.state.activeBranch?.id) ??
-        branches[0];
-    }
+    this.publishActiveBranch(userId
+      ? preferred() ?? byId(mainBranchId) ?? byId(this.state.currentUser.branchId)
+        ?? branches.find(branch => branch.isMain) ?? branches[0] ?? LOADING_BRANCH
+      : LOADING_BRANCH);
     this.state.warehouses = warehouses;
     this.notify();
 
@@ -452,10 +464,10 @@ class StoreEngine {
       return;
     }
 
+    const revision = this.branchRevision;
     try {
-      const center = await fetchExpenseShiftCenterFromSupabase(
-        this.state.activeBranch.id
-      );
+      const center = await fetchExpenseShiftCenterFromSupabase(this.state.activeBranch.id);
+      if (revision !== this.branchRevision) return;
       this.state.expenses = center.expenses;
       this.state.currentShift = center.currentShift;
       this.state.recentShifts = center.recentShifts;
@@ -637,10 +649,23 @@ class StoreEngine {
     this.notify();
   }
 
+  private publishActiveBranch(branch: Branch) {
+    const changed = this.state.activeBranch.id !== branch.id;
+    this.state.activeBranch = branch;
+    if (!changed) return false;
+    this.branchRevision += 1;
+    this.financeRefreshPromise = null;
+    this.state.currentShift = null;
+    this.state.recentShifts = [];
+    this.state.expenses = [];
+    return true;
+  }
+
   public setActiveBranch(branchId: string) {
     const branch = this.state.branches.find((b) => b.id === branchId);
     if (branch) {
-      this.state.activeBranch = branch;
+      this.publishActiveBranch(branch);
+      rememberPreferredBranch(this.state.currentUser.id, branchId);
       this.state.currentUser.branchId = branchId;
       this.addAuditLog('تغيير الفرع', `تم الانتقال إلى ${branch.name}`);
       this.setToast(`تم الانتقال إلى ${branch.name}`);
@@ -660,6 +685,7 @@ class StoreEngine {
     };
 
     if (userUpdates.id && userUpdates.id !== previousUserId) {
+      if (previousUserId) this.publishActiveBranch(LOADING_BRANCH);
       this.state.isBiometricsEnabled = hasRegisteredDeviceBiometric(
         userUpdates.id
       );
@@ -1578,7 +1604,9 @@ class StoreEngine {
     ) {
       const br = this.state.branches.find((b) => b.id === safeUpdates.branchId);
       if (br) {
-        this.state.activeBranch = br;
+        const changed = this.publishActiveBranch(br);
+        rememberPreferredBranch(this.state.currentUser.id, br.id);
+        if (changed) void this.refreshExpenseShiftCenterFromSupabase().catch(() => undefined);
       }
     }
 
@@ -1661,7 +1689,9 @@ class StoreEngine {
     }
     const br = this.state.branches.find((b) => b.id === branchId);
     if (br) {
-      this.state.activeBranch = br;
+      const changed = this.publishActiveBranch(br);
+      rememberPreferredBranch(this.state.currentUser.id, br.id);
+      if (changed) void this.refreshExpenseShiftCenterFromSupabase().catch(() => undefined);
     }
     this.addAuditLog('تغيير الفرع الافتراضي', `تم تغيير الفرع إلى ${br?.name || branchId}`);
     this.setToast(`تم تغيير الفرع الافتراضي إلى ${br?.name || branchId}`);

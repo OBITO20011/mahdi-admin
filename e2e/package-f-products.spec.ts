@@ -125,3 +125,27 @@ test('Profile displays Arabic roles and a single LTR email line with full title'
  const email=dialog.locator('p[data-field="profile-email"]');await expect(email).toHaveAttribute('dir','ltr');await expect(email).toHaveAttribute('title','fixture@example.invalid');
  expect(await email.evaluate(e=>{const s=getComputedStyle(e);return s.whiteSpace==='nowrap'&&s.textOverflow==='ellipsis'&&s.overflow==='hidden'&&e.scrollHeight<=e.clientHeight;})).toBe(true);
 });
+
+test('إنشاء منتج بطرد غير معرّف يرشد المالك لإضافة الوحدة قبل الحفظ',async({page})=>{
+ await page.goto('/e2e/package-f-products-harness.html?view=form&parcel-unit-audit=missing');
+ const dialog=page.getByRole('dialog',{name:'بيانات المنتج'});
+ await dialog.getByRole('checkbox',{name:/^طرد \(/u}).check();
+ await expect(dialog.getByRole('alert').filter({hasText:'أضف وحدة «طرد» أولاً'})).toBeVisible();
+ await expect(dialog.getByRole('button',{name:'إنشاء المنتج',exact:true})).toBeDisabled();
+});
+
+test('التعديل يميّز بين طرد يستخدم وحدة المحتوى ومنتج مفرد',async({page})=>{
+ for(const kind of ['same','single']){
+  await page.goto('/e2e/package-f-products-harness.html?view=edit_product&parcel-unit-audit='+kind);
+  const dialog=page.getByRole('dialog',{name:'بيانات المنتج'});
+  const error=dialog.getByRole('alert').filter({hasText:'اختر للطرد وحدة بيع تختلف عن وحدة المحتوى.'});
+  const save=dialog.getByRole('button',{name:'حفظ التعديلات',exact:true});
+  if(kind==='same'){
+   await expect(error).toBeVisible();
+   await expect(save).toBeDisabled();
+  }else{
+   await expect(save).toBeEnabled();
+   await expect(error).toHaveCount(0);
+  }
+ }
+});

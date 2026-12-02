@@ -88,3 +88,23 @@ export const writePersistedAppPreferences = (serialized: string) => {
     return false;
   }
 };
+
+const branchPreferenceKey = (userId: string) => `nawasrah.activeBranch.${encodeURIComponent(userId)}`;
+
+export function readPreferredBranch(userId: string): string | null {
+  if (!userId) return null;
+  try {
+    return localStorage.getItem(branchPreferenceKey(userId));
+  } catch {
+    return null;
+  }
+}
+
+export function rememberPreferredBranch(userId: string, branchId: string): void {
+  if (!userId || !branchId) return;
+  try {
+    localStorage.setItem(branchPreferenceKey(userId), branchId);
+  } catch {
+    // The selection still works for the current session when storage is unavailable.
+  }
+}

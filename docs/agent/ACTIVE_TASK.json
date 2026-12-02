@@ -2,42 +2,38 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Owner-approved storefront search responsiveness, HTTP cancellation, tests, local benchmark and draft PR",
-  "baselineSha": "16a5f18db1df96f4e63bfd38ed68ed0ff439b98f",
-  "branch": "codex/storefront-search-speed",
+  "objective": "Owner-approved round 3 UI and cutover notes (items 13–16) on draft PR 139",
+  "baselineSha": "aa6d6694765e0d6d73cd655df1f97c27b8a6b3a4",
+  "branch": "codex/ui-audit-226",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-11-26T16:49:08.553Z",
-  "checkpointedAt": "2026-11-26T17:29:50.327Z",
+  "startedAt": "2026-12-02T00:50:01.001Z",
+  "checkpointedAt": "2026-12-02T01:28:49.412Z",
   "inProgress": [],
   "completed": [
-    "Bound search results to the latest input, connected browser cancellation to the existing catalog reads, and kept a trailing debounce at 200 ms.",
-    "Verified mobile Chromium and WebKit searches and regenerated current local access evidence.",
-    "Measured three isolated Lighthouse search rounds and repaired the exact history projection so it works with subprocesses denied."
+    "Formatted finish and inventory-session timestamps in Asia/Amman; verified opening-reversal copy against the existing owner-only SQL guard.",
+    "Refresh all opening setup counters after a successful manual stock session using the existing status reader.",
+    "Mapped and pre-validated missing and indistinct parcel units, and documented the SALE-CARTON prerequisite."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "Customer lint and 242 unit tests",
-    "Mobile Chromium and WebKit search tests 4/4",
-    "Browser case partition",
-    "Admin lint",
-    "226 local access: 193 table and 768 service probes",
-    "Isolated Lighthouse mobile comparison: three rounds",
-    "Offline historical projection for 222 and 223"
+    "Admin typecheck and targeted ESLint",
+    "Eight focused Playwright cases on desktop Chromium and mobile WebKit",
+    "Focused unit and exact historical source checks"
   ],
   "testsRemaining": [
-    "Exact-head GitHub quality and secret scanning"
+    "Full quality CI on the draft head"
   ],
   "findings": [],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
-    "No hosted ERP access, deployment, merge, demo reset, Docker restart, final freeze or M01 change."
+    "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Verify full exact-head GitHub CI, share the existing local search benchmark, and await owner review in the open draft.",
-  "workingTreeFingerprint": "160479ED9DA2916B1A9A5CB717F933B869D1DAD4E3C9EFEA9F60B407BD4E972A",
-  "filesTouchedCount": 3,
-  "filesTouchedManifestSha256": "b7517470b1bfe87ecb67cb4b2f56cbb495ba3a8b727f19db38047cc1d2783564"
+  "nextExactAction": "Confirm complete GitHub quality CI on the updated draft PR 139; leave it unmerged for the owner.",
+  "workingTreeFingerprint": "DA064B361A2B286CD57A64842E881E1A8362F6891CA925B02BF7BD19BC99AD9A",
+  "filesTouchedCount": 21,
+  "filesTouchedManifestSha256": "052525717e99b9343a9c99ff0dd8b3ee435fba713e2392e68ccd720b1def5ee6"
 }

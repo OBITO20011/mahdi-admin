@@ -1,4 +1,5 @@
 import {independentParcelPriceError} from '../../utils/independentParcelPrices';
+import { configuredParcelUnitError, parcelUnitSaveError } from './parcelUnitMessages';
 import {OptionalQuantityPanel} from '../operatingMode/OptionalQuantityPanel';
 import type {OperatingMode} from '../../services/supabase/operatingMode.service';
 import {useAuthStore} from '../../stores/useAuthStore';
@@ -465,12 +466,15 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const pricesKey=[unit,salePackage,validUnitsPerSalePackage,Math.round(derivedSalePricePerUnit*1000),Math.round(validSalePackagePrice*1000)].join(':');
   const SalePriceInput=separatePrices?OffPriceInput:'input';
   const singleFils=Math.round(derivedSalePricePerUnit*1000),parcelFils=Math.round(validSalePackagePrice*1000);
+  const saleParcelUnitError = parcelMethodSelected
+    ? configuredParcelUnitError(unit, salePackage, units)
+    : null;
   const accountingPriceError=accounting225?(
+    saleParcelUnitError ?? (
     !Number.isSafeInteger(singleFils)||!Number.isSafeInteger(parcelFils)||singleFils<=0||parcelFils<=0||
       singleFils/1000!==derivedSalePricePerUnit||parcelFils/1000!==validSalePackagePrice
       ?'أدخل السعرين الموجبين بثلاث خانات عشرية كحد أقصى.'
-      :parcelMethodSelected&&unit===salePackage?'اختر للطرد وحدة تختلف عن وحدة المحتوى.'
-      :!parcelMethodSelected||accountingParcelEnabled?independentParcelPriceError(validUnitsPerSalePackage,singleFils,parcelFils):null
+      :!parcelMethodSelected||accountingParcelEnabled?independentParcelPriceError(validUnitsPerSalePackage,singleFils,parcelFils):null)
   ):null;
   const onWac=Number(accountingContext?.currentWacInMinorUnitsExact??costPerUnit*1000);
   const onLossWarning=accounting225&&onWac>0&&(
@@ -1118,6 +1122,16 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
         return;
       }
 
+      const parcelError = parcelUnitSaveError(unit, salePackage, units, [
+        result?.error,
+        result?.errorDetails?.code,
+        result?.errorDetails?.message,
+        result?.errorDetails?.details,
+      ]);
+      if (parcelError) {
+        setSubmitError({ message: parcelError });
+        return;
+      }
       setSubmitError({
         message: result?.error || 'فشل حفظ المنتج في Supabase.',
         code: result?.errorDetails?.code || 'PRODUCT_SAVE_FAILED',

@@ -1,5 +1,6 @@
 import {Card, DataTable, MoneyText, SectionHeader, Td, Th, Tr} from '../../components/ui';
 import type {DamageLosses} from '../../types/reports';
+import {damageProfitEffects, SHOP_BREAKAGE_LABEL} from '../../utils/reportProfitSteps';
 
 const reasons: Record<string,string> = {
   shop_breakage: 'انكسر بالمحل', expired: 'انتهت الصلاحية', storage_damage: 'تلف تخزين',
@@ -11,15 +12,16 @@ const reasons: Record<string,string> = {
 
 export function DamageLossReportSection({losses}: {losses?: DamageLosses}) {
   const net=losses?.contractVersion===208||losses?.contractVersion===215;
+  const {total, shopBreakage} = damageProfitEffects(losses);
+  const effect = total / 1000;
   return <Card data-testid="report-damage-losses" className="print-section space-y-4">
     <SectionHeader title="خسائر التلف" hint="التلف المسجل خلال الفترة بتكلفته وقت الحركة" />
     {losses ? <>
-      {/* Owner 2026-11-20: one plain line first. Net profit already subtracts `additional`,
-          so its effect on profit is the opposite sign: + raises profit, − lowers it. */}
-      {(()=>{const effect=losses.additional===0?0:-losses.additional;return <div data-testid="report-damage-plain" className="space-y-1 rounded-xl border border-nw-border p-3 text-sm">
-        <p className="m-0 font-bold">أثر التلف على الربح في هذه الفترة: <bdi dir="ltr" className={effect<0?'text-nw-bad':effect>0?'text-nw-ok':''}>{effect>0?'+':''}<MoneyText amount={effect} currency /></bdi> — {effect<0?'نقص الربح':effect>0?'زاد الربح (استُرجعت خسارة محسوبة سابقاً)':'لا يوجد أثر إضافي'}</p>
+      <div data-testid="report-damage-plain" className="space-y-1 rounded-xl border border-nw-border p-3 text-sm">
+        {shopBreakage < 0 && <p className="m-0 font-bold">{SHOP_BREAKAGE_LABEL}: <MoneyText amount={-shopBreakage / 1000} currency /></p>}
+        <p className="m-0 font-bold">صافي تسويات التلف بعد الاسترداد وإعادة التصنيف: <bdi dir="ltr" className={effect<0?'text-nw-bad':effect>0?'text-nw-ok':''}>{effect>0?'+':''}<MoneyText amount={effect} currency /></bdi></p>
         <p className="m-0 text-nw-muted">التلف المحسوب ضمن المرتجع أو الاستبدال لا يُخصم مرة ثانية. لعرض كل صنف وحالته عند المورد افتح: المزيد ← التالف.</p>
-      </div>;})()}
+      </div>
       <p className="m-0 text-xs font-bold text-nw-muted">تفاصيل للمحاسب</p>
       <dl className="grid gap-4 sm:grid-cols-3">
         <div><dt className="text-sm text-nw-muted">{net?'صافي خسائر التلف':'إجمالي خسائر التلف'}</dt><dd className="m-0 mt-1 text-xl font-bold text-nw-bad"><MoneyText amount={losses.total} currency /></dd></div>

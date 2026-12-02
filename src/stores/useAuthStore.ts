@@ -516,7 +516,7 @@ class AuthStoreEngine {
         result.profile?.avatar_url ||
         readUserMetadataString(userMetadata, 'avatar_url') ||
         undefined,
-      branchId: result.profile?.branch_id || storeEngine.getState().activeBranch?.id || '',
+      branchId: result.profile?.branch_id || '',
       jobTitle: result.profile?.job_title || undefined,
       language: readUserMetadataLanguage(userMetadata),
       timezone: readUserMetadataString(userMetadata, 'timezone'),

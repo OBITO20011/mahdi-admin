@@ -45,6 +45,7 @@
   --nw-tab-active-bg: #e8edf5;
 }
 
+@media not print {
 html.theme-dark {
   --nw-print-surface: #ffffff;
   --nw-print-text: #0f1b2d;
@@ -81,6 +82,7 @@ html.theme-dark {
   --nw-mute: #b8c4d6;
   --nw-mute-bg: #1c2942;
   --nw-tab-active-bg: #1c2942;
+}
 }
 
 @theme inline {

@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   readPersistedAppPreferences,
+  readPreferredBranch,
+  rememberPreferredBranch,
   serializeAppPreferences,
 } from '../src/stores/appStorePreferences';
 import { StockNotificationsStoreSlice } from '../src/stores/stockNotifications.storeSlice';
@@ -384,4 +386,14 @@ test('reference-data validation and missing-record responses are preserved', asy
     success: false,
     error: 'وحدة القياس غير موجودة.',
   });
+});
+
+test('branch preferences belong only to the signed-in user', () => {
+  rememberPreferredBranch('operator-a', 'branch-one');
+  rememberPreferredBranch('operator-b', 'branch-two');
+  rememberPreferredBranch('', 'branch-leak');
+  assert.equal(readPreferredBranch('operator-a'), 'branch-one');
+  assert.equal(readPreferredBranch('operator-b'), 'branch-two');
+  assert.equal(readPreferredBranch('unseen-user'), null);
+  assert.equal(readPreferredBranch(''), null);
 });
