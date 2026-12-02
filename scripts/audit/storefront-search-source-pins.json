@@ -4529,6 +4529,20 @@
     "customer-web/tests/checkout-rejection-copy.test.ts": {
       "before": null,
       "after": "7678fcc1e09906f0c107870368a0012a88728c36fde95aba9c10d69237ed4cdc"
+    },
+    "tests/on225-display.test.ts": {
+      "before": "ef3b67ccc645ee7152e01147f0eaa2d3cdeb124d95b08c43055853896578a34d",
+      "after": "4fdbe5c9197dd6118358a473f75ee0244b40136343e22649f8213466e193d1bb",
+      "inverse": [
+        {
+          "start": 60,
+          "afterCount": 5,
+          "beforeLines": [
+            " assert.ok(checkout.includes('buildGuestOrderV2Lines(items)'));",
+            " assert.ok(checkout.includes('coordinator.prepare(request, items)'));"
+          ]
+        }
+      ]
     }
   },
   "heroMedia": {

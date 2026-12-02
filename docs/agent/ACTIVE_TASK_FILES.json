@@ -3,39 +3,11 @@
   "files": [
     {
       "code": " M",
-      "path": "customer-web/src/App.tsx"
-    },
-    {
-      "code": " M",
-      "path": "customer-web/src/components/CheckoutModal.tsx"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/SERVICE_ACCESS_AFTER_226.json"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/SERVICE_ACCESS_INVENTORY.json"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/TABLE_ACCESS_AFTER_226.json"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/TABLE_ACCESS_INVENTORY.json"
-    },
-    {
-      "code": " M",
-      "path": "e2e/customer-checkout-simplification.spec.ts"
-    },
-    {
-      "code": " M",
       "path": "scripts/audit/storefront-search-source-pins.json"
+    },
+    {
+      "code": " M",
+      "path": "tests/on225-display.test.ts"
     }
   ]
 }

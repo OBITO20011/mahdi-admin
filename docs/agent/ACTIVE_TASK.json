@@ -2,28 +2,28 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Owner-approved follow-up for partial checkout stock shortage and review warning on draft PR 140",
-  "baselineSha": "0bde4d387f135a41f29b0547b72738b322673d1b",
+  "objective": "Complete historical raw cart coverage for PR 140 stock review",
+  "baselineSha": "a05038a379ee5ec35140d0aa287043f0a8262e6c",
   "branch": "codex/checkout-attempt-ui-round3",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-02T03:45:52.250Z",
-  "checkpointedAt": "2026-12-02T04:04:17.660Z",
+  "startedAt": "2026-12-02T04:14:37.705Z",
+  "checkpointedAt": "2026-12-02T04:22:41.120Z",
   "inProgress": [],
   "completed": [
-    "Diagnose partial stock refusal against the submitted attempt even when the live cart already reflects the shortage.",
-    "Require a new review if catalog refresh changes the cart lines or prices before submission."
+    "Partial stock review and rejection compare the approved and submitted quantities respectively.",
+    "Historical display test now also verifies the raw cart re-read and rejects use of presentation data in the checkout request."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "8 isolated Playwright tests across desktop Chromium and mobile WebKit, including both partial 4-to-2 cases",
-    "244 storefront unit tests, storefront types and focused ESLint",
-    "Exact history projection and unchanged service/table access calls"
+    "2329 admin and 244 storefront unit tests",
+    "8 isolated browser cases across Chromium and WebKit",
+    "Exact history projection, storefront types and scoped ESLint"
   ],
   "testsRemaining": [
-    "Full GitHub CI on the updated draft"
+    "Full GitHub CI on the current draft"
   ],
   "findings": [],
   "blockers": [],
@@ -31,8 +31,8 @@
   "prohibitions": [
     "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Verify complete GitHub CI on the updated draft PR 140 and report the partial-stock proof.",
-  "workingTreeFingerprint": "DBEF70E001F5E466B1586B126EC351DCD8606A8CD5FB3EF2FBDD4DAAB0D6EC20",
-  "filesTouchedCount": 9,
-  "filesTouchedManifestSha256": "68f3a3b4df4f7c7d542d1e40556c01b92b8855c79bed7a7430a9f0fd74788bd8"
+  "nextExactAction": "Verify complete GitHub CI on the updated draft PR 140; leave it unmerged for review.",
+  "workingTreeFingerprint": "D868ED335017C6C23F37026BDF8F6FC1119943456382BFB42741E9F49F9BE180",
+  "filesTouchedCount": 2,
+  "filesTouchedManifestSha256": "d486e933eb2f29c1c9c75ea7513553cb2344fa7c936faf92ce6f1a428e68d741"
 }
