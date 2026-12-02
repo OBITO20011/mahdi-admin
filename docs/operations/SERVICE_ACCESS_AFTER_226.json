@@ -203,7 +203,7 @@
     },
     {
       "file": "src/features/cheques/ChequesView.tsx",
-      "sha256": "cdb3fd556cfe7863893791f6c6dc931f7507837db37a0c02979561b0ecad73af"
+      "sha256": "4d872d706bee3240d003b4c17cf3b42ff90eacdcbc58ee455310ec21109436a6"
     },
     {
       "file": "src/features/corrections/DocumentCorrectionAction.tsx",
@@ -519,7 +519,7 @@
     },
     {
       "file": "src/features/orders/OrderDetailModal.tsx",
-      "sha256": "17fe9ddc2b53331c503e6f3e00d3de6a4ad8e5bb67849f56adfdcf94ecc4d22d"
+      "sha256": "8befe58e7cb5100ceb50ca51d07a0ff565cdd397e2c3683b8476da8dfd00429e"
     },
     {
       "file": "src/features/orders/OrderReturnBadge.tsx",
@@ -1175,7 +1175,7 @@
     },
     {
       "file": "src/stores/useAppStore.ts",
-      "sha256": "d699c95515faf7807b959f0ae54f86ac70c961bb8dd341c13f37866b58f033dc"
+      "sha256": "b5cbdd68a783762f270a8163549a1d002049426cf0aa8f170b9aa717e100788e"
     },
     {
       "file": "src/stores/useAuthStore.ts",
@@ -1431,7 +1431,7 @@
     },
     {
       "file": "customer-web/src/App.tsx",
-      "sha256": "4e703e9513cda0e472b218fbba794e5362d71ff096eec98d1449083a77fd10f9"
+      "sha256": "2d0c06cf2e342dd2c821a74b0ea862cc3544a72ef6339b6341057ae8da63563d"
     },
     {
       "file": "customer-web/src/components/AboutStorePage.tsx",
@@ -1463,7 +1463,7 @@
     },
     {
       "file": "customer-web/src/components/CheckoutModal.tsx",
-      "sha256": "28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d"
+      "sha256": "e82a3d6a521023747d1a03b0b9d5b7120860f22ece10513fdd7c04071c03bae0"
     },
     {
       "file": "customer-web/src/components/CheckoutProgress.tsx",
@@ -1659,7 +1659,7 @@
     },
     {
       "file": "customer-web/src/services/checkoutRecoveryCoordinator.ts",
-      "sha256": "1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690"
+      "sha256": "9da5768817b2fda5eeaedd62d40b414a2693b261fe02105cd6a034475102c08b"
     },
     {
       "file": "customer-web/src/services/commerceStorage.ts",
@@ -1735,7 +1735,7 @@
     },
     {
       "file": "customer-web/src/utils/checkoutErrorMessage.ts",
-      "sha256": "af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40"
+      "sha256": "fd553c505fd35d848d09805d2acc0835591883ba96ed111187f92dbf4378aab3"
     },
     {
       "file": "customer-web/src/utils/dialogFocus.ts",

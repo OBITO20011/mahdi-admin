@@ -1,6 +1,6 @@
 import {pendingLiteDelivery,recoverLiteDelivery} from '../../services/supabase/salesOnlyDelivery';
 import {newestRecords} from '../../utils/newestRecords';
-import React, { useCallback, useContext, useEffect, useState, useSyncExternalStore } from 'react';
+import React, { useCallback, useContext, useEffect, useId, useState, useSyncExternalStore } from 'react';
 import {
   Banknote,
   BookUser,
@@ -192,6 +192,8 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
   const [deliveryDriverPhone, setDeliveryDriverPhone] = useState(
     order.deliveryDriverPhone || ''
   );
+  const [driverPhoneError, setDriverPhoneError] = useState('');
+  const driverPhoneErrorId = useId();
   const [latestTrackingUrl, setLatestTrackingUrl] = useState('');
   const [deliveryPending,setDeliveryPending]=useState(false),[deliveryJournalError,setDeliveryJournalError]=useState(false);
   useEffect(()=>{let active=true;if(order.accountingTracked===false&&['preparing','ready','out_for_delivery'].includes(order.status))void pendingLiteDelivery(order.id).then(pending=>{if(active)setDeliveryPending(Boolean(pending));},()=>{if(active)setDeliveryJournalError(true);});return()=>{active=false;};},[order.id,order.accountingTracked,order.status]);
@@ -300,13 +302,13 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
       deliveryDriverPhone
     );
     if (!normalizedDriverPhone) {
-      setToast(
-        'أدخل رقم سائق أردني صحيح، مثل 0791234567.',
-        'error'
-      );
+      setDriverPhoneError(deliveryDriverPhone.trim()
+        ? 'أدخل رقم هاتف أردنياً صحيحاً للسائق.'
+        : 'أدخل رقم السائق.');
       return;
     }
 
+    setDriverPhoneError('');
     setBusy(true);
     try {
       const result = await startOrUpdateOrderDelivery(
@@ -607,15 +609,19 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                     inputMode="tel"
                     dir="ltr"
                     value={deliveryDriverPhone}
-                    onChange={(event) =>
-                      setDeliveryDriverPhone(event.target.value)
-                    }
+                    aria-invalid={Boolean(driverPhoneError)}
+                    aria-describedby={driverPhoneError ? driverPhoneErrorId : undefined}
+                    onChange={(event) => {
+                      setDeliveryDriverPhone(event.target.value);
+                      setDriverPhoneError('');
+                    }}
                     placeholder="0791234567"
                     className="mt-1.5 w-full rounded-xl border border-nw-border bg-nw-surface-2 px-3 py-2.5 text-center font-mono text-sm font-black text-nw-text outline-none focus:border-nw-info"
                   />
                   <span className="mt-1 block text-[9px] leading-4 text-nw-muted">
                     سيظهر للعميل داخل رابط التتبع ورسالة واتساب.
                   </span>
+                  {driverPhoneError && <span id={driverPhoneErrorId} role="alert" className="mt-1 block text-nw-bad">{driverPhoneError}</span>}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <UiButton variant="primary"

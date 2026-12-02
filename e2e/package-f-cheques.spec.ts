@@ -253,3 +253,21 @@ for(const theme of ['light','dark'])test(`cheques ${theme}:endorse and bounce at
       p_due_date:'2026-10-18',p_amount_in_minor_units:23007,p_notes:null,p_idempotency_key:key,p_claim_id:null}},
   ]);
 });
+
+test('cheque details show the debt date when known and plain returned-cheque wording',async({page})=>{
+  await page.goto(url('missingDebtDate'));
+  await page.getByRole('button',{name:'تفاصيل الشيك 0000123456789',exact:true}).click();
+  const detail=page.getByTestId('cheque-detail');
+  await expect(detail.getByText('العميل',{exact:true})).toBeVisible();
+  await expect(detail).not.toContainText('عمر غير متاح');
+  await detail.getByRole('button',{name:'شيك راجع',exact:true}).click();
+  const returnDialog=page.getByRole('dialog',{name:'تسجيل شيك راجع',exact:true});
+  await expect(returnDialog).toContainText('سيعود مبلغ الشيك ديناً على العميل.');
+  await expect(returnDialog).not.toContainText('قيد دين تعويضي');
+
+  await page.goto(url());
+  await page.getByRole('button',{name:'تفاصيل الشيك OUT-10500',exact:true}).click();
+  await expect(detail).toContainText('تاريخ الدين');
+  await detail.getByRole('button',{name:'شيك راجع',exact:true}).click();
+  await expect(returnDialog).toContainText('سيعود مبلغ الشيك مستحقاً للمورد.');
+});

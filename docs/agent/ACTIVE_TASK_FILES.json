@@ -3,87 +3,11 @@
   "files": [
     {
       "code": " M",
-      "path": "docs/operations/GO_LIVE_CUTOVER_OFF_ARCHIVE_AR.md"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/SERVICE_ACCESS_AFTER_226.json"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/SERVICE_ACCESS_INVENTORY.json"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/TABLE_ACCESS_AFTER_226.json"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/TABLE_ACCESS_INVENTORY.json"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-go-live-harness.tsx"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-go-live-setup.spec.ts"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-products-harness.tsx"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-products.spec.ts"
-    },
-    {
-      "code": " M",
       "path": "scripts/audit/storefront-search-source-pins.json"
     },
     {
       "code": " M",
-      "path": "src/components/modals/AllModals.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/goLive/GoLiveSetupView.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/inventory/InventoryOpeningSetupModal.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/products/ProductFormModal.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/stores/modalTypes.ts"
-    },
-    {
-      "code": " M",
-      "path": "src/utils/ammanTime.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/on-cutover225-documentation.test.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/on225-product-form-checkbox.test.ts"
-    },
-    {
-      "code": "??",
-      "path": "src/features/products/parcelUnitMessages.ts"
-    },
-    {
-      "code": "??",
-      "path": "tests/product-parcel-unit-messages.test.ts"
+      "path": "tests/on225-display.test.ts"
     }
   ]
 }

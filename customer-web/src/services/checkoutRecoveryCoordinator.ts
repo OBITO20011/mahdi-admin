@@ -1,3 +1,4 @@
+import { PublicGatewayError } from '../lib/supabase';
 import { CartItem } from '../types/catalog';
 import {
   GuestOrderReceipt,
@@ -22,6 +23,7 @@ export type CheckoutCoordinatorResult =
       status: 'UNKNOWN' | 'REJECTED';
       snapshot: CommerceStorageSnapshot;
       message: string;
+      rejectionCode?: string;
     }
   | {
       status: 'SERVER_SUCCESS_MEMORY_ONLY';
@@ -227,6 +229,7 @@ export class CheckoutRecoveryCoordinator {
           status: next.serverState === 'UNKNOWN' ? 'UNKNOWN' : 'REJECTED',
           snapshot: this.repository.readSnapshot(),
           message: next.terminalMessage || 'تعذر إرسال الطلب.',
+          rejectionCode: next.serverState === 'REJECTED' && error instanceof PublicGatewayError ? error.code : undefined,
         };
       }
 

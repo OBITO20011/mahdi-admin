@@ -9,6 +9,8 @@ import '@fontsource/ibm-plex-sans-arabic/700.css';
 import '../src/index.css';
 import { OrdersCenterView, OrdersWorkbench } from '../src/features/orders/OrdersCenterView';
 import { OrderDetailModal } from '../src/features/orders/OrderDetailModal';
+import { AdminToast } from '../src/components/layout/AdminToast';
+import { useAppStoreSelector } from '../src/stores/useAppStore';
 import { SideNav } from '../src/components/layout/SideNav';
 import { Header } from '../src/components/common/Header';
 import { BottomTabs } from '../src/components/layout/BottomTabs';
@@ -61,9 +63,11 @@ const Harness = () => {
   const [sort, setSort] = useState<OperationalOrdersSort>('newest');
   const [selected, setSelected] = useState<string | null>(params.has('select') || innerWidth >= 1024 ? fixture[1].id : null);
   const [action, setAction] = useState('');
+  const toast = useAppStoreSelector(state => state.toast);
   // Presentation fixture only; real reader and action contracts are exercised separately.
   const actions = storeEngine as unknown as Record<string, unknown>;
   for (const method of params.has('live') ? [] : ['confirmOrder', 'cancelOrder', 'advanceOrderStatus', 'startOrUpdateOrderDelivery', 'completeWebsiteOrderWithSettlement', 'openCustomerProfile']) {
+    if (method === 'completeWebsiteOrderWithSettlement' && params.has('settlementCopy')) continue;
     actions[method] = async (...args: unknown[]) => { setAction(JSON.stringify({ method, args })); return method === 'startOrUpdateOrderDelivery' ? { success: true, trackingUrl: '/#track=fixture', driverPhone: '0791234567' } : true; };
   }
   if(params.has('liteDelivery'))actions.startOrUpdateOrderDelivery=async(orderId:string,eta:number,phone:string,notes?:string)=>{const result=await startOrUpdateOrderDeliveryInSupabase(orderId,eta,phone,notes);if(!result.success)storeEngine.setToast(result.error??'تعذر التوصيل','error');return result;};
@@ -78,6 +82,7 @@ const Harness = () => {
           sourceFor={(id) => fixture.find((order) => order.id === id)?.source} loading={false} refreshing={false} error={null}
           onOpen={setSelected} onFilter={setFilter} onSearch={setSearch} onSort={setSort} onPage={() => undefined} onRefresh={() => setAction('refresh')}
           detail={current && <OrderDetailModal key={current.id} embedded order={current} onClose={() => setSelected(null)} onOrderChanged={async () => setAction((value) => `${value}|changed`)} />} />}
+        {params.has('settlementCopy') && <AdminToast toast={toast}/>}
         <output data-testid="orders-action" className="sr-only">{action}</output>
       </main><div className="lg:hidden"><BottomTabs /></div>
     </div>

@@ -138,7 +138,10 @@ type StorefrontResource = 'catalog' | 'offers' | 'settings';
 
 interface CartSnapshotResult {
   items: CartItem[];
+  quantityUnavailable: boolean;
 }
+
+class CartQuantityUnavailableError extends Error {}
 
 function readStoredFavorites(): string[] {
   try {
@@ -1087,12 +1090,13 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
   };
 
   const refreshCartSnapshot = useCallback(async (
-    itemsToRefresh: CartItem[] = cartItems
+    itemsToRefresh: CartItem[] = cartItems,
+    rejectedAttemptId?: string
   ): Promise<CartSnapshotResult> => {
     if (cartStorageRecovery) {
       throw new Error('السلة المحفوظة تحتاج معالجة قبل تحديث السعر أو المخزون.');
     }
-    if (unresolvedCheckoutAttempt) {
+    if (unresolvedCheckoutAttempt && !rejectedAttemptId) {
       throw new Error('يوجد طلب غير محسوم. أكمل استرداده قبل تحديث السلة أو بدء طلب جديد.');
     }
     const expectedCartRevision = commerceSnapshot.cart.envelope?.revision;
@@ -1105,9 +1109,9 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
     const parcelFamilyIds = Array.from(new Set(itemsToRefresh.flatMap((item) =>
       item.commercialLineKind === 'configurable_parcel' ? [item.familyProductId] : []
     )));
-    if (snapshotProductIds.length === 0 && parcelFamilyIds.length === 0) return { items: [] };
+    if (snapshotProductIds.length === 0 && parcelFamilyIds.length === 0) return { items: [], quantityUnavailable: false };
 
-    const snapshotKey = [...snapshotProductIds, ...parcelFamilyIds].sort().join(',');
+    const snapshotKey = [rejectedAttemptId, ...[...snapshotProductIds, ...parcelFamilyIds].sort()].join(',');
     if (pendingCartSnapshotRef.current?.key === snapshotKey) {
       return pendingCartSnapshotRef.current.promise;
     }
@@ -1139,7 +1143,7 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
           ) {
             throw new Error('تغيّر إعداد أحد الطرود. افتح المنتج وراجع تكوينه قبل المتابعة.');
           }
-          if(option.quantityTracked===false&&item.parcelInstances.some(instance=>instance.components.some(c=>!option.components.some(fresh=>fresh.productId===c.productId&&fresh.manualAvailable===true))))throw Error('تغيّر توفر إحدى النكهات؛ راجع الطرد قبل المتابعة.');
+          if(option.quantityTracked===false&&item.parcelInstances.some(instance=>instance.components.some(c=>!option.components.some(fresh=>fresh.productId===c.productId&&fresh.manualAvailable===true))))throw new CartQuantityUnavailableError('تغيّر توفر إحدى النكهات؛ راجع الطرد قبل المتابعة.');
           return {
             ...item,
             ...parcelAvailabilityFields(option),
@@ -1151,24 +1155,42 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
         for (const option of parcelResponse?.options ?? []) {
           for (const component of option.components) {
             if (component.quantityTracked===false?component.manualAvailable!==true:(required.get(component.productId)??0)>(component.availableQuantity??0)) {
-              throw new Error(`الكمية المطلوبة من ${component.flavorNameAr || component.nameAr} لم تعد متاحة.`);
+              throw new CartQuantityUnavailableError(`الكمية المطلوبة من ${component.flavorNameAr || component.nameAr} لم تعد متاحة.`);
             }
           }
         }
-        const persistedItems = await mutateCart((currentItems) =>
-          reconcileCartSnapshot(
-            currentItems,
-            snapshotProducts,
-            snapshotProductIds
-          ).items.map((item) => {
-            if (item.commercialLineKind !== 'configurable_parcel') return item;
-            const option = optionByFamily.get(item.familyProductId);
-            return option && option.configurationRevision === item.configurationRevision
-              ? { ...item,...parcelAvailabilityFields(option), unitPriceInMinorUnits: option.parcelPriceInMinorUnits, saleUnitNameAr: option.saleUnitNameAr }
-              : item;
-          }),
-          expectedCartRevision
-        );
+        const requestedById = new Map(itemsToRefresh.map(item => [item.localLineId, item.quantity]));
+        const quantityUnavailable = reconciliation.removedUnavailableItems > 0 ||
+          reconciliation.items.some(item => item.quantity < (requestedById.get(item.localLineId) ?? 0));
+        if (rejectedAttemptId && !quantityUnavailable) return { items: itemsToRefresh, quantityUnavailable };
+
+        let persistedItems: CartItem[];
+        try {
+          persistedItems = await mutateCart((currentItems) => {
+            if (rejectedAttemptId) {
+              // Compare inside the existing cart lock. Catalog refreshes can
+              // advance the revision even when no cart content has changed.
+              const current = checkoutCoordinator.read();
+              const attempt = current.attempt.attempt;
+              if (attempt?.attemptId !== rejectedAttemptId || attempt.serverState !== 'REJECTED' ||
+                current.reviewReason || current.journalPending ||
+                JSON.stringify(currentItems) !== JSON.stringify(itemsToRefresh)) {
+                throw new Error('تغيّرت السلة. افتحها للتحقق من الكميات.');
+              }
+            }
+            return reconcileCartSnapshot(currentItems, snapshotProducts, snapshotProductIds)
+              .items.map((item) => {
+                if (item.commercialLineKind !== 'configurable_parcel') return item;
+                const option = optionByFamily.get(item.familyProductId);
+                return option && option.configurationRevision === item.configurationRevision
+                  ? { ...item,...parcelAvailabilityFields(option), unitPriceInMinorUnits: option.parcelPriceInMinorUnits, saleUnitNameAr: option.saleUnitNameAr }
+                  : item;
+              });
+          }, rejectedAttemptId ? undefined : expectedCartRevision);
+        } catch (error) {
+          if (!rejectedAttemptId) throw error;
+          return { items: itemsToRefresh, quantityUnavailable };
+        }
 
         const notices: string[] = [];
         if (reconciliation.priceChanges > 0) {
@@ -1181,7 +1203,7 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
           notices.push('تمت إزالة أصناف لم تعد متاحة للبيع.');
         }
         setCartSnapshotNotice(notices.length > 0 ? notices.join(' ') : null);
-        return { items: persistedItems };
+        return { items: persistedItems, quantityUnavailable };
       } finally {
         setIsRefreshingCart(false);
       }
@@ -1195,7 +1217,7 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
         pendingCartSnapshotRef.current = null;
       }
     }
-  }, [cartItems, cartStorageRecovery, commerceSnapshot.cart.envelope?.revision, mutateCart, unresolvedCheckoutAttempt]);
+  }, [cartItems, cartStorageRecovery, checkoutCoordinator, commerceSnapshot.cart.envelope?.revision, mutateCart, unresolvedCheckoutAttempt]);
 
   const openCart = useCallback((itemsToRefresh?: CartItem[]) => {
     setCartOpen(true);
@@ -1207,6 +1229,20 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
       setCartSnapshotNotice(message);
     });
   }, [cartStorageRecovery, refreshCartSnapshot]);
+
+  const refreshAvailabilityAfterRejection = async (attemptId: string): Promise<boolean> => {
+    const snapshot = checkoutCoordinator.read();
+    const attempt = snapshot.attempt.attempt;
+    if (snapshot.reviewReason || snapshot.journalPending || attempt?.attemptId !== attemptId ||
+      attempt.serverState !== 'REJECTED' || !snapshot.cart.envelope) return false;
+    try {
+      // The catalogue can already have reduced the live cart by the time
+      // this handler runs. Diagnose the failed quantities from the attempt.
+      return (await refreshCartSnapshot(attempt.submittedItems, attemptId)).quantityUnavailable;
+    } catch (error) {
+      return error instanceof CartQuantityUnavailableError;
+    }
+  };
 
   const openProductDetails = useCallback((product: CatalogProduct) => {
     setLinkedProduct(null);
@@ -1369,7 +1405,12 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
       showToast('لا يمكن إتمام الطلب قبل معالجة السلة المحفوظة.', 'error');
       return;
     }
+    const previousResolvedAttempt =
+      checkoutAttempt?.serverState === 'SUCCEEDED' &&
+      checkoutAttempt.reconciliationState === 'APPLIED' &&
+      cartItems.length > 0 ? checkoutAttempt : null;
     if (
+      !previousResolvedAttempt &&
       checkoutAttempt &&
       (checkoutAttempt.serverState === 'UNKNOWN' ||
         checkoutAttempt.serverState === 'SUCCEEDED' ||
@@ -1412,6 +1453,20 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
     if (refreshedCartSubtotal < storefrontSettings.minimumOrderInMinorUnits) {
       showToast(`الحد الأدنى للطلب هو ${(storefrontSettings.minimumOrderInMinorUnits / 1000).toFixed(3)} د.أ.`, 'info');
       return;
+    }
+    if (previousResolvedAttempt) {
+      try {
+        await checkoutCoordinator.dismissResolved(previousResolvedAttempt.attemptId);
+        const next = checkoutCoordinator.read();
+        if (next.attempt.status !== 'ABSENT' || next.reviewReason || next.journalPending) {
+          showToast('تعذر بدء طلب جديد بأمان. راجع السلة وحاول مرة أخرى.', 'error');
+          return;
+        }
+        refreshCommerce();
+      } catch {
+        showToast('تعذر بدء طلب جديد بأمان. راجع السلة وحاول مرة أخرى.', 'error');
+        return;
+      }
     }
     setCartOpen(false);
     setCheckoutOpen(true);
@@ -2278,6 +2333,8 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
         storefrontSettings={storefrontSettings}
         settingsUnavailable={settingsUnavailable}
         initialPromotionCode={preferredPromotionCode}
+        promotionOffers={storefrontOffers}
+        onRefreshAvailability={refreshAvailabilityAfterRejection}
         coordinator={checkoutCoordinator}
         onClose={() => setCheckoutOpen(false)}
         onRetryStorefrontSettings={() => void loadStorefrontSettings(true)}

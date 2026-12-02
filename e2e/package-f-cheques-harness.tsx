@@ -47,7 +47,7 @@ Object.defineProperty(supabase,'rpc',{value:(name:string,args:Record<string,unkn
   }
   if(name==='get_deferred_cheque_detail'){
     const c=rows.find(c=>c.id===args.p_cheque_id);if(!c)throw Error('Unknown fixture cheque');
-    return ok({...chequeResult(c),allocations:[{id:'allocation-1',party_kind:c.customer_id?'customer':'supplier',original_debt_at:'2026-07-01T09:00:00Z',amount_in_minor_units:c.amount_in_minor_units}],
+    return ok({...chequeResult(c),allocations:[{id:'allocation-1',party_kind:c.customer_id?'customer':'supplier',original_debt_at:params.has('missingDebtDate')?null:'2026-07-01T09:00:00Z',amount_in_minor_units:c.amount_in_minor_units}],
       events:[{id:'event-1',kind:c.direction==='incoming'?'received':'issued',at:'2026-10-16T06:00:00Z',reason:null,actor:'المالك'},
         ...(c.status==='returned'||c.status==='cancelled'?[{id:'event-2',kind:c.status,at:'2026-10-16T07:00:00Z',reason:'الشيك مسجل للمراجعة',actor:'المالك'}]:[])],
       supplierClaims:c.status==='returned'&&c.supplier_id?[{id:chequeClaim,reference:'شيك راجع رقم RET-10502',outstanding:70000}]:[],

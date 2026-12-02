@@ -58,8 +58,11 @@ test('cart presentation is wired without replacing raw checkout or persistence i
  const checkout=readFileSync('customer-web/src/components/CheckoutModal.tsx','utf8');
  assert.ok(checkout.includes('cartUnitPresentation(displayedItems, presentationProducts)'));
  assert.ok(checkout.includes('receipt || pendingAttempt?.serverState'));
- assert.ok(checkout.includes('buildGuestOrderV2Lines(items)'));
- assert.ok(checkout.includes('coordinator.prepare(request, items)'));
+ assert.ok(checkout.includes('const lines = buildGuestOrderV2Lines(items)'));
+ assert.ok(checkout.includes('const currentCart = coordinator.read().cart.envelope'));
+ assert.ok(checkout.includes('JSON.stringify(buildGuestOrderV2Lines(currentCart.items)) !== reviewedLineSignature'));
+ assert.ok(checkout.includes('coordinator.prepare(request, currentCart.items)'));
+ assert.doesNotMatch(checkout,/buildGuestOrderV2Lines\((?:displayedItems|presentationItems)\)/u);
  assert.ok(checkout.includes('calculateCartSubtotal(displayedItems)'));
  const drawer=readFileSync('customer-web/src/components/CartDrawer.tsx','utf8');
  assert.ok(drawer.includes('calculateCartSubtotal(items)'));
