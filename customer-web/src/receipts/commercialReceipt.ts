@@ -1,5 +1,5 @@
 /** Receipt presentation uses saved commercial evidence only. No catalogue, prices or writes. */
-import {SINGLE_SALE_UNIT,packageSaleUnitLabel,savedSaleUnitLabel,singleSaleUnitLabel} from '../utils/saleUnitLabels';
+import {SINGLE_SALE_UNIT,savedSaleUnitLabel,singleSaleUnitLabel} from '../utils/saleUnitLabels';
 import {exchangeFundingLines,type ExchangeReceiptFunding} from './exchangeFunding';
 import {formatExactMinorJod} from './exactMoney';
 export interface ReceiptComponent {name:string;quantity:number;unitName:string}
@@ -35,7 +35,7 @@ export function receiptLineDescription(line:CommercialReceiptLine):string {
   const quantity=count(line.quantity),unit=actualNames?singleSaleUnitLabel(line.baseUnitName,true):SINGLE_SALE_UNIT;
   if(actualNames&&line.kind==='legacy_single_sku_parcel')return line.baseQuantity===line.quantity
     ? `${quantity} ${unit}`
-    : `${quantity} ${packageSaleUnitLabel(line.savedUnitName,undefined,true,unit)} (${line.baseQuantity===undefined?'المحتوى المحفوظ غير متاح':`${count(line.baseQuantity)} ${unit}`})`;
+    : `${quantity} ${line.savedUnitName?.trim()||'طرد'} (${line.baseQuantity===undefined?'المحتوى المحفوظ غير متاح':`${count(line.baseQuantity)} ${unit}`})`;
   if(line.kind==='legacy_single_sku_parcel'&&line.baseQuantity===line.quantity&&singleSaleUnitLabel(line.baseUnitName)==='طرد')return `${quantity} طرد`;
   if(line.kind==='legacy_single_sku_parcel')return `${quantity} طرد (${line.baseQuantity===undefined?'المحتوى المحفوظ غير متاح':`${count(line.baseQuantity)} ${unit}`})`;
   if(line.kind==='base_unit')return `${quantity} ${singleSaleUnitLabel(line.baseUnitName,actualNames)}`;

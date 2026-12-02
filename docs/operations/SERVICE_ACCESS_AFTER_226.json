@@ -1631,7 +1631,7 @@
     },
     {
       "file": "customer-web/src/receipts/commercialReceipt.ts",
-      "sha256": "df464e2e7aea2487f49ebc3cb6d102bc665694d229bfda8430db364fe2adb050"
+      "sha256": "f8327326237190a0e63557ba2e8ca9f9804fd13ce180084528a1b059b9e3bd03"
     },
     {
       "file": "customer-web/src/receipts/exactMoney.ts",

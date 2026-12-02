@@ -22,40 +22,55 @@ import type {GuestOrderReceipt} from '../customer-web/src/types/checkout';
 
 const source = (file: string) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 
-test('a saved parcel with the base unit as its package label has one correct description on every receipt', () => {
-  const item = {...trialDItems[0], productName:'نكهة أ', salePackage:'باكيت', unit:'باكيت',
-    quantity:1, baseQuantity:5, baseUnitName:'باكيت', unitPrice:5, totalPrice:5};
-  const order = {...trialDOrder, items:[item], subtotal:5, discount:0, totalAmount:5, amountPaid:5};
-  const pos = invoiceReceipt({
-    id:order.id, invoiceNumber:order.orderNumber, customerName:order.customerName,
-    items:[item], subtotal:5, discount:0, taxAmount:0, totalAmount:5, paidAmount:5, remainingAmount:0,
-    paymentMethod:'cash', status:'posted', branchId:order.branchId, createdById:'owner', createdByName:'المالك',
-    createdAt:order.createdAt,
+const savedParcel = {...trialDItems[0], productName:'نكهة أ', salePackage:'طرد', unit:'طرد',
+  quantity:1, baseQuantity:12, unitsPerSalePackage:12, baseUnitName:'باكيت', unitPrice:5, totalPrice:5};
+const receiptCases = [
+  {item:savedParcel, expected:'1 طرد (12 باكيت)'},
+  {item:{...savedParcel, commercialLineKind:'base_unit', salePackage:'باكيت', unit:'باكيت', baseQuantity:1,
+    unitsPerSalePackage:1}, expected:'1 باكيت'},
+  {item:trialDItems[2], expected:'1 طرد مشكّل (5 توت + 1 برتقال)'},
+  {item:{...savedParcel, salePackage:'باكيت', unit:'باكيت', baseQuantity:5, unitsPerSalePackage:5},
+    expected:'1 باكيت (5 باكيت)'},
+];
+
+for (const {item, expected} of receiptCases) {
+  test(`saved sale unit is consistent on all receipt surfaces: ${expected}`, () => {
+    const total = item.totalPrice;
+    const minor = Math.round(total * 1000);
+    const order = {...trialDOrder, items:[item], subtotal:total, discount:0, totalAmount:total, amountPaid:total};
+    const pos = invoiceReceipt({
+      id:order.id, invoiceNumber:order.orderNumber, customerName:order.customerName,
+      items:[item], subtotal:total, discount:0, taxAmount:0, totalAmount:total, paidAmount:total, remainingAmount:0,
+      paymentMethod:'cash', status:'posted', branchId:order.branchId, createdById:'owner', createdByName:'المالك',
+      createdAt:order.createdAt,
+    });
+    const drawer = orderReceipt(order);
+    const sharedLink = publicReceiptDocument({
+      orderNumber:order.orderNumber, createdAt:order.createdAt, status:'completed', paymentStatus:'paid',
+      paymentMethod:'cash', subtotalInMinorUnits:minor, discountInMinorUnits:0, totalInMinorUnits:minor,
+      branch:{name:'فرع التجربة', address:'', phone:''}, items:[{
+        productName:item.productName, sku:item.sku, packageQuantity:item.quantity, packageName:item.salePackage ?? item.unit,
+        unitsPerPackage:item.unitsPerSalePackage ?? item.baseQuantity!, packagePriceInMinorUnits:minor,
+        lineTotalInMinorUnits:minor, commercialLineKind:item.commercialLineKind,
+        baseQuantity:item.baseQuantity, baseUnitName:item.baseUnitName, parcelInstances:drawer.lines[0].parcels,
+      }],
+    });
+    for (const receipt of [pos, drawer, sharedLink]) {
+      assert.equal(receiptLineDescription(receipt.lines[0]), expected);
+      const html = renderToStaticMarkup(createElement(ReceiptDocument, {receipt}));
+      assert.ok(html.includes(`data-receipt-line-description="true">${expected}</span>`));
+      assert.ok(receiptDocumentShareText(receipt).includes(`${item.productName}: ${expected} - ${total.toFixed(3)}`));
+      assert.equal(receipt.totalInMinorUnits, minor);
+    }
+    assert.ok(buildReceiptShareText({
+      businessName:'التجربة', branchName:'فرع التجربة', invoiceNumber:order.orderNumber,
+      customerName:order.customerName, createdAt:order.createdAt, items:[item], subtotal:total, discount:0,
+      totalAmount:total, paymentMethod:'cash', paidAmount:total, remainingAmount:0, changeDue:0,
+    }).includes(`${item.productName}: ${expected} - ${total.toFixed(3)}`));
   });
-  const drawer = orderReceipt(order);
-  const sharedLink = publicReceiptDocument({
-    orderNumber:order.orderNumber, createdAt:order.createdAt, status:'completed', paymentStatus:'paid',
-    paymentMethod:'cash', subtotalInMinorUnits:5000, discountInMinorUnits:0, totalInMinorUnits:5000,
-    branch:{name:'فرع التجربة', address:'', phone:''}, items:[{
-      productName:item.productName, sku:item.sku, packageQuantity:1, packageName:'باكيت', unitsPerPackage:5,
-      packagePriceInMinorUnits:5000, lineTotalInMinorUnits:5000, commercialLineKind:item.commercialLineKind,
-      baseQuantity:5, baseUnitName:'باكيت',
-    }],
-  });
-  for (const receipt of [pos, drawer, sharedLink]) {
-    const html = renderToStaticMarkup(createElement(ReceiptDocument, {receipt}));
-    assert.match(html, /1 طرد \(5 باكيت\)/u);
-    assert.match(html, /5\.000/u);
-    assert.match(receiptDocumentShareText(receipt), /نكهة أ: 1 طرد \(5 باكيت\) - 5\.000/u);
-    assert.equal(receipt.totalInMinorUnits, 5000);
-  }
-  assert.equal(receiptLineDescription({...pos.lines[0], savedUnitName:'كرتونة'}), '1 كرتونة (5 باكيت)');
-  assert.equal(receiptLineDescription({...pos.lines[0], baseQuantity:1}), '1 باكيت');
-  assert.match(buildReceiptShareText({
-    businessName:'التجربة', branchName:'فرع التجربة', invoiceNumber:order.orderNumber,
-    customerName:order.customerName, createdAt:order.createdAt, items:[item], subtotal:5, discount:0,
-    totalAmount:5, paymentMethod:'cash', paidAmount:5, remainingAmount:0, changeDue:0,
-  }), /نكهة أ: 1 طرد \(5 باكيت\) - 5\.000/u);
+}
+
+test('the receipt dialog and public page both print the tested receipt document', () => {
   for (const file of ['src/features/receipts/SaleReceiptDialog.tsx', 'customer-web/src/components/PublicPosReceiptPage.tsx']) {
     assert.match(source(file), /<ReceiptDocument receipt=\{/u);
     assert.match(source(file), /window\.print\(\)/u);
@@ -79,20 +94,18 @@ test('customer metrics say they cover website orders while balance still uses th
 });
 
 test('website order drawer keeps the saved parcel and mixed parcel descriptions and prices', () => {
-  const parcel = {...trialDItems[0], productName:'نكهة أ', salePackage:'باكيت', unit:'باكيت',
-    quantity:1, baseQuantity:5, baseUnitName:'باكيت', unitPrice:5, totalPrice:5};
   const mixed = {...trialDItems[2], parcelInstances:trialDItems[2].parcelInstances!.map(instance => ({
     ...instance, components:instance.components.map((component, index) => ({
       ...component, name:index === 0 ? 'نكهة أ' : 'نكهة ب', quantity:index === 0 ? 2 : 3,
     })),
   }))};
   const order = {...trialDOrder, source:'website' as const, orderNumber:'ORD-20261201-59627',
-    items:[parcel, mixed], subtotal:12, totalAmount:12, discount:0};
+    items:[savedParcel, mixed], subtotal:12, totalAmount:12, discount:0};
   const before = structuredClone(order);
   const html = renderToStaticMarkup(createElement(OrderCommercialSummary, {order}));
-  assert.match(html, /1 طرد \(5 باكيت\).*1 × 5\.000/u);
+  assert.match(html, /1 طرد \(12 باكيت\).*1 × 5\.000/u);
   assert.match(html, /1 طرد مشكّل \(2 نكهة أ \+ 3 نكهة ب\)/u);
-  assert.doesNotMatch(html, /1 باكيت \(5 باكيت\)/u);
+  assert.doesNotMatch(html, /1 باكيت \(12 باكيت\)/u);
   assert.deepEqual(order, before);
 });
 

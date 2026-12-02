@@ -2,42 +2,40 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Owner-approved UI audit items 6–12 on draft PR 139",
-  "baselineSha": "d457c1c07940c3a7be5bb19e4533e7f01a1e798e",
+  "objective": "Owner clarification for draft 139: preserve recorded receipt sale units",
+  "baselineSha": "d565307f085e7ed2c9aeee5ebd7dce5cbc80ec2e",
   "branch": "codex/ui-audit-226",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-01T23:27:41.887Z",
-  "checkpointedAt": "2026-12-01T23:37:49.854Z",
+  "startedAt": "2026-12-02T00:13:11.232Z",
+  "checkpointedAt": "2026-12-02T00:16:43.441Z",
   "inProgress": [],
   "completed": [
-    "Delivered print color isolation, plain system status notes, honest website order totals, and the parcel stock hint.",
-    "Restored validated per-account branch preferences. Reused the owner setup-status read and ignored stale finance responses from previous branches.",
-    "Confirmed that exchange numbers and the statement sequence/running balance are database-owned."
+    "Restored the shared receipt formatter byte-for-byte to the approved main baseline. Saved sale-unit labels are kept for modern lines.",
+    "Added coverage for a 12-packet carton, a single packet, a mixed carton, and the old same-name 5-packet fixture across the receipt paths.",
+    "Kept current access evidence bound to the exact browser sources without a call-site change."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "30 targeted report, preference, history and continuity cases",
-    "10 loopback Chromium/WebKit cases",
-    "Typecheck",
-    "PDF page pixels and exact 222 source projection"
+    "19 unit and historical receipt cases",
+    "16 loopback Chromium and WebKit cases",
+    "Typecheck and exact 222 history"
   ],
   "testsRemaining": [
     "Full exact-head CI on draft PR 139"
   ],
   "findings": [
-    "Local dark receipt PDF changed from dark to white page edges. Hardware print untested.",
-    "ORD/POS/SHF business-date prefixes, the exchange number, and statement movements require post-launch database changes."
+    "The old fixture records a packet as the sale unit. The receipt displays that saved name."
   ],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
     "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Verify full exact-head CI on draft 139 and return the 12-item owner report.",
-  "workingTreeFingerprint": "8CE90DB2913E91478F186F5BC964A97DE0641E545ED888EA0A8D3689BF49FE08",
-  "filesTouchedCount": 25,
-  "filesTouchedManifestSha256": "6116e0fc75ff904a72597d6a7ce5d9f67bc687a0d89674285134b6574d34af92"
+  "nextExactAction": "Verify full CI on the updated draft 139 and report the receipt sale-unit clarification.",
+  "workingTreeFingerprint": "5EF1678B71A70874D0EEAF92431262198D3A2D5F12DA4642BD452BAEE7E46691",
+  "filesTouchedCount": 8,
+  "filesTouchedManifestSha256": "955a25991a5e61fa1685c459e70728621bd16e5b3c378654ff08bbbc82af920a"
 }

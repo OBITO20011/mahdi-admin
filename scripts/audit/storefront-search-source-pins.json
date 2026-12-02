@@ -538,7 +538,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "980339e48f38aaa360645d27c8c72deddbf7594b25e2691de778f2c917ce0bca",
+      "after": "495ed88e1c417d3667367df0eac1b61e03b98b87e98547c31b80381d3a803630",
       "inverse": [
         {
           "start": 2,
@@ -743,7 +743,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "50b56d810fa4273049d8e6f25aa8611f1cc73bbc37e771a93601add7e9edfd5b",
+      "after": "d1b73ef630ba4733ccb58212eed31de41b8c0234e81a2828c04f86db7984c3aa",
       "inverse": [
         {
           "start": 2,
@@ -948,7 +948,7 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "88dd8ede5ab5f92a141d02ef4ff1381e1b26f181d9a295f5358bf12b4363f2ed",
+      "after": "b14ad695eac7986059851edad57bb7dfa49a242b7e3ceceedfdc898bfe06ca97",
       "inverse": [
         {
           "start": 231,
@@ -1170,7 +1170,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "20c809484d058e94c89dd9e2e76f4a376f58f43b1b44707189bd3b294a631349",
+      "after": "720b7abebb7785e3774b65c2293578dba47d08133b94b136f6e51ccf23450433",
       "inverse": [
         {
           "start": 2,
@@ -2352,7 +2352,7 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "b703627eeeab9070cb654a7e75126e9be3cc7670a56ce46e21c301ea3c622fc8",
+      "after": "d5f1921c9bbba2af1afc3ae616f3391787da74f5b88d3887bf67740f9ad1914c",
       "inverse": [
         {
           "start": 231,
@@ -2798,26 +2798,6 @@
         }
       ]
     },
-    "customer-web/src/receipts/commercialReceipt.ts": {
-      "before": "f8327326237190a0e63557ba2e8ca9f9804fd13ce180084528a1b059b9e3bd03",
-      "after": "df464e2e7aea2487f49ebc3cb6d102bc665694d229bfda8430db364fe2adb050",
-      "inverse": [
-        {
-          "start": 1,
-          "afterCount": 1,
-          "beforeLines": [
-            "import {SINGLE_SALE_UNIT,savedSaleUnitLabel,singleSaleUnitLabel} from '../utils/saleUnitLabels';"
-          ]
-        },
-        {
-          "start": 37,
-          "afterCount": 1,
-          "beforeLines": [
-            "    : `${quantity} ${line.savedUnitName?.trim()||'طرد'} (${line.baseQuantity===undefined?'المحتوى المحفوظ غير متاح':`${count(line.baseQuantity)} ${unit}`})`;"
-          ]
-        }
-      ]
-    },
     "src/features/crm/CustomerDetailView.tsx": {
       "before": "ea21d8dcaa23d424b05ab1807ded05df8e95b53eabcc6f5ad21c78a6c393cdb8",
       "after": "0e4bc34a82c055d763283543ba9e03d30b67002d137cf2c48ab0bda8a454c380",
@@ -2980,7 +2960,7 @@
     },
     "tests/december-ui-audit.test.ts": {
       "before": null,
-      "after": "35b594cc1f067d6c678dd5c846cd662fa9ad86ad3e5563e30ec9f02b743f9744"
+      "after": "752fd0a745898c11e0a2a1d883282f118d866fef6c7c9ec700d0c35662ffa410"
     },
     "tests/on225-owner-fixes-e.test.ts": {
       "before": "6988f136cd4699db25fea5421a7b68e555d59b167790efefaf8997fe46b9a500",
