@@ -81,6 +81,7 @@ class AuthStoreEngine {
   private authIntent: AuthIntent = null;
   private pendingFullLoginUserId: string | null = null;
   private unlockMfaFactorId: string | null = null;
+  private unlockMfaVerificationPending = false;
   private sessionSecuritySnapshot: AdminSessionSecuritySnapshot | null = null;
   private sessionSecurityTimer: number | null = null;
   private sessionSecurityListenersAttached = false;
@@ -808,25 +809,52 @@ class AuthStoreEngine {
       };
     }
 
+    if (this.unlockMfaVerificationPending) {
+      return {
+        success: false,
+        error: 'التحقق السابق لم ينتهِ بعد. انتظر قليلاً وحاول مجددًا.',
+      };
+    }
+
     const expectedUserId = this.state.user.id;
+    const factorId = this.unlockMfaFactorId;
+    const startedAt = this.sessionSecuritySnapshot?.absoluteSessionStartedAt;
+    const isCurrent = () =>
+      this.unlockMfaFactorId === factorId &&
+      this.state.user?.id === expectedUserId &&
+      this.sessionSecuritySnapshot?.absoluteSessionStartedAt === startedAt;
+    const timeoutError = new Error('استغرق التحقق من الرمز وقتًا أطول من المتوقع. حاول مجددًا.');
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
     this.authIntent = 'unlock-reauth';
+    this.unlockMfaVerificationPending = true;
     try {
-      await verifyTotpFactor(this.unlockMfaFactorId, code);
-      const { data, error } = await supabase.auth.getSession();
-      if (error || !data.session || data.session.user.id !== expectedUserId) {
-        throw error || new Error('تعذر تحديث جلسة الدخول بعد التحقق.');
+      // The SDK persists the verified session before resolving. Use that same
+      // session instead of waiting for a second read of the SDK's session state.
+      const verification = verifyTotpFactor(this.unlockMfaFactorId, code).finally(() => {
+        this.unlockMfaVerificationPending = false;
+      });
+      const deadline = new Promise<never>((_resolve, reject) => {
+        timeoutId = setTimeout(() => reject(timeoutError), 12_000);
+      });
+      const session = await Promise.race([verification, deadline]);
+      if (!isCurrent() || session.user?.id !== expectedUserId || !session.access_token) {
+        return { success: false, error: 'تغيّرت جلسة الدخول أثناء التحقق. حاول مجددًا.' };
       }
 
-      this.state.session = data.session;
-      this.state.user = data.session.user;
-      return await this.completeSessionUnlock();
+      this.state.session = session;
+      this.state.user = session.user;
+      this.state.mfaCurrentLevel = 'aal2';
+      return await Promise.race([this.completeSessionUnlock(), deadline]);
     } catch (error) {
-      const arabicError = translateMfaError(error);
-      this.state.authError = arabicError;
-      this.notify();
+      const arabicError = error === timeoutError ? timeoutError.message : translateMfaError(error);
+      if (isCurrent()) {
+        this.state.authError = arabicError;
+        this.notify();
+      }
       return { success: false, error: arabicError };
     } finally {
-      this.authIntent = null;
+      clearTimeout(timeoutId);
+      if (this.authIntent === 'unlock-reauth') this.authIntent = null;
     }
   }
 
@@ -840,6 +868,7 @@ class AuthStoreEngine {
   }> {
     const signedOutUserId =
       this.state.user?.id || this.sessionSecuritySnapshot?.userId;
+    this.unlockMfaFactorId = null;
     let signOutError: string | undefined;
     try {
       if (supabase) {

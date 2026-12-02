@@ -5,14 +5,14 @@ import {FormFields,Card,PageHeader,UiButton,MoneyText,StatusBadge,TableShell,Th,
 import {useAuthStore} from '../../stores/useAuthStore';
 import {useSalesHistory} from '../../hooks/useSalesHistory';
 import {canReadSalesHistory,type SalesHistoryPeriod,type SalesHistoryMethod,type SalesHistorySource,type SalesHistoryItem} from '../../utils/salesHistory';
-import {getOrderStatus,orderSourceLabel,PAYMENT_METHOD_LABELS} from '../orders/orderStatus';
+import {getOrderStatus,orderSourceLabel,salesHistoryPaymentLabel} from '../orders/orderStatus';
 import {SalesInvoiceDialog} from './SalesInvoiceDialog';
 import {OrderReturnBadge} from '../orders/OrderReturnBadge';
 import {useOrderReturnStates} from '../orders/useOrderReturnStates';
 import {SalesReturnsLine} from './SalesReturnsLine';
 const methods:Array<[SalesHistoryMethod,string]>=[['all','كل طرق الدفع'],['cash','كاش'],['cliq','CliQ'],['debt','دين'],['bank_transfer','تحويل بنكي'],['cheque','شيك'],['card','بطاقة'],['mixed','مختلط'],['unknown','غير مسجّلة']];
 const periods:Array<[SalesHistoryPeriod,string]>=[['day','اليوم'],['week','آخر 7 أيام'],['month','الشهر'],['range','مدى'],['all','كل التواريخ']];
-const payment=(row:SalesHistoryItem)=>row.paymentMethod?PAYMENT_METHOD_LABELS[row.paymentMethod]??row.paymentMethod:'غير مسجّلة';
+const payment=salesHistoryPaymentLabel;
 export function SalesHistoryView() {
   const entry=useNavigationDrawer()?.entryIntent;
   const numberInput=useRef<HTMLInputElement>(null);

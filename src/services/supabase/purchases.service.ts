@@ -52,11 +52,11 @@ const mapSupplierRow = (supplier: any): Supplier => ({
 /**
  * Fetch list of suppliers from Supabase
  */
-export async function fetchSuppliersFromSupabase(includeInactive: boolean = false): Promise<Supplier[]> {
+export async function fetchSuppliersFromSupabase(includeInactive = false, {throwOnError = false} = {}): Promise<Supplier[]> {
   if (!isSupabaseConfigured || !supabase) {
+    if (throwOnError) throw new Error('الاتصال بقاعدة بيانات Supabase غير متاح.');
     return [];
   }
-
   try {
     let query = supabase
       .from('suppliers')
@@ -70,17 +70,17 @@ export async function fetchSuppliersFromSupabase(includeInactive: boolean = fals
     const { data, error } = await query;
 
     if (error || !data) {
+      if (throwOnError) throw error ?? new Error('تعذر تحميل أرصدة الموردين.');
       console.warn('fetchSuppliersFromSupabase error:', error?.message);
       return [];
     }
-
     return data.map(mapSupplierRow);
   } catch (err) {
+    if (throwOnError) throw err;
     console.error('Exception in fetchSuppliersFromSupabase:', err);
     return [];
   }
 }
-
 export interface CreateSupplierInput {
   companyName: string;
   contactPerson?: string;

@@ -3,6 +3,10 @@
   "files": [
     {
       "code": " M",
+      "path": "docs/agent/project-state.json"
+    },
+    {
+      "code": " M",
       "path": "docs/operations/SERVICE_ACCESS_AFTER_226.json"
     },
     {
@@ -23,11 +27,39 @@
     },
     {
       "code": " M",
+      "path": "e2e/admin-session-security-harness.tsx"
+    },
+    {
+      "code": " M",
+      "path": "e2e/admin-session-security.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-f-purchasing-harness.tsx"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-f-purchasing.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-f-sales-history204.spec.ts"
+    },
+    {
+      "code": " M",
       "path": "scripts/audit/storefront-search-source-pins.json"
     },
     {
       "code": " M",
-      "path": "src/features/orders/EditAddressModal.tsx"
+      "path": "src/features/directReceiving/CreateDirectReceiptModal.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/features/directReceiving/DirectReceivingView.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/features/directReceiving/RecordSupplierPaymentModal.tsx"
     },
     {
       "code": " M",
@@ -35,15 +67,27 @@
     },
     {
       "code": " M",
-      "path": "src/stores/useAppStore.ts"
+      "path": "src/features/purchases/SupplierPaymentModal.tsx"
     },
     {
       "code": " M",
-      "path": "tests/december-ui-audit.test.ts"
+      "path": "src/features/salesHistory/RecentSalesCard.tsx"
     },
     {
-      "code": "??",
-      "path": "src/utils/orderActionMessage.ts"
+      "code": " M",
+      "path": "src/features/salesHistory/SalesHistoryView.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/services/supabase/mfa.service.ts"
+    },
+    {
+      "code": " M",
+      "path": "src/services/supabase/purchases.service.ts"
+    },
+    {
+      "code": " M",
+      "path": "src/stores/useAuthStore.ts"
     }
   ]
 }

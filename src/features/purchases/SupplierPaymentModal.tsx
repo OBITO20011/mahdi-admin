@@ -312,7 +312,7 @@ export const SupplierPaymentModal = ({
                 onChange={(e) => setPaymentMethod(e.target.value)}
                 className="w-full bg-nw-surface-2 border border-nw-border rounded-xl px-3 py-2 text-nw-text font-bold focus:outline-none focus:border-nw-border"
               >
-                <option value="cash">نقداً (Cash)</option>
+                <option value="cash">نقدي</option>
                 <option value="bank_transfer">تحويل بنكي</option>
                 <option value="check" disabled={!canIssueCheque}>شيك مؤجل (المالك والمدير)</option>
                 <option value="card">بطاقة / مدى</option>

@@ -2,36 +2,36 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Keep order notification copy out of the protected pre-login UI path in draft PR 141",
-  "baselineSha": "56a013678b860a42addf67d184009bc993d5313a",
-  "branch": "codex/ui-toast-copy",
+  "objective": "Owner-approved rehearsal UI fixes 26–29",
+  "baselineSha": "d5fd602033b5604c44324c1114fb83c262b6b8b3",
+  "branch": "codex/rehearsal-ui-26-29",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-02T06:32:39.241Z",
-  "checkpointedAt": "2026-12-02T06:34:25.680Z",
+  "startedAt": "2026-12-02T22:28:21.991Z",
+  "checkpointedAt": "2026-12-02T22:44:02.225Z",
   "inProgress": [],
   "completed": [
-    "Moved display-only order copy to a utility outside protected order screens after reproducing a WebKit pre-auth module-path regression.",
-    "Kept the existing status-history translations and identical table/service access call inventory."
+    "26: Password and TOTP unlock use the verified session; timeout and late responses keep the app locked.",
+    "27–29: Show partial website payment, Arabic cash labels, and the existing net supplier balances."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "WebKit pre-login regression case reproduced before and passed after; 12 UI audit cases, admin typecheck and scoped ESLint passed",
-    "Exact historical source projection passed"
+    "Chromium and WebKit: 12/12 targeted browser cases; 60/60 focused tests; scoped strict ESLint.",
+    "Agent preflight at 226/186 and exact legacy source projection; current table and service calls unchanged."
   ],
   "testsRemaining": [
-    "Full GitHub CI on the final draft head"
+    "Full CI at the exact draft head"
   ],
   "findings": [],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
-    "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
+    "No merge, deployment, hosted ERP access, database/RPC, or font changes."
   ],
-  "nextExactAction": "Verify complete GitHub CI on the final item 25 draft head and leave it unmerged.",
-  "workingTreeFingerprint": "836FD050AA64252A95EA3F1C77BF58EB25025954B407809B254DAD1294433DFD",
-  "filesTouchedCount": 11,
-  "filesTouchedManifestSha256": "d14929c06e41c6b57fbbca5110f1c1ef74215cf416c38b29e7880c900fc21620"
+  "nextExactAction": "Check full CI on the exact rehearsal UI draft head and leave the PR unmerged.",
+  "workingTreeFingerprint": "F5A5310ACD4149229E5A012E084D9253F4BB7AA295D5DB0A0E94230878447707",
+  "filesTouchedCount": 22,
+  "filesTouchedManifestSha256": "16a96ce220b3c2ebdde4cdcdcdb3b149c3850ed15796a32a1ec72e822ce29fcf"
 }

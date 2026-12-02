@@ -128,3 +128,26 @@ test('list and detail submission payloads match with distinct stable intent keys
   purchase_order_item_id:purchaseOrders[1].items[0].id,commercial_quantity:2,gross_amount_in_minor_units:40000,components:[{product_id:productId,base_quantity:2}]}]});
  expect(captured[2]).toMatchObject({p_supplier_id:supplierId,p_purchase_order_id:purchaseOrders[2].id,p_amount_in_minor_units:100000,p_payment_method:'cash'});
 });
+
+test('receiving shows net supplier balances including inactive opening balances and advances', async ({page}) => {
+  await page.goto('/e2e/package-f-purchasing-harness.html?supplierBalances');
+  await page.getByRole('button', {name: 'الاستلام المباشر', exact: true}).click();
+  await expect(page.getByText('صافي أرصدة الموردين', {exact: true}).locator('..')).toContainText('817.250');
+  await expect(page.getByRole('button', {name: 'دليل الموردين (3)', exact: true})).toBeVisible();
+});
+
+test('supplier cash payment options use Arabic across the three forms', async ({page}) => {
+  for (const view of ['payment', 'receipt-payment', 'create-direct']) {
+    await page.goto('/e2e/package-f-purchasing-harness.html?view=' + view);
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    if (view === 'payment') {
+      await expect(dialog.locator('option[value="cash"]')).toHaveText('نقدي');
+    } else {
+      if (view === 'create-direct') {
+        await dialog.locator('summary').filter({hasText: 'الدفعة وأجور النقل والضريبة والملاحظات'}).click();
+      }
+      await expect(dialog.getByRole('button', {name: 'نقدي', exact: true})).toBeVisible();
+    }
+  }
+});

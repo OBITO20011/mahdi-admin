@@ -281,15 +281,15 @@
     },
     {
       "file": "src/features/directReceiving/CreateDirectReceiptModal.tsx",
-      "sha256": "9c5b30148c56040593f5a84e7956228772f589a7021cd520204c0221967469c9"
+      "sha256": "aa21865ee3720f2883b0317cbb6610cab5a3e1ea14dfbf68ccfc10b2f0aef3c8"
     },
     {
       "file": "src/features/directReceiving/DirectReceivingView.tsx",
-      "sha256": "be388ae692d48a7d568d974e91cb6de1497225d4308d33cc96507a923a14e783"
+      "sha256": "5ee1404a01e2685177d8d33c5260987a69588d9d07675a5c5a931da295cf75a1"
     },
     {
       "file": "src/features/directReceiving/RecordSupplierPaymentModal.tsx",
-      "sha256": "548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c"
+      "sha256": "ea4850c4587a0b745cbbdb77ff48dad8c9c668dbce0795502b30e7530336f6ea"
     },
     {
       "file": "src/features/directReceiving/SupplierReceiptDetailView.tsx",
@@ -529,7 +529,7 @@
     },
     {
       "file": "src/features/orders/orderStatus.ts",
-      "sha256": "ba55fc0afa8179af82c651737b4cbd2b74548804cd930aefc78b2b90bbb1c166"
+      "sha256": "307cedcb4b2229b87988b3485892a6007e3784812a4799eb09878e37a6490099"
     },
     {
       "file": "src/features/orders/useOrderReturnStates.ts",
@@ -681,7 +681,7 @@
     },
     {
       "file": "src/features/purchases/SupplierPaymentModal.tsx",
-      "sha256": "c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877"
+      "sha256": "46b55818f7335b41078262228893f133240c884230e76e4e11e3f632c46978ff"
     },
     {
       "file": "src/features/receipts/saleReceipt.ts",
@@ -713,11 +713,11 @@
     },
     {
       "file": "src/features/salesHistory/RecentSalesCard.tsx",
-      "sha256": "a67a2c2d2abc58d5a077b1610dd6e11aa19ad2092c72615dbae590b69f6a07b5"
+      "sha256": "c2a455bd15dd81585b711cfc3fc931fcb99bf9247c3a3d58c37eb4075ebd8375"
     },
     {
       "file": "src/features/salesHistory/SalesHistoryView.tsx",
-      "sha256": "9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107"
+      "sha256": "e551b0cc8c4a0acb6c7fc333d6af4f6fd7e5df201f22c34a52cec24295101270"
     },
     {
       "file": "src/features/salesHistory/SalesInvoiceDialog.tsx",
@@ -957,7 +957,7 @@
     },
     {
       "file": "src/services/supabase/mfa.service.ts",
-      "sha256": "9189039e3885d08c1460d3bf5a2c72659f10ad187e9264eeea53c46ed6e302ac"
+      "sha256": "8dd9633133edc2a81fb20db7ad344ff065301fb880078d8930c03f18cedf6b13"
     },
     {
       "file": "src/services/supabase/mfaStatusRequest.ts",
@@ -1069,7 +1069,7 @@
     },
     {
       "file": "src/services/supabase/purchases.service.ts",
-      "sha256": "e1fa00d0562f3c7e3d5dccd8b505dd1f8866b3eb5ee8eae1b02e780962242e9a"
+      "sha256": "d2f0e38274e2d886329d3e082f83fd38ac9b49f9a5b14349745581e1cbce1622"
     },
     {
       "file": "src/services/supabase/receivingPurchaseContext.service.ts",
@@ -1177,7 +1177,7 @@
     },
     {
       "file": "src/stores/useAuthStore.ts",
-      "sha256": "6d456485e06a508178950de2c11b6a5a45c89db2ffd88fa6b11c941068546968"
+      "sha256": "6a8a74e2058d88ce08311a54cb035a84d6d7e6165a4436f95d6433b795f84aba"
     },
     {
       "file": "src/types/adminAssistant.ts",
@@ -2237,8 +2237,7 @@
       "source": "supabase\n    .from('suppliers')\n    .select('*')\n    .eq('is_active', true)\n    .order('company_name')",
       "embeddedTables": [],
       "callers": [
-        "src/features/directReceiving/CreateDirectReceiptModal.tsx",
-        "src/features/directReceiving/DirectReceivingView.tsx"
+        "src/features/directReceiving/CreateDirectReceiptModal.tsx"
       ],
       "screenPaths": [
         "directReceiving"
@@ -4417,6 +4416,7 @@
       "embeddedTables": [],
       "callers": [
         "src/features/cheques/ChequesView.tsx",
+        "src/features/directReceiving/DirectReceivingView.tsx",
         "src/features/purchases/CreatePurchaseOrderModal.tsx",
         "src/features/purchases/PurchasesView.tsx",
         "src/features/purchases/SupplierPaymentModal.tsx",
@@ -4424,6 +4424,7 @@
       ],
       "screenPaths": [
         "cheques",
+        "directReceiving",
         "purchases"
       ],
       "reachability": "has-source-consumer"
@@ -5451,7 +5452,7 @@
   "excluded": [
     {
       "file": "src/features/directReceiving/DirectReceivingView.tsx",
-      "line": 647,
+      "line": 651,
       "reason": "JavaScript Array/typed-array, not Supabase"
     },
     {
