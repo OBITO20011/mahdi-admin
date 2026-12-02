@@ -2,6 +2,7 @@ import React from 'react';
 import {createRoot} from 'react-dom/client';
 import type {Session, User as SupabaseUser} from '@supabase/supabase-js';
 import '../src/index.css';
+import {supabase} from '../src/lib/supabase';
 import {IPhoneContainer} from '../src/components/layout/IPhoneContainer';
 import {
   authStoreEngine,
@@ -53,6 +54,7 @@ const user = {
   aud: 'authenticated',
   created_at: new Date(0).toISOString(),
 } as SupabaseUser;
+const mfaTest = new URLSearchParams(window.location.search).get('mfa');
 const storedSnapshot = readAdminSessionSecuritySnapshot(user.id);
 const initialSnapshot = storedSnapshot || createAdminSessionSecuritySnapshot(user.id);
 const session = {
@@ -80,13 +82,26 @@ engine.state = {
 engine.initAuth = async () => undefined;
 engine.startSessionSecurityTracking(initialSnapshot);
 void engine.evaluateCurrentSessionSecurity();
-engine.reauthenticateForUnlock = async (password, captchaToken) => {
+if (!mfaTest) engine.reauthenticateForUnlock = async (password, captchaToken) => {
   if (captchaToken !== 'test-turnstile-token' || password !== 'correct-password') {
     return {success: false, error: 'كلمة المرور غير صحيحة.'};
   }
 
   return engine.completeSessionUnlock();
 };
+
+// Inject a stalled session read after the SDK has persisted a successful verification.
+if (mfaTest === 'stall-read' && supabase) {
+  const auth = supabase.auth;
+  auth.onAuthStateChange(event => {
+    if (event !== 'MFA_CHALLENGE_VERIFIED') return;
+    const getSession = auth.getSession.bind(auth);
+    auth.getSession = () => {
+      auth.getSession = getSession;
+      return new Promise(() => {});
+    };
+  });
+}
 
 let refreshCount = 0;
 let protectedActionCount = 0;

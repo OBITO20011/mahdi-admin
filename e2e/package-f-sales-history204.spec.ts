@@ -7,7 +7,7 @@ import {homeFixture} from './package-f-home.fixture';
 const base=process.env.ADMIN_BASE_URL??'http://127.0.0.1:4173';
 const id=(n:number)=>`92700000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 const at='2026-10-19T12:00:00+03:00';
-const rows=Array.from({length:30},(_,n)=>({id:id(n+1),orderNumber:`INV-${String(n+1).padStart(3,'0')}`,listedAt:at,firstCompletedAt:n<3?at:null,dateBasis:n<3?'completion':'creation',customerName:n===0?'سوبرماركت الحي الكبير للمواد التموينية والمشروبات':`عميل ${n+1}`,customerPhone:'0790000000',totalInMinorUnits:[12050,14500,29500][n]??1000,paymentMethod:n===0?'cash':n===2?'cliq':'debt',paymentStatus:n===0?'paid':'unpaid',source:n===0?'pos':n===3?null:'website',status:n<3?'completed':n===3?'completed':'new',countsAsSale:n<3}));
+const rows=Array.from({length:30},(_,n)=>({id:id(n+1),orderNumber:`INV-${String(n+1).padStart(3,'0')}`,listedAt:at,firstCompletedAt:n<3?at:null,dateBasis:n<3?'completion':'creation',customerName:n===0?'سوبرماركت الحي الكبير للمواد التموينية والمشروبات':`عميل ${n+1}`,customerPhone:'0790000000',totalInMinorUnits:[12050,14500,29500][n]??1000,paymentMethod:n===0?'cash':n===2?'cliq':'debt',paymentStatus:n===0?'paid':n===1?'partially_paid':'unpaid',source:n===0?'pos':n===3?null:'website',status:n<3?'completed':n===3?'completed':'new',countsAsSale:n<3}));
 function payload(input:Record<string,unknown>,empty=false){
   let values=empty?[]:rows.filter(r=>(!input.p_sales_only||r.countsAsSale)&&(input.p_payment_method==='all'||!input.p_payment_method||r.paymentMethod===input.p_payment_method)&&(input.p_source==='all'||!input.p_source||(input.p_source==='unknown'?r.source===null:r.source===input.p_source))&&(!input.p_customer_search||r.customerName.includes(String(input.p_customer_search)))&&(!input.p_number_search||r.orderNumber.includes(String(input.p_number_search))));
   if(input.p_period==='all')values=[...values];
@@ -108,4 +108,12 @@ test('204 busy invoice cannot close on Escape before its existing action settles
   try{await expect(detail).toHaveAttribute('aria-busy','true');await page.keyboard.press('Escape');await expect(dialog).toBeVisible();}
   finally{release();}
   await expect(detail).toHaveAttribute('aria-busy','false');await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
+});
+
+test('website debt invoices show a partial payment only when the reader confirms it', async ({page}) => {
+  const proof = await api(page);
+  await open(page);
+  await expect(page.getByText('مدفوع جزئياً', {exact: false}).filter({visible: true})).toHaveCount(1);
+  await expect(page.getByText('على الحساب', {exact: false}).filter({visible: true}).first()).toBeVisible();
+  expect(proof.writes).toEqual([]);
 });

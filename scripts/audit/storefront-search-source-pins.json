@@ -636,7 +636,7 @@
     },
     "docs/agent/project-state.json": {
       "before": "3b07a95ad005e2cc96d83bf729d60d19dfc04cacbf1a4e17d8f1230a0ccc8100",
-      "after": "f412584c999c8bcdc6faeca956ce421d6356381284da92e451991ca9f0ee7537",
+      "after": "ce68638bbe8d7e2b465627c06cddb0a953530afbf8d04b78b544a02c7aa3a2a8",
       "inverse": [
         {
           "start": 3,
@@ -649,7 +649,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "ad8536e8d5e92a73f217e68f6ab9f514fa69927ac612d491a9696c594ad78f30",
+      "after": "200f499c739326fb14fd62a52848f91fecd142445dcd18cb51fee7dc70b51185",
       "inverse": [
         {
           "start": 2,
@@ -691,6 +691,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 285,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9c5b30148c56040593f5a84e7956228772f589a7021cd520204c0221967469c9\""
+          ]
+        },
+        {
+          "start": 289,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"be388ae692d48a7d568d974e91cb6de1497225d4308d33cc96507a923a14e783\""
+          ]
+        },
+        {
+          "start": 293,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c\""
           ]
         },
         {
@@ -755,6 +776,13 @@
           ]
         },
         {
+          "start": 685,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877\""
+          ]
+        },
+        {
           "start": 701,
           "afterCount": 1,
           "beforeLines": [
@@ -769,10 +797,38 @@
           ]
         },
         {
+          "start": 717,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"a67a2c2d2abc58d5a077b1610dd6e11aa19ad2092c72615dbae590b69f6a07b5\""
+          ]
+        },
+        {
+          "start": 721,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
+          ]
+        },
+        {
+          "start": 961,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9189039e3885d08c1460d3bf5a2c72659f10ad187e9264eeea53c46ed6e302ac\""
+          ]
+        },
+        {
           "start": 1021,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
+          ]
+        },
+        {
+          "start": 1073,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e1fa00d0562f3c7e3d5dccd8b505dd1f8866b3eb5ee8eae1b02e780962242e9a\""
           ]
         },
         {
@@ -948,7 +1004,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "eaa0a7361012a0e15726d2d73ce8e17e772e076de3351981f7d5bcfee393c0a6",
+      "after": "951e93f3dd7f96f1cd0232db60d1cef25d155f2e9202943b97c5ac638f0901a2",
       "inverse": [
         {
           "start": 2,
@@ -990,6 +1046,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 285,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9c5b30148c56040593f5a84e7956228772f589a7021cd520204c0221967469c9\""
+          ]
+        },
+        {
+          "start": 289,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"be388ae692d48a7d568d974e91cb6de1497225d4308d33cc96507a923a14e783\""
+          ]
+        },
+        {
+          "start": 293,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c\""
           ]
         },
         {
@@ -1054,6 +1131,13 @@
           ]
         },
         {
+          "start": 685,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877\""
+          ]
+        },
+        {
           "start": 701,
           "afterCount": 1,
           "beforeLines": [
@@ -1068,10 +1152,38 @@
           ]
         },
         {
+          "start": 717,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"a67a2c2d2abc58d5a077b1610dd6e11aa19ad2092c72615dbae590b69f6a07b5\""
+          ]
+        },
+        {
+          "start": 721,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
+          ]
+        },
+        {
+          "start": 961,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9189039e3885d08c1460d3bf5a2c72659f10ad187e9264eeea53c46ed6e302ac\""
+          ]
+        },
+        {
           "start": 1021,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
+          ]
+        },
+        {
+          "start": 1073,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e1fa00d0562f3c7e3d5dccd8b505dd1f8866b3eb5ee8eae1b02e780962242e9a\""
           ]
         },
         {
@@ -1247,7 +1359,7 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "04f17a02646a96733765b4cc9b27273471fb2deac44ffc3476c69dd6e5466e3e",
+      "after": "e191dd9cc576b5b1fc9721f9dcf157ef2478e7afb19354c56d1695723bc63054",
       "inverse": [
         {
           "start": 59,
@@ -1275,6 +1387,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 283,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9c5b30148c56040593f5a84e7956228772f589a7021cd520204c0221967469c9\""
+          ]
+        },
+        {
+          "start": 287,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"be388ae692d48a7d568d974e91cb6de1497225d4308d33cc96507a923a14e783\""
+          ]
+        },
+        {
+          "start": 291,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c\""
           ]
         },
         {
@@ -1339,6 +1472,13 @@
           ]
         },
         {
+          "start": 683,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877\""
+          ]
+        },
+        {
           "start": 699,
           "afterCount": 1,
           "beforeLines": [
@@ -1353,10 +1493,38 @@
           ]
         },
         {
+          "start": 715,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"a67a2c2d2abc58d5a077b1610dd6e11aa19ad2092c72615dbae590b69f6a07b5\""
+          ]
+        },
+        {
+          "start": 719,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
+          ]
+        },
+        {
+          "start": 959,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9189039e3885d08c1460d3bf5a2c72659f10ad187e9264eeea53c46ed6e302ac\""
+          ]
+        },
+        {
           "start": 1019,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
+          ]
+        },
+        {
+          "start": 1071,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e1fa00d0562f3c7e3d5dccd8b505dd1f8866b3eb5ee8eae1b02e780962242e9a\""
           ]
         },
         {
@@ -1563,7 +1731,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "e58a5e4392b779b28e51ed8b928b7260e43cf152d9e88609e4a9a17a4775e742",
+      "after": "8413bbfea8acada1b170920e3be7286501698ab39734a6a36466224adf2096de",
       "inverse": [
         {
           "start": 2,
@@ -2568,6 +2736,27 @@
           ]
         },
         {
+          "start": 80516,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9c5b30148c56040593f5a84e7956228772f589a7021cd520204c0221967469c9\""
+          ]
+        },
+        {
+          "start": 80520,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"be388ae692d48a7d568d974e91cb6de1497225d4308d33cc96507a923a14e783\""
+          ]
+        },
+        {
+          "start": 80524,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c\""
+          ]
+        },
+        {
           "start": 80552,
           "afterCount": 1,
           "beforeLines": [
@@ -2629,6 +2818,13 @@
           ]
         },
         {
+          "start": 80916,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877\""
+          ]
+        },
+        {
           "start": 80932,
           "afterCount": 1,
           "beforeLines": [
@@ -2643,10 +2839,38 @@
           ]
         },
         {
+          "start": 80948,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"a67a2c2d2abc58d5a077b1610dd6e11aa19ad2092c72615dbae590b69f6a07b5\""
+          ]
+        },
+        {
+          "start": 80952,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
+          ]
+        },
+        {
+          "start": 81192,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9189039e3885d08c1460d3bf5a2c72659f10ad187e9264eeea53c46ed6e302ac\""
+          ]
+        },
+        {
           "start": 81252,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
+          ]
+        },
+        {
+          "start": 81304,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e1fa00d0562f3c7e3d5dccd8b505dd1f8866b3eb5ee8eae1b02e780962242e9a\""
           ]
         },
         {
@@ -2839,7 +3063,7 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "701afbeac5ebf1774db93cc76f9ef97a131e5a1056189748b2c5b3bd19345910",
+      "after": "575123b140a1cd02ca0c075c37c6e35e07a5a655d8f6d6f846b92e33a0b2bae1",
       "inverse": [
         {
           "start": 59,
@@ -2867,6 +3091,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 283,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9c5b30148c56040593f5a84e7956228772f589a7021cd520204c0221967469c9\""
+          ]
+        },
+        {
+          "start": 287,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"be388ae692d48a7d568d974e91cb6de1497225d4308d33cc96507a923a14e783\""
+          ]
+        },
+        {
+          "start": 291,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c\""
           ]
         },
         {
@@ -2931,6 +3176,13 @@
           ]
         },
         {
+          "start": 683,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877\""
+          ]
+        },
+        {
           "start": 699,
           "afterCount": 1,
           "beforeLines": [
@@ -2945,10 +3197,38 @@
           ]
         },
         {
+          "start": 715,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"a67a2c2d2abc58d5a077b1610dd6e11aa19ad2092c72615dbae590b69f6a07b5\""
+          ]
+        },
+        {
+          "start": 719,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
+          ]
+        },
+        {
+          "start": 959,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"9189039e3885d08c1460d3bf5a2c72659f10ad187e9264eeea53c46ed6e302ac\""
+          ]
+        },
+        {
           "start": 1019,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
+          ]
+        },
+        {
+          "start": 1071,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e1fa00d0562f3c7e3d5dccd8b505dd1f8866b3eb5ee8eae1b02e780962242e9a\""
           ]
         },
         {
@@ -3114,42 +3394,67 @@
           ]
         },
         {
-          "start": 5478,
+          "start": 2239,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"src/features/directReceiving/CreateDirectReceiptModal.tsx\",",
+            "        \"src/features/directReceiving/DirectReceivingView.tsx\""
+          ]
+        },
+        {
+          "start": 4418,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 4426,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 5454,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 647,"
+          ]
+        },
+        {
+          "start": 5479,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 499,"
           ]
         },
         {
-          "start": 5483,
+          "start": 5484,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1484,"
           ]
         },
         {
-          "start": 5605,
+          "start": 5606,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1082,"
           ]
         },
         {
-          "start": 5610,
+          "start": 5611,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1088,"
           ]
         },
         {
-          "start": 5615,
+          "start": 5616,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1859,"
           ]
         },
         {
-          "start": 5619,
+          "start": 5620,
           "afterCount": 2,
           "beforeLines": [
             "      \"file\": \"customer-web/src/App.tsx\",",
@@ -3821,10 +4126,20 @@
     },
     "src/features/orders/orderStatus.ts": {
       "before": "c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188",
-      "after": "ba55fc0afa8179af82c651737b4cbd2b74548804cd930aefc78b2b90bbb1c166",
+      "after": "307cedcb4b2229b87988b3485892a6007e3784812a4799eb09878e37a6490099",
       "inverse": [
         {
-          "start": 15,
+          "start": 0,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 4,
+          "afterCount": 8,
+          "beforeLines": []
+        },
+        {
+          "start": 24,
           "afterCount": 12,
           "beforeLines": []
         }
@@ -4095,14 +4410,74 @@
     },
     "src/stores/useAuthStore.ts": {
       "before": "ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4",
-      "after": "6d456485e06a508178950de2c11b6a5a45c89db2ffd88fa6b11c941068546968",
+      "after": "6a8a74e2058d88ce08311a54cb035a84d6d7e6165a4436f95d6433b795f84aba",
       "inverse": [
         {
-          "start": 518,
+          "start": 83,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 519,
           "afterCount": 1,
           "beforeLines": [
             "      branchId: result.profile?.branch_id || storeEngine.getState().activeBranch?.id || '',"
           ]
+        },
+        {
+          "start": 811,
+          "afterCount": 7,
+          "beforeLines": []
+        },
+        {
+          "start": 819,
+          "afterCount": 8,
+          "beforeLines": []
+        },
+        {
+          "start": 828,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 830,
+          "afterCount": 11,
+          "beforeLines": [
+            "      await verifyTotpFactor(this.unlockMfaFactorId, code);",
+            "      const { data, error } = await supabase.auth.getSession();",
+            "      if (error || !data.session || data.session.user.id !== expectedUserId) {",
+            "        throw error || new Error('تعذر تحديث جلسة الدخول بعد التحقق.');"
+          ]
+        },
+        {
+          "start": 843,
+          "afterCount": 4,
+          "beforeLines": [
+            "      this.state.session = data.session;",
+            "      this.state.user = data.session.user;",
+            "      return await this.completeSessionUnlock();"
+          ]
+        },
+        {
+          "start": 848,
+          "afterCount": 5,
+          "beforeLines": [
+            "      const arabicError = translateMfaError(error);",
+            "      this.state.authError = arabicError;",
+            "      this.notify();"
+          ]
+        },
+        {
+          "start": 855,
+          "afterCount": 2,
+          "beforeLines": [
+            "      this.authIntent = null;"
+          ]
+        },
+        {
+          "start": 870,
+          "afterCount": 1,
+          "beforeLines": []
         }
       ]
     },
@@ -4847,6 +5222,326 @@
     "src/utils/orderActionMessage.ts": {
       "before": null,
       "after": "22d3c34828d3f2e48f28e44a48b9ccc0eb290aedccd4b2f82cea521472dea783"
+    },
+    "e2e/admin-session-security-harness.tsx": {
+      "before": "b40642aa00236fab34ddbaeb1a42cf3df5f1f60f859a1cdc65174e646500d5cd",
+      "after": "887db5b065ea19c7bc5db88f2c5cb3018bdeca15116da57649dbd37636c879d6",
+      "inverse": [
+        {
+          "start": 4,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 56,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 84,
+          "afterCount": 1,
+          "beforeLines": [
+            "engine.reauthenticateForUnlock = async (password, captchaToken) => {"
+          ]
+        },
+        {
+          "start": 91,
+          "afterCount": 13,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/admin-session-security.spec.ts": {
+      "before": "1ce2ec65404f09bf6c9dc199f9694f358252667d12ce678eaf44381b43b093f3",
+      "after": "cde15eb5be14c3acff7d6abc27ea1f6015d8c54173b9eea187904d3a4e2e4d97",
+      "inverse": [
+        {
+          "start": 147,
+          "afterCount": 102,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-purchasing-harness.tsx": {
+      "before": "0f2c960123cbd10b1b62748ad58a142160327c75a120330f97b9cd0575fe4029",
+      "after": "b69bea3aaef6c4688454f5e692fa362ac00bfb8e048496961e38b6890f60cdca",
+      "inverse": [
+        {
+          "start": 71,
+          "afterCount": 7,
+          "beforeLines": []
+        },
+        {
+          "start": 81,
+          "afterCount": 1,
+          "beforeLines": [
+            " const rows:Record<string,unknown>[]=(table==='suppliers'?[otherSupplierRow,supplierRow]:table==='warehouses'?[warehouseRow]:table==='branches'?[branchRow]:table==='units'?[{id:params.has('purchase205')?receivingRows[0].base_unit.id:'packet',code:'PKT',name_ar:'باكيت'},{id:params.has('purchase205')?'88888888-8888-4888-8888-000000000082':'carton',code:'CTN',name_ar:'كرتونة'}]:table==='purchase_orders'?poRows:table==='supplier_receipts'?[displayReceiptRow]:[]) as Record<string,unknown>[];"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-purchasing.spec.ts": {
+      "before": "d2d74f3ba51ee2c232456edc3ce4b235c4daa6d9b7ad6bfc5745c09e4fa932e0",
+      "after": "176276b4ddc426d9edaae0e35d449e86b7009235f1e90c5aa966d6819150b4db",
+      "inverse": [
+        {
+          "start": 131,
+          "afterCount": 23,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-sales-history204.spec.ts": {
+      "before": "05891ca7f7d99a640dd88e49fe21f730b801b377c708322bb5fd1c9e80ccd361",
+      "after": "cb2b0e0e532d4ade966c78195d526e0872362f3a2cc6c362238f6cbdf829f9d7",
+      "inverse": [
+        {
+          "start": 9,
+          "afterCount": 1,
+          "beforeLines": [
+            "const rows=Array.from({length:30},(_,n)=>({id:id(n+1),orderNumber:`INV-${String(n+1).padStart(3,'0')}`,listedAt:at,firstCompletedAt:n<3?at:null,dateBasis:n<3?'completion':'creation',customerName:n===0?'سوبرماركت الحي الكبير للمواد التموينية والمشروبات':`عميل ${n+1}`,customerPhone:'0790000000',totalInMinorUnits:[12050,14500,29500][n]??1000,paymentMethod:n===0?'cash':n===2?'cliq':'debt',paymentStatus:n===0?'paid':'unpaid',source:n===0?'pos':n===3?null:'website',status:n<3?'completed':n===3?'completed':'new',countsAsSale:n<3}));"
+          ]
+        },
+        {
+          "start": 112,
+          "afterCount": 8,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/directReceiving/CreateDirectReceiptModal.tsx": {
+      "before": "9c5b30148c56040593f5a84e7956228772f589a7021cd520204c0221967469c9",
+      "after": "aa21865ee3720f2883b0317cbb6610cab5a3e1ea14dfbf68ccfc10b2f0aef3c8",
+      "inverse": [
+        {
+          "start": 1100,
+          "afterCount": 1,
+          "beforeLines": [
+            "                  نقدي (Cash)"
+          ]
+        }
+      ]
+    },
+    "src/features/directReceiving/DirectReceivingView.tsx": {
+      "before": "be388ae692d48a7d568d974e91cb6de1497225d4308d33cc96507a923a14e783",
+      "after": "5ee1404a01e2685177d8d33c5260987a69588d9d07675a5c5a931da295cf75a1",
+      "inverse": [
+        {
+          "start": 15,
+          "afterCount": 0,
+          "beforeLines": [
+            "  fetchSuppliersForReceivingFromSupabase,"
+          ]
+        },
+        {
+          "start": 18,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 46,
+          "afterCount": 2,
+          "beforeLines": [
+            "  const [suppliers, setSuppliers] = useState<Supplier[]>([]);"
+          ]
+        },
+        {
+          "start": 107,
+          "afterCount": 1,
+          "beforeLines": [
+            "        fetchSuppliersForReceivingFromSupabase(),"
+          ]
+        },
+        {
+          "start": 119,
+          "afterCount": 1,
+          "beforeLines": [
+            "      setSuppliers(supsData);"
+          ]
+        },
+        {
+          "start": 250,
+          "afterCount": 4,
+          "beforeLines": [
+            "      outstandingDueJod: (receiptSummary.dueInMinorUnits / 1000).toFixed(3),"
+          ]
+        },
+        {
+          "start": 257,
+          "afterCount": 1,
+          "beforeLines": [
+            "  }, [receiptSummary, suppliers]);"
+          ]
+        },
+        {
+          "start": 372,
+          "afterCount": 1,
+          "beforeLines": [
+            "          <span className=\"text-[10px] text-nw-muted font-bold block\">المتبقي للموردين (ذمم)</span>"
+          ]
+        },
+        {
+          "start": 374,
+          "afterCount": 1,
+          "beforeLines": [
+            "            {formatJod(Number(kpiMetrics.outstandingDueJod))} {CURRENCY}"
+          ]
+        },
+        {
+          "start": 1038,
+          "afterCount": 1,
+          "beforeLines": [
+            "          setSuppliers((current) => {"
+          ]
+        }
+      ]
+    },
+    "src/features/directReceiving/RecordSupplierPaymentModal.tsx": {
+      "before": "548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c",
+      "after": "ea4850c4587a0b745cbbdb77ff48dad8c9c668dbce0795502b30e7530336f6ea",
+      "inverse": [
+        {
+          "start": 125,
+          "afterCount": 1,
+          "beforeLines": [
+            "              نقدي (Cash)"
+          ]
+        }
+      ]
+    },
+    "src/features/purchases/SupplierPaymentModal.tsx": {
+      "before": "c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877",
+      "after": "46b55818f7335b41078262228893f133240c884230e76e4e11e3f632c46978ff",
+      "inverse": [
+        {
+          "start": 314,
+          "afterCount": 1,
+          "beforeLines": [
+            "                <option value=\"cash\">نقداً (Cash)</option>"
+          ]
+        }
+      ]
+    },
+    "src/features/salesHistory/RecentSalesCard.tsx": {
+      "before": "a67a2c2d2abc58d5a077b1610dd6e11aa19ad2092c72615dbae590b69f6a07b5",
+      "after": "c2a455bd15dd81585b711cfc3fc931fcb99bf9247c3a3d58c37eb4075ebd8375",
+      "inverse": [
+        {
+          "start": 3,
+          "afterCount": 1,
+          "beforeLines": [
+            "import {PAYMENT_METHOD_LABELS} from '../orders/orderStatus';"
+          ]
+        },
+        {
+          "start": 12,
+          "afterCount": 1,
+          "beforeLines": [
+            "        <span className=\"min-w-0 flex-1\"><span className=\"block break-words font-semibold\">{row.customerName}</span><span className=\"mt-1 block text-xs text-nw-muted\"><bdi>{formatUiTime(row.listedAt)}</bdi> · {row.paymentMethod?PAYMENT_METHOD_LABELS[row.paymentMethod]??row.paymentMethod:'طريقة غير مسجّلة'}</span></span>"
+          ]
+        }
+      ]
+    },
+    "src/features/salesHistory/SalesHistoryView.tsx": {
+      "before": "9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107",
+      "after": "e551b0cc8c4a0acb6c7fc333d6af4f6fd7e5df201f22c34a52cec24295101270",
+      "inverse": [
+        {
+          "start": 7,
+          "afterCount": 1,
+          "beforeLines": [
+            "import {getOrderStatus,orderSourceLabel,PAYMENT_METHOD_LABELS} from '../orders/orderStatus';"
+          ]
+        },
+        {
+          "start": 14,
+          "afterCount": 1,
+          "beforeLines": [
+            "const payment=(row:SalesHistoryItem)=>row.paymentMethod?PAYMENT_METHOD_LABELS[row.paymentMethod]??row.paymentMethod:'غير مسجّلة';"
+          ]
+        }
+      ]
+    },
+    "src/services/supabase/mfa.service.ts": {
+      "before": "9189039e3885d08c1460d3bf5a2c72659f10ad187e9264eeea53c46ed6e302ac",
+      "after": "8dd9633133edc2a81fb20db7ad344ff065301fb880078d8930c03f18cedf6b13",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 1,
+          "beforeLines": [
+            "import type { Factor } from '@supabase/supabase-js';"
+          ]
+        },
+        {
+          "start": 165,
+          "afterCount": 1,
+          "beforeLines": [
+            "export async function verifyTotpFactor(factorId: string, code: string): Promise<void> {"
+          ]
+        },
+        {
+          "start": 167,
+          "afterCount": 1,
+          "beforeLines": [
+            "  const { error } = await client.auth.mfa.challengeAndVerify({"
+          ]
+        },
+        {
+          "start": 173,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/services/supabase/purchases.service.ts": {
+      "before": "e1fa00d0562f3c7e3d5dccd8b505dd1f8866b3eb5ee8eae1b02e780962242e9a",
+      "after": "d2f0e38274e2d886329d3e082f83fd38ac9b49f9a5b14349745581e1cbce1622",
+      "inverse": [
+        {
+          "start": 54,
+          "afterCount": 1,
+          "beforeLines": [
+            "export async function fetchSuppliersFromSupabase(includeInactive: boolean = false): Promise<Supplier[]> {"
+          ]
+        },
+        {
+          "start": 56,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 59,
+          "afterCount": 0,
+          "beforeLines": [
+            ""
+          ]
+        },
+        {
+          "start": 72,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 76,
+          "afterCount": 0,
+          "beforeLines": [
+            ""
+          ]
+        },
+        {
+          "start": 78,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 83,
+          "afterCount": 0,
+          "beforeLines": [
+            ""
+          ]
+        }
+      ]
     }
   },
   "heroMedia": {

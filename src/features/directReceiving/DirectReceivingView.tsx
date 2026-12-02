@@ -13,10 +13,10 @@ import {
   fetchProductsForReceivingFromSupabase,
   fetchSupplierReceiptByIdFromSupabase,
   fetchSupplierReceiptsFromSupabase,
-  fetchSuppliersForReceivingFromSupabase,
   fetchWarehousesForReceivingFromSupabase,
   subscribeToSupplierReceiptsRealtime,
 } from '../../services/supabase/directReceiving.service';
+import { fetchSuppliersFromSupabase } from '../../services/supabase/purchases.service';
 import { CreateDirectReceiptModal } from './CreateDirectReceiptModal';
 import { SupplierReceiptDetailView } from './SupplierReceiptDetailView';
 import { RecordSupplierPaymentModal } from './RecordSupplierPaymentModal';
@@ -44,7 +44,8 @@ import {
 export const DirectReceivingView: React.FC = () => {
   // Primary Receipts State
   const [receipts, setReceipts] = useState<SupplierReceipt[]>([]);
-  const [suppliers, setSuppliers] = useState<Supplier[]>([]);
+  const [supplierAccounts, setSupplierAccounts] = useState<Supplier[]>([]);
+  const suppliers = useMemo(() => supplierAccounts.filter(supplier => supplier.isActive), [supplierAccounts]);
   const [warehouses, setWarehouses] = useState<Warehouse[]>([]);
   const [products, setProducts] = useState<ReceivingProduct[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -104,7 +105,7 @@ export const DirectReceivingView: React.FC = () => {
           warehouseId: selectedWarehouseFilter || undefined,
           search: searchTerm || undefined,
         }),
-        fetchSuppliersForReceivingFromSupabase(),
+        fetchSuppliersFromSupabase(true, {throwOnError: true}),
         fetchWarehousesForReceivingFromSupabase(),
       ]);
 
@@ -116,7 +117,7 @@ export const DirectReceivingView: React.FC = () => {
         setReceiptTotalPages(receiptsRes.totalPages);
         setReceiptSummary(receiptsRes.summary);
       }
-      setSuppliers(supsData);
+      setSupplierAccounts(supsData);
       setWarehouses(whsData);
     } catch (err) {
       if (request !== receiptRequest.current) return;
@@ -247,11 +248,14 @@ export const DirectReceivingView: React.FC = () => {
       todayCount: receiptSummary.todayCount,
       todayValueJod: (receiptSummary.todayTotalInMinorUnits / 1000).toFixed(3),
       todayPaidJod: (receiptSummary.todayPaidInMinorUnits / 1000).toFixed(3),
-      outstandingDueJod: (receiptSummary.dueInMinorUnits / 1000).toFixed(3),
+      supplierBalanceJod: supplierAccounts.reduce(
+        (total, supplier) => total + Math.round(supplier.currentBalance * 1000),
+        0,
+      ) / 1000,
       suppliersCount: suppliers.length,
       receivedItemsCount: receiptSummary.itemCount,
     };
-  }, [receiptSummary, suppliers]);
+  }, [receiptSummary, supplierAccounts, suppliers]);
 
   const handleViewReceiptDetails = useCallback(async (receipt: SupplierReceipt) => {
     const result = await fetchSupplierReceiptByIdFromSupabase(receipt.id);
@@ -366,9 +370,9 @@ export const DirectReceivingView: React.FC = () => {
         </Card>
 
         <Card padded={false} className="bg-nw-surface border border-nw-border p-3 rounded-2xl shadow space-y-1">
-          <span className="text-[10px] text-nw-muted font-bold block">المتبقي للموردين (ذمم)</span>
+          <span className="text-[10px] text-nw-muted font-bold block">صافي أرصدة الموردين</span>
           <span className="font-extrabold text-nw-bad text-sm block">
-            {formatJod(Number(kpiMetrics.outstandingDueJod))} {CURRENCY}
+            {formatJod(kpiMetrics.supplierBalanceJod)} {CURRENCY}
           </span>
         </Card>
 
@@ -1032,7 +1036,7 @@ export const DirectReceivingView: React.FC = () => {
         isOpen={showSupplierModal}
         onClose={() => setShowSupplierModal(false)}
         onSuccess={(supplier) => {
-          setSuppliers((current) => {
+          setSupplierAccounts((current) => {
             const next = current.filter((item) => item.id !== supplier.id);
             return [...next, supplier].sort((a, b) =>
               a.companyName.localeCompare(b.companyName, 'ar')

@@ -1,6 +1,15 @@
+import type {SalesHistoryItem} from '../../utils/salesHistory';
 import type { OrderStatus } from '../../types';
 import type { OperationalOrderListItem } from '../../services/supabase/orders.service';
 import type { UiTone } from '../../components/ui';
+export function salesHistoryPaymentLabel(
+  row: Pick<SalesHistoryItem, 'source' | 'paymentStatus' | 'paymentMethod'>,
+  missingLabel = 'غير مسجّلة',
+): string {
+  if (row.source === 'website' && row.paymentMethod === 'debt' && row.paymentStatus === 'partially_paid') return 'مدفوع جزئياً';
+  return row.paymentMethod ? PAYMENT_METHOD_LABELS[row.paymentMethod] ?? row.paymentMethod : missingLabel;
+}
+
 export const PAYMENT_METHOD_LABELS: Record<string, string> = {
   cash: 'نقدي', cash_on_delivery: 'نقدي عند الاستلام', cliq: 'CliQ', card: 'بطاقة',
   bank_transfer: 'تحويل بنكي', cheque:'شيك', debt: 'على الحساب', mixed: 'مختلط',

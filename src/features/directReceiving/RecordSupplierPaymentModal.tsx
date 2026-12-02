@@ -123,7 +123,7 @@ export const RecordSupplierPaymentModal: React.FC<RecordSupplierPaymentModalProp
                 paymentMethod === 'cash' ? 'bg-nw-ok-bg text-nw-text border-nw-border' : 'bg-nw-surface border-nw-border text-nw-muted'
               }`}
             >
-              نقدي (Cash)
+              نقدي
             </UiButton>
             <UiButton variant="plain"
               type="button"

@@ -69,10 +69,17 @@ client.rpc=(name,args)=>{
  payments:[{id:receipt.payments![0].id,amount:400000,method:'cash',date:receipt.receivedAt,cashShiftId:'fixture-closed-shift',cashShiftStatus:'closed'}]});
  return originalRpc(name,args); // Writes always retain the original isolated transport.
 };
+const supplierRows = [otherSupplierRow, supplierRow];
+if (params.has('supplierBalances')) {
+  supplierRows.push(
+    {...supplierRow, id: 'opening-only-supplier', company_name: 'مورد برصيد افتتاحي', is_active: false, current_balance_in_minor_units: 20500},
+    {...supplierRow, id: 'supplier-with-advance', company_name: 'مورد له دفعة مقدمة', current_balance_in_minor_units: -3250},
+  );
+}
 const supplierReady=params.has('lateSupplier')?new Promise<void>(resolve=>window.addEventListener('fixture-suppliers-ready',()=>resolve(),{once:true})):Promise.resolve();
 client.from=(table)=>{
  if(table==='supplier_receipts' && params.has('serverSearchA'))return originalFrom(table);
- const rows:Record<string,unknown>[]=(table==='suppliers'?[otherSupplierRow,supplierRow]:table==='warehouses'?[warehouseRow]:table==='branches'?[branchRow]:table==='units'?[{id:params.has('purchase205')?receivingRows[0].base_unit.id:'packet',code:'PKT',name_ar:'باكيت'},{id:params.has('purchase205')?'88888888-8888-4888-8888-000000000082':'carton',code:'CTN',name_ar:'كرتونة'}]:table==='purchase_orders'?poRows:table==='supplier_receipts'?[displayReceiptRow]:[]) as Record<string,unknown>[];
+ const rows:Record<string,unknown>[]=(table==='suppliers'?supplierRows:table==='warehouses'?[warehouseRow]:table==='branches'?[branchRow]:table==='units'?[{id:params.has('purchase205')?receivingRows[0].base_unit.id:'packet',code:'PKT',name_ar:'باكيت'},{id:params.has('purchase205')?'88888888-8888-4888-8888-000000000082':'carton',code:'CTN',name_ar:'كرتونة'}]:table==='purchase_orders'?poRows:table==='supplier_receipts'?[displayReceiptRow]:[]) as Record<string,unknown>[];
  let result=rows,single=false;
  const chain:Record<string,unknown>={};
  for(const method of ['select','order','range','limit','eq','in','gte','lte','is','neq','single','maybeSingle'])chain[method]=(...args:unknown[])=>{if(method==='eq')result=result.filter(r=>r[String(args[0])]===args[1]);if(method==='single'||method==='maybeSingle')single=true;return chain;};

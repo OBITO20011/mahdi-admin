@@ -1098,7 +1098,7 @@ export const CreateDirectReceiptModal: React.FC<CreateDirectReceiptModalProps> =
                       : 'bg-nw-surface border-nw-border text-nw-muted'
                   }`}
                 >
-                  نقدي (Cash)
+                  نقدي
                 </UiButton>
                 <UiButton variant="plain"
                   type="button"

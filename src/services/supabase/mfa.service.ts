@@ -1,4 +1,4 @@
-import type { Factor } from '@supabase/supabase-js';
+import type { Factor, Session } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase } from '../../lib/supabase';
 import {
   MfaStatusRecoveryExhaustedError,
@@ -163,14 +163,15 @@ export async function beginTotpEnrollment(): Promise<TotpEnrollment> {
   };
 }
 
-export async function verifyTotpFactor(factorId: string, code: string): Promise<void> {
+export async function verifyTotpFactor(factorId: string, code: string): Promise<Session> {
   const client = requireSupabase();
-  const { error } = await client.auth.mfa.challengeAndVerify({
+  const { data, error } = await client.auth.mfa.challengeAndVerify({
     factorId,
     code: normalizeTotpCode(code),
   });
 
   if (error) throw error;
+  return { ...data, expires_at: Math.round(Date.now() / 1000) + data.expires_in };
 }
 
 export async function removeTotpFactor(factorId: string): Promise<void> {
