@@ -6,6 +6,7 @@ import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '@fontsource/ibm-plex-sans-arabic/700.css';
 import '../src/index.css';
 import {GoLiveSetupView} from '../src/features/goLive/GoLiveSetupView';
+import {AllModals} from '../src/components/modals/AllModals';
 import {SideNav} from '../src/components/layout/SideNav';
 import {Header} from '../src/components/common/Header';
 import {BottomTabs} from '../src/components/layout/BottomTabs';
@@ -45,7 +46,8 @@ if(params.has('seeded')){
 (window as unknown as {__goLiveCalls:typeof state.calls}).__goLiveCalls=state.calls;
 const active=(rows:Row[])=>rows.filter(row=>!row.isReversed);
 const sum=(rows:Row[],f=(_row:Row)=>true)=>active(rows).filter(f).reduce((n,row)=>n+Number(row.amountInMinorUnits),0);
-const status=()=>({success:true,finished:state.finished,finishedAt:state.finished?'2026-10-15T09:30:00Z':null,finishedByName:'أحمد',
+const endOfSetup='2026-12-01T22:44:00Z';
+const status=()=>({success:true,finished:state.finished,finishedAt:state.finished?endOfSetup:null,finishedByName:'أحمد',
   mainBranchId:state.mainBranchId,mainBranchName:state.mainBranchId?'الفرع الرئيسي':null,
   branches:[{id:'golive-branch',name:'الفرع الرئيسي'},{id:'golive-branch-2',name:'فرع المدينة'}],
   products:{activeCount:state.products,importedCount:state.imported},
@@ -83,7 +85,7 @@ client.rpc=(name,args={})=>{
   if(name==='get_go_live_customer_openings_v1')return ok({entries:[...state.customerEntries].reverse()});
   if(name==='get_go_live_supplier_openings_v1')return ok({entries:[...state.supplierEntries].reverse()});
   if(name==='get_crm_customer_page')return ok({customers:customers.filter(c=>!args.p_search||c.full_name.includes(String(args.p_search))||c.phone.includes(String(args.p_search))),total_count:2});
-  if(name==='get_inventory_opening_setup')return ok({success:true,warehouse:{id:'golive-warehouse',name:'المستودع الرئيسي'},recentSessions:[],products:[
+  if(name==='get_inventory_opening_setup')return ok({success:true,warehouse:{id:'golive-warehouse',name:'المستودع الرئيسي'},recentSessions:state.sessions?[{id:'s',sessionNumber:'IOS-1',createdAt:endOfSetup,itemCount:state.counted}]:[],products:[
     {productId:'p1',sku:'CHO-001',barcode:'6281000000017',productName:'شوكولاتة بالحليب',purchasePackageName:'كرتونة',baseUnitName:'باكيت',unitsPerPackage:24,currentQuantity:0,reservedQuantity:0,costPriceInMinorUnits:200,defaultPurchasePriceInMinorUnits:4800,hasOperationalMovements:false,eligible:true},
     {productId:'p2',sku:'FL-A',barcode:'6281000000024',productName:'علكة نكهة نعناع',purchasePackageName:'علبة',baseUnitName:'حبة',unitsPerPackage:5,currentQuantity:0,reservedQuantity:0,costPriceInMinorUnits:150,defaultPurchasePriceInMinorUnits:750,hasOperationalMovements:false,eligible:true}]});
   if(name==='apply_inventory_opening_setup'){
@@ -133,7 +135,7 @@ client.rpc=(name,args={})=>{
   }
   if(name==='finish_go_live_setup_v1'){
     if(args.p_confirmation!=='إنهاء بداية التشغيل')return fail('GO_LIVE_CONFIRMATION_REQUIRED: اكتب عبارة التأكيد.');
-    state.finished=true;return ok({success:true,finishedAt:'2026-10-15T09:30:00Z'});
+    state.finished=true;return ok({success:true,finishedAt:endOfSetup});
   }
   // Registered cheques use isolated transport intercepted by the browser
   // contract, not a fictional null success from the legacy startup fixture.
@@ -150,4 +152,4 @@ client.from=(table)=>{
 };
 installOpeningChequeHarness(client,state,customers.map(c=>({id:c.id,name:c.full_name,phone:c.phone})),suppliers.map(s=>({id:s.id,name:s.company_name,phone:s.phone})));
 createRoot(document.getElementById('root')!).render(<div dir="rtl" className="flex h-[100dvh] bg-nw-bg font-sans text-nw-text"><SideNav/><div className="flex min-w-0 flex-1 flex-col"><Header/>
-  <main data-testid="go-live-scroll" className="min-h-0 flex-1 overflow-y-auto"><GoLiveSetupView operatingMode={params.has('sales-only')?'sales-only':'full'}/></main><div className="lg:hidden"><BottomTabs/></div></div></div>);
+  <main data-testid="go-live-scroll" className="min-h-0 flex-1 overflow-y-auto"><GoLiveSetupView operatingMode={params.has('sales-only')?'sales-only':'full'}/></main><div className="lg:hidden"><BottomTabs/></div></div>{params.has('stock-modal')&&<AllModals/>}</div>);

@@ -7,6 +7,7 @@ import { AlertTriangle, Boxes, CheckCircle2, Download, FileSpreadsheet, Lock, Pa
 import { Card, PageHeader, SectionHeader, StatusBadge, StockBar, UiButton, FormFields, formatMinorUnits } from '../../components/ui';
 import { useAppStoreActions, useAppStoreSelector } from '../../stores/useAppStore';
 import { useAuthStore } from '../../stores/useAuthStore';
+import { formatAmmanDateTime } from '../../utils/ammanTime';
 import { useDrawerShortfallConfirm } from '../../hooks/useDrawerShortfallConfirm';
 import {ChequeRegistrationForm} from '../cheques/ChequeRegistrationForm';
 import {OpeningChequesCard} from './OpeningChequesCard';
@@ -29,6 +30,7 @@ const Money: React.FC<{ minor: number }> = ({ minor }) => (
   <span className="whitespace-nowrap"><bdi dir="ltr" className="nw-num">{formatMinorUnits(minor)}</bdi> <span className="text-xs text-nw-muted">د.أ</span></span>
 );
 const Num: React.FC<{ value: number }> = ({ value }) => <bdi dir="ltr" className="nw-num">{value}</bdi>;
+const openingReversalNote = 'يمكن للمالك عكس رصيد افتتاحي خاطئ مع كتابة السبب.';
 const errorText = (error: unknown) => (error instanceof Error ? error.message : 'تعذر تنفيذ العملية.');
 const kindTitle: Readonly<Record<GoLiveKind, string>> = {
   products: 'المنتجات', stock: 'البضاعة الموجودة', customers: 'ديون العملاء القديمة', suppliers: 'أرصدة الموردين الافتتاحية',
@@ -606,8 +608,8 @@ export const GoLiveSetupView: React.FC<{operatingMode?:OperatingMode;modeVerifie
         {status?.finished && (
           <Card className="border-nw-ok bg-nw-ok-bg" data-testid="go-live-finished">
             <p className="m-0 flex items-center gap-2 text-sm font-bold text-nw-ok"><Lock className="h-4 w-4" aria-hidden="true" />تم إنهاء بداية التشغيل نهائياً.</p>
-            <p className="m-0 mt-1 text-[13px] text-nw-text">قاعدة البيانات ترفض الآن أي إدخال افتتاحي جديد. يبقى للمالك عكس رصيد خاطئ بسبب مكتوب، وباقي التصحيحات بالعمليات العادية (الجرد، الدفعات، الاستلام).
-              {status.finishedAt && <> التاريخ: <bdi dir="ltr">{status.finishedAt.slice(0, 16).replace('T', ' ')}</bdi></>}</p>
+            <p className="m-0 mt-1 text-[13px] text-nw-text">توقّف إدخال الأرصدة الافتتاحية الجديدة واستيرادها. {openingReversalNote}
+              {status.finishedAt && <> وقت الإنهاء بتوقيت عمّان <bdi dir="ltr">{formatAmmanDateTime(status.finishedAt)}</bdi></>}</p>
           </Card>
         )}
         {!status && !loadError && <p role="status" className="m-0 text-sm text-nw-muted">جارٍ تحميل حالة بداية التشغيل…</p>}
@@ -623,7 +625,7 @@ export const GoLiveSetupView: React.FC<{operatingMode?:OperatingMode;modeVerifie
               description="الكميات الموجودة فعلاً بالطرود والباكيتات، بتكلفة الصنف ودون فاتورة مورد."
               progress={{ value: status.stock.countedProductCount, max: status.stock.stockableCount, label: 'أصناف أُدخل رصيدها' }}
               facts={<>جلسات الرصيد الافتتاحي: <Num value={status.stock.sessionCount} /></>}
-              manualLabel="إدخال يدوي" manual={null} onManual={() => openModal('inventory_opening_setup')}
+              manualLabel="إدخال يدوي" manual={null} onManual={() => openModal('inventory_opening_setup', { onApplied: refresh })}
               extra={warehouseOptions.length > 1 && (
                 <FormFields className="mt-3">
                   <label htmlFor={warehouseSelectId} className="mb-1 block text-[13px] font-semibold">المستودع للاستيراد</label>
@@ -650,7 +652,7 @@ export const GoLiveSetupView: React.FC<{operatingMode?:OperatingMode;modeVerifie
         {status && <OpeningChequesCard operatingMode={operatingMode} branchId={status.mainBranchId} locked={locked} onSaved={() => void refresh()} />}
         {status && !status.finished && (
           <Card data-testid="go-live-finish">
-            <SectionHeader title="إنهاء بداية التشغيل" hint={salesOnly?'تُقفل أرصدة بداية التشغيل. إعادة المحاسبة لاحقاً من أداة جرد التفعيل المستقلة.':'خطوة نهائية لا رجعة فيها: بعدها ترفض قاعدة البيانات أي رصيد افتتاحي أو عكسه أو استيراده.'} />
+            <SectionHeader title="إنهاء بداية التشغيل" hint={`بعد الإنهاء يتوقف إدخال الأرصدة الافتتاحية الجديدة واستيرادها. ${openingReversalNote}`} />
             {!confirming
               ? <UiButton variant="danger" className="mt-3" onClick={() => setConfirming(true)}><AlertTriangle className="h-4 w-4" aria-hidden="true" />إنهاء بداية التشغيل</UiButton>
               : (

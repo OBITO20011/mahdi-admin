@@ -538,7 +538,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "495ed88e1c417d3667367df0eac1b61e03b98b87e98547c31b80381d3a803630",
+      "after": "8e8815962413e2aa570754c51e9cc10f574d59fc5b16ab5ef46b13416aec3540",
       "inverse": [
         {
           "start": 2,
@@ -555,6 +555,13 @@
           ]
         },
         {
+          "start": 61,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
           "start": 233,
           "afterCount": 1,
           "beforeLines": [
@@ -566,6 +573,20 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 321,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4\""
+          ]
+        },
+        {
+          "start": 357,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6\""
           ]
         },
         {
@@ -590,150 +611,169 @@
           ]
         },
         {
-          "start": 697,
+          "start": 612,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 633,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 701,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
-          "start": 705,
+          "start": 709,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
           ]
         },
         {
-          "start": 1153,
+          "start": 1157,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
           ]
         },
         {
-          "start": 1173,
+          "start": 1161,
           "afterCount": 1,
           "beforeLines": [
-            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+            "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
           ]
         },
         {
           "start": 1177,
           "afterCount": 1,
           "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 1181,
+          "afterCount": 1,
+          "beforeLines": [
             "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
-          "start": 1381,
+          "start": 1237,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
+          ]
+        },
+        {
+          "start": 1385,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 1405,
+          "start": 1409,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 1429,
+          "start": 1433,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1442,
+          "start": 1448,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1469,
+          "start": 1473,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 1489,
+          "start": 1493,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1517,
+          "start": 1521,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 1537,
+          "start": 1541,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1569,
+          "start": 1573,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1573,
+          "start": 1577,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 1633,
-          "afterCount": 1,
-          "beforeLines": [
-            "      \"sha256\": \"f8327326237190a0e63557ba2e8ca9f9804fd13ce180084528a1b059b9e3bd03\""
-          ]
-        },
-        {
-          "start": 1649,
+          "start": 1653,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 1653,
+          "start": 1657,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1669,
+          "start": 1673,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1716,
+          "start": 1720,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1761,
+          "start": 1765,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 56348,
+          "start": 56352,
           "afterCount": 1,
           "beforeLines": [
             "  \"endedAt\": \"2026-11-25T20:32:28.750Z\""
@@ -743,7 +783,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "d1b73ef630ba4733ccb58212eed31de41b8c0234e81a2828c04f86db7984c3aa",
+      "after": "cda4a0c9d2869896beaa479adb4270c58268d455f8eca98eb69a88b6d59e45fc",
       "inverse": [
         {
           "start": 2,
@@ -760,6 +800,13 @@
           ]
         },
         {
+          "start": 61,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
           "start": 233,
           "afterCount": 1,
           "beforeLines": [
@@ -771,6 +818,20 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 321,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4\""
+          ]
+        },
+        {
+          "start": 357,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6\""
           ]
         },
         {
@@ -795,150 +856,169 @@
           ]
         },
         {
-          "start": 697,
+          "start": 612,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 633,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 701,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
-          "start": 705,
+          "start": 709,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
           ]
         },
         {
-          "start": 1153,
+          "start": 1157,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
           ]
         },
         {
-          "start": 1173,
+          "start": 1161,
           "afterCount": 1,
           "beforeLines": [
-            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+            "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
           ]
         },
         {
           "start": 1177,
           "afterCount": 1,
           "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 1181,
+          "afterCount": 1,
+          "beforeLines": [
             "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
-          "start": 1381,
+          "start": 1237,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
+          ]
+        },
+        {
+          "start": 1385,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 1405,
+          "start": 1409,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 1429,
+          "start": 1433,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1442,
+          "start": 1448,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1469,
+          "start": 1473,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 1489,
+          "start": 1493,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1517,
+          "start": 1521,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 1537,
+          "start": 1541,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1569,
+          "start": 1573,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1573,
+          "start": 1577,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 1633,
-          "afterCount": 1,
-          "beforeLines": [
-            "      \"sha256\": \"f8327326237190a0e63557ba2e8ca9f9804fd13ce180084528a1b059b9e3bd03\""
-          ]
-        },
-        {
-          "start": 1649,
+          "start": 1653,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 1653,
+          "start": 1657,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1669,
+          "start": 1673,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1716,
+          "start": 1720,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1761,
+          "start": 1765,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 56348,
+          "start": 56352,
           "afterCount": 1,
           "beforeLines": [
             "  \"endedAt\": \"2026-11-25T20:32:28.750Z\","
@@ -948,8 +1028,15 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "b14ad695eac7986059851edad57bb7dfa49a242b7e3ceceedfdc898bfe06ca97",
+      "after": "c3bc93c1a601c62f290db70b8bb3b41793f986ae5d7758315b9401b07a4d38d4",
       "inverse": [
+        {
+          "start": 59,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
         {
           "start": 231,
           "afterCount": 1,
@@ -962,6 +1049,20 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 319,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4\""
+          ]
+        },
+        {
+          "start": 355,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6\""
           ]
         },
         {
@@ -986,150 +1087,169 @@
           ]
         },
         {
-          "start": 695,
+          "start": 610,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 631,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 699,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
-          "start": 703,
+          "start": 707,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
           ]
         },
         {
-          "start": 1151,
+          "start": 1155,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
           ]
         },
         {
-          "start": 1171,
+          "start": 1159,
           "afterCount": 1,
           "beforeLines": [
-            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+            "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
           ]
         },
         {
           "start": 1175,
           "afterCount": 1,
           "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 1179,
+          "afterCount": 1,
+          "beforeLines": [
             "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
-          "start": 1379,
+          "start": 1235,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
+          ]
+        },
+        {
+          "start": 1383,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 1403,
+          "start": 1407,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 1427,
+          "start": 1431,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1440,
+          "start": 1446,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1467,
+          "start": 1471,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 1487,
+          "start": 1491,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1515,
+          "start": 1519,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 1535,
+          "start": 1539,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1567,
+          "start": 1571,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1571,
+          "start": 1575,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 1631,
-          "afterCount": 1,
-          "beforeLines": [
-            "      \"sha256\": \"f8327326237190a0e63557ba2e8ca9f9804fd13ce180084528a1b059b9e3bd03\""
-          ]
-        },
-        {
-          "start": 1647,
+          "start": 1651,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 1651,
+          "start": 1655,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1667,
+          "start": 1671,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1714,
+          "start": 1718,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1759,
+          "start": 1763,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 5836,
+          "start": 5840,
           "afterCount": 0,
           "beforeLines": [
             "      \"line\": 10,",
@@ -1145,7 +1265,7 @@
           ]
         },
         {
-          "start": 5840,
+          "start": 5844,
           "afterCount": 2,
           "beforeLines": [
             "      \"dynamic\": \"originals[name]\",",
@@ -1153,14 +1273,14 @@
           ]
         },
         {
-          "start": 5846,
+          "start": 5850,
           "afterCount": 11,
           "beforeLines": [
             "      \"line\": 16,"
           ]
         },
         {
-          "start": 5861,
+          "start": 5865,
           "afterCount": 1,
           "beforeLines": [
             "      \"source\": \"rpc(name,args)\","
@@ -1170,7 +1290,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "720b7abebb7785e3774b65c2293578dba47d08133b94b136f6e51ccf23450433",
+      "after": "7334aadc60f0b40152b734e5692791ab1d508e6e40386ea466a9902b2ba2a160",
       "inverse": [
         {
           "start": 2,
@@ -2147,6 +2267,13 @@
           "beforeLines": []
         },
         {
+          "start": 80292,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
           "start": 80464,
           "afterCount": 1,
           "beforeLines": [
@@ -2158,6 +2285,20 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 80552,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4\""
+          ]
+        },
+        {
+          "start": 80588,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6\""
           ]
         },
         {
@@ -2182,150 +2323,169 @@
           ]
         },
         {
-          "start": 80928,
+          "start": 80843,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 80864,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 80932,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
-          "start": 80936,
+          "start": 80940,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
           ]
         },
         {
-          "start": 81384,
+          "start": 81388,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
           ]
         },
         {
-          "start": 81404,
+          "start": 81392,
           "afterCount": 1,
           "beforeLines": [
-            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+            "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
           ]
         },
         {
           "start": 81408,
           "afterCount": 1,
           "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 81412,
+          "afterCount": 1,
+          "beforeLines": [
             "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
-          "start": 81612,
+          "start": 81468,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
+          ]
+        },
+        {
+          "start": 81616,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 81636,
+          "start": 81640,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 81660,
+          "start": 81664,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 81673,
+          "start": 81677,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 81700,
+          "start": 81704,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 81720,
+          "start": 81724,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 81748,
+          "start": 81752,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 81768,
+          "start": 81772,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 81800,
+          "start": 81804,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 81804,
+          "start": 81808,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 81864,
-          "afterCount": 1,
-          "beforeLines": [
-            "      \"sha256\": \"f8327326237190a0e63557ba2e8ca9f9804fd13ce180084528a1b059b9e3bd03\""
-          ]
-        },
-        {
-          "start": 81880,
+          "start": 81884,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 81884,
+          "start": 81888,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 81900,
+          "start": 81904,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 81947,
+          "start": 81951,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 81992,
+          "start": 81996,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 82068,
+          "start": 82072,
           "afterCount": 4,
           "beforeLines": [
             "    \"orderId\": \"765944a3-db27-4365-8ff8-a4dc1f0e4b81\",",
@@ -2335,14 +2495,14 @@
           ]
         },
         {
-          "start": 82074,
+          "start": 82078,
           "afterCount": 1,
           "beforeLines": [
             "      \"b5e03e4f-7764-4126-a87a-0952503b89b0\""
           ]
         },
         {
-          "start": 87999,
+          "start": 88003,
           "afterCount": 1,
           "beforeLines": [
             "  \"endedAt\": \"2026-11-25T20:30:23.004Z\""
@@ -2352,8 +2512,15 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "d5f1921c9bbba2af1afc3ae616f3391787da74f5b88d3887bf67740f9ad1914c",
+      "after": "4ad300f1c0b015d3ef9b710e30cc0079c106d66574a2581ef26acb993fc113e6",
       "inverse": [
+        {
+          "start": 59,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
         {
           "start": 231,
           "afterCount": 1,
@@ -2366,6 +2533,20 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280\""
+          ]
+        },
+        {
+          "start": 319,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4\""
+          ]
+        },
+        {
+          "start": 355,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6\""
           ]
         },
         {
@@ -2390,171 +2571,204 @@
           ]
         },
         {
-          "start": 695,
+          "start": 610,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 631,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 699,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
-          "start": 703,
+          "start": 707,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
           ]
         },
         {
-          "start": 1151,
+          "start": 1155,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
           ]
         },
         {
-          "start": 1171,
+          "start": 1159,
           "afterCount": 1,
           "beforeLines": [
-            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+            "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
           ]
         },
         {
           "start": 1175,
           "afterCount": 1,
           "beforeLines": [
+            "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
+          ]
+        },
+        {
+          "start": 1179,
+          "afterCount": 1,
+          "beforeLines": [
             "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
-          "start": 1379,
+          "start": 1235,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
+          ]
+        },
+        {
+          "start": 1383,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 1403,
+          "start": 1407,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 1427,
+          "start": 1431,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1440,
+          "start": 1446,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1467,
+          "start": 1471,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 1487,
+          "start": 1491,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1515,
+          "start": 1519,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 1535,
+          "start": 1539,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1567,
+          "start": 1571,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1571,
+          "start": 1575,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 1631,
-          "afterCount": 1,
-          "beforeLines": [
-            "      \"sha256\": \"f8327326237190a0e63557ba2e8ca9f9804fd13ce180084528a1b059b9e3bd03\""
-          ]
-        },
-        {
-          "start": 1647,
+          "start": 1651,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 1651,
+          "start": 1655,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1667,
+          "start": 1671,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1714,
+          "start": 1718,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1759,
+          "start": 1763,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 5597,
+          "start": 5474,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 499,"
+          ]
+        },
+        {
+          "start": 5479,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 1484,"
+          ]
+        },
+        {
+          "start": 5601,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1082,"
           ]
         },
         {
-          "start": 5602,
+          "start": 5606,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1088,"
           ]
         },
         {
-          "start": 5607,
+          "start": 5611,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1859,"
           ]
         },
         {
-          "start": 5611,
+          "start": 5615,
           "afterCount": 2,
           "beforeLines": [
             "      \"file\": \"customer-web/src/App.tsx\",",
@@ -3394,6 +3608,311 @@
     "e2e/ui-audit-branch.spec.ts": {
       "before": null,
       "after": "04462ca367181691256f33790232c6107a32639d63b7dd4e9f168949ace10c9f"
+    },
+    "docs/operations/GO_LIVE_CUTOVER_OFF_ARCHIVE_AR.md": {
+      "before": "f512259040b95e4253e7b2ba816ad54ed78b74c3d32be8f7a7f55d5370949778",
+      "after": "dd0f4020e6f139c1a8bcbfdaa6b25ab4eeff26333fe7510f3953812f9fd5ab0e",
+      "inverse": [
+        {
+          "start": 276,
+          "afterCount": 1,
+          "beforeLines": [
+            "| 3.1أ الوحدات قبل الأقسام والاستيراد | المنتجات ← الطرود والوحدات؛ طابق باكيت(PKT)، صندوق(BOX)، شرنك(SHRINK)، كرتونة(CTN)، كيس(BAG)، علبة(CAN)، ربطة(BUNDLE)، شوال(SACK). كانت الثماني موجودة في البروفة؛ أضف الناقص فقط بمعامل1. طرد(SALE-CARTON) اختياري لإضافة طرد لاحقاً ولا يستخدمه الملف الحالي | ثمانية أكواد فريدة؛ لا تبديل لوحدات النظام الموجودة | كود غير موجود/مكرر أو اسم خاطئ:راجع القائمة؛ لا كود بديل أو تخمين محتوى |"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-go-live-harness.tsx": {
+      "before": "f22bbf08c590645399ef6a95919651c7607cf77fd24d1194e665f7c98ee88d2d",
+      "after": "7304b6d4a2eb35de8f1a6872c8ccc1d153e369ee37f9843f92fc39923ae00ab4",
+      "inverse": [
+        {
+          "start": 8,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 48,
+          "afterCount": 2,
+          "beforeLines": [
+            "const status=()=>({success:true,finished:state.finished,finishedAt:state.finished?'2026-10-15T09:30:00Z':null,finishedByName:'أحمد',"
+          ]
+        },
+        {
+          "start": 87,
+          "afterCount": 1,
+          "beforeLines": [
+            "  if(name==='get_inventory_opening_setup')return ok({success:true,warehouse:{id:'golive-warehouse',name:'المستودع الرئيسي'},recentSessions:[],products:["
+          ]
+        },
+        {
+          "start": 137,
+          "afterCount": 1,
+          "beforeLines": [
+            "    state.finished=true;return ok({success:true,finishedAt:'2026-10-15T09:30:00Z'});"
+          ]
+        },
+        {
+          "start": 154,
+          "afterCount": 1,
+          "beforeLines": [
+            "  <main data-testid=\"go-live-scroll\" className=\"min-h-0 flex-1 overflow-y-auto\"><GoLiveSetupView operatingMode={params.has('sales-only')?'sales-only':'full'}/></main><div className=\"lg:hidden\"><BottomTabs/></div></div></div>);"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-go-live-setup.spec.ts": {
+      "before": "ed7c0b7b076a5cf7a76187d5d3c5386c30cce35e152742debbce6edd3aefca17",
+      "after": "8ec66697536be28aca725461b483c743ceb12e0e8bce959aa89880d55df569cf",
+      "inverse": [
+        {
+          "start": 132,
+          "afterCount": 34,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/components/modals/AllModals.tsx": {
+      "before": "f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e",
+      "after": "63667159298e54e3a1f1f714f8bb8965c9e15eefc84fb1b78e9aa13a46024618",
+      "inverse": [
+        {
+          "start": 229,
+          "afterCount": 1,
+          "beforeLines": [
+            "        <InventoryOpeningSetupModal onClose={closeModal} />"
+          ]
+        }
+      ]
+    },
+    "src/features/goLive/GoLiveSetupView.tsx": {
+      "before": "4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4",
+      "after": "d8e05e8743185f498ef5260d727ca3a9378e32edef85cb40937ff4d3d1e8d60d",
+      "inverse": [
+        {
+          "start": 9,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 32,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 610,
+          "afterCount": 2,
+          "beforeLines": [
+            "            <p className=\"m-0 mt-1 text-[13px] text-nw-text\">قاعدة البيانات ترفض الآن أي إدخال افتتاحي جديد. يبقى للمالك عكس رصيد خاطئ بسبب مكتوب، وباقي التصحيحات بالعمليات العادية (الجرد، الدفعات، الاستلام).",
+            "              {status.finishedAt && <> التاريخ: <bdi dir=\"ltr\">{status.finishedAt.slice(0, 16).replace('T', ' ')}</bdi></>}</p>"
+          ]
+        },
+        {
+          "start": 627,
+          "afterCount": 1,
+          "beforeLines": [
+            "              manualLabel=\"إدخال يدوي\" manual={null} onManual={() => openModal('inventory_opening_setup')}"
+          ]
+        },
+        {
+          "start": 654,
+          "afterCount": 1,
+          "beforeLines": [
+            "            <SectionHeader title=\"إنهاء بداية التشغيل\" hint={salesOnly?'تُقفل أرصدة بداية التشغيل. إعادة المحاسبة لاحقاً من أداة جرد التفعيل المستقلة.':'خطوة نهائية لا رجعة فيها: بعدها ترفض قاعدة البيانات أي رصيد افتتاحي أو عكسه أو استيراده.'} />"
+          ]
+        }
+      ]
+    },
+    "src/features/inventory/InventoryOpeningSetupModal.tsx": {
+      "before": "ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6",
+      "after": "605d38479bf7e03201b36468c3b4301af509dd249ad7437496d368fdd082f783",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 1,
+          "beforeLines": [
+            "import {DISPLAY_LOCALE} from '../../components/ui/uiFormat';"
+          ]
+        },
+        {
+          "start": 32,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 108,
+          "afterCount": 1,
+          "beforeLines": [
+            "> = ({ onClose }) => {"
+          ]
+        },
+        {
+          "start": 405,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 713,
+          "afterCount": 1,
+          "beforeLines": [
+            "                    {new Date(session.createdAt).toLocaleString(DISPLAY_LOCALE)}"
+          ]
+        }
+      ]
+    },
+    "src/features/products/ProductFormModal.tsx": {
+      "before": "132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911",
+      "after": "8296c08823580dd826f7e9d177cefaf7850288d4016dd0d6777bde85de06db2a",
+      "inverse": [
+        {
+          "start": 1,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 468,
+          "afterCount": 3,
+          "beforeLines": []
+        },
+        {
+          "start": 472,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 476,
+          "afterCount": 1,
+          "beforeLines": [
+            "      :parcelMethodSelected&&unit===salePackage?'اختر للطرد وحدة تختلف عن وحدة المحتوى.'",
+            "      :!parcelMethodSelected||accountingParcelEnabled?independentParcelPriceError(validUnitsPerSalePackage,singleFils,parcelFils):null"
+          ]
+        },
+        {
+          "start": 1124,
+          "afterCount": 10,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/stores/modalTypes.ts": {
+      "before": "5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add",
+      "after": "26fbd78d1b1522762d942e33979d12e3a2133a4f0694d012d01808f1c6276c1c",
+      "inverse": [
+        {
+          "start": 37,
+          "afterCount": 1,
+          "beforeLines": [
+            "  inventory_opening_setup: ModalPayloadContract<null, 'none'>;"
+          ]
+        }
+      ]
+    },
+    "src/utils/ammanTime.ts": {
+      "before": "7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee",
+      "after": "6fb7992a9964842b56aa64a58a2908d00f85bcbeb1aeb46806a02bdf8085d694",
+      "inverse": [
+        {
+          "start": 23,
+          "afterCount": 6,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/products/parcelUnitMessages.ts": {
+      "before": null,
+      "after": "82d6a514ad6c630ae607377b284e35fe9717f3fab1d743bdea4a6026ae244056"
+    },
+    "tests/product-parcel-unit-messages.test.ts": {
+      "before": null,
+      "after": "bfd3dca35d60f900d1959a92506fc1d8415a305ba48f6ae434f1d5fba3440f95"
+    },
+    "e2e/package-f-products-harness.tsx": {
+      "before": "40ffdf7ebd5e0a4f9d9bac6cc5e148ba84545be49faad95709094f41dfd63062",
+      "after": "9f2cb609a4f6603f303966ea85d5d98d998f7aca479ca5d955daea6a64851274",
+      "inverse": [
+        {
+          "start": 62,
+          "afterCount": 8,
+          "beforeLines": []
+        },
+        {
+          "start": 87,
+          "afterCount": 6,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-products.spec.ts": {
+      "before": "5a55d0e015349535b3db12ce3aa1a5e345f7be7ebac3de1df455adfbb45db690",
+      "after": "1acc55823dcb51fbf5e557f51c98b4c0edada5b3ad2dd8718ec66af818d341d9",
+      "inverse": [
+        {
+          "start": 128,
+          "afterCount": 24,
+          "beforeLines": []
+        }
+      ]
+    },
+    "tests/on225-product-form-checkbox.test.ts": {
+      "before": "ac75f47e07194dde58b466a2e7e1fb8f38e66dcc4c0cbf902f14c2413823dd9d",
+      "after": "eb6448289a4266cd50bcd573f2bbe87822515b50156b10f402e57091d990d26c",
+      "inverse": [
+        {
+          "start": 8,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 13,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 27,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.equal(current.slice(0,current.indexOf('      <Card padded={false} className=\"space-y-3')),before.slice(0,before.indexOf('      <Card padded={false} className=\"space-y-3')));"
+          ]
+        },
+        {
+          "start": 41,
+          "afterCount": 2,
+          "beforeLines": [
+            " assert.ok(step);assert.equal(step.baseline,baseline);assert.equal(step.before,hash(before));assert.equal(step.after,hash(current));",
+            " assert.equal(pin.after,hash(current));"
+          ]
+        },
+        {
+          "start": 45,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.equal(sourceBeforeOn225OwnerFixes(file,current),original);"
+          ]
+        },
+        {
+          "start": 47,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "tests/on-cutover225-documentation.test.ts": {
+      "before": "17ee08b203c53b117f576faefe41771e0d13ef10089f4c881d8e05e6db925aa2",
+      "after": "ffb47371959ed84dc8791cc3d9412a1de6422f5f0ea6049ce28bcc69ef35f7c3",
+      "inverse": [
+        {
+          "start": 6,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 53,
+          "afterCount": 3,
+          "beforeLines": [
+            "  assert.equal(read(archive),canonicalLf(historical.toString('utf8')),archive);"
+          ]
+        }
+      ]
     }
   },
   "heroMedia": {

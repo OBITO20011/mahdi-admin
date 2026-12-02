@@ -2,40 +2,38 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Owner clarification for draft 139: preserve recorded receipt sale units",
-  "baselineSha": "d565307f085e7ed2c9aeee5ebd7dce5cbc80ec2e",
+  "objective": "Owner-approved round 3 UI and cutover notes (items 13–16) on draft PR 139",
+  "baselineSha": "aa6d6694765e0d6d73cd655df1f97c27b8a6b3a4",
   "branch": "codex/ui-audit-226",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-02T00:13:11.232Z",
-  "checkpointedAt": "2026-12-02T00:16:43.441Z",
+  "startedAt": "2026-12-02T00:50:01.001Z",
+  "checkpointedAt": "2026-12-02T01:28:49.412Z",
   "inProgress": [],
   "completed": [
-    "Restored the shared receipt formatter byte-for-byte to the approved main baseline. Saved sale-unit labels are kept for modern lines.",
-    "Added coverage for a 12-packet carton, a single packet, a mixed carton, and the old same-name 5-packet fixture across the receipt paths.",
-    "Kept current access evidence bound to the exact browser sources without a call-site change."
+    "Formatted finish and inventory-session timestamps in Asia/Amman; verified opening-reversal copy against the existing owner-only SQL guard.",
+    "Refresh all opening setup counters after a successful manual stock session using the existing status reader.",
+    "Mapped and pre-validated missing and indistinct parcel units, and documented the SALE-CARTON prerequisite."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "19 unit and historical receipt cases",
-    "16 loopback Chromium and WebKit cases",
-    "Typecheck and exact 222 history"
+    "Admin typecheck and targeted ESLint",
+    "Eight focused Playwright cases on desktop Chromium and mobile WebKit",
+    "Focused unit and exact historical source checks"
   ],
   "testsRemaining": [
-    "Full exact-head CI on draft PR 139"
+    "Full quality CI on the draft head"
   ],
-  "findings": [
-    "The old fixture records a packet as the sale unit. The receipt displays that saved name."
-  ],
+  "findings": [],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
     "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Verify full CI on the updated draft 139 and report the receipt sale-unit clarification.",
-  "workingTreeFingerprint": "5EF1678B71A70874D0EEAF92431262198D3A2D5F12DA4642BD452BAEE7E46691",
-  "filesTouchedCount": 8,
-  "filesTouchedManifestSha256": "955a25991a5e61fa1685c459e70728621bd16e5b3c378654ff08bbbc82af920a"
+  "nextExactAction": "Confirm complete GitHub quality CI on the updated draft PR 139; leave it unmerged for the owner.",
+  "workingTreeFingerprint": "DA064B361A2B286CD57A64842E881E1A8362F6891CA925B02BF7BD19BC99AD9A",
+  "filesTouchedCount": 21,
+  "filesTouchedManifestSha256": "052525717e99b9343a9c99ff0dd8b3ee435fba713e2392e68ccd720b1def5ee6"
 }

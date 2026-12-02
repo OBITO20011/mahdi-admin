@@ -130,6 +130,40 @@ test('استيراد البضاعة: المطابقة بالباركود/SKU و�
   expect(String(apply[0].args.p_idempotency_key)).toMatch(/^golive-stock-/u);
 });
 
+test('بطاقة البضاعة تتحدث بعد اعتماد الجرد اليدوي من دون إعادة تحميل',async({page})=>{
+  await page.goto(url('stock-modal'));
+  const card=page.getByTestId('go-live-card-stock');
+  await expect(card).toContainText('0 من 12');
+  await expect(card).toContainText('جلسات الرصيد الافتتاحي: 0');
+  await expect(card).toContainText('لم يبدأ');
+  await card.getByRole('button',{name:'إدخال يدوي'}).click();
+  const modal=page.getByRole('dialog',{name:'تهيئة المخزون الافتتاحي'});
+  await modal.getByLabel('عدد طرد').first().fill('1');
+  await modal.getByRole('button',{name:'مراجعة واعتماد المخزون الافتتاحي'}).click();
+  await page.getByRole('dialog',{name:'تأكيد الجرد الافتتاحي'}).getByRole('button',{name:'نعم، اعتمد الجرد'}).click();
+  await expect(modal).toContainText('2026-12-02 01:44');
+  await modal.getByRole('button',{name:'إغلاق',exact:true}).last().click();
+  await expect(card).toContainText('1 من 12');
+  await expect(card).toContainText('جلسات الرصيد الافتتاحي: 1');
+  await expect(card).toContainText('قيد الإدخال');
+  expect((await calls(page)).filter(c=>c.name==='apply_inventory_opening_setup')).toHaveLength(1);
+});
+
+test('بداية التشغيل تعرض وقت عمّان وتوضح بقاء عكس الرصيد بعد الإنهاء',async({page})=>{
+  const note='يمكن للمالك عكس رصيد افتتاحي خاطئ مع كتابة السبب.';
+  for(const mode of ['', 'sales-only&']){
+    await page.goto(url(mode+'seeded'));
+    await expect(page.getByTestId('go-live-finish')).toContainText('يتوقف إدخال الأرصدة الافتتاحية الجديدة واستيرادها.');
+    await expect(page.getByTestId('go-live-finish')).toContainText(note);
+    await page.goto(url(mode+'finished&seeded'));
+    const banner=page.getByTestId('go-live-finished');
+    await expect(banner).toContainText('وقت الإنهاء بتوقيت عمّان');
+    await expect(banner).toContainText('2026-12-02 01:44');
+    await expect(banner).toContainText(note);
+    await expect(page.getByRole('button',{name:'عكس الرصيد COB-001001'})).toBeEnabled();
+  }
+});
+
 test('إدخال مورد يدوياً بالاتجاه، وعكس رصيد بسبب، ثم الإنهاء يقفل الصفحة',async({page})=>{
   await page.setViewportSize({width:820,height:900});
   await page.goto(url('theme=light&seeded=1'));

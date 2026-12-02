@@ -59,7 +59,7 @@
     },
     {
       "file": "src/components/modals/AllModals.tsx",
-      "sha256": "f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e"
+      "sha256": "63667159298e54e3a1f1f714f8bb8965c9e15eefc84fb1b78e9aa13a46024618"
     },
     {
       "file": "src/components/modals/BrandsModal.tsx",
@@ -319,7 +319,7 @@
     },
     {
       "file": "src/features/goLive/GoLiveSetupView.tsx",
-      "sha256": "4188ee9e27decedfd6ec5830105ab752f890eb684663401aa9362c4affd7ffd4"
+      "sha256": "d8e05e8743185f498ef5260d727ca3a9378e32edef85cb40937ff4d3d1e8d60d"
     },
     {
       "file": "src/features/goLive/importDisplayText.ts",
@@ -355,7 +355,7 @@
     },
     {
       "file": "src/features/inventory/InventoryOpeningSetupModal.tsx",
-      "sha256": "ff300430e0264c0d2ba96886bbe0e0a488cf70d59bafbdcbb1d7ffea55608cb6"
+      "sha256": "605d38479bf7e03201b36468c3b4301af509dd249ad7437496d368fdd082f783"
     },
     {
       "file": "src/features/inventory/InventoryView.tsx",
@@ -610,6 +610,10 @@
       "sha256": "f3cb90d37d02b5fa9309cb7af0bb2cc8e7b51b659111e9a7cd86f9bc5631afa6"
     },
     {
+      "file": "src/features/products/parcelUnitMessages.ts",
+      "sha256": "82d6a514ad6c630ae607377b284e35fe9717f3fab1d743bdea4a6026ae244056"
+    },
+    {
       "file": "src/features/products/PriceLossPrompt225.tsx",
       "sha256": "beb19af06067dc02f36830c8ee19fc818c9081f322548d6a8fd21ff2db67bc3c"
     },
@@ -627,7 +631,7 @@
     },
     {
       "file": "src/features/products/ProductFormModal.tsx",
-      "sha256": "132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911"
+      "sha256": "8296c08823580dd826f7e9d177cefaf7850288d4016dd0d6777bde85de06db2a"
     },
     {
       "file": "src/features/products/ProductFormParcelCapability.tsx",
@@ -1155,7 +1159,7 @@
     },
     {
       "file": "src/stores/modalTypes.ts",
-      "sha256": "5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add"
+      "sha256": "26fbd78d1b1522762d942e33979d12e3a2133a4f0694d012d01808f1c6276c1c"
     },
     {
       "file": "src/stores/referenceData.storeSlice.ts",
@@ -1231,7 +1235,7 @@
     },
     {
       "file": "src/utils/ammanTime.ts",
-      "sha256": "7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee"
+      "sha256": "6fb7992a9964842b56aa64a58a2908d00f85bcbeb1aeb46806a02bdf8085d694"
     },
     {
       "file": "src/utils/businessError.ts",

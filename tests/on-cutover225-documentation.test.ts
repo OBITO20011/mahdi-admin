@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {canonicalLf,sha256} from '../scripts/testing/maintenance-db-contract.mjs';
 import {onCutover225Pins,sourceBeforeOnCutover225} from '../scripts/audit/source-before-on-cutover225.mjs';
+import {sourceBeforeStorefrontSearch} from '../scripts/audit/source-before-storefront-search.mjs';
 import {sourceBeforeParcel226} from '../scripts/audit/source-before-parcel226.mjs';
 import {sourceBeforeOn225OwnerFixes} from '../scripts/audit/source-before-on225-owner-fixes.mjs';
 import {extractCutoverActivation} from '../scripts/testing/rehearsal220-activation.mjs';
@@ -50,7 +51,9 @@ test('cutover retains exact archived runbook and card and never projects unknown
  for(const [file,archive] of [[plan,'docs/operations/GO_LIVE_CUTOVER_OFF_ARCHIVE_AR.md'],
   [card,card.replace('.md','-OFF-أرشيف.md')],[html,html.replace('.html','-OFF-أرشيف.html')]]){
   const historical=execFileSync('git',['show',baseline+':'+file],{maxBuffer:16*1024**2});
-  assert.equal(read(archive),canonicalLf(historical.toString('utf8')),archive);
+  const raw=read(archive);
+  assert.equal(sourceBeforeStorefrontSearch(archive,raw),canonicalLf(historical.toString('utf8')),archive);
+  assert.equal(sourceBeforeStorefrontSearch(archive,raw+'\nUNKNOWN_BYTE'),raw+'\nUNKNOWN_BYTE',archive);
  }
  for(const [file,pin] of Object.entries(onCutover225Pins)){
   const current=sourceBeforeOn225OwnerFixes(file,read(file));
