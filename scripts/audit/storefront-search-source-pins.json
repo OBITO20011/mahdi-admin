@@ -636,7 +636,7 @@
     },
     "docs/agent/project-state.json": {
       "before": "3b07a95ad005e2cc96d83bf729d60d19dfc04cacbf1a4e17d8f1230a0ccc8100",
-      "after": "8cbb900c57ece4e2ac7ea0a38e01f411cb8a55689e1a8d192a051de5ccf63e70",
+      "after": "f412584c999c8bcdc6faeca956ce421d6356381284da92e451991ca9f0ee7537",
       "inverse": [
         {
           "start": 3,
@@ -649,7 +649,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "72d6d9115c6721912ae27f89732b6bc68ce5efdc6f2a772c0df861ffdb994b95",
+      "after": "2d8b2bd962adfe990aa0f45cf243d525f722511a1505e4eb2a845d1c2148a7ad",
       "inverse": [
         {
           "start": 2,
@@ -708,6 +708,13 @@
           ]
         },
         {
+          "start": 513,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638\""
+          ]
+        },
+        {
           "start": 521,
           "afterCount": 1,
           "beforeLines": [
@@ -726,6 +733,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 569,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
@@ -752,6 +766,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1021,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
@@ -922,7 +943,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "89e0b8d3e49b67a6fd6307b23476c0635083523e705d4ecc4a4ba836b2bb141f",
+      "after": "ea16bbe78744ec3982d6d23451939a0cbedc6b991a371ca98c02b95f0a031676",
       "inverse": [
         {
           "start": 2,
@@ -981,6 +1002,13 @@
           ]
         },
         {
+          "start": 513,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638\""
+          ]
+        },
+        {
           "start": 521,
           "afterCount": 1,
           "beforeLines": [
@@ -999,6 +1027,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 569,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
@@ -1025,6 +1060,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1021,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
@@ -1195,7 +1237,7 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "735733aa27affb8b8dcfce176684db684bfc684741879746eec22651190b6a1e",
+      "after": "33e5f9024958fceed5f9e0d22f28a32d49063f6f693e0e5df35401c04a7b6f5d",
       "inverse": [
         {
           "start": 59,
@@ -1240,6 +1282,13 @@
           ]
         },
         {
+          "start": 511,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638\""
+          ]
+        },
+        {
           "start": 519,
           "afterCount": 1,
           "beforeLines": [
@@ -1258,6 +1307,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 567,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
@@ -1284,6 +1340,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1019,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
@@ -1485,7 +1548,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "6ae8ead62c6b1c512340f2e6540515d51a6f0f21140ac15d7acedaaa94002dca",
+      "after": "0bbd03433d4a1ce8e76a5b54c22148e08dda164cb42c2f86cb153ab296bda3dd",
       "inverse": [
         {
           "start": 2,
@@ -2504,6 +2567,13 @@
           ]
         },
         {
+          "start": 80744,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638\""
+          ]
+        },
+        {
           "start": 80752,
           "afterCount": 1,
           "beforeLines": [
@@ -2522,6 +2592,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 80800,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
@@ -2548,6 +2625,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 81252,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
@@ -2735,7 +2819,7 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "ddd2c09d25e387016dac3342d5572a72cbbc693639c615ffdc5568da03be368f",
+      "after": "95b9475af89616fe3f97a55d7aaa8ddd782f1f249a431ae6ad86ec533aa1cea2",
       "inverse": [
         {
           "start": 59,
@@ -2780,6 +2864,13 @@
           ]
         },
         {
+          "start": 511,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638\""
+          ]
+        },
+        {
           "start": 519,
           "afterCount": 1,
           "beforeLines": [
@@ -2798,6 +2889,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 567,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
@@ -2824,6 +2922,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1019,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
@@ -3425,7 +3530,7 @@
     },
     "tests/december-ui-audit.test.ts": {
       "before": null,
-      "after": "752fd0a745898c11e0a2a1d883282f118d866fef6c7c9ec700d0c35662ffa410"
+      "after": "20474304b4c388c7b6a46e176b2417b24cddd02c11b4628afe35fc0e30bc2ec9"
     },
     "tests/on225-owner-fixes-e.test.ts": {
       "before": "6988f136cd4699db25fea5421a7b68e555d59b167790efefaf8997fe46b9a500",
@@ -3691,11 +3796,11 @@
     },
     "src/features/orders/orderStatus.ts": {
       "before": "c9e0468c1d8e221f1b11af1d54eaebdd88435fa69718a3bdf47b8d4c66bc2188",
-      "after": "ba55fc0afa8179af82c651737b4cbd2b74548804cd930aefc78b2b90bbb1c166",
+      "after": "c3d6dbd07b6feaaf3a1a34eacae0af6443e93ca1589390558c7618755851b062",
       "inverse": [
         {
           "start": 15,
-          "afterCount": 12,
+          "afterCount": 47,
           "beforeLines": []
         }
       ]
@@ -3759,35 +3864,40 @@
     },
     "src/stores/useAppStore.ts": {
       "before": "98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c",
-      "after": "b5cbdd68a783762f270a8163549a1d002049426cf0aa8f170b9aa717e100788e",
+      "after": "b25b0ccaabaf5ffec69c84785a090e359372f067beaacd724fd6baa53113699c",
       "inverse": [
         {
-          "start": 51,
+          "start": 1,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 104,
+          "start": 52,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 105,
           "afterCount": 2,
           "beforeLines": []
         },
         {
-          "start": 213,
+          "start": 214,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 316,
+          "start": 317,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 325,
+          "start": 326,
           "afterCount": 8,
           "beforeLines": []
         },
         {
-          "start": 337,
+          "start": 338,
           "afterCount": 4,
           "beforeLines": [
             "    if (branches.length > 0) {",
@@ -3798,12 +3908,12 @@
           ]
         },
         {
-          "start": 466,
+          "start": 467,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 468,
+          "start": 469,
           "afterCount": 2,
           "beforeLines": [
             "      const center = await fetchExpenseShiftCenterFromSupabase(",
@@ -3812,21 +3922,71 @@
           ]
         },
         {
-          "start": 651,
+          "start": 652,
           "afterCount": 12,
           "beforeLines": []
         },
         {
-          "start": 666,
+          "start": 667,
           "afterCount": 2,
           "beforeLines": [
             "      this.state.activeBranch = branch;"
           ]
         },
         {
-          "start": 687,
+          "start": 688,
           "afterCount": 1,
           "beforeLines": []
+        },
+        {
+          "start": 786,
+          "afterCount": 1,
+          "beforeLines": [
+            "        this.setToast(`فشل تأكيد الطلب: ${res.error}`, 'error');"
+          ]
+        },
+        {
+          "start": 789,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(res.message || 'تم قبول الطلب وحجز المخزون بنجاح');"
+          ]
+        },
+        {
+          "start": 864,
+          "afterCount": 1,
+          "beforeLines": [
+            "        this.setToast(`فشل إلغاء الطلب: ${res.error}`, 'error');"
+          ]
+        },
+        {
+          "start": 867,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(res.message || 'تم إلغاء الطلب وتحرير الكميات المحجوزة');"
+          ]
+        },
+        {
+          "start": 936,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(`فشل تأكيد القبض والتسليم: ${res.error}`, 'error');"
+          ]
+        },
+        {
+          "start": 941,
+          "afterCount": 1,
+          "beforeLines": [
+            "      res.message ||",
+            "        'تم تأكيد القبض والتسليم وخصم المخزون وربط العملية بالوردية.'"
+          ]
+        },
+        {
+          "start": 964,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(`فشل تسليم الطلب وتسجيل الحساب: ${result.error}`, 'error');"
+          ]
         },
         {
           "start": 968,
@@ -3836,17 +3996,74 @@
           ]
         },
         {
-          "start": 1606,
+          "start": 990,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(`فشل تسجيل المرتجع: ${result.error}`, 'error');"
+          ]
+        },
+        {
+          "start": 999,
+          "afterCount": 1,
+          "beforeLines": [
+            "      result.message ||",
+            "        `تم تسجيل المرتجع ${result.returnNumber || ''} بنجاح.`"
+          ]
+        },
+        {
+          "start": 1022,
+          "afterCount": 1,
+          "beforeLines": [
+            "        this.setToast(`فشل تحديث حالة الطلب: ${res.error}`, 'error');"
+          ]
+        },
+        {
+          "start": 1025,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(res.message || `تم تحديث حالة الطلب إلى ${nextStatus}`);"
+          ]
+        },
+        {
+          "start": 1032,
+          "afterCount": 1,
+          "beforeLines": [
+            "      'تعذر تحديث الطلب لأن الاتصال بقاعدة بيانات Supabase غير متاح.',"
+          ]
+        },
+        {
+          "start": 1067,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(`فشل بدء التوصيل: ${result.error}`, 'error');"
+          ]
+        },
+        {
+          "start": 1072,
+          "afterCount": 1,
+          "beforeLines": [
+            "    this.setToast(result.message || 'بدأ التوصيل وتم تحديد وقت الوصول.');"
+          ]
+        },
+        {
+          "start": 1605,
           "afterCount": 3,
           "beforeLines": [
             "        this.state.activeBranch = br;"
           ]
         },
         {
-          "start": 1691,
+          "start": 1690,
           "afterCount": 3,
           "beforeLines": [
             "      this.state.activeBranch = br;"
+          ]
+        },
+        {
+          "start": 1827,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(result.error || 'فشلت عملية البيع المباشر.', 'error');"
           ]
         }
       ]
@@ -4540,6 +4757,64 @@
           "beforeLines": [
             " assert.ok(checkout.includes('buildGuestOrderV2Lines(items)'));",
             " assert.ok(checkout.includes('coordinator.prepare(request, items)'));"
+          ]
+        }
+      ]
+    },
+    "src/features/orders/EditAddressModal.tsx": {
+      "before": "28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638",
+      "after": "895b026d27f6a190f42d3a584b8ec6b64dc9004941ccfa9ea1ae29a457f607c9",
+      "inverse": [
+        {
+          "start": 14,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 120,
+          "afterCount": 1,
+          "beforeLines": [
+            "      setError(result.error || 'تعذر حفظ العنوان.');"
+          ]
+        },
+        {
+          "start": 123,
+          "afterCount": 1,
+          "beforeLines": [
+            "    setToast(result.message || 'تم تحديث عنوان التوصيل.', 'success');"
+          ]
+        }
+      ]
+    },
+    "src/features/pos/PosView.tsx": {
+      "before": "07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4",
+      "after": "994266ec73e9723724cb7674948f32b9dece203bf73bf76fd64e7f2dcbff4845",
+      "inverse": [
+        {
+          "start": 600,
+          "afterCount": 1,
+          "beforeLines": [
+            "      setToast(`تم حفظ البيع V2: ${result.data.orderNumber}`);"
+          ]
+        }
+      ]
+    },
+    "src/services/supabase/orders.service.ts": {
+      "before": "962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d",
+      "after": "0cbab7f9bd43a5e5766801085b152398878d8a32e73143962b7a98af112d1ddd",
+      "inverse": [
+        {
+          "start": 683,
+          "afterCount": 1,
+          "beforeLines": [
+            "      return { success: false, error: 'طلب Customer V2 يتطلب إكماله عبر التسوية المالية المعتمدة.' };"
+          ]
+        },
+        {
+          "start": 1062,
+          "afterCount": 1,
+          "beforeLines": [
+            "    return { success: false, error: 'استخدم مسار إكمال الطلب مع التسوية المالية.' };"
           ]
         }
       ]

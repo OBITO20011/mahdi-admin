@@ -3,11 +3,55 @@
   "files": [
     {
       "code": " M",
+      "path": "docs/agent/project-state.json"
+    },
+    {
+      "code": " M",
+      "path": "docs/operations/SERVICE_ACCESS_AFTER_226.json"
+    },
+    {
+      "code": " M",
+      "path": "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json"
+    },
+    {
+      "code": " M",
+      "path": "docs/operations/SERVICE_ACCESS_INVENTORY.json"
+    },
+    {
+      "code": " M",
+      "path": "docs/operations/TABLE_ACCESS_AFTER_226.json"
+    },
+    {
+      "code": " M",
+      "path": "docs/operations/TABLE_ACCESS_INVENTORY.json"
+    },
+    {
+      "code": " M",
       "path": "scripts/audit/storefront-search-source-pins.json"
     },
     {
       "code": " M",
-      "path": "tests/on225-display.test.ts"
+      "path": "src/features/orders/EditAddressModal.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/features/orders/orderStatus.ts"
+    },
+    {
+      "code": " M",
+      "path": "src/features/pos/PosView.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/services/supabase/orders.service.ts"
+    },
+    {
+      "code": " M",
+      "path": "src/stores/useAppStore.ts"
+    },
+    {
+      "code": " M",
+      "path": "tests/december-ui-audit.test.ts"
     }
   ]
 }

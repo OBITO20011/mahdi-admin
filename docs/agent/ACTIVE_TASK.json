@@ -2,28 +2,27 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Complete historical raw cart coverage for PR 140 stock review",
-  "baselineSha": "a05038a379ee5ec35140d0aa287043f0a8262e6c",
-  "branch": "codex/checkout-attempt-ui-round3",
+  "objective": "Owner-approved item 25: plain Arabic order and POS toast copy",
+  "baselineSha": "2b9eef3d751dd7a4db8aea0238534e7bb9b1a445",
+  "branch": "codex/ui-toast-copy",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-02T04:14:37.705Z",
-  "checkpointedAt": "2026-12-02T04:22:41.120Z",
+  "startedAt": "2026-12-02T06:11:19.447Z",
+  "checkpointedAt": "2026-12-02T06:18:05.580Z",
   "inProgress": [],
   "completed": [
-    "Partial stock review and rejection compare the approved and submitted quantities respectively.",
-    "Historical display test now also verifies the raw cart re-read and rejects use of presentation data in the checkout request."
+    "Translated order and POS notifications at display time, including safe recovery guidance and plain Arabic for technical errors.",
+    "Kept all database calls, stored notes and contract behavior unchanged."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "2329 admin and 244 storefront unit tests",
-    "8 isolated browser cases across Chromium and WebKit",
-    "Exact history projection, storefront types and scoped ESLint"
+    "12 December UI audit tests, admin typecheck, scoped ESLint",
+    "Exact source history and current table/service access inventories"
   ],
   "testsRemaining": [
-    "Full GitHub CI on the current draft"
+    "Full GitHub CI on the new draft"
   ],
   "findings": [],
   "blockers": [],
@@ -31,8 +30,8 @@
   "prohibitions": [
     "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Verify complete GitHub CI on the updated draft PR 140; leave it unmerged for review.",
-  "workingTreeFingerprint": "D868ED335017C6C23F37026BDF8F6FC1119943456382BFB42741E9F49F9BE180",
-  "filesTouchedCount": 2,
-  "filesTouchedManifestSha256": "d486e933eb2f29c1c9c75ea7513553cb2344fa7c936faf92ce6f1a428e68d741"
+  "nextExactAction": "Verify full CI on the item 25 draft and report the exact head.",
+  "workingTreeFingerprint": "CA82A2C18F62694470A46280CE890A1AB2A76AA4C9B0A7D4CAC891ED76BE59CC",
+  "filesTouchedCount": 13,
+  "filesTouchedManifestSha256": "de9d60dad8088695f14a3469c96d2780a0936b8838a45f3c946b8ef5216d26f1"
 }
