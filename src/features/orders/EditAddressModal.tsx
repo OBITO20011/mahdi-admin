@@ -12,6 +12,7 @@ import { JORDAN_GOVERNORATES } from '../../constants';
 import { updateOrderDeliveryAddressInSupabase } from '../../services/supabase/orders.service';
 import { useAppStoreActions } from '../../stores/useAppStore';
 import { Order } from '../../types';
+import { orderActionMessage } from '../../utils/orderActionMessage';
 
 interface EditAddressModalProps {
   order: Order;
@@ -117,10 +118,10 @@ export const EditAddressModal: React.FC<EditAddressModalProps> = ({
     setSaving(false);
 
     if (!result.success) {
-      setError(result.error || 'تعذر حفظ العنوان.');
+      setError(orderActionMessage(result.error, 'تعذر حفظ العنوان. حدّث الطلب وتحقق من العنوان قبل المحاولة مجدداً.'));
       return;
     }
-    setToast(result.message || 'تم تحديث عنوان التوصيل.', 'success');
+    setToast(orderActionMessage(result.message, 'تم تحديث عنوان التوصيل.'), 'success');
     await onSaved?.();
     onClose();
   };

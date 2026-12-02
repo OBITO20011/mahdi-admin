@@ -598,7 +598,7 @@ export const PosView: React.FC<{operatingMode?:OperatingMode;modeVerified?:boole
       setInitialPaidText('');setInitialPaidMethod('cash');setInitialPaidReference('');
       await Promise.allSettled([refreshProductsFromSupabase(), refreshOrdersFromSupabase(),
         ...(result.data.accountingTracked===false?[]:[refreshInventoryMovementsFromSupabase(), refreshStockNotificationsFromSupabase()])]);
-      setToast(`تم حفظ البيع V2: ${result.data.orderNumber}`);
+      setToast(`تم حفظ البيع: ${result.data.orderNumber}`);
     } catch {setToast(operatorErrorMessage('saleUnknown'), 'error');}
     finally {setIsSubmitting(false); refreshRecovery();}
   };

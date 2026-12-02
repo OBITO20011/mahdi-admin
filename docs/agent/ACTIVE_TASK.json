@@ -2,28 +2,27 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Complete historical raw cart coverage for PR 140 stock review",
-  "baselineSha": "a05038a379ee5ec35140d0aa287043f0a8262e6c",
-  "branch": "codex/checkout-attempt-ui-round3",
+  "objective": "Keep order notification copy out of the protected pre-login UI path in draft PR 141",
+  "baselineSha": "56a013678b860a42addf67d184009bc993d5313a",
+  "branch": "codex/ui-toast-copy",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-02T04:14:37.705Z",
-  "checkpointedAt": "2026-12-02T04:22:41.120Z",
+  "startedAt": "2026-12-02T06:32:39.241Z",
+  "checkpointedAt": "2026-12-02T06:34:25.680Z",
   "inProgress": [],
   "completed": [
-    "Partial stock review and rejection compare the approved and submitted quantities respectively.",
-    "Historical display test now also verifies the raw cart re-read and rejects use of presentation data in the checkout request."
+    "Moved display-only order copy to a utility outside protected order screens after reproducing a WebKit pre-auth module-path regression.",
+    "Kept the existing status-history translations and identical table/service access call inventory."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "2329 admin and 244 storefront unit tests",
-    "8 isolated browser cases across Chromium and WebKit",
-    "Exact history projection, storefront types and scoped ESLint"
+    "WebKit pre-login regression case reproduced before and passed after; 12 UI audit cases, admin typecheck and scoped ESLint passed",
+    "Exact historical source projection passed"
   ],
   "testsRemaining": [
-    "Full GitHub CI on the current draft"
+    "Full GitHub CI on the final draft head"
   ],
   "findings": [],
   "blockers": [],
@@ -31,8 +30,8 @@
   "prohibitions": [
     "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Verify complete GitHub CI on the updated draft PR 140; leave it unmerged for review.",
-  "workingTreeFingerprint": "D868ED335017C6C23F37026BDF8F6FC1119943456382BFB42741E9F49F9BE180",
-  "filesTouchedCount": 2,
-  "filesTouchedManifestSha256": "d486e933eb2f29c1c9c75ea7513553cb2344fa7c936faf92ce6f1a428e68d741"
+  "nextExactAction": "Verify complete GitHub CI on the final item 25 draft head and leave it unmerged.",
+  "workingTreeFingerprint": "836FD050AA64252A95EA3F1C77BF58EB25025954B407809B254DAD1294433DFD",
+  "filesTouchedCount": 11,
+  "filesTouchedManifestSha256": "d14929c06e41c6b57fbbca5110f1c1ef74215cf416c38b29e7880c900fc21620"
 }

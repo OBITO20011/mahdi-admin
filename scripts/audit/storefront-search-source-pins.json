@@ -636,7 +636,7 @@
     },
     "docs/agent/project-state.json": {
       "before": "3b07a95ad005e2cc96d83bf729d60d19dfc04cacbf1a4e17d8f1230a0ccc8100",
-      "after": "8cbb900c57ece4e2ac7ea0a38e01f411cb8a55689e1a8d192a051de5ccf63e70",
+      "after": "f412584c999c8bcdc6faeca956ce421d6356381284da92e451991ca9f0ee7537",
       "inverse": [
         {
           "start": 3,
@@ -649,7 +649,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "72d6d9115c6721912ae27f89732b6bc68ce5efdc6f2a772c0df861ffdb994b95",
+      "after": "ad8536e8d5e92a73f217e68f6ab9f514fa69927ac612d491a9696c594ad78f30",
       "inverse": [
         {
           "start": 2,
@@ -708,6 +708,13 @@
           ]
         },
         {
+          "start": 513,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638\""
+          ]
+        },
+        {
           "start": 521,
           "afterCount": 1,
           "beforeLines": [
@@ -726,6 +733,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 569,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
@@ -752,6 +766,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1021,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
@@ -790,129 +811,134 @@
           ]
         },
         {
-          "start": 1385,
+          "start": 1308,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 1389,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 1409,
+          "start": 1413,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 1433,
+          "start": 1437,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1448,
+          "start": 1452,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1465,
+          "start": 1469,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
           ]
         },
         {
-          "start": 1473,
+          "start": 1477,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 1493,
+          "start": 1497,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1521,
+          "start": 1525,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 1541,
+          "start": 1545,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1573,
+          "start": 1577,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1577,
+          "start": 1581,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 1653,
+          "start": 1657,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 1657,
+          "start": 1661,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1661,
+          "start": 1665,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
           ]
         },
         {
-          "start": 1673,
+          "start": 1677,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1720,
+          "start": 1724,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1737,
+          "start": 1741,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
           ]
         },
         {
-          "start": 1765,
+          "start": 1769,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 56352,
+          "start": 56356,
           "afterCount": 1,
           "beforeLines": [
             "  \"endedAt\": \"2026-11-25T20:32:28.750Z\""
@@ -922,7 +948,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "89e0b8d3e49b67a6fd6307b23476c0635083523e705d4ecc4a4ba836b2bb141f",
+      "after": "eaa0a7361012a0e15726d2d73ce8e17e772e076de3351981f7d5bcfee393c0a6",
       "inverse": [
         {
           "start": 2,
@@ -981,6 +1007,13 @@
           ]
         },
         {
+          "start": 513,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638\""
+          ]
+        },
+        {
           "start": 521,
           "afterCount": 1,
           "beforeLines": [
@@ -999,6 +1032,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 569,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
@@ -1025,6 +1065,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1021,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
@@ -1063,129 +1110,134 @@
           ]
         },
         {
-          "start": 1385,
+          "start": 1308,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 1389,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 1409,
+          "start": 1413,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 1433,
+          "start": 1437,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1448,
+          "start": 1452,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1465,
+          "start": 1469,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
           ]
         },
         {
-          "start": 1473,
+          "start": 1477,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 1493,
+          "start": 1497,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1521,
+          "start": 1525,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 1541,
+          "start": 1545,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1573,
+          "start": 1577,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1577,
+          "start": 1581,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 1653,
+          "start": 1657,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 1657,
+          "start": 1661,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1661,
+          "start": 1665,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
           ]
         },
         {
-          "start": 1673,
+          "start": 1677,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1720,
+          "start": 1724,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1737,
+          "start": 1741,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
           ]
         },
         {
-          "start": 1765,
+          "start": 1769,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 56352,
+          "start": 56356,
           "afterCount": 1,
           "beforeLines": [
             "  \"endedAt\": \"2026-11-25T20:32:28.750Z\","
@@ -1195,7 +1247,7 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "735733aa27affb8b8dcfce176684db684bfc684741879746eec22651190b6a1e",
+      "after": "04f17a02646a96733765b4cc9b27273471fb2deac44ffc3476c69dd6e5466e3e",
       "inverse": [
         {
           "start": 59,
@@ -1240,6 +1292,13 @@
           ]
         },
         {
+          "start": 511,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638\""
+          ]
+        },
+        {
           "start": 519,
           "afterCount": 1,
           "beforeLines": [
@@ -1258,6 +1317,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 567,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
@@ -1284,6 +1350,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1019,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
@@ -1322,129 +1395,134 @@
           ]
         },
         {
-          "start": 1383,
+          "start": 1306,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 1387,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 1407,
+          "start": 1411,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 1431,
+          "start": 1435,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1446,
+          "start": 1450,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1463,
+          "start": 1467,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
           ]
         },
         {
-          "start": 1471,
+          "start": 1475,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 1491,
+          "start": 1495,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1519,
+          "start": 1523,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 1539,
+          "start": 1543,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1571,
+          "start": 1575,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1575,
+          "start": 1579,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 1651,
+          "start": 1655,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 1655,
+          "start": 1659,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1659,
+          "start": 1663,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
           ]
         },
         {
-          "start": 1671,
+          "start": 1675,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1718,
+          "start": 1722,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1735,
+          "start": 1739,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
           ]
         },
         {
-          "start": 1763,
+          "start": 1767,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 5840,
+          "start": 5844,
           "afterCount": 0,
           "beforeLines": [
             "      \"line\": 10,",
@@ -1460,7 +1538,7 @@
           ]
         },
         {
-          "start": 5844,
+          "start": 5848,
           "afterCount": 2,
           "beforeLines": [
             "      \"dynamic\": \"originals[name]\",",
@@ -1468,14 +1546,14 @@
           ]
         },
         {
-          "start": 5850,
+          "start": 5854,
           "afterCount": 11,
           "beforeLines": [
             "      \"line\": 16,"
           ]
         },
         {
-          "start": 5865,
+          "start": 5869,
           "afterCount": 1,
           "beforeLines": [
             "      \"source\": \"rpc(name,args)\","
@@ -1485,7 +1563,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "6ae8ead62c6b1c512340f2e6540515d51a6f0f21140ac15d7acedaaa94002dca",
+      "after": "e58a5e4392b779b28e51ed8b928b7260e43cf152d9e88609e4a9a17a4775e742",
       "inverse": [
         {
           "start": 2,
@@ -2504,6 +2582,13 @@
           ]
         },
         {
+          "start": 80744,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638\""
+          ]
+        },
+        {
           "start": 80752,
           "afterCount": 1,
           "beforeLines": [
@@ -2522,6 +2607,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 80800,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
@@ -2548,6 +2640,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 81252,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
@@ -2586,129 +2685,134 @@
           ]
         },
         {
-          "start": 81616,
+          "start": 81537,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 81620,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 81640,
+          "start": 81644,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 81664,
+          "start": 81668,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 81677,
+          "start": 81681,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 81696,
+          "start": 81700,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
           ]
         },
         {
-          "start": 81704,
+          "start": 81708,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 81724,
+          "start": 81728,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 81752,
+          "start": 81756,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 81772,
+          "start": 81776,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 81804,
+          "start": 81808,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 81808,
+          "start": 81812,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 81884,
+          "start": 81888,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 81888,
+          "start": 81892,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 81892,
+          "start": 81896,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
           ]
         },
         {
-          "start": 81904,
+          "start": 81908,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 81951,
+          "start": 81955,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 81968,
+          "start": 81972,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
           ]
         },
         {
-          "start": 81996,
+          "start": 82000,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 82072,
+          "start": 82076,
           "afterCount": 4,
           "beforeLines": [
             "    \"orderId\": \"765944a3-db27-4365-8ff8-a4dc1f0e4b81\",",
@@ -2718,14 +2822,14 @@
           ]
         },
         {
-          "start": 82078,
+          "start": 82082,
           "afterCount": 1,
           "beforeLines": [
             "      \"b5e03e4f-7764-4126-a87a-0952503b89b0\""
           ]
         },
         {
-          "start": 88003,
+          "start": 88007,
           "afterCount": 1,
           "beforeLines": [
             "  \"endedAt\": \"2026-11-25T20:30:23.004Z\""
@@ -2735,7 +2839,7 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "ddd2c09d25e387016dac3342d5572a72cbbc693639c615ffdc5568da03be368f",
+      "after": "701afbeac5ebf1774db93cc76f9ef97a131e5a1056189748b2c5b3bd19345910",
       "inverse": [
         {
           "start": 59,
@@ -2780,6 +2884,13 @@
           ]
         },
         {
+          "start": 511,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638\""
+          ]
+        },
+        {
           "start": 519,
           "afterCount": 1,
           "beforeLines": [
@@ -2798,6 +2909,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
+          ]
+        },
+        {
+          "start": 567,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
@@ -2824,6 +2942,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
+          ]
+        },
+        {
+          "start": 1019,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
@@ -2862,164 +2987,169 @@
           ]
         },
         {
-          "start": 1383,
+          "start": 1306,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 1387,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 1407,
+          "start": 1411,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 1431,
+          "start": 1435,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1446,
+          "start": 1450,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1463,
+          "start": 1467,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
           ]
         },
         {
-          "start": 1471,
+          "start": 1475,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 1491,
+          "start": 1495,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1519,
+          "start": 1523,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 1539,
+          "start": 1543,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1571,
+          "start": 1575,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1575,
+          "start": 1579,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 1651,
+          "start": 1655,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 1655,
+          "start": 1659,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1659,
+          "start": 1663,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
           ]
         },
         {
-          "start": 1671,
+          "start": 1675,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1718,
+          "start": 1722,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1735,
+          "start": 1739,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
           ]
         },
         {
-          "start": 1763,
+          "start": 1767,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 5474,
+          "start": 5478,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 499,"
           ]
         },
         {
-          "start": 5479,
+          "start": 5483,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1484,"
           ]
         },
         {
-          "start": 5601,
+          "start": 5605,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1082,"
           ]
         },
         {
-          "start": 5606,
+          "start": 5610,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1088,"
           ]
         },
         {
-          "start": 5611,
+          "start": 5615,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1859,"
           ]
         },
         {
-          "start": 5615,
+          "start": 5619,
           "afterCount": 2,
           "beforeLines": [
             "      \"file\": \"customer-web/src/App.tsx\",",
@@ -3425,7 +3555,7 @@
     },
     "tests/december-ui-audit.test.ts": {
       "before": null,
-      "after": "752fd0a745898c11e0a2a1d883282f118d866fef6c7c9ec700d0c35662ffa410"
+      "after": "33bd1b58962ff014174501b5aab4912a87da6a708f504362cc9efa289172a447"
     },
     "tests/on225-owner-fixes-e.test.ts": {
       "before": "6988f136cd4699db25fea5421a7b68e555d59b167790efefaf8997fe46b9a500",
@@ -3759,35 +3889,40 @@
     },
     "src/stores/useAppStore.ts": {
       "before": "98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c",
-      "after": "b5cbdd68a783762f270a8163549a1d002049426cf0aa8f170b9aa717e100788e",
+      "after": "ba524d7cd88148510058d078f2b7008562b839992307389143bfdf5ffcce872e",
       "inverse": [
         {
-          "start": 51,
+          "start": 1,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 104,
+          "start": 52,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 105,
           "afterCount": 2,
           "beforeLines": []
         },
         {
-          "start": 213,
+          "start": 214,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 316,
+          "start": 317,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 325,
+          "start": 326,
           "afterCount": 8,
           "beforeLines": []
         },
         {
-          "start": 337,
+          "start": 338,
           "afterCount": 4,
           "beforeLines": [
             "    if (branches.length > 0) {",
@@ -3798,12 +3933,12 @@
           ]
         },
         {
-          "start": 466,
+          "start": 467,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 468,
+          "start": 469,
           "afterCount": 2,
           "beforeLines": [
             "      const center = await fetchExpenseShiftCenterFromSupabase(",
@@ -3812,21 +3947,71 @@
           ]
         },
         {
-          "start": 651,
+          "start": 652,
           "afterCount": 12,
           "beforeLines": []
         },
         {
-          "start": 666,
+          "start": 667,
           "afterCount": 2,
           "beforeLines": [
             "      this.state.activeBranch = branch;"
           ]
         },
         {
-          "start": 687,
+          "start": 688,
           "afterCount": 1,
           "beforeLines": []
+        },
+        {
+          "start": 786,
+          "afterCount": 1,
+          "beforeLines": [
+            "        this.setToast(`فشل تأكيد الطلب: ${res.error}`, 'error');"
+          ]
+        },
+        {
+          "start": 789,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(res.message || 'تم قبول الطلب وحجز المخزون بنجاح');"
+          ]
+        },
+        {
+          "start": 864,
+          "afterCount": 1,
+          "beforeLines": [
+            "        this.setToast(`فشل إلغاء الطلب: ${res.error}`, 'error');"
+          ]
+        },
+        {
+          "start": 867,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(res.message || 'تم إلغاء الطلب وتحرير الكميات المحجوزة');"
+          ]
+        },
+        {
+          "start": 936,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(`فشل تأكيد القبض والتسليم: ${res.error}`, 'error');"
+          ]
+        },
+        {
+          "start": 941,
+          "afterCount": 1,
+          "beforeLines": [
+            "      res.message ||",
+            "        'تم تأكيد القبض والتسليم وخصم المخزون وربط العملية بالوردية.'"
+          ]
+        },
+        {
+          "start": 964,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(`فشل تسليم الطلب وتسجيل الحساب: ${result.error}`, 'error');"
+          ]
         },
         {
           "start": 968,
@@ -3836,17 +4021,74 @@
           ]
         },
         {
-          "start": 1606,
+          "start": 990,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(`فشل تسجيل المرتجع: ${result.error}`, 'error');"
+          ]
+        },
+        {
+          "start": 999,
+          "afterCount": 1,
+          "beforeLines": [
+            "      result.message ||",
+            "        `تم تسجيل المرتجع ${result.returnNumber || ''} بنجاح.`"
+          ]
+        },
+        {
+          "start": 1022,
+          "afterCount": 1,
+          "beforeLines": [
+            "        this.setToast(`فشل تحديث حالة الطلب: ${res.error}`, 'error');"
+          ]
+        },
+        {
+          "start": 1025,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(res.message || `تم تحديث حالة الطلب إلى ${nextStatus}`);"
+          ]
+        },
+        {
+          "start": 1032,
+          "afterCount": 1,
+          "beforeLines": [
+            "      'تعذر تحديث الطلب لأن الاتصال بقاعدة بيانات Supabase غير متاح.',"
+          ]
+        },
+        {
+          "start": 1067,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(`فشل بدء التوصيل: ${result.error}`, 'error');"
+          ]
+        },
+        {
+          "start": 1072,
+          "afterCount": 1,
+          "beforeLines": [
+            "    this.setToast(result.message || 'بدأ التوصيل وتم تحديد وقت الوصول.');"
+          ]
+        },
+        {
+          "start": 1605,
           "afterCount": 3,
           "beforeLines": [
             "        this.state.activeBranch = br;"
           ]
         },
         {
-          "start": 1691,
+          "start": 1690,
           "afterCount": 3,
           "beforeLines": [
             "      this.state.activeBranch = br;"
+          ]
+        },
+        {
+          "start": 1827,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(result.error || 'فشلت عملية البيع المباشر.', 'error');"
           ]
         }
       ]
@@ -4543,6 +4785,68 @@
           ]
         }
       ]
+    },
+    "src/features/orders/EditAddressModal.tsx": {
+      "before": "28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638",
+      "after": "f7276b9a4f49eb74abf21a9129919e55d1f5f69356c52e01292cff2eed3b8e8d",
+      "inverse": [
+        {
+          "start": 14,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 120,
+          "afterCount": 1,
+          "beforeLines": [
+            "      setError(result.error || 'تعذر حفظ العنوان.');"
+          ]
+        },
+        {
+          "start": 123,
+          "afterCount": 1,
+          "beforeLines": [
+            "    setToast(result.message || 'تم تحديث عنوان التوصيل.', 'success');"
+          ]
+        }
+      ]
+    },
+    "src/features/pos/PosView.tsx": {
+      "before": "07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4",
+      "after": "994266ec73e9723724cb7674948f32b9dece203bf73bf76fd64e7f2dcbff4845",
+      "inverse": [
+        {
+          "start": 600,
+          "afterCount": 1,
+          "beforeLines": [
+            "      setToast(`تم حفظ البيع V2: ${result.data.orderNumber}`);"
+          ]
+        }
+      ]
+    },
+    "src/services/supabase/orders.service.ts": {
+      "before": "962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d",
+      "after": "0cbab7f9bd43a5e5766801085b152398878d8a32e73143962b7a98af112d1ddd",
+      "inverse": [
+        {
+          "start": 683,
+          "afterCount": 1,
+          "beforeLines": [
+            "      return { success: false, error: 'طلب Customer V2 يتطلب إكماله عبر التسوية المالية المعتمدة.' };"
+          ]
+        },
+        {
+          "start": 1062,
+          "afterCount": 1,
+          "beforeLines": [
+            "    return { success: false, error: 'استخدم مسار إكمال الطلب مع التسوية المالية.' };"
+          ]
+        }
+      ]
+    },
+    "src/utils/orderActionMessage.ts": {
+      "before": null,
+      "after": "22d3c34828d3f2e48f28e44a48b9ccc0eb290aedccd4b2f82cea521472dea783"
     }
   },
   "heroMedia": {

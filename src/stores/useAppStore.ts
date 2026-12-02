@@ -1,4 +1,5 @@
 import {requestScreenNavigation} from '../utils/screenHistory';
+import {orderActionMessage} from '../utils/orderActionMessage';
 /**
  * Nawasrah Business Manager - Global Application Store & State Engine
  */
@@ -783,10 +784,10 @@ class StoreEngine {
     if (isSupabaseConfigured) {
       const res = await confirmOrderInSupabase(orderId, notes);
       if (!res.success) {
-        this.setToast(`فشل تأكيد الطلب: ${res.error}`, 'error');
+        this.setToast(orderActionMessage(res.error, 'تعذر تأكيد الطلب. حدّثه وراجع حالته قبل المحاولة مجدداً.'), 'error');
         return;
       }
-      this.setToast(res.message || 'تم قبول الطلب وحجز المخزون بنجاح');
+      this.setToast(orderActionMessage(res.message, 'تم قبول الطلب وبدء التجهيز.'));
       await this.refreshOrdersFromSupabase();
       await this.refreshProductsFromSupabase();
       return;
@@ -861,10 +862,10 @@ class StoreEngine {
     if (isSupabaseConfigured) {
       const res = await cancelOrderInSupabase(orderId, reason);
       if (!res.success) {
-        this.setToast(`فشل إلغاء الطلب: ${res.error}`, 'error');
+        this.setToast(orderActionMessage(res.error, 'تعذر تأكيد إلغاء الطلب. تحقق من حالته قبل المحاولة مجدداً.'), 'error');
         return;
       }
-      this.setToast(res.message || 'تم إلغاء الطلب وتحرير الكميات المحجوزة');
+      this.setToast(orderActionMessage(res.message, 'تم إلغاء الطلب.'));
       await this.refreshOrdersFromSupabase();
       await this.refreshProductsFromSupabase();
       return;
@@ -933,13 +934,12 @@ class StoreEngine {
       notes
     );
     if (!res.success) {
-      this.setToast(`فشل تأكيد القبض والتسليم: ${res.error}`, 'error');
+      this.setToast(orderActionMessage(res.error, 'تعذر تأكيد القبض والتسليم. تحقق من حالة الطلب قبل المحاولة مجدداً.'), 'error');
       return false;
     }
 
     this.setToast(
-      res.message ||
-        'تم تأكيد القبض والتسليم وخصم المخزون وربط العملية بالوردية.'
+      orderActionMessage(res.message, 'تم تسليم الطلب وتسجيل المبلغ المقبوض.')
     );
     await this.refreshOrdersFromSupabase();
     await this.refreshProductsFromSupabase();
@@ -962,7 +962,7 @@ class StoreEngine {
 
     const result = await completeWebsiteOrderWithSettlementInSupabase(input);
     if (!result.success) {
-      this.setToast(`فشل تسليم الطلب وتسجيل الحساب: ${result.error}`, 'error');
+      this.setToast(orderActionMessage(result.error, 'تعذر تأكيد التسليم وتسجيل الحساب. تحقق من حالة الطلب قبل المحاولة مجدداً.'), 'error');
       return false;
     }
 
@@ -988,7 +988,7 @@ class StoreEngine {
 
     const result = await returnCompletedWebsiteOrderInSupabase(input);
     if (!result.success) {
-      this.setToast(`فشل تسجيل المرتجع: ${result.error}`, 'error');
+      this.setToast(orderActionMessage(result.error, 'تعذر تأكيد تسجيل المرتجع. تحقق من حالة الطلب قبل المحاولة مجدداً.'), 'error');
       return false;
     }
 
@@ -997,8 +997,7 @@ class StoreEngine {
     await this.refreshInventoryMovementsFromSupabase();
     await this.refreshExpenseShiftCenterFromSupabase();
     this.setToast(
-      result.message ||
-        `تم تسجيل المرتجع ${result.returnNumber || ''} بنجاح.`
+      orderActionMessage(result.message, result.returnNumber ? `تم تسجيل المرتجع ${result.returnNumber}.` : 'تم تسجيل المرتجع.')
     );
     return true;
   }
@@ -1021,17 +1020,17 @@ class StoreEngine {
       }
 
       if (!res.success) {
-        this.setToast(`فشل تحديث حالة الطلب: ${res.error}`, 'error');
+        this.setToast(orderActionMessage(res.error, 'تعذر تحديث حالة الطلب. حدّثه وراجع حالته قبل المحاولة مجدداً.'), 'error');
         return;
       }
-      this.setToast(res.message || `تم تحديث حالة الطلب إلى ${nextStatus}`);
+      this.setToast(orderActionMessage(res.message, 'تم تحديث حالة الطلب.'));
       await this.refreshOrdersFromSupabase();
       await this.refreshProductsFromSupabase();
       return;
     }
 
     this.setToast(
-      'تعذر تحديث الطلب لأن الاتصال بقاعدة بيانات Supabase غير متاح.',
+      'تعذر تحديث الطلب. تحقق من الاتصال ثم حاول مجدداً.',
       'error'
     );
   }
@@ -1066,12 +1065,12 @@ class StoreEngine {
       notes
     );
     if (!result.success) {
-      this.setToast(`فشل بدء التوصيل: ${result.error}`, 'error');
+      this.setToast(orderActionMessage(result.error, 'تعذر تأكيد بدء التوصيل. تحقق من حالة الطلب قبل المحاولة مجدداً.'), 'error');
       return result;
     }
 
     await this.refreshOrdersFromSupabase();
-    this.setToast(result.message || 'بدأ التوصيل وتم تحديد وقت الوصول.');
+    this.setToast(orderActionMessage(result.message, 'تم حفظ بيانات التوصيل.'));
     return result;
   }
 
@@ -1826,7 +1825,7 @@ class StoreEngine {
     });
 
     if (!result.success || !result.data) {
-      this.setToast(result.error || 'فشلت عملية البيع المباشر.', 'error');
+      this.setToast(orderActionMessage(result.error, 'تعذر تأكيد حفظ البيع. راجع سجل المبيعات قبل المحاولة مجدداً.'), 'error');
       return { success: false, error: result.error };
     }
 

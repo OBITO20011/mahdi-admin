@@ -15,6 +15,7 @@ import {DamageLossReportSection} from '../src/features/reports/DamageLossReportS
 import {damageProfitEffects, reportProfitSteps} from '../src/utils/reportProfitSteps';
 import type {DamageLosses} from '../src/types/reports';
 import {orderStatusNote} from '../src/features/orders/orderStatus';
+import {orderActionMessage} from '../src/utils/orderActionMessage';
 import {CheckoutReceiptPanel} from '../customer-web/src/components/CheckoutReceiptPanel';
 import {buildWhatsAppOrderMessage} from '../customer-web/src/utils/checkout';
 import {driverPaidDeliveryMessage} from '../customer-web/src/utils/ownerCheckoutRules';
@@ -141,6 +142,37 @@ test('the status history translates only known technical notes and preserves ope
   assert.equal(orderStatusNote('إكمال طلب V2 واستهلاك الحجز ذريًا'), 'تم تسليم الطلب وخُصمت الكمية المحجوزة');
   assert.equal(orderStatusNote(' اتصل بالقسم V2 عند الوصول '), ' اتصل بالقسم V2 عند الوصول ');
   assert.match(source('src/features/orders/OrderDetailModal.tsx'), /orderStatusNote\(entry.reason\)/u);
+});
+
+test('order and point-of-sale notifications show Arabic copy without internal server vocabulary', () => {
+  const fallback = 'تعذر إتمام الإجراء. راجع حالة الطلب.';
+  const cases = [
+    ['تم إلغاء طلب V2 وتحرير الحجز.', 'تم إلغاء الطلب وفك حجز الكمية.'],
+    ['تم إكمال طلب V2 واستهلاك مكوناته وتجميد تكلفته مرة واحدة.', 'تم تسليم الطلب وتسجيل الحساب.'],
+    ['PARCEL_FINALIZATION_REQUIRES_INTERNAL_PROTOCOL: استخدم مسار الإكمال الذري المحمي.', 'أكمل هذا الطلب من زر التسليم وتسجيل الحساب.'],
+    ['ADMIN_LIFECYCLE_RESPONSE_INVALID: وصل رد غير مكتمل.', 'لم يصل رد كامل. تحقق من حالة الطلب قبل المحاولة مجدداً.'],
+    ['PHASE3_CUSTOMER_SETTLEMENT_INVALID: CliQ reference is required.', 'أدخل رقم مرجع CliQ.'],
+    ['Order is not Customer V2.', fallback],
+    ['Unexpected error: فشل تسجيل العملية', fallback],
+    ['تعذر إكمال التسجيل الذري', fallback],
+    ['تعذر تجميد التكلفة', fallback],
+    ['راجع بيانات التوصيل.', 'راجع بيانات التوصيل.'],
+    ['مرجع CliQ مطلوب.', 'مرجع CliQ مطلوب.'],
+  ];
+  for (const [serverMessage, expected] of cases) {
+    const displayed = orderActionMessage(serverMessage, fallback);
+    assert.equal(displayed, expected);
+    assert.doesNotMatch(displayed, /V2|ذري|تجميد/u);
+  }
+  const store = source('src/stores/useAppStore.ts');
+  assert.match(store, /cancelOrderInSupabase\(orderId, reason\)[\s\S]*?setToast\(orderActionMessage\(res\.message, 'تم إلغاء الطلب\.'\)\)/u);
+  assert.match(store, /setToast\(orderActionMessage\(result\.error, 'تعذر تأكيد التسليم/u);
+  const pos = source('src/features/pos/PosView.tsx');
+  assert.ok(pos.includes('تم حفظ البيع: ${result.data.orderNumber}'));
+  assert.doesNotMatch(pos, /تم حفظ البيع V2/u);
+  const orders = source('src/services/supabase/orders.service.ts');
+  assert.ok(orders.includes("error: 'أكمل هذا الطلب من زر التسليم وتسجيل الحساب.'"));
+  assert.doesNotMatch(orders, /error: '[^'\n]*V2/u);
 });
 
 test('guest order success, tracking and WhatsApp use an order total rather than a product subtotal', () => {

@@ -681,7 +681,7 @@ export async function completeWebsiteOrderWithPaymentInSupabase(
 
   try {
     if (await isCustomerV2Order(supabase, orderId)) {
-      return { success: false, error: 'طلب Customer V2 يتطلب إكماله عبر التسوية المالية المعتمدة.' };
+      return { success: false, error: 'أكمل هذا الطلب من زر التسليم وتسجيل الحساب.' };
     }
     const { data, error } = await supabase.rpc(
       'complete_website_order_with_payment',
@@ -1060,7 +1060,7 @@ export async function updateOrderStatusInSupabase(
 
   if (newStatus === 'cancelled') return cancelOrderInSupabase(orderId, notes);
   if (newStatus === 'completed' || newStatus === 'delivered') {
-    return { success: false, error: 'استخدم مسار إكمال الطلب مع التسوية المالية.' };
+    return { success: false, error: 'أكمل هذا الطلب من زر التسليم وتسجيل الحساب.' };
   }
 
   try {

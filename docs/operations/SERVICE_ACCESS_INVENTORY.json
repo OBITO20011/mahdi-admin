@@ -509,7 +509,7 @@
     },
     {
       "file": "src/features/orders/EditAddressModal.tsx",
-      "sha256": "28d8942eecf945e530b67047692c1ceb09bb233a001b2760e665820e3fedc638"
+      "sha256": "f7276b9a4f49eb74abf21a9129919e55d1f5f69356c52e01292cff2eed3b8e8d"
     },
     {
       "file": "src/features/orders/OrderCommercialSummary.tsx",
@@ -565,7 +565,7 @@
     },
     {
       "file": "src/features/pos/PosView.tsx",
-      "sha256": "07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4"
+      "sha256": "994266ec73e9723724cb7674948f32b9dece203bf73bf76fd64e7f2dcbff4845"
     },
     {
       "file": "src/features/pos/saleMethods.ts",
@@ -1017,7 +1017,7 @@
     },
     {
       "file": "src/services/supabase/orders.service.ts",
-      "sha256": "962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d"
+      "sha256": "0cbab7f9bd43a5e5766801085b152398878d8a32e73143962b7a98af112d1ddd"
     },
     {
       "file": "src/services/supabase/ownerWithdrawals.service.ts",
@@ -1173,7 +1173,7 @@
     },
     {
       "file": "src/stores/useAppStore.ts",
-      "sha256": "b5cbdd68a783762f270a8163549a1d002049426cf0aa8f170b9aa717e100788e"
+      "sha256": "ba524d7cd88148510058d078f2b7008562b839992307389143bfdf5ffcce872e"
     },
     {
       "file": "src/stores/useAuthStore.ts",
@@ -1302,6 +1302,10 @@
     {
       "file": "src/utils/operatorError.ts",
       "sha256": "985d47432b9cefe311ce40eb95ee34cd1a13cd73bba9fceb689b7fce92f2a49e"
+    },
+    {
+      "file": "src/utils/orderActionMessage.ts",
+      "sha256": "22d3c34828d3f2e48f28e44a48b9ccc0eb290aedccd4b2f82cea521472dea783"
     },
     {
       "file": "src/utils/orderCalculations.ts",
