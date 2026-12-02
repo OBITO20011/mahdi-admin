@@ -141,7 +141,15 @@ test('all active order flows remain reachable with identical action identity and
   await page.getByRole('button', { name: 'إغلاق', exact: true }).click();
   await page.getByRole('button', { name: 'فتح الطلب W-10481', exact: true }).click();
   await page.getByRole('button', { name: 'بدء التوصيل وتحديد وقت الوصول', exact: true }).click();
-  await page.getByLabel('رقم هاتف السائق').fill('0791234567');
+  const driverPhone = page.getByLabel('رقم هاتف السائق');
+  const startDelivery = page.getByRole('button', { name: 'بدء التوصيل', exact: true });
+  await driverPhone.fill('');
+  await startDelivery.click();
+  await expect(page.getByRole('alert').filter({hasText:'أدخل رقم السائق.'})).toBeVisible();
+  await expect(driverPhone).toHaveAttribute('aria-invalid','true');
+  await expect(page.getByTestId('orders-action')).not.toContainText('startOrUpdateOrderDelivery');
+  await driverPhone.fill('0791234567');
+  await expect(page.getByRole('alert').filter({hasText:'أدخل رقم السائق.'})).toHaveCount(0);
   await page.getByRole('button', { name: 'بدء التوصيل', exact: true }).click();
   await expect(page.getByTestId('orders-action')).toContainText(`"method":"startOrUpdateOrderDelivery","args":["${ordersFixture[1].id}",30,"0791234567",null]`);
   await page.getByRole('button', { name: 'إغلاق', exact: true }).click();
@@ -280,4 +288,18 @@ for(const width of [1280,1366])for(const long of [false,true])test(`orders list 
   expect(await box.evaluate(e=>e.scrollWidth-e.clientWidth)).toBeLessThanOrEqual(1);
   await expect(box.getByRole('columnheader',{name:'الإجمالي',exact:true})).toBeInViewport({ratio:1});
   const open=await box.getByRole('button',{name:/^فتح الطلب /}).first().boundingBox();expect(open!.height).toBeGreaterThanOrEqual(44);expect(open!.width).toBeGreaterThanOrEqual(44);
+});
+
+test('delivery settlement presents a plain success message instead of the server internals', async ({page})=>{
+  await page.route('**/rest/v1/orders?*',route=>route.fulfill({json:{operation_id:null}}));
+  await page.route('**/rest/v1/rpc/complete_website_order_with_settlement',route=>route.fulfill({json:{
+    success:true, message:'تم إكمال طلب V2 واستهلاك مكوناته وتجميد تكلفته مرة واحدة.',
+    remaining_in_minor_units:0,
+  }}));
+  await page.goto(url('settlementCopy'));
+  await page.getByRole('button',{name:'فتح الطلب W-10478',exact:true}).click();
+  await page.getByRole('button',{name:'تسليم الطلب وتسجيل الحساب',exact:true}).click();
+  await page.getByRole('button',{name:'اعتماد التسليم والحساب',exact:true}).click();
+  await expect(page.getByText('تم تسليم الطلب وتسجيل الحساب.',{exact:true})).toBeVisible();
+  await expect(page.getByText(/استهلاك مكوناته/u)).toHaveCount(0);
 });

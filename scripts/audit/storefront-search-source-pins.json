@@ -4,7 +4,7 @@
   "entries": {
     "customer-web/src/App.tsx": {
       "before": "b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b",
-      "after": "4e703e9513cda0e472b218fbba794e5362d71ff096eec98d1449083a77fd10f9",
+      "after": "cd76c9f9e0052ccdf22142b37b20695a9263eaf1cd0deeeef8bd126beaddaa93",
       "inverse": [
         {
           "start": 17,
@@ -40,17 +40,27 @@
           "beforeLines": []
         },
         {
-          "start": 240,
-          "afterCount": 2,
-          "beforeLines": []
-        },
-        {
-          "start": 250,
+          "start": 140,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 287,
+          "start": 142,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 243,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 253,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 290,
           "afterCount": 1,
           "beforeLines": [
             "  const pendingLoadRef = useRef<Record<StorefrontResource, Promise<void> | null>>({",
@@ -58,7 +68,7 @@
           ]
         },
         {
-          "start": 292,
+          "start": 295,
           "afterCount": 3,
           "beforeLines": [
             "  const catalogRequestSequenceRef = useRef(0);",
@@ -66,31 +76,31 @@
           ]
         },
         {
-          "start": 338,
+          "start": 341,
           "afterCount": 14,
           "beforeLines": []
         },
         {
-          "start": 358,
+          "start": 361,
           "afterCount": 1,
           "beforeLines": [
             "      searchQuery: searchQuery.trim() || undefined,"
           ]
         },
         {
-          "start": 370,
+          "start": 373,
           "afterCount": 1,
           "beforeLines": [
             "      searchQuery,"
           ]
         },
         {
-          "start": 384,
+          "start": 387,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 386,
+          "start": 389,
           "afterCount": 0,
           "beforeLines": [
             "      if (catalogRequestKeyRef.current === catalogQueryKey && pendingLoadRef.current.catalog) {",
@@ -99,7 +109,7 @@
           ]
         },
         {
-          "start": 387,
+          "start": 390,
           "afterCount": 1,
           "beforeLines": [
             "      const requestSequence = ++catalogRequestSequenceRef.current;",
@@ -109,7 +119,7 @@
           ]
         },
         {
-          "start": 391,
+          "start": 394,
           "afterCount": 5,
           "beforeLines": [
             "        try {",
@@ -140,7 +150,7 @@
           ]
         },
         {
-          "start": 397,
+          "start": 400,
           "afterCount": 25,
           "beforeLines": [
             "      pendingLoadRef.current.catalog = request;",
@@ -152,45 +162,45 @@
           ]
         },
         {
-          "start": 423,
+          "start": 426,
           "afterCount": 1,
           "beforeLines": [
             "      }"
           ]
         },
         {
-          "start": 425,
+          "start": 428,
           "afterCount": 1,
           "beforeLines": [
             "    [catalogQuery, catalogQueryKey, isStale]"
           ]
         },
         {
-          "start": 427,
+          "start": 430,
           "afterCount": 2,
           "beforeLines": []
         },
         {
-          "start": 554,
+          "start": 557,
           "afterCount": 1,
           "beforeLines": [
             "    const delayMs = searchQuery.trim() ? 250 : 0;"
           ]
         },
         {
-          "start": 556,
+          "start": 559,
           "afterCount": 2,
           "beforeLines": []
         },
         {
-          "start": 561,
+          "start": 564,
           "afterCount": 1,
           "beforeLines": [
             "  }, [catalogQueryKey, loadCatalog, searchQuery]);"
           ]
         },
         {
-          "start": 851,
+          "start": 854,
           "afterCount": 2,
           "beforeLines": [
             "    () => (searchQuery.trim() ? products.slice(0, 5) : []),",
@@ -198,82 +208,178 @@
           ]
         },
         {
-          "start": 1279,
+          "start": 1092,
+          "afterCount": 2,
+          "beforeLines": [
+            "    itemsToRefresh: CartItem[] = cartItems"
+          ]
+        },
+        {
+          "start": 1098,
+          "afterCount": 1,
+          "beforeLines": [
+            "    if (unresolvedCheckoutAttempt) {"
+          ]
+        },
+        {
+          "start": 1111,
+          "afterCount": 1,
+          "beforeLines": [
+            "    if (snapshotProductIds.length === 0 && parcelFamilyIds.length === 0) return { items: [] };"
+          ]
+        },
+        {
+          "start": 1113,
+          "afterCount": 1,
+          "beforeLines": [
+            "    const snapshotKey = [...snapshotProductIds, ...parcelFamilyIds].sort().join(',');"
+          ]
+        },
+        {
+          "start": 1145,
+          "afterCount": 1,
+          "beforeLines": [
+            "          if(option.quantityTracked===false&&item.parcelInstances.some(instance=>instance.components.some(c=>!option.components.some(fresh=>fresh.productId===c.productId&&fresh.manualAvailable===true))))throw Error('تغيّر توفر إحدى النكهات؛ راجع الطرد قبل المتابعة.');"
+          ]
+        },
+        {
+          "start": 1157,
+          "afterCount": 1,
+          "beforeLines": [
+            "              throw new Error(`الكمية المطلوبة من ${component.flavorNameAr || component.nameAr} لم تعد متاحة.`);"
+          ]
+        },
+        {
+          "start": 1161,
+          "afterCount": 32,
+          "beforeLines": [
+            "        const persistedItems = await mutateCart((currentItems) =>",
+            "          reconcileCartSnapshot(",
+            "            currentItems,",
+            "            snapshotProducts,",
+            "            snapshotProductIds",
+            "          ).items.map((item) => {",
+            "            if (item.commercialLineKind !== 'configurable_parcel') return item;",
+            "            const option = optionByFamily.get(item.familyProductId);",
+            "            return option && option.configurationRevision === item.configurationRevision",
+            "              ? { ...item,...parcelAvailabilityFields(option), unitPriceInMinorUnits: option.parcelPriceInMinorUnits, saleUnitNameAr: option.saleUnitNameAr }",
+            "              : item;",
+            "          }),",
+            "          expectedCartRevision",
+            "        );"
+          ]
+        },
+        {
+          "start": 1205,
+          "afterCount": 1,
+          "beforeLines": [
+            "        return { items: persistedItems };"
+          ]
+        },
+        {
+          "start": 1219,
+          "afterCount": 1,
+          "beforeLines": [
+            "  }, [cartItems, cartStorageRecovery, commerceSnapshot.cart.envelope?.revision, mutateCart, unresolvedCheckoutAttempt]);"
+          ]
+        },
+        {
+          "start": 1231,
+          "afterCount": 12,
+          "beforeLines": []
+        },
+        {
+          "start": 1313,
           "afterCount": 1,
           "beforeLines": [
             "    setSearchQuery('');"
           ]
         },
         {
-          "start": 1315,
+          "start": 1349,
           "afterCount": 1,
           "beforeLines": [
             "    setSearchQuery('');"
           ]
         },
         {
-          "start": 1342,
+          "start": 1376,
           "afterCount": 1,
           "beforeLines": [
             "    setSearchQuery('');"
           ]
         },
         {
-          "start": 1358,
+          "start": 1392,
           "afterCount": 1,
           "beforeLines": [
             "  }, [catalogCategories]);"
           ]
         },
         {
-          "start": 1584,
+          "start": 1405,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 1410,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 1586,
+          "start": 1453,
+          "afterCount": 14,
+          "beforeLines": []
+        },
+        {
+          "start": 1637,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 1639,
           "afterCount": 1,
           "beforeLines": [
             "          setSearchQuery(value);"
           ]
         },
         {
-          "start": 1610,
+          "start": 1663,
           "afterCount": 1,
           "beforeLines": [
             "        onSuggestionSelect={(product) => { setSearchQuery(''); openProductDetails(product); }}"
           ]
         },
         {
-          "start": 1613,
+          "start": 1666,
           "afterCount": 1,
           "beforeLines": [
             "      <NetworkStatusBanner"
           ]
         },
         {
-          "start": 1619,
+          "start": 1672,
           "afterCount": 1,
           "beforeLines": [
             "      />"
           ]
         },
         {
-          "start": 1621,
+          "start": 1674,
           "afterCount": 4,
           "beforeLines": [
             "      {!settingsTrusted && ("
           ]
         },
         {
-          "start": 1626,
+          "start": 1679,
           "afterCount": 1,
           "beforeLines": [
             "          role={settingsUnavailable ? 'alert' : 'status'}"
           ]
         },
         {
-          "start": 1632,
+          "start": 1685,
           "afterCount": 1,
           "beforeLines": [
             "              {settingsUnavailable",
@@ -282,7 +388,7 @@
           ]
         },
         {
-          "start": 1634,
+          "start": 1687,
           "afterCount": 1,
           "beforeLines": [
             "            {settingsUnavailable && (",
@@ -290,7 +396,7 @@
           ]
         },
         {
-          "start": 1640,
+          "start": 1693,
           "afterCount": 1,
           "beforeLines": [
             "              </button>",
@@ -298,43 +404,43 @@
           ]
         },
         {
-          "start": 1666,
+          "start": 1719,
           "afterCount": 2,
           "beforeLines": [
             "        {settingsTrusted && storefrontSettings.showOffers && ("
           ]
         },
         {
-          "start": 1672,
+          "start": 1725,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 1699,
+          "start": 1752,
           "afterCount": 1,
           "beforeLines": [
             "              <CategoryShowcase"
           ]
         },
         {
-          "start": 1705,
+          "start": 1758,
           "afterCount": 1,
           "beforeLines": [
             "              />"
           ]
         },
         {
-          "start": 1774,
+          "start": 1827,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 1784,
+          "start": 1837,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 1858,
+          "start": 1911,
           "afterCount": 7,
           "beforeLines": [
             "              <div className=\"mt-3 flex flex-wrap items-center justify-between gap-2 px-1\">",
@@ -345,7 +451,7 @@
           ]
         },
         {
-          "start": 1878,
+          "start": 1931,
           "afterCount": 6,
           "beforeLines": [
             "            <div id=\"catalog-products\" className=\"scroll-mt-40\">",
@@ -367,32 +473,37 @@
           ]
         },
         {
-          "start": 1924,
+          "start": 1977,
           "afterCount": 1,
           "beforeLines": [
             "              <div data-testid=\"catalog-products-grid\" className=\"mt-6 grid grid-cols-2 gap-3 min-[380px]:grid-cols-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4\">"
           ]
         },
         {
-          "start": 1941,
+          "start": 1994,
           "afterCount": 1,
           "beforeLines": [
             "            {!isLoading && !loadError && catalogTotal > STOREFRONT_CATALOG_PAGE_SIZE && ("
           ]
         },
         {
-          "start": 2156,
+          "start": 2209,
           "afterCount": 1,
           "beforeLines": [
             "      <CategoryDrawer"
           ]
         },
         {
-          "start": 2163,
+          "start": 2216,
           "afterCount": 1,
           "beforeLines": [
             "      />"
           ]
+        },
+        {
+          "start": 2333,
+          "afterCount": 2,
+          "beforeLines": []
         }
       ]
     },
@@ -525,7 +636,7 @@
     },
     "docs/agent/project-state.json": {
       "before": "3b07a95ad005e2cc96d83bf729d60d19dfc04cacbf1a4e17d8f1230a0ccc8100",
-      "after": "e574ed0e12804c97eda49613670b9f7299c3cb3cdacf722d2b119d3d39e623bb",
+      "after": "8cbb900c57ece4e2ac7ea0a38e01f411cb8a55689e1a8d192a051de5ccf63e70",
       "inverse": [
         {
           "start": 3,
@@ -538,7 +649,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "8e8815962413e2aa570754c51e9cc10f574d59fc5b16ab5ef46b13416aec3540",
+      "after": "cd7f7b34708afcf4b52d9ed7d4a847e43190ce1eb97215b1ff1fd6516b0e0f29",
       "inverse": [
         {
           "start": 2,
@@ -559,6 +670,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 205,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cdb3fd556cfe7863893791f6c6dc931f7507837db37a0c02979561b0ecad73af\""
           ]
         },
         {
@@ -698,6 +816,13 @@
           "beforeLines": []
         },
         {
+          "start": 1465,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
+          ]
+        },
+        {
           "start": 1473,
           "afterCount": 1,
           "beforeLines": [
@@ -754,6 +879,13 @@
           ]
         },
         {
+          "start": 1661,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
+          ]
+        },
+        {
           "start": 1673,
           "afterCount": 1,
           "beforeLines": [
@@ -764,6 +896,13 @@
           "start": 1720,
           "afterCount": 4,
           "beforeLines": []
+        },
+        {
+          "start": 1737,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
+          ]
         },
         {
           "start": 1765,
@@ -783,7 +922,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "cda4a0c9d2869896beaa479adb4270c58268d455f8eca98eb69a88b6d59e45fc",
+      "after": "d1cf62659bed7a18ead4f23adb94ff6f1b9c4d74acb0e219537d6c7ffd434c7c",
       "inverse": [
         {
           "start": 2,
@@ -804,6 +943,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 205,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cdb3fd556cfe7863893791f6c6dc931f7507837db37a0c02979561b0ecad73af\""
           ]
         },
         {
@@ -943,6 +1089,13 @@
           "beforeLines": []
         },
         {
+          "start": 1465,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
+          ]
+        },
+        {
           "start": 1473,
           "afterCount": 1,
           "beforeLines": [
@@ -999,6 +1152,13 @@
           ]
         },
         {
+          "start": 1661,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
+          ]
+        },
+        {
           "start": 1673,
           "afterCount": 1,
           "beforeLines": [
@@ -1009,6 +1169,13 @@
           "start": 1720,
           "afterCount": 4,
           "beforeLines": []
+        },
+        {
+          "start": 1737,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
+          ]
         },
         {
           "start": 1765,
@@ -1028,13 +1195,20 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "c3bc93c1a601c62f290db70b8bb3b41793f986ae5d7758315b9401b07a4d38d4",
+      "after": "1a7935246e7e5c8c823a2fd25d2f771409d3e8058f8d8f4f9dcdfb7472252f27",
       "inverse": [
         {
           "start": 59,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 203,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cdb3fd556cfe7863893791f6c6dc931f7507837db37a0c02979561b0ecad73af\""
           ]
         },
         {
@@ -1174,6 +1348,13 @@
           "beforeLines": []
         },
         {
+          "start": 1463,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
+          ]
+        },
+        {
           "start": 1471,
           "afterCount": 1,
           "beforeLines": [
@@ -1230,6 +1411,13 @@
           ]
         },
         {
+          "start": 1659,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
+          ]
+        },
+        {
           "start": 1671,
           "afterCount": 1,
           "beforeLines": [
@@ -1240,6 +1428,13 @@
           "start": 1718,
           "afterCount": 4,
           "beforeLines": []
+        },
+        {
+          "start": 1735,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
+          ]
         },
         {
           "start": 1763,
@@ -1290,7 +1485,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "7334aadc60f0b40152b734e5692791ab1d508e6e40386ea466a9902b2ba2a160",
+      "after": "fe935fdf11a1af307ce94c3ea14398eb2d2330a37a602216b6dfd31b2a10ddab",
       "inverse": [
         {
           "start": 2,
@@ -2274,6 +2469,13 @@
           ]
         },
         {
+          "start": 80436,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cdb3fd556cfe7863893791f6c6dc931f7507837db37a0c02979561b0ecad73af\""
+          ]
+        },
+        {
           "start": 80464,
           "afterCount": 1,
           "beforeLines": [
@@ -2410,6 +2612,13 @@
           "beforeLines": []
         },
         {
+          "start": 81696,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
+          ]
+        },
+        {
           "start": 81704,
           "afterCount": 1,
           "beforeLines": [
@@ -2466,6 +2675,13 @@
           ]
         },
         {
+          "start": 81892,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
+          ]
+        },
+        {
           "start": 81904,
           "afterCount": 1,
           "beforeLines": [
@@ -2476,6 +2692,13 @@
           "start": 81951,
           "afterCount": 4,
           "beforeLines": []
+        },
+        {
+          "start": 81968,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
+          ]
         },
         {
           "start": 81996,
@@ -2512,13 +2735,20 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "4ad300f1c0b015d3ef9b710e30cc0079c106d66574a2581ef26acb993fc113e6",
+      "after": "75fd72b10acb824a2faf5f4d6fa23a34bb78b92562987c2bb33ab41d9a0b298f",
       "inverse": [
         {
           "start": 59,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 203,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cdb3fd556cfe7863893791f6c6dc931f7507837db37a0c02979561b0ecad73af\""
           ]
         },
         {
@@ -2658,6 +2888,13 @@
           "beforeLines": []
         },
         {
+          "start": 1463,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
+          ]
+        },
+        {
           "start": 1471,
           "afterCount": 1,
           "beforeLines": [
@@ -2714,6 +2951,13 @@
           ]
         },
         {
+          "start": 1659,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
+          ]
+        },
+        {
           "start": 1671,
           "afterCount": 1,
           "beforeLines": [
@@ -2724,6 +2968,13 @@
           "start": 1718,
           "afterCount": 4,
           "beforeLines": []
+        },
+        {
+          "start": 1735,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
+          ]
         },
         {
           "start": 1763,
@@ -3379,8 +3630,15 @@
     },
     "src/features/orders/OrderDetailModal.tsx": {
       "before": "f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573",
-      "after": "17fe9ddc2b53331c503e6f3e00d3de6a4ad8e5bb67849f56adfdcf94ecc4d22d",
+      "after": "8befe58e7cb5100ceb50ca51d07a0ff565cdd397e2c3683b8476da8dfd00429e",
       "inverse": [
+        {
+          "start": 2,
+          "afterCount": 1,
+          "beforeLines": [
+            "import React, { useCallback, useContext, useEffect, useState, useSyncExternalStore } from 'react';"
+          ]
+        },
         {
           "start": 24,
           "afterCount": 1,
@@ -3389,7 +3647,41 @@
           ]
         },
         {
-          "start": 1182,
+          "start": 194,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 304,
+          "afterCount": 3,
+          "beforeLines": [
+            "      setToast(",
+            "        'أدخل رقم سائق أردني صحيح، مثل 0791234567.',",
+            "        'error'",
+            "      );"
+          ]
+        },
+        {
+          "start": 310,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 611,
+          "afterCount": 6,
+          "beforeLines": [
+            "                    onChange={(event) =>",
+            "                      setDeliveryDriverPhone(event.target.value)",
+            "                    }"
+          ]
+        },
+        {
+          "start": 623,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 1188,
           "afterCount": 1,
           "beforeLines": [
             "                      {entry.reason}"
@@ -3467,7 +3759,7 @@
     },
     "src/stores/useAppStore.ts": {
       "before": "98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c",
-      "after": "d699c95515faf7807b959f0ae54f86ac70c961bb8dd341c13f37866b58f033dc",
+      "after": "b5cbdd68a783762f270a8163549a1d002049426cf0aa8f170b9aa717e100788e",
       "inverse": [
         {
           "start": 51,
@@ -3535,6 +3827,13 @@
           "start": 687,
           "afterCount": 1,
           "beforeLines": []
+        },
+        {
+          "start": 968,
+          "afterCount": 1,
+          "beforeLines": [
+            "    this.setToast(result.message || 'تم تسليم الطلب وتحديث حساب العميل.');"
+          ]
         },
         {
           "start": 1606,
@@ -3913,6 +4212,253 @@
           ]
         }
       ]
+    },
+    "customer-web/src/components/CheckoutModal.tsx": {
+      "before": "28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d",
+      "after": "18fa4ad42a7ac4d4bb7ed0dcf231b28d7036d1bcedeca22c1fceb08e94622545",
+      "inverse": [
+        {
+          "start": 69,
+          "afterCount": 2,
+          "beforeLines": [
+            "import {checkoutErrorMessage} from '../utils/checkoutErrorMessage';"
+          ]
+        },
+        {
+          "start": 85,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 165,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 693,
+          "afterCount": 3,
+          "beforeLines": [
+            "        outcome.status === 'UNKNOWN' || outcome.status === 'REJECTED'"
+          ]
+        },
+        {
+          "start": 699,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 726,
+          "afterCount": 1,
+          "beforeLines": [
+            "      if (resolvedAttempt.status === 'VALID' && resolvedAttempt.attempt) {"
+          ]
+        },
+        {
+          "start": 1349,
+          "afterCount": 5,
+          "beforeLines": [
+            "                      {promotionError.includes('PARCEL_COMPONENT_NOT_ALLOWED')",
+            "                        ? checkoutErrorMessage(promotionError) : promotionError}"
+          ]
+        }
+      ]
+    },
+    "customer-web/src/services/checkoutRecoveryCoordinator.ts": {
+      "before": "1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690",
+      "after": "9da5768817b2fda5eeaedd62d40b414a2693b261fe02105cd6a034475102c08b",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 25,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 231,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "customer-web/src/utils/checkoutErrorMessage.ts": {
+      "before": "af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40",
+      "after": "fd553c505fd35d848d09805d2acc0835591883ba96ed111187f92dbf4378aab3",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 23,
+          "beforeLines": []
+        },
+        {
+          "start": 28,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 37,
+          "afterCount": 1,
+          "beforeLines": [
+            "  if (/STOCK.*(INSUFFICIENT|UNAVAILABLE)|INSUFFICIENT.*STOCK/u.test(message)) {",
+            "    return hasAttempt ? 'الكمية المطلوبة لم تعد متاحة. حدّث السلة وراجع الكميات بعد التحقق من المحاولة السابقة.'",
+            "      : 'الكمية المطلوبة لم تعد متاحة. حدّث السلة وراجع الكميات.';",
+            "  }"
+          ]
+        }
+      ]
+    },
+    "e2e/customer-checkout-isolated.spec.ts": {
+      "before": "740c9a4eeb67c5127a047b6a782f0a0b1d30e25a1dcabb64a0a1ee392bb624c4",
+      "after": "cfe286fa23664346568d8abad984ffbdafdc600e60ebc85191ceed3ffa4fb981",
+      "inverse": [
+        {
+          "start": 690,
+          "afterCount": 2,
+          "beforeLines": [
+            "    await expect(page.getByRole('heading', { name: 'تم تسجيل طلبك' })).toBeVisible();",
+            "    await page.getByRole('button', { name: 'العودة للمتجر' }).click();"
+          ]
+        }
+      ]
+    },
+    "e2e/customer-checkout-simplification.spec.ts": {
+      "before": "7e44b30f0049792d02699112446efd4e0707c88fa3ac8e3eedc9fcd63c6b5b14",
+      "after": "915c392c32c4bc8de6adef2a2326c8a2979392866e571abceaeec6d4a5cdd116",
+      "inverse": [
+        {
+          "start": 37,
+          "afterCount": 1,
+          "beforeLines": [
+            "async function mockStorefront(page: Page) {"
+          ]
+        },
+        {
+          "start": 53,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 58,
+          "afterCount": 1,
+          "beforeLines": [
+            "        items: [product], categories: [], brands: [], saleUnits: [],"
+          ]
+        },
+        {
+          "start": 60,
+          "afterCount": 1,
+          "beforeLines": [
+            "        total: 1, limit: 24, offset: 0,"
+          ]
+        },
+        {
+          "start": 71,
+          "afterCount": 1,
+          "beforeLines": [
+            "    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ items: [product] }) });"
+          ]
+        },
+        {
+          "start": 260,
+          "afterCount": 138,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-cheques-harness.tsx": {
+      "before": "23894dfdcbb7e75093d6b4dbc0bb24395adfcd10bf3d3c374b4f4f553d91d491",
+      "after": "e90dc721edefee28e91450c92c86e434bcf18cd0a884f0b3bb3388ca72a05163",
+      "inverse": [
+        {
+          "start": 49,
+          "afterCount": 1,
+          "beforeLines": [
+            "    return ok({...chequeResult(c),allocations:[{id:'allocation-1',party_kind:c.customer_id?'customer':'supplier',original_debt_at:'2026-07-01T09:00:00Z',amount_in_minor_units:c.amount_in_minor_units}],"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-cheques.spec.ts": {
+      "before": "0c09bf27f930f814a8b36b77cc034e5b4fb04e76185b58b684dda90ef09411dc",
+      "after": "43d84923253eddb1c03e716e429af7f276498e4dd17606a6b992667f28327f20",
+      "inverse": [
+        {
+          "start": 256,
+          "afterCount": 18,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-orders-harness.tsx": {
+      "before": "60e5a50c51f71290a2562c50d7cbf02c495fdb3242f0f1e4dc3cf816bbfb0e25",
+      "after": "2e8aa2cf4b07932da732ae3ff2ce05da4e77c623f8baf0c84ba582ebf7f7907b",
+      "inverse": [
+        {
+          "start": 11,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 65,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 69,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 84,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-orders.spec.ts": {
+      "before": "53f525f01b1705b84e2ac69a0b07601ad669ce7118d74cdd7526612b42d2f2b0",
+      "after": "9c30263645dd0ce209ab88bfc3b32bbfd023a291770b5e84599b89ef19d5f637",
+      "inverse": [
+        {
+          "start": 143,
+          "afterCount": 9,
+          "beforeLines": [
+            "  await page.getByLabel('رقم هاتف السائق').fill('0791234567');"
+          ]
+        },
+        {
+          "start": 292,
+          "afterCount": 14,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/cheques/ChequesView.tsx": {
+      "before": "cdb3fd556cfe7863893791f6c6dc931f7507837db37a0c02979561b0ecad73af",
+      "after": "4d872d706bee3240d003b4c17cf3b42ff90eacdcbc58ee455310ec21109436a6",
+      "inverse": [
+        {
+          "start": 144,
+          "afterCount": 1,
+          "beforeLines": [
+            "          <span>{a.partyKind==='customer'?'العميل':'المورد'} · {a.originalDebtAt?date(a.originalDebtAt):'عمر غير متاح'}</span><MoneyText amount={a.amount/1000} />"
+          ]
+        },
+        {
+          "start": 172,
+          "afterCount": 1,
+          "beforeLines": [
+            "          action.kind==='cancel'?'سيُنشأ قيد مستقل «إلغاء تسجيل شيك» بقيمته كاملة؛ لا عكس للدفعة الأصلية، ولا وسم شيك راجع.':'سيُنشأ قيد دين تعويضي بقيمته كاملة، مع بقاء الدفعة والمرتجعات كما هي.'}</p>"
+          ]
+        }
+      ]
+    },
+    "customer-web/tests/checkout-rejection-copy.test.ts": {
+      "before": null,
+      "after": "7678fcc1e09906f0c107870368a0012a88728c36fde95aba9c10d69237ed4cdc"
     }
   },
   "heroMedia": {

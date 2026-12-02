@@ -966,7 +966,7 @@ class StoreEngine {
       return false;
     }
 
-    this.setToast(result.message || 'تم تسليم الطلب وتحديث حساب العميل.');
+    this.setToast('تم تسليم الطلب وتسجيل الحساب.');
     await this.refreshOrdersFromSupabase();
     await this.refreshProductsFromSupabase();
     await this.refreshExpenseShiftCenterFromSupabase();

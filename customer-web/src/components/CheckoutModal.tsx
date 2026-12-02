@@ -67,7 +67,8 @@ import {
   calculateCartSubtotal,
 } from '../utils/cart';
 import { formatJod } from '../utils/money';
-import {checkoutErrorMessage} from '../utils/checkoutErrorMessage';
+import {checkoutErrorMessage, promotionErrorMessage, CHECKOUT_STOCK_UNAVAILABLE} from '../utils/checkoutErrorMessage';
+import type { StorefrontOffer } from '../types/offers';
 import { CheckoutProgress } from './CheckoutProgress';
 import { CheckoutReceiptPanel } from './CheckoutReceiptPanel';
 import { TurnstileWidget } from './TurnstileWidget';
@@ -82,6 +83,8 @@ interface CheckoutModalProps {
   storefrontSettings: PublicStorefrontSettings;
   settingsUnavailable: boolean;
   initialPromotionCode?: string;
+  promotionOffers?: StorefrontOffer[];
+  onRefreshAvailability: (attemptId: string) => Promise<boolean>;
   coordinator: CheckoutRecoveryCoordinator;
   onClose: () => void;
   onRetryStorefrontSettings: () => void;
@@ -160,6 +163,8 @@ export function CheckoutModal({
   storefrontSettings,
   settingsUnavailable,
   initialPromotionCode = '',
+  promotionOffers = [],
+  onRefreshAvailability,
   coordinator,
   onClose,
   onRetryStorefrontSettings,
@@ -686,10 +691,16 @@ export function CheckoutModal({
       setTurnstileToken('');
       setTurnstileResetSignal((current) => current + 1);
       setSubmitError(
-        outcome.status === 'UNKNOWN' || outcome.status === 'REJECTED'
+        outcome.status === 'REJECTED' && outcome.rejectionCode === 'quantity_unavailable'
+          ? CHECKOUT_STOCK_UNAVAILABLE
+          : outcome.status === 'UNKNOWN' || outcome.status === 'REJECTED'
           ? outcome.message
           : 'تحتاج محاولة الطلب إلى مراجعة قبل المتابعة.'
       );
+      if (outcome.status === 'REJECTED' &&
+        ['order_rejected', 'quantity_unavailable'].includes(outcome.rejectionCode ?? '')) {
+        if (await onRefreshAvailability(attempt.attemptId)) setSubmitError(CHECKOUT_STOCK_UNAVAILABLE);
+      }
     } catch (error) {
       const latest = coordinator.read();
       setPendingAttempt(latest.attempt.status === 'VALID' ? latest.attempt.attempt : null);
@@ -713,7 +724,7 @@ export function CheckoutModal({
     setTurnstileResetSignal((current) => current + 1);
     if (receipt) {
       const resolvedAttempt = coordinator.read().attempt;
-      if (resolvedAttempt.status === 'VALID' && resolvedAttempt.attempt) {
+      if (resolvedAttempt.status === 'VALID' && resolvedAttempt.attempt.receipt?.id === receipt.id) {
         void coordinator.dismissResolved(resolvedAttempt.attempt.attemptId);
       }
       setPendingAttempt(null);
@@ -1336,8 +1347,11 @@ export function CheckoutModal({
                   </div>
                   {promotionError && (
                     <p className="mt-2 text-[10px] font-bold text-rose-600">
-                      {promotionError.includes('PARCEL_COMPONENT_NOT_ALLOWED')
-                        ? checkoutErrorMessage(promotionError) : promotionError}
+                      {promotionErrorMessage(
+                        promotionError,
+                        promotionOffers.find(offer => offer.code === normalizePromotionCode(promotionInput))?.minimumSubtotalInMinorUnits,
+                        subtotal
+                      )}
                     </p>
                   )}
                   {activePromotionQuote && (

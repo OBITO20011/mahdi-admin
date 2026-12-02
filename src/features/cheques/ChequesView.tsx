@@ -142,7 +142,7 @@ export function ChequesView({operatingMode='full'}:{operatingMode?:OperatingMode
           {owner&&detail.cheque.status==='pending'&&<UiButton onClick={()=>begin('cancel',detail.cheque)} disabled={busy}>إلغاء تسجيل خاطئ</UiButton>}
         </div>}
         <section><h2 className="font-bold">أصول الدين المثبتة</h2><ul className="list-none space-y-2 p-0">{detail.allocations.map(a=><li key={a.id} className="flex flex-wrap justify-between gap-2">
-          <span>{a.partyKind==='customer'?'العميل':'المورد'} · {a.originalDebtAt?date(a.originalDebtAt):'عمر غير متاح'}</span><MoneyText amount={a.amount/1000} />
+          <span>{a.partyKind==='customer'?'العميل':'المورد'}{a.originalDebtAt&&<> · تاريخ الدين {date(a.originalDebtAt)}</>}</span><MoneyText amount={a.amount/1000} />
         </li>)}</ul></section>
         {detail.claims.map(c=><Card key={c.id}><h2 className="font-bold">{c.reference}</h2><p>{c.reason}</p><p>{c.partyKind==='customer'?'قيد دين عميل':'قيد ذمة مورد'} · <MoneyText amount={c.amount/1000} /></p>
           <p className="text-nw-muted">قيد مستقل؛ الدفعة والطلب والمرتجع الأصلي دون تعديل.</p>
@@ -170,7 +170,7 @@ export function ChequesView({operatingMode='full'}:{operatingMode?:OperatingMode
       {action&&<div className="space-y-4 text-sm">{errors}
         <p>شيك <bdi>{action.cheque.number}</bdi> بقيمة <MoneyText amount={action.cheque.amount/1000} currency /></p>
         <p>{action.kind==='clear'?'تأكيد الصرف لا يسجل حركة جديدة على الدرج أو دفعة ثانية.':action.kind==='endorse'?'تُنقص ذمة المورد بقيمة الشيك كاملة، دون حركة على الدرج.':
-          action.kind==='cancel'?'سيُنشأ قيد مستقل «إلغاء تسجيل شيك» بقيمته كاملة؛ لا عكس للدفعة الأصلية، ولا وسم شيك راجع.':'سيُنشأ قيد دين تعويضي بقيمته كاملة، مع بقاء الدفعة والمرتجعات كما هي.'}</p>
+          action.kind==='cancel'?'سيُنشأ قيد مستقل «إلغاء تسجيل شيك» بقيمته كاملة؛ لا عكس للدفعة الأصلية، ولا وسم شيك راجع.':action.cheque.direction==='outgoing'?'سيعود مبلغ الشيك مستحقاً للمورد.':'سيعود مبلغ الشيك ديناً على العميل.'}</p>
         {action.kind==='return'&&action.cheque.endorsedSupplierId&&<p className="font-bold text-nw-warn">سيعود دين العميل وذمة المورد معاً في معاملة واحدة.</p>}
         {(action.kind==='return'||action.kind==='cancel')&&<div><label htmlFor={`${ids}-reason`} className="mb-1 block font-semibold">السبب الإلزامي</label>
           <textarea id={`${ids}-reason`} className={`${field} !h-24 py-3`} value={reason} maxLength={500} disabled={busy} onChange={e=>setReason(e.target.value)} /></div>}

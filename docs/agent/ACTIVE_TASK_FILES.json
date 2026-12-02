@@ -3,7 +3,23 @@
   "files": [
     {
       "code": " M",
-      "path": "docs/operations/GO_LIVE_CUTOVER_OFF_ARCHIVE_AR.md"
+      "path": "customer-web/src/App.tsx"
+    },
+    {
+      "code": " M",
+      "path": "customer-web/src/components/CheckoutModal.tsx"
+    },
+    {
+      "code": " M",
+      "path": "customer-web/src/services/checkoutRecoveryCoordinator.ts"
+    },
+    {
+      "code": " M",
+      "path": "customer-web/src/utils/checkoutErrorMessage.ts"
+    },
+    {
+      "code": " M",
+      "path": "docs/agent/project-state.json"
     },
     {
       "code": " M",
@@ -27,19 +43,27 @@
     },
     {
       "code": " M",
-      "path": "e2e/package-f-go-live-harness.tsx"
+      "path": "e2e/customer-checkout-isolated.spec.ts"
     },
     {
       "code": " M",
-      "path": "e2e/package-f-go-live-setup.spec.ts"
+      "path": "e2e/customer-checkout-simplification.spec.ts"
     },
     {
       "code": " M",
-      "path": "e2e/package-f-products-harness.tsx"
+      "path": "e2e/package-f-cheques-harness.tsx"
     },
     {
       "code": " M",
-      "path": "e2e/package-f-products.spec.ts"
+      "path": "e2e/package-f-cheques.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-f-orders-harness.tsx"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-f-orders.spec.ts"
     },
     {
       "code": " M",
@@ -47,43 +71,19 @@
     },
     {
       "code": " M",
-      "path": "src/components/modals/AllModals.tsx"
+      "path": "src/features/cheques/ChequesView.tsx"
     },
     {
       "code": " M",
-      "path": "src/features/goLive/GoLiveSetupView.tsx"
+      "path": "src/features/orders/OrderDetailModal.tsx"
     },
     {
       "code": " M",
-      "path": "src/features/inventory/InventoryOpeningSetupModal.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/products/ProductFormModal.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/stores/modalTypes.ts"
-    },
-    {
-      "code": " M",
-      "path": "src/utils/ammanTime.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/on-cutover225-documentation.test.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/on225-product-form-checkbox.test.ts"
+      "path": "src/stores/useAppStore.ts"
     },
     {
       "code": "??",
-      "path": "src/features/products/parcelUnitMessages.ts"
-    },
-    {
-      "code": "??",
-      "path": "tests/product-parcel-unit-messages.test.ts"
+      "path": "customer-web/tests/checkout-rejection-copy.test.ts"
     }
   ]
 }

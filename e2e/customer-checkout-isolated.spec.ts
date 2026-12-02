@@ -688,8 +688,8 @@ test.describe('M10 isolated browser checkout', () => {
     expect(gatewaySubmissions).toBe(1);
     await page.getByRole('button', { name: 'فتح السلة' }).click();
     await page.getByRole('button', { name: 'إتمام الطلب بدون تسجيل دخول' }).click();
-    await expect(page.getByRole('heading', { name: 'تم تسجيل طلبك' })).toBeVisible();
-    await page.getByRole('button', { name: 'العودة للمتجر' }).click();
+    await expect(page.getByRole('heading', { name: 'إتمام طلب الجملة' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'تم تسجيل طلبك' })).toHaveCount(0);
     await expect.poll(async () => page.evaluate((key) => localStorage.getItem(key), attemptStorageKey)).toBeNull();
     const cleaned = await page.evaluate(({ cartKey, successKey, proofKey }) => ({
       cart: JSON.parse(localStorage.getItem(cartKey) || 'null'),

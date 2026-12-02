@@ -2,29 +2,29 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Owner-approved round 3 UI and cutover notes (items 13–16) on draft PR 139",
-  "baselineSha": "aa6d6694765e0d6d73cd655df1f97c27b8a6b3a4",
-  "branch": "codex/ui-audit-226",
+  "objective": "Owner-approved customer checkout and admin UI audit fixes 19–24",
+  "baselineSha": "6984307949672c012e9dae47d0ef231dbbd982ba",
+  "branch": "codex/checkout-attempt-ui-round3",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-02T00:50:01.001Z",
-  "checkpointedAt": "2026-12-02T01:28:49.412Z",
+  "startedAt": "2026-12-02T02:39:45.184Z",
+  "checkpointedAt": "2026-12-02T03:00:43.428Z",
   "inProgress": [],
   "completed": [
-    "Formatted finish and inventory-session timestamps in Asia/Amman; verified opening-reversal copy against the existing owner-only SQL guard.",
-    "Refresh all opening setup counters after a successful manual stock session using the existing status reader.",
-    "Mapped and pre-validated missing and indistinct parcel units, and documented the SALE-CARTON prerequisite."
+    "Start a fresh checkout after a durably reconciled prior success; keep unknown outcomes and idempotent gateway retries on the original attempt.",
+    "Explain stock rejection from confirmed availability and apply a refreshed cart only within the existing storage lock and matching attempt.",
+    "Translate promotion refusals and simplify driver-phone, delivery-success, and cheque wording."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "Admin typecheck and targeted ESLint",
-    "Eight focused Playwright cases on desktop Chromium and mobile WebKit",
-    "Focused unit and exact historical source checks"
+    "12 browser cases on desktop Chromium and mobile WebKit",
+    "244 storefront unit tests, admin and storefront types, and focused ESLint",
+    "Exact history projection and unchanged service access call inventory"
   ],
   "testsRemaining": [
-    "Full quality CI on the draft head"
+    "Full GitHub quality CI on the new draft"
   ],
   "findings": [],
   "blockers": [],
@@ -32,8 +32,8 @@
   "prohibitions": [
     "No deployment, hosted ERP access, merge, trial reset, database/RPC change, or font changes."
   ],
-  "nextExactAction": "Confirm complete GitHub quality CI on the updated draft PR 139; leave it unmerged for the owner.",
-  "workingTreeFingerprint": "DA064B361A2B286CD57A64842E881E1A8362F6891CA925B02BF7BD19BC99AD9A",
+  "nextExactAction": "Verify full CI on the new draft; leave it unmerged for review.",
+  "workingTreeFingerprint": "309A8FF91FEAB0093D0FCD5D0539E560C71799B61CB609E65D3DB2406F838486",
   "filesTouchedCount": 21,
-  "filesTouchedManifestSha256": "052525717e99b9343a9c99ff0dd8b3ee435fba713e2392e68ccd720b1def5ee6"
+  "filesTouchedManifestSha256": "194b10ce21f357f895fc7b5f2b0390bc0d5c2ef38afa2c445952450de7c609c7"
 }
