@@ -133,7 +133,7 @@ export function SupplierReplacementPanel({productId:initialProductId,supplierId:
     {!selection&&error&&<RejectionNotice reason={error}/>}{renderCaseWorkflow()}
   </div>;
   return <div dir="rtl" aria-busy={busy} data-testid="supplier-replacement-panel" className="space-y-4">
-    {supplierAllowed&&!damageOnly&&<div className="flex flex-wrap gap-2">{([['new','عملية جديدة'],['pending','المعلّق'],['history','السجل']] as const).map(([value,label])=><UiButton key={value} disabled={busy} onClick={()=>{setTab(value);setPageNo(1);setPreview(null);setDraft(null);setSelection(null);setError('');}}>{label}</UiButton>)}</div>}
+    {supplierAllowed&&!damageOnly&&<div className="nw-replacement-sections flex flex-wrap gap-2">{([['new','عملية جديدة'],['pending','المعلّق'],['history','السجل']] as const).map(([value,label])=><UiButton key={value} aria-pressed={tab===value} disabled={busy} onClick={()=>{setTab(value);setPageNo(1);setPreview(null);setDraft(null);setSelection(null);setError('');}}>{label}</UiButton>)}</div>}
     <p className="text-sm text-nw-muted">{damageOnly?'سجّل التالف بالطرد أو الباكيت، واختر سبب التلف.':'تبديل بنفس الصنف والعدد، بلا دفعة أو دين للمورد. البضاعة المعلّقة ليست جاهزة للبيع؛ عند استلامها تعود بتكلفتها وقت الإرسال.'}</p>
     {error&&!selection&&<RejectionNotice reason={error}><UiButton disabled={busy} onClick={()=>{setError('');setRevision(n=>n+1);}}>تحديث القراءة</UiButton></RejectionNotice>}
     {!recoveryReady?<p role="status">جاري التحقق من سجل المحاولة…</p>:attempt&&<Card className="space-y-2" data-testid="replacement-recovery">

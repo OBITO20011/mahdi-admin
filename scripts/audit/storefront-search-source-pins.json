@@ -636,7 +636,7 @@
     },
     "docs/agent/project-state.json": {
       "before": "3b07a95ad005e2cc96d83bf729d60d19dfc04cacbf1a4e17d8f1230a0ccc8100",
-      "after": "ce68638bbe8d7e2b465627c06cddb0a953530afbf8d04b78b544a02c7aa3a2a8",
+      "after": "684f093cd32e37ac6acf5d78a5d267eb93e45de44145a2cbaa5ef9aad85b5774",
       "inverse": [
         {
           "start": 3,
@@ -649,7 +649,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "200f499c739326fb14fd62a52848f91fecd142445dcd18cb51fee7dc70b51185",
+      "after": "4629c2f3c6c58b96aaa5419afd5201a49287660b7748ef0de74d9bf9d7ec8356",
       "inverse": [
         {
           "start": 2,
@@ -666,10 +666,38 @@
           ]
         },
         {
+          "start": 21,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"6d6a6d4d73d17d20ef2622669841ad7bd7156a0f9caf064176a207aa9ebc7de5\""
+          ]
+        },
+        {
           "start": 61,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 89,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d798defdcdec05c7d96426e3b08752f4b2df0c542af6cedf39416a9a018a459c\""
+          ]
+        },
+        {
+          "start": 117,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1cdf2883258a427a5a9d84ab23357da569b3cc935bf19e03edd9389c369aee71\""
+          ]
+        },
+        {
+          "start": 137,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"3d8991706e103362b48fc0f9994d1313363eae2c369003e2c6db99ccfd61d542\""
           ]
         },
         {
@@ -729,6 +757,34 @@
           ]
         },
         {
+          "start": 361,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"13e051e6167c78c41e88ae35082224337632f46af8138b2f74e6cb48d5357a0f\""
+          ]
+        },
+        {
+          "start": 365,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f800e073bdb38ab5bc7e7cb62fa29e90f30de05d199d096ec267ff2eadcd0c0d\""
+          ]
+        },
+        {
+          "start": 373,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"fea0dd76e1964061c889803d01ae80c0304fa81b0bad4de27501b5bfbbc4fd09\""
+          ]
+        },
+        {
+          "start": 505,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cef86f2616f7ff518d2f8fd8d6fcda2d1c9e0f0615f0ac08411151b9a5a6ac74\""
+          ]
+        },
+        {
           "start": 513,
           "afterCount": 1,
           "beforeLines": [
@@ -757,6 +813,13 @@
           ]
         },
         {
+          "start": 557,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c50f6d1f4005088933ec3ebbf77617640f3675bd43f2ce600c0f5bc8fe601381\""
+          ]
+        },
+        {
           "start": 569,
           "afterCount": 1,
           "beforeLines": [
@@ -764,7 +827,7 @@
           ]
         },
         {
-          "start": 612,
+          "start": 611,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -773,6 +836,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 641,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e0303a05df3b89192d29efee07000622373029f6ac89304df07b79815038d5a6\""
+          ]
+        },
+        {
+          "start": 665,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7811b214162861f143e23b46a8d8123c3c7c1ab1020fbb8a9072a1d6d8e504e3\""
+          ]
+        },
+        {
+          "start": 669,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7322919f5085bc549c05f4a1b5bbb27f696156961a51436cdce0ad31e223fa69\""
           ]
         },
         {
@@ -867,7 +951,7 @@
           ]
         },
         {
-          "start": 1308,
+          "start": 1307,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -893,7 +977,7 @@
           ]
         },
         {
-          "start": 1452,
+          "start": 1451,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -975,7 +1059,7 @@
           ]
         },
         {
-          "start": 1724,
+          "start": 1723,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -1004,7 +1088,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "951e93f3dd7f96f1cd0232db60d1cef25d155f2e9202943b97c5ac638f0901a2",
+      "after": "3fc0584aa570978430186b3eb05252f5b37d8ebf7bd56c122c9ee990de8e5e24",
       "inverse": [
         {
           "start": 2,
@@ -1021,10 +1105,38 @@
           ]
         },
         {
+          "start": 21,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"6d6a6d4d73d17d20ef2622669841ad7bd7156a0f9caf064176a207aa9ebc7de5\""
+          ]
+        },
+        {
           "start": 61,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 89,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d798defdcdec05c7d96426e3b08752f4b2df0c542af6cedf39416a9a018a459c\""
+          ]
+        },
+        {
+          "start": 117,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1cdf2883258a427a5a9d84ab23357da569b3cc935bf19e03edd9389c369aee71\""
+          ]
+        },
+        {
+          "start": 137,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"3d8991706e103362b48fc0f9994d1313363eae2c369003e2c6db99ccfd61d542\""
           ]
         },
         {
@@ -1084,6 +1196,34 @@
           ]
         },
         {
+          "start": 361,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"13e051e6167c78c41e88ae35082224337632f46af8138b2f74e6cb48d5357a0f\""
+          ]
+        },
+        {
+          "start": 365,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f800e073bdb38ab5bc7e7cb62fa29e90f30de05d199d096ec267ff2eadcd0c0d\""
+          ]
+        },
+        {
+          "start": 373,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"fea0dd76e1964061c889803d01ae80c0304fa81b0bad4de27501b5bfbbc4fd09\""
+          ]
+        },
+        {
+          "start": 505,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cef86f2616f7ff518d2f8fd8d6fcda2d1c9e0f0615f0ac08411151b9a5a6ac74\""
+          ]
+        },
+        {
           "start": 513,
           "afterCount": 1,
           "beforeLines": [
@@ -1112,6 +1252,13 @@
           ]
         },
         {
+          "start": 557,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c50f6d1f4005088933ec3ebbf77617640f3675bd43f2ce600c0f5bc8fe601381\""
+          ]
+        },
+        {
           "start": 569,
           "afterCount": 1,
           "beforeLines": [
@@ -1119,7 +1266,7 @@
           ]
         },
         {
-          "start": 612,
+          "start": 611,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -1128,6 +1275,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 641,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e0303a05df3b89192d29efee07000622373029f6ac89304df07b79815038d5a6\""
+          ]
+        },
+        {
+          "start": 665,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7811b214162861f143e23b46a8d8123c3c7c1ab1020fbb8a9072a1d6d8e504e3\""
+          ]
+        },
+        {
+          "start": 669,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7322919f5085bc549c05f4a1b5bbb27f696156961a51436cdce0ad31e223fa69\""
           ]
         },
         {
@@ -1222,7 +1390,7 @@
           ]
         },
         {
-          "start": 1308,
+          "start": 1307,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -1248,7 +1416,7 @@
           ]
         },
         {
-          "start": 1452,
+          "start": 1451,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -1330,7 +1498,7 @@
           ]
         },
         {
-          "start": 1724,
+          "start": 1723,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -1359,13 +1527,41 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "e191dd9cc576b5b1fc9721f9dcf157ef2478e7afb19354c56d1695723bc63054",
+      "after": "20070ed0b1536bef53a7841b73f05807043a9bd5c2892b7fc1f62b0ce74bc23c",
       "inverse": [
+        {
+          "start": 19,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"6d6a6d4d73d17d20ef2622669841ad7bd7156a0f9caf064176a207aa9ebc7de5\""
+          ]
+        },
         {
           "start": 59,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 87,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d798defdcdec05c7d96426e3b08752f4b2df0c542af6cedf39416a9a018a459c\""
+          ]
+        },
+        {
+          "start": 115,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1cdf2883258a427a5a9d84ab23357da569b3cc935bf19e03edd9389c369aee71\""
+          ]
+        },
+        {
+          "start": 135,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"3d8991706e103362b48fc0f9994d1313363eae2c369003e2c6db99ccfd61d542\""
           ]
         },
         {
@@ -1425,6 +1621,34 @@
           ]
         },
         {
+          "start": 359,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"13e051e6167c78c41e88ae35082224337632f46af8138b2f74e6cb48d5357a0f\""
+          ]
+        },
+        {
+          "start": 363,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f800e073bdb38ab5bc7e7cb62fa29e90f30de05d199d096ec267ff2eadcd0c0d\""
+          ]
+        },
+        {
+          "start": 371,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"fea0dd76e1964061c889803d01ae80c0304fa81b0bad4de27501b5bfbbc4fd09\""
+          ]
+        },
+        {
+          "start": 503,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cef86f2616f7ff518d2f8fd8d6fcda2d1c9e0f0615f0ac08411151b9a5a6ac74\""
+          ]
+        },
+        {
           "start": 511,
           "afterCount": 1,
           "beforeLines": [
@@ -1453,6 +1677,13 @@
           ]
         },
         {
+          "start": 555,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c50f6d1f4005088933ec3ebbf77617640f3675bd43f2ce600c0f5bc8fe601381\""
+          ]
+        },
+        {
           "start": 567,
           "afterCount": 1,
           "beforeLines": [
@@ -1460,7 +1691,7 @@
           ]
         },
         {
-          "start": 610,
+          "start": 609,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -1469,6 +1700,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 639,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e0303a05df3b89192d29efee07000622373029f6ac89304df07b79815038d5a6\""
+          ]
+        },
+        {
+          "start": 663,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7811b214162861f143e23b46a8d8123c3c7c1ab1020fbb8a9072a1d6d8e504e3\""
+          ]
+        },
+        {
+          "start": 667,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7322919f5085bc549c05f4a1b5bbb27f696156961a51436cdce0ad31e223fa69\""
           ]
         },
         {
@@ -1563,7 +1815,7 @@
           ]
         },
         {
-          "start": 1306,
+          "start": 1305,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -1589,7 +1841,7 @@
           ]
         },
         {
-          "start": 1450,
+          "start": 1449,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -1671,7 +1923,7 @@
           ]
         },
         {
-          "start": 1722,
+          "start": 1721,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -1691,31 +1943,35 @@
         },
         {
           "start": 5844,
-          "afterCount": 0,
+          "afterCount": 1,
           "beforeLines": [
-            "      \"line\": 10,",
-            "      \"role\": \"anon\",",
-            "      \"wrapper\": \"rpc\",",
-            "      \"name\": null,",
-            "      \"dynamic\": \"name\",",
-            "      \"source\": \"rpc(name,args)\",",
-            "      \"resolutions\": []",
-            "    },",
-            "    {",
-            "      \"file\": \"customer-web/src/utils/operatingRead.ts\","
+            "      \"line\": 10,"
           ]
         },
         {
-          "start": 5848,
-          "afterCount": 2,
+          "start": 5849,
+          "afterCount": 1,
           "beforeLines": [
-            "      \"dynamic\": \"originals[name]\",",
-            "      \"source\": \"rpc(originals[name],args)\","
+            "      \"source\": \"rpc(name,args)\","
           ]
         },
         {
           "start": 5854,
-          "afterCount": 11,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 11,"
+          ]
+        },
+        {
+          "start": 5859,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"source\": \"rpc(originals[name],args)\","
+          ]
+        },
+        {
+          "start": 5864,
+          "afterCount": 1,
           "beforeLines": [
             "      \"line\": 16,"
           ]
@@ -1731,7 +1987,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "8413bbfea8acada1b170920e3be7286501698ab39734a6a36466224adf2096de",
+      "after": "4754a8b58dabb902f73298a34758e675666f4b0f36428f79c666440c8cbc325a",
       "inverse": [
         {
           "start": 2,
@@ -2127,591 +2383,422 @@
         },
         {
           "start": 31117,
-          "afterCount": 0,
+          "afterCount": 1,
           "beforeLines": [
-            "        \"name\": \"messages_2026_11_24\",",
-            "        \"view\": null,",
-            "        \"owner\": \"supabase_realtime_admin\",",
-            "        \"schema\": \"realtime\",",
-            "        \"columns\": [",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"topic\",",
-            "            \"type\": \"text\",",
-            "            \"number\": 1,",
-            "            \"default\": null,",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": \"default\",",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"extension\",",
-            "            \"type\": \"text\",",
-            "            \"number\": 2,",
-            "            \"default\": null,",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": \"default\",",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"payload\",",
-            "            \"type\": \"jsonb\",",
-            "            \"number\": 3,",
-            "            \"default\": null,",
-            "            \"notNull\": false,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"event\",",
-            "            \"type\": \"text\",",
-            "            \"number\": 4,",
-            "            \"default\": null,",
-            "            \"notNull\": false,",
-            "            \"identity\": \"\",",
-            "            \"collation\": \"default\",",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"private\",",
-            "            \"type\": \"boolean\",",
-            "            \"number\": 5,",
-            "            \"default\": \"false\",",
-            "            \"notNull\": false,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"updated_at\",",
-            "            \"type\": \"timestamp without time zone\",",
-            "            \"number\": 6,",
-            "            \"default\": \"now()\",",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"inserted_at\",",
-            "            \"type\": \"timestamp without time zone\",",
-            "            \"number\": 7,",
-            "            \"default\": \"now()\",",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"id\",",
-            "            \"type\": \"uuid\",",
-            "            \"number\": 8,",
-            "            \"default\": \"gen_random_uuid()\",",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"binary_payload\",",
-            "            \"type\": \"bytea\",",
-            "            \"number\": 9,",
-            "            \"default\": null,",
-            "            \"notNull\": false,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          }",
-            "        ],",
-            "        \"options\": null,",
-            "        \"parents\": [",
-            "          {",
-            "            \"name\": \"messages\",",
-            "            \"schema\": \"realtime\"",
-            "          }",
-            "        ],",
-            "        \"forceRls\": false,",
-            "        \"partition\": \"FOR VALUES FROM ('2026-11-24 00:00:00') TO ('2026-11-25 00:00:00')\",",
-            "        \"persistence\": \"p\",",
-            "        \"replicaIdentity\": \"d\"",
-            "      },",
-            "      {",
-            "        \"acl\": [",
-            "          \"supabase_realtime_admin=arwdDxtm/supabase_realtime_admin\",",
-            "          \"postgres=arwdDxtm/supabase_realtime_admin\",",
-            "          \"dashboard_user=arwdDxtm/supabase_realtime_admin\"",
-            "        ],",
-            "        \"rls\": false,",
-            "        \"kind\": \"r\",",
-            "        \"name\": \"messages_2026_11_25\",",
-            "        \"view\": null,",
-            "        \"owner\": \"supabase_realtime_admin\",",
-            "        \"schema\": \"realtime\",",
-            "        \"columns\": [",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"topic\",",
-            "            \"type\": \"text\",",
-            "            \"number\": 1,",
-            "            \"default\": null,",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": \"default\",",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"extension\",",
-            "            \"type\": \"text\",",
-            "            \"number\": 2,",
-            "            \"default\": null,",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": \"default\",",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"payload\",",
-            "            \"type\": \"jsonb\",",
-            "            \"number\": 3,",
-            "            \"default\": null,",
-            "            \"notNull\": false,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"event\",",
-            "            \"type\": \"text\",",
-            "            \"number\": 4,",
-            "            \"default\": null,",
-            "            \"notNull\": false,",
-            "            \"identity\": \"\",",
-            "            \"collation\": \"default\",",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"private\",",
-            "            \"type\": \"boolean\",",
-            "            \"number\": 5,",
-            "            \"default\": \"false\",",
-            "            \"notNull\": false,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"updated_at\",",
-            "            \"type\": \"timestamp without time zone\",",
-            "            \"number\": 6,",
-            "            \"default\": \"now()\",",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"inserted_at\",",
-            "            \"type\": \"timestamp without time zone\",",
-            "            \"number\": 7,",
-            "            \"default\": \"now()\",",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"id\",",
-            "            \"type\": \"uuid\",",
-            "            \"number\": 8,",
-            "            \"default\": \"gen_random_uuid()\",",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"binary_payload\",",
-            "            \"type\": \"bytea\",",
-            "            \"number\": 9,",
-            "            \"default\": null,",
-            "            \"notNull\": false,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          }",
-            "        ],",
-            "        \"options\": null,",
-            "        \"parents\": [",
-            "          {",
-            "            \"name\": \"messages\",",
-            "            \"schema\": \"realtime\"",
-            "          }",
-            "        ],",
-            "        \"forceRls\": false,",
-            "        \"partition\": \"FOR VALUES FROM ('2026-11-25 00:00:00') TO ('2026-11-26 00:00:00')\",",
-            "        \"persistence\": \"p\",",
-            "        \"replicaIdentity\": \"d\"",
-            "      },",
-            "      {",
-            "        \"acl\": [",
-            "          \"supabase_realtime_admin=arwdDxtm/supabase_realtime_admin\",",
-            "          \"postgres=arwdDxtm/supabase_realtime_admin\",",
-            "          \"dashboard_user=arwdDxtm/supabase_realtime_admin\"",
-            "        ],",
-            "        \"rls\": false,",
-            "        \"kind\": \"r\",",
-            "        \"name\": \"messages_2026_11_26\",",
-            "        \"view\": null,",
-            "        \"owner\": \"supabase_realtime_admin\",",
-            "        \"schema\": \"realtime\",",
-            "        \"columns\": [",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"topic\",",
-            "            \"type\": \"text\",",
-            "            \"number\": 1,",
-            "            \"default\": null,",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": \"default\",",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"extension\",",
-            "            \"type\": \"text\",",
-            "            \"number\": 2,",
-            "            \"default\": null,",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": \"default\",",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"payload\",",
-            "            \"type\": \"jsonb\",",
-            "            \"number\": 3,",
-            "            \"default\": null,",
-            "            \"notNull\": false,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"event\",",
-            "            \"type\": \"text\",",
-            "            \"number\": 4,",
-            "            \"default\": null,",
-            "            \"notNull\": false,",
-            "            \"identity\": \"\",",
-            "            \"collation\": \"default\",",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"private\",",
-            "            \"type\": \"boolean\",",
-            "            \"number\": 5,",
-            "            \"default\": \"false\",",
-            "            \"notNull\": false,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"updated_at\",",
-            "            \"type\": \"timestamp without time zone\",",
-            "            \"number\": 6,",
-            "            \"default\": \"now()\",",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"inserted_at\",",
-            "            \"type\": \"timestamp without time zone\",",
-            "            \"number\": 7,",
-            "            \"default\": \"now()\",",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"id\",",
-            "            \"type\": \"uuid\",",
-            "            \"number\": 8,",
-            "            \"default\": \"gen_random_uuid()\",",
-            "            \"notNull\": true,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          },",
-            "          {",
-            "            \"acl\": null,",
-            "            \"name\": \"binary_payload\",",
-            "            \"type\": \"bytea\",",
-            "            \"number\": 9,",
-            "            \"default\": null,",
-            "            \"notNull\": false,",
-            "            \"identity\": \"\",",
-            "            \"collation\": null,",
-            "            \"generated\": \"\"",
-            "          }",
-            "        ],",
-            "        \"options\": null,",
-            "        \"parents\": [",
-            "          {",
-            "            \"name\": \"messages\",",
-            "            \"schema\": \"realtime\"",
-            "          }",
-            "        ],",
-            "        \"forceRls\": false,",
-            "        \"partition\": \"FOR VALUES FROM ('2026-11-26 00:00:00') TO ('2026-11-27 00:00:00')\",",
-            "        \"persistence\": \"p\",",
-            "        \"replicaIdentity\": \"d\"",
-            "      },",
-            "      {",
-            "        \"acl\": [",
-            "          \"supabase_realtime_admin=arwdDxtm/supabase_realtime_admin\",",
-            "          \"postgres=arwdDxtm/supabase_realtime_admin\",",
-            "          \"dashboard_user=arwdDxtm/supabase_realtime_admin\"",
-            "        ],",
-            "        \"rls\": false,",
-            "        \"kind\": \"r\","
+            "        \"name\": \"messages_2026_11_24\","
           ]
         },
         {
-          "start": 31356,
-          "afterCount": 375,
-          "beforeLines": []
+          "start": 31230,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"partition\": \"FOR VALUES FROM ('2026-11-24 00:00:00') TO ('2026-11-25 00:00:00')\","
+          ]
+        },
+        {
+          "start": 31242,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_25\","
+          ]
+        },
+        {
+          "start": 31355,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"partition\": \"FOR VALUES FROM ('2026-11-25 00:00:00') TO ('2026-11-26 00:00:00')\","
+          ]
+        },
+        {
+          "start": 31367,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_26\","
+          ]
+        },
+        {
+          "start": 31480,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"partition\": \"FOR VALUES FROM ('2026-11-26 00:00:00') TO ('2026-11-27 00:00:00')\","
+          ]
+        },
+        {
+          "start": 31492,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_27\","
+          ]
+        },
+        {
+          "start": 31605,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"partition\": \"FOR VALUES FROM ('2026-11-27 00:00:00') TO ('2026-11-28 00:00:00')\","
+          ]
+        },
+        {
+          "start": 31617,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_28\","
+          ]
+        },
+        {
+          "start": 31730,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"partition\": \"FOR VALUES FROM ('2026-11-28 00:00:00') TO ('2026-11-29 00:00:00')\","
+          ]
         },
         {
           "start": 42087,
-          "afterCount": 0,
+          "afterCount": 1,
           "beforeLines": [
-            "        \"name\": \"messages_2026_11_24_inserted_at_topic_idx\",",
-            "        \"owner\": \"supabase_realtime_admin\",",
-            "        \"ready\": true,",
-            "        \"table\": \"messages_2026_11_24\",",
-            "        \"valid\": true,",
-            "        \"schema\": \"realtime\",",
-            "        \"unique\": false,",
-            "        \"primary\": false,",
-            "        \"clustered\": false,",
-            "        \"definition\": \"CREATE INDEX messages_2026_11_24_inserted_at_topic_idx ON realtime.messages_2026_11_24 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))\",",
-            "        \"replicaIdentity\": false",
-            "      },",
-            "      {",
-            "        \"name\": \"messages_2026_11_24_pkey\",",
-            "        \"owner\": \"supabase_realtime_admin\",",
-            "        \"ready\": true,",
-            "        \"table\": \"messages_2026_11_24\",",
-            "        \"valid\": true,",
-            "        \"schema\": \"realtime\",",
-            "        \"unique\": true,",
-            "        \"primary\": true,",
-            "        \"clustered\": false,",
-            "        \"definition\": \"CREATE UNIQUE INDEX messages_2026_11_24_pkey ON realtime.messages_2026_11_24 USING btree (id, inserted_at)\",",
-            "        \"replicaIdentity\": false",
-            "      },",
-            "      {",
-            "        \"name\": \"messages_2026_11_25_inserted_at_topic_idx\",",
-            "        \"owner\": \"supabase_realtime_admin\",",
-            "        \"ready\": true,",
-            "        \"table\": \"messages_2026_11_25\",",
-            "        \"valid\": true,",
-            "        \"schema\": \"realtime\",",
-            "        \"unique\": false,",
-            "        \"primary\": false,",
-            "        \"clustered\": false,",
-            "        \"definition\": \"CREATE INDEX messages_2026_11_25_inserted_at_topic_idx ON realtime.messages_2026_11_25 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))\",",
-            "        \"replicaIdentity\": false",
-            "      },",
-            "      {",
-            "        \"name\": \"messages_2026_11_25_pkey\",",
-            "        \"owner\": \"supabase_realtime_admin\",",
-            "        \"ready\": true,",
-            "        \"table\": \"messages_2026_11_25\",",
-            "        \"valid\": true,",
-            "        \"schema\": \"realtime\",",
-            "        \"unique\": true,",
-            "        \"primary\": true,",
-            "        \"clustered\": false,",
-            "        \"definition\": \"CREATE UNIQUE INDEX messages_2026_11_25_pkey ON realtime.messages_2026_11_25 USING btree (id, inserted_at)\",",
-            "        \"replicaIdentity\": false",
-            "      },",
-            "      {",
-            "        \"name\": \"messages_2026_11_26_inserted_at_topic_idx\",",
-            "        \"owner\": \"supabase_realtime_admin\",",
-            "        \"ready\": true,",
-            "        \"table\": \"messages_2026_11_26\",",
-            "        \"valid\": true,",
-            "        \"schema\": \"realtime\",",
-            "        \"unique\": false,",
-            "        \"primary\": false,",
-            "        \"clustered\": false,",
-            "        \"definition\": \"CREATE INDEX messages_2026_11_26_inserted_at_topic_idx ON realtime.messages_2026_11_26 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))\",",
-            "        \"replicaIdentity\": false",
-            "      },",
-            "      {",
-            "        \"name\": \"messages_2026_11_26_pkey\",",
-            "        \"owner\": \"supabase_realtime_admin\",",
-            "        \"ready\": true,",
-            "        \"table\": \"messages_2026_11_26\",",
-            "        \"valid\": true,",
-            "        \"schema\": \"realtime\",",
-            "        \"unique\": true,",
-            "        \"primary\": true,",
-            "        \"clustered\": false,",
-            "        \"definition\": \"CREATE UNIQUE INDEX messages_2026_11_26_pkey ON realtime.messages_2026_11_26 USING btree (id, inserted_at)\",",
-            "        \"replicaIdentity\": false",
-            "      },",
-            "      {"
+            "        \"name\": \"messages_2026_11_24_inserted_at_topic_idx\","
           ]
         },
         {
-          "start": 42136,
-          "afterCount": 78,
-          "beforeLines": []
+          "start": 42090,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_24\","
+          ]
+        },
+        {
+          "start": 42096,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"definition\": \"CREATE INDEX messages_2026_11_24_inserted_at_topic_idx ON realtime.messages_2026_11_24 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))\","
+          ]
+        },
+        {
+          "start": 42100,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_24_pkey\","
+          ]
+        },
+        {
+          "start": 42103,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_24\","
+          ]
+        },
+        {
+          "start": 42109,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"definition\": \"CREATE UNIQUE INDEX messages_2026_11_24_pkey ON realtime.messages_2026_11_24 USING btree (id, inserted_at)\","
+          ]
+        },
+        {
+          "start": 42113,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_25_inserted_at_topic_idx\","
+          ]
+        },
+        {
+          "start": 42116,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_25\","
+          ]
+        },
+        {
+          "start": 42122,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"definition\": \"CREATE INDEX messages_2026_11_25_inserted_at_topic_idx ON realtime.messages_2026_11_25 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))\","
+          ]
+        },
+        {
+          "start": 42126,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_25_pkey\","
+          ]
+        },
+        {
+          "start": 42129,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_25\","
+          ]
+        },
+        {
+          "start": 42135,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"definition\": \"CREATE UNIQUE INDEX messages_2026_11_25_pkey ON realtime.messages_2026_11_25 USING btree (id, inserted_at)\","
+          ]
+        },
+        {
+          "start": 42139,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_26_inserted_at_topic_idx\","
+          ]
+        },
+        {
+          "start": 42142,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_26\","
+          ]
+        },
+        {
+          "start": 42148,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"definition\": \"CREATE INDEX messages_2026_11_26_inserted_at_topic_idx ON realtime.messages_2026_11_26 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))\","
+          ]
+        },
+        {
+          "start": 42152,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_26_pkey\","
+          ]
+        },
+        {
+          "start": 42155,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_26\","
+          ]
+        },
+        {
+          "start": 42161,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"definition\": \"CREATE UNIQUE INDEX messages_2026_11_26_pkey ON realtime.messages_2026_11_26 USING btree (id, inserted_at)\","
+          ]
+        },
+        {
+          "start": 42165,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_27_inserted_at_topic_idx\","
+          ]
+        },
+        {
+          "start": 42168,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_27\","
+          ]
+        },
+        {
+          "start": 42174,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"definition\": \"CREATE INDEX messages_2026_11_27_inserted_at_topic_idx ON realtime.messages_2026_11_27 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))\","
+          ]
+        },
+        {
+          "start": 42178,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_27_pkey\","
+          ]
+        },
+        {
+          "start": 42181,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_27\","
+          ]
+        },
+        {
+          "start": 42187,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"definition\": \"CREATE UNIQUE INDEX messages_2026_11_27_pkey ON realtime.messages_2026_11_27 USING btree (id, inserted_at)\","
+          ]
+        },
+        {
+          "start": 42191,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_28_inserted_at_topic_idx\","
+          ]
+        },
+        {
+          "start": 42194,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_28\","
+          ]
+        },
+        {
+          "start": 42200,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"definition\": \"CREATE INDEX messages_2026_11_28_inserted_at_topic_idx ON realtime.messages_2026_11_28 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))\","
+          ]
+        },
+        {
+          "start": 42204,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_28_pkey\","
+          ]
+        },
+        {
+          "start": 42207,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_28\","
+          ]
+        },
+        {
+          "start": 42213,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"definition\": \"CREATE UNIQUE INDEX messages_2026_11_28_pkey ON realtime.messages_2026_11_28 USING btree (id, inserted_at)\","
+          ]
         },
         {
           "start": 78059,
-          "afterCount": 0,
+          "afterCount": 1,
           "beforeLines": [
-            "        \"name\": \"messages_2026_11_24_pkey\",",
-            "        \"type\": \"p\",",
-            "        \"local\": false,",
-            "        \"match\": \" \",",
-            "        \"table\": \"messages_2026_11_24\",",
-            "        \"schema\": \"realtime\",",
-            "        \"onDelete\": \" \",",
-            "        \"onUpdate\": \" \",",
-            "        \"noInherit\": false,",
-            "        \"validated\": true,",
-            "        \"deferrable\": false,",
-            "        \"definition\": \"PRIMARY KEY (id, inserted_at)\",",
-            "        \"inheritanceCount\": 1,",
-            "        \"initiallyDeferred\": false",
-            "      },",
-            "      {",
-            "        \"name\": \"messages_payload_exclusive\",",
-            "        \"type\": \"c\",",
-            "        \"local\": false,",
-            "        \"match\": \" \",",
-            "        \"table\": \"messages_2026_11_24\",",
-            "        \"schema\": \"realtime\",",
-            "        \"onDelete\": \" \",",
-            "        \"onUpdate\": \" \",",
-            "        \"noInherit\": false,",
-            "        \"validated\": true,",
-            "        \"deferrable\": false,",
-            "        \"definition\": \"CHECK (((payload IS NULL) OR (binary_payload IS NULL)))\",",
-            "        \"inheritanceCount\": 1,",
-            "        \"initiallyDeferred\": false",
-            "      },",
-            "      {",
-            "        \"name\": \"messages_2026_11_25_pkey\",",
-            "        \"type\": \"p\",",
-            "        \"local\": false,",
-            "        \"match\": \" \",",
-            "        \"table\": \"messages_2026_11_25\",",
-            "        \"schema\": \"realtime\",",
-            "        \"onDelete\": \" \",",
-            "        \"onUpdate\": \" \",",
-            "        \"noInherit\": false,",
-            "        \"validated\": true,",
-            "        \"deferrable\": false,",
-            "        \"definition\": \"PRIMARY KEY (id, inserted_at)\",",
-            "        \"inheritanceCount\": 1,",
-            "        \"initiallyDeferred\": false",
-            "      },",
-            "      {",
-            "        \"name\": \"messages_payload_exclusive\",",
-            "        \"type\": \"c\",",
-            "        \"local\": false,",
-            "        \"match\": \" \",",
-            "        \"table\": \"messages_2026_11_25\",",
-            "        \"schema\": \"realtime\",",
-            "        \"onDelete\": \" \",",
-            "        \"onUpdate\": \" \",",
-            "        \"noInherit\": false,",
-            "        \"validated\": true,",
-            "        \"deferrable\": false,",
-            "        \"definition\": \"CHECK (((payload IS NULL) OR (binary_payload IS NULL)))\",",
-            "        \"inheritanceCount\": 1,",
-            "        \"initiallyDeferred\": false",
-            "      },",
-            "      {",
-            "        \"name\": \"messages_2026_11_26_pkey\",",
-            "        \"type\": \"p\",",
-            "        \"local\": false,",
-            "        \"match\": \" \",",
-            "        \"table\": \"messages_2026_11_26\",",
-            "        \"schema\": \"realtime\",",
-            "        \"onDelete\": \" \",",
-            "        \"onUpdate\": \" \",",
-            "        \"noInherit\": false,",
-            "        \"validated\": true,",
-            "        \"deferrable\": false,",
-            "        \"definition\": \"PRIMARY KEY (id, inserted_at)\",",
-            "        \"inheritanceCount\": 1,",
-            "        \"initiallyDeferred\": false",
-            "      },",
-            "      {",
-            "        \"name\": \"messages_payload_exclusive\",",
-            "        \"type\": \"c\",",
-            "        \"local\": false,",
-            "        \"match\": \" \",",
-            "        \"table\": \"messages_2026_11_26\",",
-            "        \"schema\": \"realtime\",",
-            "        \"onDelete\": \" \",",
-            "        \"onUpdate\": \" \",",
-            "        \"noInherit\": false,",
-            "        \"validated\": true,",
-            "        \"deferrable\": false,",
-            "        \"definition\": \"CHECK (((payload IS NULL) OR (binary_payload IS NULL)))\",",
-            "        \"inheritanceCount\": 1,",
-            "        \"initiallyDeferred\": false",
-            "      },",
-            "      {"
+            "        \"name\": \"messages_2026_11_24_pkey\","
           ]
         },
         {
-          "start": 78112,
-          "afterCount": 96,
-          "beforeLines": []
+          "start": 78063,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_24\","
+          ]
+        },
+        {
+          "start": 78079,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_24\","
+          ]
+        },
+        {
+          "start": 78091,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_25_pkey\","
+          ]
+        },
+        {
+          "start": 78095,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_25\","
+          ]
+        },
+        {
+          "start": 78111,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_25\","
+          ]
+        },
+        {
+          "start": 78123,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_26_pkey\","
+          ]
+        },
+        {
+          "start": 78127,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_26\","
+          ]
+        },
+        {
+          "start": 78143,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_26\","
+          ]
+        },
+        {
+          "start": 78155,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_27_pkey\","
+          ]
+        },
+        {
+          "start": 78159,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_27\","
+          ]
+        },
+        {
+          "start": 78175,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_27\","
+          ]
+        },
+        {
+          "start": 78187,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"name\": \"messages_2026_11_28_pkey\","
+          ]
+        },
+        {
+          "start": 78191,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_28\","
+          ]
+        },
+        {
+          "start": 78207,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"table\": \"messages_2026_11_28\","
+          ]
+        },
+        {
+          "start": 80252,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"6d6a6d4d73d17d20ef2622669841ad7bd7156a0f9caf064176a207aa9ebc7de5\""
+          ]
         },
         {
           "start": 80292,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 80320,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d798defdcdec05c7d96426e3b08752f4b2df0c542af6cedf39416a9a018a459c\""
+          ]
+        },
+        {
+          "start": 80348,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1cdf2883258a427a5a9d84ab23357da569b3cc935bf19e03edd9389c369aee71\""
+          ]
+        },
+        {
+          "start": 80368,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"3d8991706e103362b48fc0f9994d1313363eae2c369003e2c6db99ccfd61d542\""
           ]
         },
         {
@@ -2771,6 +2858,34 @@
           ]
         },
         {
+          "start": 80592,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"13e051e6167c78c41e88ae35082224337632f46af8138b2f74e6cb48d5357a0f\""
+          ]
+        },
+        {
+          "start": 80596,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f800e073bdb38ab5bc7e7cb62fa29e90f30de05d199d096ec267ff2eadcd0c0d\""
+          ]
+        },
+        {
+          "start": 80604,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"fea0dd76e1964061c889803d01ae80c0304fa81b0bad4de27501b5bfbbc4fd09\""
+          ]
+        },
+        {
+          "start": 80736,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cef86f2616f7ff518d2f8fd8d6fcda2d1c9e0f0615f0ac08411151b9a5a6ac74\""
+          ]
+        },
+        {
           "start": 80744,
           "afterCount": 1,
           "beforeLines": [
@@ -2799,6 +2914,13 @@
           ]
         },
         {
+          "start": 80788,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c50f6d1f4005088933ec3ebbf77617640f3675bd43f2ce600c0f5bc8fe601381\""
+          ]
+        },
+        {
           "start": 80800,
           "afterCount": 1,
           "beforeLines": [
@@ -2806,7 +2928,7 @@
           ]
         },
         {
-          "start": 80843,
+          "start": 80842,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -2815,6 +2937,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 80872,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e0303a05df3b89192d29efee07000622373029f6ac89304df07b79815038d5a6\""
+          ]
+        },
+        {
+          "start": 80896,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7811b214162861f143e23b46a8d8123c3c7c1ab1020fbb8a9072a1d6d8e504e3\""
+          ]
+        },
+        {
+          "start": 80900,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7322919f5085bc549c05f4a1b5bbb27f696156961a51436cdce0ad31e223fa69\""
           ]
         },
         {
@@ -2909,7 +3052,7 @@
           ]
         },
         {
-          "start": 81537,
+          "start": 81538,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -2935,7 +3078,7 @@
           ]
         },
         {
-          "start": 81681,
+          "start": 81682,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -3017,7 +3160,7 @@
           ]
         },
         {
-          "start": 81955,
+          "start": 81954,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -3063,13 +3206,41 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "575123b140a1cd02ca0c075c37c6e35e07a5a655d8f6d6f846b92e33a0b2bae1",
+      "after": "90b2015cf795b167f9c964dd8cab766b841a2379143d02f1a4af4782059969e4",
       "inverse": [
+        {
+          "start": 19,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"6d6a6d4d73d17d20ef2622669841ad7bd7156a0f9caf064176a207aa9ebc7de5\""
+          ]
+        },
         {
           "start": 59,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e\""
+          ]
+        },
+        {
+          "start": 87,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"d798defdcdec05c7d96426e3b08752f4b2df0c542af6cedf39416a9a018a459c\""
+          ]
+        },
+        {
+          "start": 115,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1cdf2883258a427a5a9d84ab23357da569b3cc935bf19e03edd9389c369aee71\""
+          ]
+        },
+        {
+          "start": 135,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"3d8991706e103362b48fc0f9994d1313363eae2c369003e2c6db99ccfd61d542\""
           ]
         },
         {
@@ -3129,6 +3300,34 @@
           ]
         },
         {
+          "start": 359,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"13e051e6167c78c41e88ae35082224337632f46af8138b2f74e6cb48d5357a0f\""
+          ]
+        },
+        {
+          "start": 363,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"f800e073bdb38ab5bc7e7cb62fa29e90f30de05d199d096ec267ff2eadcd0c0d\""
+          ]
+        },
+        {
+          "start": 371,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"fea0dd76e1964061c889803d01ae80c0304fa81b0bad4de27501b5bfbbc4fd09\""
+          ]
+        },
+        {
+          "start": 503,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cef86f2616f7ff518d2f8fd8d6fcda2d1c9e0f0615f0ac08411151b9a5a6ac74\""
+          ]
+        },
+        {
           "start": 511,
           "afterCount": 1,
           "beforeLines": [
@@ -3157,6 +3356,13 @@
           ]
         },
         {
+          "start": 555,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"c50f6d1f4005088933ec3ebbf77617640f3675bd43f2ce600c0f5bc8fe601381\""
+          ]
+        },
+        {
           "start": 567,
           "afterCount": 1,
           "beforeLines": [
@@ -3164,7 +3370,7 @@
           ]
         },
         {
-          "start": 610,
+          "start": 609,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -3173,6 +3379,27 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
+          ]
+        },
+        {
+          "start": 639,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e0303a05df3b89192d29efee07000622373029f6ac89304df07b79815038d5a6\""
+          ]
+        },
+        {
+          "start": 663,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7811b214162861f143e23b46a8d8123c3c7c1ab1020fbb8a9072a1d6d8e504e3\""
+          ]
+        },
+        {
+          "start": 667,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"7322919f5085bc549c05f4a1b5bbb27f696156961a51436cdce0ad31e223fa69\""
           ]
         },
         {
@@ -3267,7 +3494,7 @@
           ]
         },
         {
-          "start": 1306,
+          "start": 1305,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -3293,7 +3520,7 @@
           ]
         },
         {
-          "start": 1450,
+          "start": 1449,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -3375,7 +3602,7 @@
           ]
         },
         {
-          "start": 1722,
+          "start": 1721,
           "afterCount": 4,
           "beforeLines": []
         },
@@ -4147,7 +4374,7 @@
     },
     "src/features/pos/PosParcelBuilder.tsx": {
       "before": "72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1",
-      "after": "74f10f97257f1abe7e55ec5d03607b6a17db71970849cc21a91cca6767df3556",
+      "after": "91cf955deb4b9fb44e1dfb35cfa55cc5007f465493bae7c324d0295807d734b1",
       "inverse": [
         {
           "start": 0,
@@ -4167,12 +4394,19 @@
           "beforeLines": []
         },
         {
-          "start": 34,
-          "afterCount": 5,
-          "beforeLines": []
+          "start": 28,
+          "afterCount": 29,
+          "beforeLines": [
+            "      {option.components.map(c => <label key={c.productId} className=\"flex items-center justify-between gap-3\">",
+            "        <span>{c.flavorNameAr || c.nameAr} <small>{option.quantityTracked===false?(c.manualAvailable?'متوفر يدوياً':'غير متوفر — يحتاج تأكيداً'):`المتاح: ${c.availableQuantity}`}</small></span>",
+            "        <input inputMode=\"numeric\" enterKeyHint=\"next\" type=\"number\" min={0} max={option.quantityTracked===false?option.unitsPerParcel:c.availableQuantity} step={1} value={quantities[c.productId] || 0}",
+            "          aria-label={`كمية ${c.flavorNameAr || c.nameAr}`} className=\"min-h-11 w-20 rounded-xl border border-nw-border bg-nw-surface-2 p-2 text-nw-text\"",
+            "          onChange={e => setQuantities(q => ({...q, [c.productId]: Number(e.target.value)}))}/>",
+            "      </label>)}"
+          ]
         },
         {
-          "start": 40,
+          "start": 58,
           "afterCount": 1,
           "beforeLines": []
         }
@@ -4180,10 +4414,15 @@
     },
     "src/index.css": {
       "before": "f843e63b85d5749a9834208dd0ac6d0284564251fc2fa87560a2a80fb8cd2292",
-      "after": "5aa696b7fe474695c3420c688e18582460e2d44ed246c8c9c82736a2e00666a6",
+      "after": "3c39dfe5b207d26b12ca58adafce468f834210373359bd3a92d8cb8cab05484b",
       "inverse": [
         {
-          "start": 10,
+          "start": 7,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 11,
           "afterCount": 11,
           "beforeLines": [
             "html.theme-dark { color-scheme: dark; }"
@@ -4590,10 +4829,22 @@
     },
     "src/components/modals/AllModals.tsx": {
       "before": "f224c0b63f16c47f274e542afe13f32b81dbd090e8f15023352ee515c60da03e",
-      "after": "63667159298e54e3a1f1f714f8bb8965c9e15eefc84fb1b78e9aa13a46024618",
+      "after": "81f9fea54d5b16f8e68a11f2c31246f8a3057a8a5e96dfd14aacc549e01ea58b",
       "inverse": [
         {
-          "start": 229,
+          "start": 157,
+          "afterCount": 1,
+          "beforeLines": [
+            "        subtitle=\"أدخل الكمية الفعلية، والنظام يحفظ الفرق تلقائيًا\""
+          ]
+        },
+        {
+          "start": 205,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 230,
           "afterCount": 1,
           "beforeLines": [
             "        <InventoryOpeningSetupModal onClose={closeModal} />"
@@ -5188,13 +5439,37 @@
     },
     "src/features/pos/PosView.tsx": {
       "before": "07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4",
-      "after": "994266ec73e9723724cb7674948f32b9dece203bf73bf76fd64e7f2dcbff4845",
+      "after": "27ba9083030afe92848e64450bbb5809fa85ee73f73cd7e965bc963457dd428f",
       "inverse": [
         {
           "start": 600,
           "afterCount": 1,
           "beforeLines": [
             "      setToast(`تم حفظ البيع V2: ${result.data.orderNumber}`);"
+          ]
+        },
+        {
+          "start": 739,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 743,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 779,
+          "afterCount": 6,
+          "beforeLines": [
+            "    <strong className=\"w-full text-2xl\"><MoneyText amount={totalAmount} currency /></strong>"
+          ]
+        },
+        {
+          "start": 833,
+          "afterCount": 1,
+          "beforeLines": [
+            "          <section className=\"min-w-0 space-y-4\" aria-label=\"منتجات نقطة البيع\">"
           ]
         }
       ]
@@ -5324,7 +5599,7 @@
     },
     "src/features/directReceiving/DirectReceivingView.tsx": {
       "before": "be388ae692d48a7d568d974e91cb6de1497225d4308d33cc96507a923a14e783",
-      "after": "5ee1404a01e2685177d8d33c5260987a69588d9d07675a5c5a931da295cf75a1",
+      "after": "696dda402dc7582ff76f5a8ef503ac336912bd9d91072b45523d3479da74be45",
       "inverse": [
         {
           "start": 15,
@@ -5371,6 +5646,13 @@
           "afterCount": 1,
           "beforeLines": [
             "  }, [receiptSummary, suppliers]);"
+          ]
+        },
+        {
+          "start": 308,
+          "afterCount": 1,
+          "beforeLines": [
+            "      <Card padded={false} className=\"bg-nw-surface    border border-nw-border p-4 rounded-2xl shadow-lg flex flex-wrap items-center justify-between gap-3\">"
           ]
         },
         {
@@ -5540,6 +5822,382 @@
           "beforeLines": [
             ""
           ]
+        }
+      ]
+    },
+    "src/components/common/Modal.tsx": {
+      "before": "6d6a6d4d73d17d20ef2622669841ad7bd7156a0f9caf064176a207aa9ebc7de5",
+      "after": "d5035c5b4ba84d9b524417c9a58260e373343b5020ccf0a18e64c77d9bbae145",
+      "inverse": [
+        {
+          "start": 22,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 36,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 80,
+          "afterCount": 1,
+          "beforeLines": [
+            "            <div className=\"gap-3 px-5 py-3 border-b border-nw-border flex items-center justify-between shrink-0 bg-nw-surface\">"
+          ]
+        }
+      ]
+    },
+    "src/components/ui/DataDisplay.tsx": {
+      "before": "d798defdcdec05c7d96426e3b08752f4b2df0c542af6cedf39416a9a018a459c",
+      "after": "79cac9c279b6c091b1066efeb5ade3502aff128a9cb0c9b89be06666801a4a2e",
+      "inverse": [
+        {
+          "start": 66,
+          "afterCount": 1,
+          "beforeLines": [
+            "      'flex min-w-0 flex-col gap-1.5 rounded-2xl border border-nw-border bg-nw-surface px-[18px] py-4',"
+          ]
+        }
+      ]
+    },
+    "src/components/ui/ReceivingUnitFields.tsx": {
+      "before": "1cdf2883258a427a5a9d84ab23357da569b3cc935bf19e03edd9389c369aee71",
+      "after": "937e9fef9e4e184da8df3418174f7334a7b2ee84be33701824aff58d449aec53",
+      "inverse": [
+        {
+          "start": 1,
+          "afterCount": 1,
+          "beforeLines": [
+            "import {useState} from 'react';"
+          ]
+        },
+        {
+          "start": 12,
+          "afterCount": 3,
+          "beforeLines": []
+        },
+        {
+          "start": 20,
+          "afterCount": 9,
+          "beforeLines": [
+            "  <div className=\"grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2\">",
+            "   <label className=\"min-w-0 space-y-1 text-sm\">كم {label}؟<input enterKeyHint=\"next\" className=\"w-full\" aria-label={`كم ${label}؟`} type=\"number\" inputMode=\"numeric\" step=\"1\" min={p.minimum??1} max={p.maximum} disabled={p.disabled} value={p.quantity} onChange={e=>p.onQuantity(Number(e.target.value))}/></label>"
+          ]
+        }
+      ]
+    },
+    "src/components/ui/Surface.tsx": {
+      "before": "3d8991706e103362b48fc0f9994d1313363eae2c369003e2c6db99ccfd61d542",
+      "after": "6c06e8680ba3a6c9b231167aa7c78693a3ad178be0f69a30b42aca0587ec1334",
+      "inverse": [
+        {
+          "start": 59,
+          "afterCount": 1,
+          "beforeLines": [
+            "  <header className=\"flex flex-wrap items-center justify-between gap-3 border-b border-nw-border bg-nw-surface px-4 py-4 sm:px-8 sm:py-5\">"
+          ]
+        }
+      ]
+    },
+    "src/features/inventory/InventoryView.tsx": {
+      "before": "13e051e6167c78c41e88ae35082224337632f46af8138b2f74e6cb48d5357a0f",
+      "after": "771d8f5dad8815b7d0a70d402aac532ccd8e8d64898edb9895d67cc00df32705",
+      "inverse": [
+        {
+          "start": 285,
+          "afterCount": 1,
+          "beforeLines": [
+            "      <KpiGrid phonePairs>"
+          ]
+        }
+      ]
+    },
+    "src/features/inventory/StockCountModal.tsx": {
+      "before": "f800e073bdb38ab5bc7e7cb62fa29e90f30de05d199d096ec267ff2eadcd0c0d",
+      "after": "c58dcdca0e17fde9fb1c241d215ac31ff12bb256efefa86c6e19621c953fc185",
+      "inverse": [
+        {
+          "start": 42,
+          "afterCount": 1,
+          "beforeLines": [
+            "  const [actualQty, setActualQty] = useState<number>(selectedProduct?.onHandQuantity || 0);"
+          ]
+        },
+        {
+          "start": 82,
+          "afterCount": 0,
+          "beforeLines": [
+            "              setActualQty(nextProduct.onHandQuantity);"
+          ]
+        },
+        {
+          "start": 107,
+          "afterCount": 1,
+          "beforeLines": [
+            "      setActualQty(prod.onHandQuantity);"
+          ]
+        },
+        {
+          "start": 113,
+          "afterCount": 2,
+          "beforeLines": [
+            "  const difference = actualQty - systemQty;"
+          ]
+        },
+        {
+          "start": 124,
+          "afterCount": 1,
+          "beforeLines": [
+            "    if (actualQty < 0) {"
+          ]
+        },
+        {
+          "start": 159,
+          "afterCount": 2,
+          "beforeLines": [
+            "      {/* Header Banner */}",
+            "      <div className=\"bg-nw-info-bg border border-nw-info p-3 rounded-2xl flex items-center gap-3\">"
+          ]
+        },
+        {
+          "start": 167,
+          "afterCount": 1,
+          "beforeLines": [
+            "            أدخل ما على الرف؛ الفرق يُحفظ تلقائيًا كحركة موثقة."
+          ]
+        },
+        {
+          "start": 203,
+          "afterCount": 1,
+          "beforeLines": [
+            "        <label className=\"text-[11px] font-bold text-nw-text block\">"
+          ]
+        },
+        {
+          "start": 209,
+          "afterCount": 3,
+          "beforeLines": [
+            "            onClick={() => setActualQty((prev) => Math.max(0, prev - 1))}"
+          ]
+        },
+        {
+          "start": 216,
+          "afterCount": 2,
+          "beforeLines": [
+            "          <input inputMode=\"numeric\" enterKeyHint=\"next\""
+          ]
+        },
+        {
+          "start": 222,
+          "afterCount": 1,
+          "beforeLines": [
+            "            onChange={(e) => setActualQty(Math.max(0, parseInt(e.target.value) || 0))}"
+          ]
+        },
+        {
+          "start": 227,
+          "afterCount": 3,
+          "beforeLines": [
+            "            onClick={() => setActualQty((prev) => prev + 1)}"
+          ]
+        },
+        {
+          "start": 238,
+          "afterCount": 5,
+          "beforeLines": [
+            "      <div className={`p-3 rounded-2xl border flex items-center justify-between text-xs ${"
+          ]
+        },
+        {
+          "start": 260,
+          "afterCount": 1,
+          "beforeLines": [
+            "              سيتم إنشاء حركة Stock Count لتسوية الفروقات وتسجيلها باسم المستخدم الحالي"
+          ]
+        },
+        {
+          "start": 264,
+          "afterCount": 1,
+          "beforeLines": [
+            "        <strong className=\"text-sm font-black dir-ltr\">"
+          ]
+        },
+        {
+          "start": 267,
+          "afterCount": 1,
+          "beforeLines": [
+            "      </div>"
+          ]
+        },
+        {
+          "start": 281,
+          "afterCount": 1,
+          "beforeLines": [
+            "          onChange={(e) => setWarehouseId(e.target.value)}"
+          ]
+        },
+        {
+          "start": 336,
+          "afterCount": 1,
+          "beforeLines": [
+            "          disabled={isSubmitting}"
+          ]
+        }
+      ]
+    },
+    "src/features/inventory/SupplierReplacementPanel.tsx": {
+      "before": "fea0dd76e1964061c889803d01ae80c0304fa81b0bad4de27501b5bfbbc4fd09",
+      "after": "77e9fd17461eb83b8a7eece8fe612352a58d773f92b30a21f522d04e0011a534",
+      "inverse": [
+        {
+          "start": 135,
+          "afterCount": 1,
+          "beforeLines": [
+            "    {supplierAllowed&&!damageOnly&&<div className=\"flex flex-wrap gap-2\">{([['new','عملية جديدة'],['pending','المعلّق'],['history','السجل']] as const).map(([value,label])=><UiButton key={value} disabled={busy} onClick={()=>{setTab(value);setPageNo(1);setPreview(null);setDraft(null);setSelection(null);setError('');}}>{label}</UiButton>)}</div>}"
+          ]
+        }
+      ]
+    },
+    "src/features/orders/AftercareWizard215.tsx": {
+      "before": "cef86f2616f7ff518d2f8fd8d6fcda2d1c9e0f0615f0ac08411151b9a5a6ac74",
+      "after": "d38d992de691d572d5a6b1b85a6bc64fc0bfc6555b68998044b33b0cff8024cc",
+      "inverse": [
+        {
+          "start": 107,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/pos/PosProductCard.tsx": {
+      "before": "c50f6d1f4005088933ec3ebbf77617640f3675bd43f2ce600c0f5bc8fe601381",
+      "after": "f92b50686e040fbf45357b59ce86c0fef80904873fb488f0d6de447f34cd2873",
+      "inverse": [
+        {
+          "start": 17,
+          "afterCount": 1,
+          "beforeLines": [
+            "  return <article data-pos-product={product.id} className={'min-w-0 space-y-3 rounded-2xl border bg-nw-surface p-3 '+(parcelQuantity+unitQuantity>0?'border-nw-primary ring-1 ring-nw-primary':'border-nw-border')}>"
+          ]
+        },
+        {
+          "start": 37,
+          "afterCount": 1,
+          "beforeLines": [
+            "            + {method.label} {priceReady?<MoneyText amount={method.price!}/>:<span>السعر غير متاح</span>}"
+          ]
+        }
+      ]
+    },
+    "src/features/products/ProductsView.tsx": {
+      "before": "e0303a05df3b89192d29efee07000622373029f6ac89304df07b79815038d5a6",
+      "after": "f91f2efb26f459c2da69eed4370806d69bcd182709dfc12432e5539e79a0e679",
+      "inverse": [
+        {
+          "start": 17,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 72,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 402,
+          "afterCount": 1,
+          "beforeLines": [
+            "      <div className=\"flex items-center justify-between px-1\">"
+          ]
+        },
+        {
+          "start": 409,
+          "afterCount": 6,
+          "beforeLines": []
+        },
+        {
+          "start": 456,
+          "afterCount": 3,
+          "beforeLines": [
+            "        <div className=\"grid grid-cols-2 gap-2 md:grid-cols-2 xl:grid-cols-3\">"
+          ]
+        }
+      ]
+    },
+    "src/features/purchases/PurchasesView.tsx": {
+      "before": "7811b214162861f143e23b46a8d8123c3c7c1ab1020fbb8a9072a1d6d8e504e3",
+      "after": "44c288583897bd5fc75ac7cdc8ad208ea5b340dc6791be40bcdac9ee43fc1e6e",
+      "inverse": [
+        {
+          "start": 382,
+          "afterCount": 1,
+          "beforeLines": [
+            "      <Card padded={false} className=\"flex items-center gap-1.5 bg-nw-surface p-1.5 rounded-2xl border border-nw-border text-xs font-bold overflow-x-auto scrollbar-none\">"
+          ]
+        },
+        {
+          "start": 384,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 397,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 410,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 423,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 436,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/purchases/ReceiveGoodsModal.tsx": {
+      "before": "7322919f5085bc549c05f4a1b5bbb27f696156961a51436cdce0ad31e223fa69",
+      "after": "a8bcbfe36a2879c50916af625c2bc55c6caa85c410d20d332c0a8f192713d1c6",
+      "inverse": [
+        {
+          "start": 323,
+          "afterCount": 1,
+          "beforeLines": [
+            "        <form onSubmit={handleSubmit} className=\"p-5 space-y-4 overflow-y-auto flex-1 text-xs\">"
+          ]
+        }
+      ]
+    },
+    "src/styles/mobile-workbench.css": {
+      "before": null,
+      "after": "ff4d9f06d6ece49cda60dc1e4bd59b5f18980fec3710ae25447c3c8d3283a24f"
+    },
+    "e2e/admin-mobile-ux.spec.ts": {
+      "before": "2b65fa0b371f5963edbdf29a094136c9de279d365d839d326c7b7c03c82a44df",
+      "after": "ee60f521eb04c9de9e5d8e41626794c940ff690e793c40378a477be5d0f0a970",
+      "inverse": [
+        {
+          "start": 2,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 7,
+          "afterCount": 145,
+          "beforeLines": []
+        },
+        {
+          "start": 235,
+          "afterCount": 5,
+          "beforeLines": []
         }
       ]
     }

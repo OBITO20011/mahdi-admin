@@ -283,7 +283,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     </>} />
     <div className="space-y-5 p-4 pb-28 sm:p-6">
       <SupplierReplacementSummary />
-      <KpiGrid phonePairs>
+      <KpiGrid phonePairs className="nw-stock-metrics">
         <KpiCard label="قيمة المخزون بالتكلفة" value={metricsReady && Number.isFinite(totalCostValue) ? <MoneyText amount={totalCostValue} /> : 'غير متاح'} note="د.أ · متوسط التكلفة" />
         <KpiCard label="أصناف نشطة" value={kpi(activeItemCount)} note="الأصناف المفعّلة فقط" />
         <KpiCard label="تحت حد الطلب" value={kpi(lowStockCount)} valueTone="warn" note="يحتاج متابعة المخزون" />

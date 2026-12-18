@@ -64,7 +64,7 @@ interface KpiCardProps {
 export const KpiCard: React.FC<KpiCardProps> = ({ label, value, note, badge, valueTone, className }) => (
   <div
     className={join(
-      'flex min-w-0 flex-col gap-1.5 rounded-2xl border border-nw-border bg-nw-surface px-[18px] py-4',
+      'nw-admin-kpi flex min-w-0 flex-col gap-1.5 rounded-2xl border border-nw-border bg-nw-surface px-[18px] py-4',
       className,
     )}
   >

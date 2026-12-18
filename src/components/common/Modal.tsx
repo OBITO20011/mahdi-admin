@@ -20,6 +20,7 @@ interface ModalProps {
   confirmUnsavedClose?: boolean;
   /** Read-only search filters need no automatic unsaved-input tracking. Explicit busy/unsaved guards stay active. */
   trackChanges?: boolean;
+  plainHeader?: boolean;
 }
 
 export const Modal: React.FC<ModalProps> = ({
@@ -33,6 +34,7 @@ export const Modal: React.FC<ModalProps> = ({
   closeDisabled = false,
   confirmUnsavedClose = false,
   trackChanges = true,
+  plainHeader = false,
 }) => {
   const titleId = useId();
   const edited = useRef(false);
@@ -76,7 +78,7 @@ export const Modal: React.FC<ModalProps> = ({
             <div className="w-12 h-1 bg-nw-mute-bg rounded-full mx-auto my-2 shrink-0 sm:hidden" />
 
             {/* Modal Header */}
-            <div className="gap-3 px-5 py-3 border-b border-nw-border flex items-center justify-between shrink-0 bg-nw-surface">
+            <div className={`${plainHeader ? '' : 'nw-sheet-title '}gap-3 px-5 py-3 border-b border-nw-border flex items-center justify-between shrink-0 bg-nw-surface`}>
               <div className="min-w-0 flex-1">
                 <h3 id={titleId} className="text-sm font-bold text-nw-text">{title}</h3>
                 {subtitle && <p className="text-[11px] text-nw-muted mt-0.5">{subtitle}</p>}

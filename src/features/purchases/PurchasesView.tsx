@@ -380,8 +380,9 @@ export const PurchasesView: React.FC = () => {
       </MobileDisclosure>
 
       {/* Main Module Tabs Switcher */}
-      <Card padded={false} className="flex items-center gap-1.5 bg-nw-surface p-1.5 rounded-2xl border border-nw-border text-xs font-bold overflow-x-auto scrollbar-none">
+      <Card padded={false} className="nw-purchase-sections flex items-center gap-1.5 bg-nw-surface p-1.5 rounded-2xl border border-nw-border text-xs font-bold overflow-x-auto scrollbar-none">
         <UiButton variant="plain" type="button"
+          aria-pressed={activeTab === 'orders'}
           onClick={() => setActiveTab('orders')}
           className={`flex-1 py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shrink-0 ${
             activeTab === 'orders'
@@ -394,6 +395,7 @@ export const PurchasesView: React.FC = () => {
         </UiButton>
 
         <UiButton variant="plain" type="button"
+          aria-pressed={activeTab === 'receiving'}
           onClick={() => setActiveTab('receiving')}
           className={`flex-1 py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shrink-0 ${
             activeTab === 'receiving'
@@ -406,6 +408,7 @@ export const PurchasesView: React.FC = () => {
         </UiButton>
 
         <UiButton variant="plain" type="button"
+          aria-pressed={activeTab === 'suppliers'}
           onClick={() => setActiveTab('suppliers')}
           className={`flex-1 py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shrink-0 ${
             activeTab === 'suppliers'
@@ -418,6 +421,7 @@ export const PurchasesView: React.FC = () => {
         </UiButton>
 
         <UiButton variant="plain" type="button"
+          aria-pressed={activeTab === 'payments'}
           onClick={() => setActiveTab('payments')}
           className={`flex-1 py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shrink-0 ${
             activeTab === 'payments'
@@ -430,6 +434,7 @@ export const PurchasesView: React.FC = () => {
         </UiButton>
 
         <UiButton variant="plain" type="button"
+          aria-pressed={activeTab === 'reports'}
           onClick={() => setActiveTab('reports')}
           className={`flex-1 py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shrink-0 ${
             activeTab === 'reports'

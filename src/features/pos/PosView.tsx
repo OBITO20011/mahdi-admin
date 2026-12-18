@@ -737,9 +737,11 @@ export const PosView: React.FC<{operatingMode?:OperatingMode;modeVerified?:boole
     return totals;
   },new Map<string,number>()));
   let initialPaidIssue:string|null=null;let initialDue:number|null=null;
+  let displayedPaid:number|null=null;
   if(paymentMethod==='debt')try{
     const paid=initialPaymentText216(initialPaidText),due=jodToMinorUnits(totalAmount)-paid;
     if(due<0)throw new Error('المدفوع الآن أكبر من صافي الفاتورة.');initialDue=due/1000;
+    displayedPaid=paid/1000;
   }catch(cause){initialPaidIssue=operatorErrorMessage('partial',cause);}
   const paymentControl = <fieldset disabled={isSubmitting||recoveryBlocked}><SegmentedControl touchSize label="طريقة الدفع" value={paymentMethod}
  options={[{value: 'cash' as PaymentMethod, label: 'كاش'}, {value: 'cliq' as PaymentMethod, label: 'CliQ'}, {value: 'debt' as PaymentMethod, label: 'دين / دفع جزئي'}]}
@@ -775,7 +777,12 @@ export const PosView: React.FC<{operatingMode?:OperatingMode;modeVerified?:boole
   const cartTotals = <div className="flex flex-wrap items-center justify-between gap-2">
     <span className="text-xs text-nw-muted">{formatItemCount(cartItems.length)} · <bdi dir="ltr">{cartItems.reduce((sum, item) => sum + item.quantity, 0)}</bdi> وحدات بيع</span>
     <span data-testid="pos-cart-base-units" className="text-xs text-nw-muted">{cartBaseUnitTotals.length?cartBaseUnitTotals.map(([name,quantity],index)=><React.Fragment key={name}>{index>0?'، ':''}<bdi dir="ltr">{quantity}</bdi> {name}</React.Fragment>):'0 باكيت'}</span>
-    <strong className="w-full text-2xl"><MoneyText amount={totalAmount} currency /></strong>
+    {paymentMethod==='debt' && cartItems.length>0 && <div className="nw-pos-payment-summary sm:hidden" aria-live="polite">
+      <div>الفاتورة<strong><MoneyText amount={totalAmount}/></strong></div>
+      <div>المقبوض<strong>{displayedPaid===null?'—':<MoneyText amount={displayedPaid}/>}</strong></div>
+      <div>الباقي ديناً<strong>{initialDue===null?'—':<MoneyText amount={initialDue}/>}</strong></div>
+    </div>}
+    <strong className={'w-full text-2xl '+(paymentMethod==='debt' && cartItems.length>0?'hidden sm:block':'')}><MoneyText amount={totalAmount} currency /></strong>
   </div>;
 
   return (
@@ -824,7 +831,7 @@ export const PosView: React.FC<{operatingMode?:OperatingMode;modeVerified?:boole
       </div>}
 
         <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
-          <section className="min-w-0 space-y-4" aria-label="منتجات نقطة البيع">
+          <section className="nw-pos-picker min-w-0 space-y-4" aria-label="منتجات نقطة البيع">
             <div className="flex min-w-0 items-center gap-2">
               <SearchField emphasis ref={searchInputRef} label="البحث في منتجات نقطة البيع"
                 placeholder="ابحث باسم المنتج أو الباركود أو رمز الصنف..." value={searchQuery}

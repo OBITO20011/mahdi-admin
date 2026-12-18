@@ -40,7 +40,7 @@ export const StockCountModal: React.FC<StockCountModalProps> = ({
 
   const selectedProduct = stockableProducts.find((p) => p.id === selectedProductId);
 
-  const [actualQty, setActualQty] = useState<number>(selectedProduct?.onHandQuantity || 0);
+  const [actualQty, setActualQty] = useState<number | ''>('');
   const [warehouseId, setWarehouseId] = useState<string>(
     selectedProduct?.warehouseId || warehouses[0]?.id || ''
   );
@@ -80,7 +80,6 @@ export const StockCountModal: React.FC<StockCountModalProps> = ({
             const nextProduct = initialProduct || merged[0];
             if (nextProduct) {
               selectedProductRef.current = nextProduct;
-              setActualQty(nextProduct.onHandQuantity);
               if (nextProduct.warehouseId) setWarehouseId(nextProduct.warehouseId);
             }
             return nextProduct?.id || '';
@@ -106,13 +105,14 @@ export const StockCountModal: React.FC<StockCountModalProps> = ({
     const prod = stockableProducts.find((p) => p.id === id);
     if (prod) {
       selectedProductRef.current = prod;
-      setActualQty(prod.onHandQuantity);
+      if (id !== selectedProductId) setActualQty('');
       if (prod.warehouseId) setWarehouseId(prod.warehouseId);
     }
   };
 
   const systemQty = selectedProduct?.onHandQuantity || 0;
-  const difference = actualQty - systemQty;
+  const counted = actualQty !== '' && Number.isSafeInteger(actualQty) && actualQty >= 0;
+  const difference = counted && selectedProduct ? actualQty - systemQty : null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -122,7 +122,7 @@ export const StockCountModal: React.FC<StockCountModalProps> = ({
       return;
     }
 
-    if (actualQty < 0) {
+    if (!counted) {
       setToast('يرجى إدخال كمية فعلية لا تقل عن صفر', 'error');
       return;
     }
@@ -157,15 +157,15 @@ export const StockCountModal: React.FC<StockCountModalProps> = ({
 
   return (
     <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="space-y-4 text-xs">
-      {/* Header Banner */}
-      <div className="bg-nw-info-bg border border-nw-info p-3 rounded-2xl flex items-center gap-3">
+      {/* The sheet header already gives this guidance on phones. */}
+      <div className="bg-nw-info-bg border border-nw-info p-3 rounded-2xl hidden sm:flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-nw-info-bg text-nw-info flex items-center justify-center shrink-0">
           <ClipboardCheck className="w-5 h-5" />
         </div>
         <div>
           <h4 className="font-extrabold text-nw-info text-xs">جرد صنف</h4>
           <p className="text-[10px] text-nw-info opacity-80">
-            أدخل ما على الرف؛ الفرق يُحفظ تلقائيًا كحركة موثقة.
+            أدخل ما على الرف. يُحفظ الفرق عند اعتماد الجرد.
           </p>
         </div>
       </div>
@@ -201,28 +201,33 @@ export const StockCountModal: React.FC<StockCountModalProps> = ({
 
       {/* Actual Count Input */}
       <div className="space-y-1">
-        <label className="text-[11px] font-bold text-nw-text block">
+        <label htmlFor="stock-count-actual" className="text-[11px] font-bold text-nw-text block">
           الجرد الفعلي الحالي على الرف ({selectedProduct?.unit || 'قطعة'}) *
         </label>
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setActualQty((prev) => Math.max(0, prev - 1))}
+            aria-label="إنقاص العدّ"
+            disabled={!counted || !actualQty || isSubmitting}
+            onClick={() => setActualQty((prev) => Math.max(0, Number(prev) - 1))}
             className="w-10 h-10 bg-nw-surface border border-nw-border hover:bg-nw-surface-2 rounded-xl font-bold text-nw-text text-base"
           >
             -
           </button>
-          <input inputMode="numeric" enterKeyHint="next"
+          <input id="stock-count-actual" inputMode="numeric" enterKeyHint="next"
+            placeholder="أدخل العدد" disabled={!selectedProduct || isSubmitting}
             type="number"
             min="0"
             required
             value={actualQty}
-            onChange={(e) => setActualQty(Math.max(0, parseInt(e.target.value) || 0))}
+            onChange={(e) => setActualQty(e.currentTarget.value === '' ? '' : e.currentTarget.valueAsNumber)}
             className="flex-1 bg-nw-bg border border-nw-border rounded-xl px-3 py-2.5 text-center text-sm font-extrabold text-nw-info focus:outline-none focus:border-nw-info"
           />
           <button
             type="button"
-            onClick={() => setActualQty((prev) => prev + 1)}
+            aria-label="زيادة العدّ"
+            disabled={!selectedProduct || isSubmitting || (actualQty !== '' && !counted)}
+            onClick={() => setActualQty((prev) => Number(prev) + 1)}
             className="w-10 h-10 bg-nw-surface border border-nw-border hover:bg-nw-surface-2 rounded-xl font-bold text-nw-text text-base"
           >
             +
@@ -231,7 +236,11 @@ export const StockCountModal: React.FC<StockCountModalProps> = ({
       </div>
 
       {/* Stock Variance Summary Box */}
-      <div className={`p-3 rounded-2xl border flex items-center justify-between text-xs ${
+      {difference === null ? (
+        <p role="status" className="rounded-2xl border border-nw-border bg-nw-bg p-3 text-sm text-nw-text">
+          {actualQty === '' ? 'بانتظار العدّ. أدخل صفرًا إذا كان الرف فارغًا.' : 'أدخل عددًا صحيحًا لا يقل عن صفر.'}
+        </p>
+      ) : <div role="status" className={`p-3 rounded-2xl border flex items-center justify-between text-xs ${
         difference === 0
           ? 'bg-nw-ok-bg border-nw-ok/80 text-nw-ok'
           : difference > 0
@@ -249,14 +258,14 @@ export const StockCountModal: React.FC<StockCountModalProps> = ({
                 : `عجز / نقص في الجرد المخزني (${difference} ${selectedProduct?.unit})`}
             </span>
             <span className="text-[10px] opacity-80">
-              سيتم إنشاء حركة Stock Count لتسوية الفروقات وتسجيلها باسم المستخدم الحالي
+              عند الحفظ تُسجّل تسوية الجرد باسمك.
             </span>
           </div>
         </div>
-        <strong className="text-sm font-black dir-ltr">
+        <strong className="text-sm font-black" dir="ltr">
           {difference > 0 ? `+${difference}` : difference}
         </strong>
-      </div>
+      </div>}
 
       <details className="group rounded-2xl border border-nw-border bg-nw-bg p-3">
         <summary className="flex cursor-pointer list-none items-center justify-between text-[11px] font-bold text-nw-muted marker:hidden">
@@ -270,7 +279,7 @@ export const StockCountModal: React.FC<StockCountModalProps> = ({
         <WarehouseChoice options={warehouses} branchId={activeBranch?.id} value={warehouseId} onSingle={setWarehouseId}>
         <select
           value={warehouseId}
-          onChange={(e) => setWarehouseId(e.target.value)}
+          onChange={(e) => { setWarehouseId(e.target.value); setActualQty(''); }}
           className="w-full bg-nw-bg border border-nw-border rounded-xl px-3 py-2 text-nw-text text-xs focus:outline-none"
         >
           {warehouses.map((w) => (
@@ -325,7 +334,7 @@ export const StockCountModal: React.FC<StockCountModalProps> = ({
       <div className="flex gap-2 pt-3 border-t border-nw-border">
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={isSubmitting || difference === null}
           className="flex-1 bg-nw-primary hover:bg-nw-primary disabled:opacity-50 text-nw-on-primary font-bold py-3 rounded-xl text-xs transition active:scale-95 flex items-center justify-center gap-1.5 shadow-lg shadow-nw-info/20"
         >
           {isSubmitting ? (

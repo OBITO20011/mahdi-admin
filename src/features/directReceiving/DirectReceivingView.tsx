@@ -306,7 +306,7 @@ export const DirectReceivingView: React.FC = () => {
   return (
     <FormFields dir="rtl" className="nw-purchasing-fields p-2 sm:p-4 space-y-4 pb-24 max-w-7xl mx-auto">
       {/* Module Title Header */}
-      <Card padded={false} className="bg-nw-surface    border border-nw-border p-4 rounded-2xl shadow-lg flex flex-wrap items-center justify-between gap-3">
+      <Card padded={false} data-ui="receiving-hero" className="bg-nw-surface    border border-nw-border p-4 rounded-2xl shadow-lg flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-nw-info-bg text-nw-info border border-nw-border flex items-center justify-center">
