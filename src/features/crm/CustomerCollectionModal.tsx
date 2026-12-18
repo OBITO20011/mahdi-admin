@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useId, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { CheckCircle2, Loader2, RotateCcw } from 'lucide-react';
 import { FormFields, StatusBadge, UiButton, formatMinorUnits, formatUiDate } from '../../components/ui';
 import { useAppStoreActions, useAppStoreSelector } from '../../stores/useAppStore';
@@ -40,6 +40,7 @@ export const CustomerCollectionModal: React.FC<CustomerCollectionModalProps> = (
   const [preview, setPreview] = useState<(CollectionPreview & { minor: number; method: CollectionMethod }) | null>(null);
   const [key, setKey] = useState(() => newIdempotencyKey('collect'));
   const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
   const [error, setError] = useState('');
   const [history, setHistory] = useState<CollectionOperation[]>([]);
   const [reversing, setReversing] = useState<CollectionOperation | null>(null);
@@ -55,36 +56,42 @@ export const CustomerCollectionModal: React.FC<CustomerCollectionModalProps> = (
   const previewIsCurrent = preview !== null && minor !== null && preview.minor === Number(minor) && preview.method === method;
 
   const runPreview = async () => {
+    if (busyRef.current || busy) return;
     setError('');
     if (!minor || minor === '0') { setError('أدخل مبلغاً أكبر من صفر بثلاث منازل عشرية كحد أقصى.'); return; }
+    busyRef.current = true;
     setBusy(true);
     try {
       const result = await previewCustomerCollection(customerId, Number(minor));
       setPreview({ ...result, minor: Number(minor), method });
       setKey(newIdempotencyKey('collect'));
       if (result.exceedsBalance) setError('المبلغ أكبر من مجموع دين العميل؛ خفّض المبلغ.');
-    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
+    } catch (e) { setError(errorText(e)); } finally { busyRef.current = false; setBusy(false); }
   };
 
   const save = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (busyRef.current || busy) return;
     if (!previewIsCurrent || !preview || preview.exceedsBalance) { await runPreview(); return; }
+    busyRef.current = true;
     setBusy(true); setError('');
     try {
       const operation = await collectCustomerBalance({ customerId, amountInMinorUnits: preview.minor, method,
         branchId, reference: cliqReferenceForServer(method, reference) ?? '', notes, idempotencyKey: key });
       setToast(`تم التحصيل ${operation.operationNumber}`, 'success');
       onSuccess(); onClose();
-    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
+    } catch (e) { setError(errorText(e)); } finally { busyRef.current = false; setBusy(false); }
   };
 
   const reverse = async () => {
+    if (busyRef.current || busy) return;
     if (!reversing) return;
+    busyRef.current = true;
     setBusy(true); setError('');
     try {
       await reverseCustomerCollection(reversing.operationId, reason);
       setReversing(null); setReason(''); await loadHistory(); onSuccess();
-    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
+    } catch (e) { setError(errorText(e)); } finally { busyRef.current = false; setBusy(false); }
   };
 
   if(receivingCheque)return <ChequeRegistrationForm direction="incoming" partyId={customerId} parties={[{id:customerId,name:'العميل المحدد للتحصيل'}]}

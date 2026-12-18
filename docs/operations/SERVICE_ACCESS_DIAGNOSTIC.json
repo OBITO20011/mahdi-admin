@@ -175,7 +175,7 @@
     },
     {
       "file": "src/features/accounts/RecordCustomerPaymentModal.tsx",
-      "sha256": "1ed3e27598810d0858d356dc7a0a6c1078d24f8c0852cc8167f3028d871e2940"
+      "sha256": "f32e46209cbdb3ed03a3cdf69e95c5d4ae34bcc8f8e821589a6e978073713dc6"
     },
     {
       "file": "src/features/assistant/AdminAssistantView.tsx",
@@ -227,7 +227,7 @@
     },
     {
       "file": "src/features/crm/CustomerCollectionModal.tsx",
-      "sha256": "116d4a378694f0fe18cca33d54c45cb82c0913d5e1632470413881baf0a6c9da"
+      "sha256": "7266318c43b7f3f7c0996d4d312a3abfdc27866b2f073cbedf7ffa815a337761"
     },
     {
       "file": "src/features/crm/CustomerDetailView.tsx",
@@ -291,7 +291,7 @@
     },
     {
       "file": "src/features/directReceiving/RecordSupplierPaymentModal.tsx",
-      "sha256": "ea4850c4587a0b745cbbdb77ff48dad8c9c668dbce0795502b30e7530336f6ea"
+      "sha256": "814cb86986a3777c69126e604df61d88811bb0d519c9396d833c1f153301ea44"
     },
     {
       "file": "src/features/directReceiving/SupplierReceiptDetailView.tsx",
@@ -307,7 +307,7 @@
     },
     {
       "file": "src/features/expenses/ExpenseFormModal.tsx",
-      "sha256": "cb6b8adae7fd772e63906a5f8b8761b0681b01146b0801bbf907a688c88588b2"
+      "sha256": "5cb6615b08b1aa1c06b6e29b54315a1f0434dfdf9530c9b2d5894cf25c7f198e"
     },
     {
       "file": "src/features/expenses/ExpensesView.tsx",
@@ -683,7 +683,7 @@
     },
     {
       "file": "src/features/purchases/SupplierPaymentModal.tsx",
-      "sha256": "46b55818f7335b41078262228893f133240c884230e76e4e11e3f632c46978ff"
+      "sha256": "2c4a430ca518b8959e8636c7acb4eff043d50992985e8b3ccdf2ef9c17d59bbe"
     },
     {
       "file": "src/features/receipts/saleReceipt.ts",
@@ -751,7 +751,7 @@
     },
     {
       "file": "src/features/shifts/OwnerWithdrawalsPanel.tsx",
-      "sha256": "e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70"
+      "sha256": "578a77ec39ca8f9f792509ed533f44464e82c8264626213dcabeefe64a68c006"
     },
     {
       "file": "src/features/shifts/SalesOnlyShiftClosingReportModal.tsx",

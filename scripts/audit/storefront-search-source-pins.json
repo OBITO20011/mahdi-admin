@@ -636,7 +636,7 @@
     },
     "docs/agent/project-state.json": {
       "before": "3b07a95ad005e2cc96d83bf729d60d19dfc04cacbf1a4e17d8f1230a0ccc8100",
-      "after": "684f093cd32e37ac6acf5d78a5d267eb93e45de44145a2cbaa5ef9aad85b5774",
+      "after": "9579eaba74c73540f4a39829113f49086a5b7a3f73a180d21d46efe1a0a1c20e",
       "inverse": [
         {
           "start": 3,
@@ -649,7 +649,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "0ab2a7b320a016a115c20b0e8df608232130231da3f052d12ed301cac2822f1c",
+      "after": "020624a48b9ffda28aa0da86ff279e646460c323096788bcc7a8450fb6816aa6",
       "inverse": [
         {
           "start": 2,
@@ -701,10 +701,24 @@
           ]
         },
         {
+          "start": 177,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1ed3e27598810d0858d356dc7a0a6c1078d24f8c0852cc8167f3028d871e2940\""
+          ]
+        },
+        {
           "start": 205,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cdb3fd556cfe7863893791f6c6dc931f7507837db37a0c02979561b0ecad73af\""
+          ]
+        },
+        {
+          "start": 229,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"116d4a378694f0fe18cca33d54c45cb82c0913d5e1632470413881baf0a6c9da\""
           ]
         },
         {
@@ -740,6 +754,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c\""
+          ]
+        },
+        {
+          "start": 309,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cb6b8adae7fd772e63906a5f8b8761b0681b01146b0801bbf907a688c88588b2\""
           ]
         },
         {
@@ -892,6 +913,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
+          ]
+        },
+        {
+          "start": 753,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70\""
           ]
         },
         {
@@ -1088,7 +1116,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "654313b7a0aa26b410b5f91527a14a2f4ac9b8c25311f0a1c21d161209220966",
+      "after": "56b5125bb3266234d1687e67621d63f9429c225fbbe1df100a3d9eb9c012b9fe",
       "inverse": [
         {
           "start": 2,
@@ -1140,10 +1168,24 @@
           ]
         },
         {
+          "start": 177,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1ed3e27598810d0858d356dc7a0a6c1078d24f8c0852cc8167f3028d871e2940\""
+          ]
+        },
+        {
           "start": 205,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cdb3fd556cfe7863893791f6c6dc931f7507837db37a0c02979561b0ecad73af\""
+          ]
+        },
+        {
+          "start": 229,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"116d4a378694f0fe18cca33d54c45cb82c0913d5e1632470413881baf0a6c9da\""
           ]
         },
         {
@@ -1179,6 +1221,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c\""
+          ]
+        },
+        {
+          "start": 309,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cb6b8adae7fd772e63906a5f8b8761b0681b01146b0801bbf907a688c88588b2\""
           ]
         },
         {
@@ -1331,6 +1380,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
+          ]
+        },
+        {
+          "start": 753,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70\""
           ]
         },
         {
@@ -1527,7 +1583,7 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "1371b818cc4bb008185d1404644e673f9459866a7b92166aa73e36ffd8a73611",
+      "after": "546d40f53b5abe813345524bff2eb86abb333c935ab4a483d56ef386a6993dd4",
       "inverse": [
         {
           "start": 19,
@@ -1565,10 +1621,24 @@
           ]
         },
         {
+          "start": 175,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1ed3e27598810d0858d356dc7a0a6c1078d24f8c0852cc8167f3028d871e2940\""
+          ]
+        },
+        {
           "start": 203,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cdb3fd556cfe7863893791f6c6dc931f7507837db37a0c02979561b0ecad73af\""
+          ]
+        },
+        {
+          "start": 227,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"116d4a378694f0fe18cca33d54c45cb82c0913d5e1632470413881baf0a6c9da\""
           ]
         },
         {
@@ -1604,6 +1674,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c\""
+          ]
+        },
+        {
+          "start": 307,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cb6b8adae7fd772e63906a5f8b8761b0681b01146b0801bbf907a688c88588b2\""
           ]
         },
         {
@@ -1756,6 +1833,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
+          ]
+        },
+        {
+          "start": 751,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70\""
           ]
         },
         {
@@ -1987,7 +2071,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "ff85b151c7d3be8ff5ed2e2514cc12758b8f1fffef33af76c0fd9a97386d2657",
+      "after": "1d67ca143c470615d70c30c58dc6838b9d0a6d4cb16e7826a16fb5f4124c43da",
       "inverse": [
         {
           "start": 2,
@@ -2802,10 +2886,24 @@
           ]
         },
         {
+          "start": 80408,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1ed3e27598810d0858d356dc7a0a6c1078d24f8c0852cc8167f3028d871e2940\""
+          ]
+        },
+        {
           "start": 80436,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cdb3fd556cfe7863893791f6c6dc931f7507837db37a0c02979561b0ecad73af\""
+          ]
+        },
+        {
+          "start": 80460,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"116d4a378694f0fe18cca33d54c45cb82c0913d5e1632470413881baf0a6c9da\""
           ]
         },
         {
@@ -2841,6 +2939,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c\""
+          ]
+        },
+        {
+          "start": 80540,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cb6b8adae7fd772e63906a5f8b8761b0681b01146b0801bbf907a688c88588b2\""
           ]
         },
         {
@@ -2993,6 +3098,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
+          ]
+        },
+        {
+          "start": 80984,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70\""
           ]
         },
         {
@@ -3206,7 +3318,7 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "cb8165321d41a8b42ee208e7ad50f2e996ba22064d77d977440c202c2ed90f13",
+      "after": "0c819e4a4efaccff98d1f7853310650ca1b60da7ca29fd8a0cd819bf7836544b",
       "inverse": [
         {
           "start": 19,
@@ -3244,10 +3356,24 @@
           ]
         },
         {
+          "start": 175,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1ed3e27598810d0858d356dc7a0a6c1078d24f8c0852cc8167f3028d871e2940\""
+          ]
+        },
+        {
           "start": 203,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cdb3fd556cfe7863893791f6c6dc931f7507837db37a0c02979561b0ecad73af\""
+          ]
+        },
+        {
+          "start": 227,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"116d4a378694f0fe18cca33d54c45cb82c0913d5e1632470413881baf0a6c9da\""
           ]
         },
         {
@@ -3283,6 +3409,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c\""
+          ]
+        },
+        {
+          "start": 307,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"cb6b8adae7fd772e63906a5f8b8761b0681b01146b0801bbf907a688c88588b2\""
           ]
         },
         {
@@ -3435,6 +3568,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
+          ]
+        },
+        {
+          "start": 751,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70\""
           ]
         },
         {
@@ -4069,7 +4209,7 @@
     },
     "e2e/phase6-package-a.spec.ts": {
       "before": "c8981d0b60ece15e9bff82e6e0afeb7f8f706edbe78f6a1ca701347d67c7b871",
-      "after": "443f0cb32ca2e9f7ac668559a661755ea5914eede578533ec74e0c96bdf9ecae",
+      "after": "bab7f4236c2e136a9041af7ba96b305b763f0531a2f89d4f00bfcfc8612c963c",
       "inverse": [
         {
           "start": 58,
@@ -4079,8 +4219,13 @@
           ]
         },
         {
-          "start": 60,
+          "start": 62,
           "afterCount": 37,
+          "beforeLines": []
+        },
+        {
+          "start": 128,
+          "afterCount": 19,
           "beforeLines": []
         }
       ]
@@ -5557,10 +5702,17 @@
     },
     "e2e/package-f-purchasing.spec.ts": {
       "before": "d2d74f3ba51ee2c232456edc3ce4b235c4daa6d9b7ad6bfc5745c09e4fa932e0",
-      "after": "176276b4ddc426d9edaae0e35d449e86b7009235f1e90c5aa966d6819150b4db",
+      "after": "ca2e7e2c68e08c3b0bb5f7166081819904f40873527b2c636c4ea9bbb5049e69",
       "inverse": [
         {
-          "start": 131,
+          "start": 117,
+          "afterCount": 1,
+          "beforeLines": [
+            "  await dialog.getByRole('button',{name:'تأكيد وطباعة سند الصرف',exact:true}).click();"
+          ]
+        },
+        {
+          "start": 130,
           "afterCount": 23,
           "beforeLines": []
         }
@@ -5680,10 +5832,30 @@
     },
     "src/features/directReceiving/RecordSupplierPaymentModal.tsx": {
       "before": "548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c",
-      "after": "ea4850c4587a0b745cbbdb77ff48dad8c9c668dbce0795502b30e7530336f6ea",
+      "after": "814cb86986a3777c69126e604df61d88811bb0d519c9396d833c1f153301ea44",
       "inverse": [
         {
-          "start": 125,
+          "start": 40,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 44,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 57,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 82,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 129,
           "afterCount": 1,
           "beforeLines": [
             "              نقدي (Cash)"
@@ -5693,10 +5865,30 @@
     },
     "src/features/purchases/SupplierPaymentModal.tsx": {
       "before": "c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877",
-      "after": "46b55818f7335b41078262228893f133240c884230e76e4e11e3f632c46978ff",
+      "after": "2c4a430ca518b8959e8636c7acb4eff043d50992985e8b3ccdf2ef9c17d59bbe",
       "inverse": [
         {
-          "start": 314,
+          "start": 66,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 133,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 154,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 181,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 318,
           "afterCount": 1,
           "beforeLines": [
             "                <option value=\"cash\">نقداً (Cash)</option>"
@@ -6197,6 +6389,292 @@
         {
           "start": 235,
           "afterCount": 5,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/accounts/RecordCustomerPaymentModal.tsx": {
+      "before": "1ed3e27598810d0858d356dc7a0a6c1078d24f8c0852cc8167f3028d871e2940",
+      "after": "f32e46209cbdb3ed03a3cdf69e95c5d4ae34bcc8f8e821589a6e978073713dc6",
+      "inverse": [
+        {
+          "start": 46,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 91,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 110,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 137,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/crm/CustomerCollectionModal.tsx": {
+      "before": "116d4a378694f0fe18cca33d54c45cb82c0913d5e1632470413881baf0a6c9da",
+      "after": "7266318c43b7f3f7c0996d4d312a3abfdc27866b2f073cbedf7ffa815a337761",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 1,
+          "beforeLines": [
+            "import React, { useCallback, useEffect, useId, useState } from 'react';"
+          ]
+        },
+        {
+          "start": 42,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 58,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 61,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 68,
+          "afterCount": 1,
+          "beforeLines": [
+            "    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }"
+          ]
+        },
+        {
+          "start": 73,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 75,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 82,
+          "afterCount": 1,
+          "beforeLines": [
+            "    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }"
+          ]
+        },
+        {
+          "start": 86,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 88,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 93,
+          "afterCount": 1,
+          "beforeLines": [
+            "    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }"
+          ]
+        }
+      ]
+    },
+    "src/features/expenses/ExpenseFormModal.tsx": {
+      "before": "cb6b8adae7fd772e63906a5f8b8761b0681b01146b0801bbf907a688c88588b2",
+      "after": "5cb6615b08b1aa1c06b6e29b54315a1f0434dfdf9530c9b2d5894cf25c7f198e",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 1,
+          "beforeLines": [
+            "import React, { useState } from 'react';"
+          ]
+        },
+        {
+          "start": 30,
+          "afterCount": 1,
+          "beforeLines": [
+            "  const [category, setCategory] = useState(EXPENSE_CATEGORIES[0]);"
+          ]
+        },
+        {
+          "start": 36,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 41,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 72,
+          "afterCount": 1,
+          "beforeLines": [
+            "    if (!isValid || isSaving) return;"
+          ]
+        },
+        {
+          "start": 74,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 88,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 105,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 109,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 116,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/shifts/OwnerWithdrawalsPanel.tsx": {
+      "before": "e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70",
+      "after": "578a77ec39ca8f9f792509ed533f44464e82c8264626213dcabeefe64a68c006",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 1,
+          "beforeLines": [
+            "import React, { useCallback, useEffect, useId, useState } from 'react';"
+          ]
+        },
+        {
+          "start": 37,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 53,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 58,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 65,
+          "afterCount": 1,
+          "beforeLines": [
+            "    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }"
+          ]
+        },
+        {
+          "start": 69,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 72,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 79,
+          "afterCount": 1,
+          "beforeLines": [
+            "    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-customers.spec.ts": {
+      "before": "e11a020cd05e6b0b72b181bc2fffcae3aee50ce4c17484ae7a5d83b70ea1b2f4",
+      "after": "9047fa40c0805400d495086b5cb4fb0f3e4d9d75da859a0a6b8d3decc54dd92a",
+      "inverse": [
+        {
+          "start": 237,
+          "afterCount": 1,
+          "beforeLines": [
+            "    await save.click();await expect.poll(()=>writes.length).toBe(1);"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-financial.spec.ts": {
+      "before": "e5eb16db17e2e5ddce04be62392411667ad0c75c19d8261150e80283167df632",
+      "after": "b65e6e0e1d3b346c3612c9c7e7bb50484a5aa6f6cd8fa700799ac760c196b1e0",
+      "inverse": [
+        {
+          "start": 66,
+          "afterCount": 44,
+          "beforeLines": []
+        },
+        {
+          "start": 118,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-withdrawals.spec.ts": {
+      "before": "24a81a5bb255295205e8ae5a5971aeb5ea203bfd0cd8372063fcbcd25b90a8be",
+      "after": "a29e6692b3bb48b6626af9939e96c704384410775cb57d31f239ee2c545826bd",
+      "inverse": [
+        {
+          "start": 42,
+          "afterCount": 1,
+          "beforeLines": [
+            " await panel.getByRole('button',{name:'سحب من الدرج',exact:true}).click();"
+          ]
+        },
+        {
+          "start": 44,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 50,
+          "afterCount": 2,
+          "beforeLines": [
+            " await panel.getByRole('button',{name:'تأكيد العكس',exact:true}).click();await expect(panel).toContainText('أُعيد للدرج');"
+          ]
+        },
+        {
+          "start": 76,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/phase6-package-c.spec.ts": {
+      "before": "f9b2ebaec7f7915f15dd2201f824e956ea13450097baeac8a4fd34d1bdee79af",
+      "after": "baf8197a71eee3f419ccdcd8b163ecc2e2da4e51427de71dbe6a28644063852d",
+      "inverse": [
+        {
+          "start": 62,
+          "afterCount": 1,
+          "beforeLines": [
+            "  await dialog.getByRole('button', {name: 'تأكيد تسجيل الدفعة'}).click();"
+          ]
+        },
+        {
+          "start": 68,
+          "afterCount": 1,
           "beforeLines": []
         }
       ]

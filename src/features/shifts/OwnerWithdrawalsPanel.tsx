@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useId, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { HandCoins, RotateCcw } from 'lucide-react';
 import { Card, FormFields, MoneyText, SectionHeader, StatusBadge, UiButton, formatUiTime } from '../../components/ui';
 import {
@@ -35,6 +35,7 @@ export const OwnerWithdrawalsPanel: React.FC<OwnerWithdrawalsPanelProps> = ({ sh
   const [reason, setReason] = useState('');
   const [key, setKey] = useState(() => newWithdrawalKey('owner-withdrawal'));
   const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [state, setState] = useState<ShiftOwnerWithdrawals>({ withdrawals: [], returnsFromOtherShifts: [] });
@@ -50,29 +51,33 @@ export const OwnerWithdrawalsPanel: React.FC<OwnerWithdrawalsPanelProps> = ({ sh
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (busyRef.current || busy) return;
     setError(''); setNotice('');
     const minor = toMinor(amount);
     if (!minor) { setError('أدخل مبلغاً أكبر من صفر بثلاث منازل عشرية كحد أقصى.'); return; }
     if (minor > expectedMinor) { setError(`بالدرج ${jod(Math.max(expectedMinor, 0))} د.أ فقط.`); return; }
+    busyRef.current = true;
     setBusy(true);
     try {
       const result = await createOwnerWithdrawal({ shiftId: shift.id, amountInMinorUnits: minor, reason, idempotencyKey: key });
       setNotice(`تم تسجيل السحب ${result.withdrawalNumber}.`);
       setAmount(''); setReason(''); setKey(newWithdrawalKey('owner-withdrawal'));
       await load(); onChanged();
-    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
+    } catch (e) { setError(errorText(e)); } finally { busyRef.current = false; setBusy(false); }
   };
 
   const reverse = async (withdrawalId: string) => {
+    if (busyRef.current || busy) return;
     setError(''); setNotice('');
     if (reverseReason.trim().length < 5) { setError('سبب العكس مطلوب (5 إلى 500 حرف).'); return; }
+    busyRef.current = true;
     setBusy(true);
     try {
       await reverseOwnerWithdrawal({ withdrawalId, reason: reverseReason, idempotencyKey: reverseKey });
       setNotice('أُعيد المبلغ إلى الدرج.');
       setReversing(null); setReverseReason(''); setReverseKey(newWithdrawalKey('owner-withdrawal-reversal'));
       await load(); onChanged();
-    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
+    } catch (e) { setError(errorText(e)); } finally { busyRef.current = false; setBusy(false); }
   };
 
   return (

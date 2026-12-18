@@ -44,6 +44,7 @@ export const RecordCustomerPaymentModal: React.FC<
   const [orderPage, setOrderPage] = useState(1);
   const [orderTotalPages, setOrderTotalPages] = useState(1);
   const paymentIdempotencyKey = useRef(createPaymentIdempotencyKey());
+  const savingRef = useRef(false);
 
   useEffect(() => {
     let mounted = true;
@@ -88,6 +89,7 @@ export const RecordCustomerPaymentModal: React.FC<
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (savingRef.current || saving) return;
     const numericAmount = Number(amount);
     if (!selectedOrder) {
       setError('اختر طلبًا عليه مبلغ مستحق.');
@@ -106,6 +108,7 @@ export const RecordCustomerPaymentModal: React.FC<
       return;
     }
 
+    savingRef.current = true;
     setSaving(true);
     try {
       setError(null);
@@ -132,6 +135,7 @@ export const RecordCustomerPaymentModal: React.FC<
       onClose();
 
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   };

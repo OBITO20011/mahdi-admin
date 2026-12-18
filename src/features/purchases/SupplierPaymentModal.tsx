@@ -64,6 +64,7 @@ export const SupplierPaymentModal = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const panel = useDialogFocus(isOpen, () => { if (!isSubmitting) onClose(); }, true);
   const paymentIdempotencyKey = useRef(createSupplierPaymentIdempotencyKey());
+  const submittingRef = useRef(false);
   const drawer = useDrawerShortfallConfirm();
   const wasOpen = useRef(false);
 
@@ -130,6 +131,7 @@ export const SupplierPaymentModal = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current || isSubmitting) return;
     setErrorMsg(null);
 
     // Both legacy and canonical spellings must use the registered lifecycle.
@@ -150,6 +152,7 @@ export const SupplierPaymentModal = ({
 
     if (!drawer.confirmCash(Number(amount), paymentMethod === 'cash')) return;
 
+    submittingRef.current = true;
     setIsSubmitting(true);
     try {
 
@@ -176,6 +179,7 @@ export const SupplierPaymentModal = ({
       }
 
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };

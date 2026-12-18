@@ -2,41 +2,39 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "PR 143 CI correction for existing profile email display contract",
-  "baselineSha": "4ac782f66e15ad5dd2958424ea62f63b918a57fe",
-  "branch": "codex/mobile-admin-20261218",
+  "objective": "Approved cash submission guards, explicit expense category, and read-only inventory profit study",
+  "baselineSha": "0848e00a91666df6f6b7fa8baf6d321b767acfaf",
+  "branch": "codex/cash-submit-guard-20261218",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-18T00:11:46.878Z",
-  "checkpointedAt": "2026-12-18T00:14:28.238Z",
+  "startedAt": "2026-12-18T01:07:08.565Z",
+  "checkpointedAt": "2026-12-18T01:14:43.564Z",
   "inProgress": [],
   "completed": [
-    "Batch 2 phone screens and sheets, full amounts, explicit physical count, parcel controls, purchasing tabs and login/staff spacing. See NawasrahLocalValidation/admin-mobile-followup-20261218/BATCH_TWO_AR.html and REVIEW_AR.md.",
-    "Access inventories match HEAD modulo file hashes and source lines. Bound exact inverse history and verified ADMIN_MOBILE_BOTH.patch with git apply --reverse --check.",
-    "Local batch 1: five admin workbenches, POS partial summary, receiving steppers, reversible product list/grid, orders filters and return progress.",
-    "Rebound hashes after identical access inventories. Existing probe results preserved, no live probe. Comparison at NawasrahLocalValidation/admin-mobile-implementation-20261218/BATCH_ONE_AR.html.",
-    "Preserved the one-line profile email contract and disambiguated mobile parcel stepper accessible names. Rebound source hashes; 66 table access entries and 249 service names remain identical."
+    "M1: synchronous per-form submission guard for expense, owner cash withdrawal/reversal, supplier payment and direct receipt payment, customer collection preview/save/reverse and order payment. Existing RPC payloads and idempotency keys unchanged.",
+    "M3: explicit category selection before expense submission.",
+    "M2: read-only study at NawasrahLocalValidation/cash-submit-guard-20261218/M2_AR.md. No financial reader or inventory changes.",
+    "Access inventories matched HEAD, apart from source hashes and line references. Historical source projections regenerated."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "Profile light/dark 390 and full-title contract: 3 passed.",
-    "More light/dark 390 and POS three line modes exact typed request: 3 passed.",
-    "Mixed parcel phone stepper: WebKit and Chromium passed.",
-    "12 focused source checks passed."
+    "Pre-fix same-turn expense double-click reproduced two identical calls.",
+    "After fix 10 Chromium and 7 WebKit cases passed with one call, rejected-operation retry, preserved payload and category selection.",
+    "34 focused checks, typecheck and scoped strict ESLint passed."
   ],
   "testsRemaining": [
-    "Full CI for PR 143."
+    "Full exact-head GitHub PR CI."
   ],
   "findings": [],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
-    "Local only. No commit, push, merge, deployment, demo update, hosted access, database/RPC, font or storefront changes."
+    "No migration, database, RPC, frozen functions, bridges, fonts or storefront changes. No deploy, merge or hosted application access."
   ],
-  "nextExactAction": "Review completed full CI on PR 143; hold draft for owner.",
-  "workingTreeFingerprint": "B22CB7D08B35D6397A37478BF4D9C2F67C5B757F311481EDA624B0D1DC7D5A24",
-  "filesTouchedCount": 9,
-  "filesTouchedManifestSha256": "c9a5d85493817e6c60991d51de5b1f0a3b97f68e56b21b5a9cf40babde4e5179"
+  "nextExactAction": "Wait for full CI on the cash submission draft then hand off to Claude. M2 remains study only.",
+  "workingTreeFingerprint": "0866199C8C446063871E265DF3E76582A72AFB54F12DC6F91A54D8836E98EA96",
+  "filesTouchedCount": 19,
+  "filesTouchedManifestSha256": "004264c410562d177946c9faa118bcb98a4e73f42267529dd9ea5da8586b1fe7"
 }

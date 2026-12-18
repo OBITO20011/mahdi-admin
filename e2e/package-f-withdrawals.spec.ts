@@ -40,14 +40,16 @@ for(const theme of ['light','dark'])for(const width of [390,820,1440])test(`with
  const panel=page.getByTestId('owner-withdrawals');await expect(panel).toContainText('OW-000001');await panel.scrollIntoViewIfNeeded();await audit(page);
  await panel.getByLabel('مبلغ السحب (د.أ) *',{exact:true}).fill('10.001');
  await panel.getByLabel('السبب (اختياري)',{exact:true}).fill('  سحب جديد  ');
- await panel.getByRole('button',{name:'سحب من الدرج',exact:true}).click();
+ await panel.getByRole('button',{name:'سحب من الدرج',exact:true}).evaluate((button:HTMLButtonElement)=>{button.click();button.click();});
  await expect(panel.getByRole('status')).toContainText('OW-000002');
+ expect(calls).toHaveLength(1);
  expect(calls[0]?.name).toBe('create_owner_cash_withdrawal_v1');
  expect(calls[0]?.body).toEqual({p_shift_id:cashIds.shift,p_amount_in_minor_units:10001,p_reason:'سحب جديد',p_idempotency_key:expect.stringMatching(/^owner-withdrawal-/u)});
  await panel.getByRole('button',{name:'عكس السحب OW-000001',exact:true}).click();
  await expect(panel.getByRole('button',{name:'تأكيد العكس',exact:true})).toBeDisabled();
  await panel.getByLabel('سبب العكس *',{exact:true}).fill('إرجاع المبلغ للدرج');
- await panel.getByRole('button',{name:'تأكيد العكس',exact:true}).click();await expect(panel).toContainText('أُعيد للدرج');
+ await panel.getByRole('button',{name:'تأكيد العكس',exact:true}).evaluate((button:HTMLButtonElement)=>{button.click();button.click();});await expect(panel).toContainText('أُعيد للدرج');
+ expect(calls).toHaveLength(2);
  expect(calls[1]?.body).toEqual({p_withdrawal_id:withdrawalId,p_reason:'إرجاع المبلغ للدرج',p_idempotency_key:expect.stringMatching(/^owner-withdrawal-reversal-/u)});
  await audit(page);
  await page.getByRole('button',{name:'عرض التقرير المالي الحي',exact:true}).click();
@@ -72,6 +74,7 @@ for(const theme of ['light','dark'])test(`drawer shortfall ${theme} warns once w
  });
  await page.setViewportSize({width:390,height:844});await page.goto(`/e2e/package-f-financial-harness.html?theme=${theme}&view=expense-form`);
  const dialog=page.getByRole('dialog',{name:'مصروف جديد',exact:true});await expect(dialog).toHaveAttribute('data-state','open');
+ await dialog.getByLabel('فئة المصروف',{exact:true}).selectOption('إيجار');
  await dialog.getByLabel('المبلغ (د.أ) *',{exact:true}).fill('900.000');
  await dialog.getByLabel('البيان / الوصف *',{exact:true}).fill('فاتورة فحص الدرج');
  await dialog.getByRole('button',{name:'اعتماد وتسجيل المصروف',exact:true}).click();

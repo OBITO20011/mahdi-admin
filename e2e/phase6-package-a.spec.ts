@@ -126,6 +126,25 @@ test('سند القبض Cash/CliQ فقط ومرجع CliQ اختياري يُرس
   await expect(method).toBeVisible();
 });
 
+test('customer order receipt double submit reaches the existing writer once', async ({page}) => {
+  const sent:unknown[]=[];
+  let release!:()=>void;
+  const held=new Promise<void>(resolve=>{release=resolve;});
+  await page.route('**/rest/v1/rpc/record_customer_order_payment_once',async route=>{
+    sent.push(route.request().postDataJSON());await held;
+    await route.fulfill({status:400,json:{message:'TEST_PAYMENT_REJECTED',code:'P0001'}});
+  });
+  await page.route('**/rest/v1/rpc/get_customer_outstanding_orders_page',route=>route.fulfill({json:{orders:[debtOrder],total_count:1}}));
+  await page.goto('/e2e/phase6-package-a-harness.html?kind=payments');
+  const save=page.getByRole('button',{name:'حفظ سند القبض وتحديث الذمة'});
+  await expect(save).toBeEnabled();
+  await save.evaluate((button:HTMLButtonElement)=>{button.click();button.click();});
+  await expect.poll(()=>sent.length).toBeGreaterThanOrEqual(1);
+  release();
+  await expect(save).toBeEnabled();
+  expect(sent).toHaveLength(1);
+});
+
 test('حالة المنتجات لا تدّعي التحديث قبل انتهاء القراءة', async ({page}) => {
   let release!: () => void;
   const held = new Promise<void>(resolve => {release = resolve;});
