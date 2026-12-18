@@ -65,8 +65,7 @@
     grid-template-columns: minmax(0,1fr);
   }
   [data-testid="users-screen"] input[type="search"] { min-height: 44px; padding-right: 38px; }
-  [data-testid="users-screen"] [role="article"] .truncate,
-  .nw-profile-fields [dir="ltr"].truncate {
+  [data-testid="users-screen"] [role="article"] .truncate {
     white-space: normal;
     overflow-wrap: anywhere;
   }

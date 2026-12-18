@@ -649,7 +649,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "4629c2f3c6c58b96aaa5419afd5201a49287660b7748ef0de74d9bf9d7ec8356",
+      "after": "0ab2a7b320a016a115c20b0e8df608232130231da3f052d12ed301cac2822f1c",
       "inverse": [
         {
           "start": 2,
@@ -1088,7 +1088,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "3fc0584aa570978430186b3eb05252f5b37d8ebf7bd56c122c9ee990de8e5e24",
+      "after": "654313b7a0aa26b410b5f91527a14a2f4ac9b8c25311f0a1c21d161209220966",
       "inverse": [
         {
           "start": 2,
@@ -1527,7 +1527,7 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "20070ed0b1536bef53a7841b73f05807043a9bd5c2892b7fc1f62b0ce74bc23c",
+      "after": "1371b818cc4bb008185d1404644e673f9459866a7b92166aa73e36ffd8a73611",
       "inverse": [
         {
           "start": 19,
@@ -1987,7 +1987,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "4754a8b58dabb902f73298a34758e675666f4b0f36428f79c666440c8cbc325a",
+      "after": "ff85b151c7d3be8ff5ed2e2514cc12758b8f1fffef33af76c0fd9a97386d2657",
       "inverse": [
         {
           "start": 2,
@@ -3206,7 +3206,7 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "90b2015cf795b167f9c964dd8cab766b841a2379143d02f1a4af4782059969e4",
+      "after": "cb8165321d41a8b42ee208e7ad50f2e996ba22064d77d977440c202c2ed90f13",
       "inverse": [
         {
           "start": 19,
@@ -4374,7 +4374,7 @@
     },
     "src/features/pos/PosParcelBuilder.tsx": {
       "before": "72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1",
-      "after": "91cf955deb4b9fb44e1dfb35cfa55cc5007f465493bae7c324d0295807d734b1",
+      "after": "fa6b97f3fc75f278cc6c3307f0fd1547e6d2be68d97464d234926ee1ea5b625c",
       "inverse": [
         {
           "start": 0,
@@ -6178,11 +6178,11 @@
     },
     "src/styles/mobile-workbench.css": {
       "before": null,
-      "after": "ff4d9f06d6ece49cda60dc1e4bd59b5f18980fec3710ae25447c3c8d3283a24f"
+      "after": "fda229f019b7e39676127e1e1039212717864b007662c1d464463538efc78bb9"
     },
     "e2e/admin-mobile-ux.spec.ts": {
       "before": "2b65fa0b371f5963edbdf29a094136c9de279d365d839d326c7b7c03c82a44df",
-      "after": "ee60f521eb04c9de9e5d8e41626794c940ff690e793c40378a477be5d0f0a970",
+      "after": "f35601c75f292ba38187314b9474ee6822a486acfcefa009789d8ffa12909c4a",
       "inverse": [
         {
           "start": 2,

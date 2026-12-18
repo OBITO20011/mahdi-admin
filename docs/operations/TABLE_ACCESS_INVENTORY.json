@@ -549,7 +549,7 @@
     },
     {
       "file": "src/features/pos/PosParcelBuilder.tsx",
-      "sha256": "91cf955deb4b9fb44e1dfb35cfa55cc5007f465493bae7c324d0295807d734b1"
+      "sha256": "fa6b97f3fc75f278cc6c3307f0fd1547e6d2be68d97464d234926ee1ea5b625c"
     },
     {
       "file": "src/features/pos/PosProductCard.tsx",

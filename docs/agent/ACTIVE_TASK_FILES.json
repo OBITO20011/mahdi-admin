@@ -2,108 +2,40 @@
   "schemaVersion": 1,
   "files": [
     {
-      "code": "A ",
-      "path": "src/styles/mobile-workbench.css"
-    },
-    {
-      "code": "M ",
-      "path": "docs/agent/project-state.json"
-    },
-    {
-      "code": "M ",
+      "code": " M",
       "path": "docs/operations/SERVICE_ACCESS_AFTER_226.json"
     },
     {
-      "code": "M ",
+      "code": " M",
       "path": "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json"
     },
     {
-      "code": "M ",
+      "code": " M",
       "path": "docs/operations/SERVICE_ACCESS_INVENTORY.json"
     },
     {
-      "code": "M ",
+      "code": " M",
       "path": "docs/operations/TABLE_ACCESS_AFTER_226.json"
     },
     {
-      "code": "M ",
+      "code": " M",
       "path": "docs/operations/TABLE_ACCESS_INVENTORY.json"
     },
     {
-      "code": "M ",
+      "code": " M",
       "path": "e2e/admin-mobile-ux.spec.ts"
     },
     {
-      "code": "M ",
+      "code": " M",
       "path": "scripts/audit/storefront-search-source-pins.json"
     },
     {
-      "code": "M ",
-      "path": "src/components/common/Modal.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/components/modals/AllModals.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/components/ui/DataDisplay.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/components/ui/ReceivingUnitFields.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/components/ui/Surface.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/features/directReceiving/DirectReceivingView.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/features/inventory/InventoryView.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/features/inventory/StockCountModal.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/features/inventory/SupplierReplacementPanel.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/features/orders/AftercareWizard215.tsx"
-    },
-    {
-      "code": "M ",
+      "code": " M",
       "path": "src/features/pos/PosParcelBuilder.tsx"
     },
     {
-      "code": "M ",
-      "path": "src/features/pos/PosProductCard.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/features/pos/PosView.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/features/products/ProductsView.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/features/purchases/PurchasesView.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/features/purchases/ReceiveGoodsModal.tsx"
-    },
-    {
-      "code": "M ",
-      "path": "src/index.css"
+      "code": " M",
+      "path": "src/styles/mobile-workbench.css"
     }
   ]
 }

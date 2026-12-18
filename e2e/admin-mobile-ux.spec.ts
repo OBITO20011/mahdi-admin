@@ -22,7 +22,7 @@ test('phone quantity shortcuts respect parcel capacity and manual shortages', as
   await page.getByRole('button',{name:'تركيب طرد: طرد شيبس مشكّل'}).click();
   const dialog=page.getByRole('dialog');
   const qty=dialog.getByRole('spinbutton',{name:'كمية عينة'});
-  const plus=dialog.getByRole('button',{name:'زيادة كمية عينة'});
+  const plus=dialog.getByRole('button',{name:'زيادة عدد عينة'});
   const add=dialog.getByRole('button',{name:'إضافة الطرد المكتمل'});
   await plus.click();
   await expect(qty).toHaveValue('1');
@@ -30,7 +30,7 @@ test('phone quantity shortcuts respect parcel capacity and manual shortages', as
   await dialog.getByRole('spinbutton',{name:'كمية شطة'}).fill('29');
   await expect(plus).toBeDisabled();
   await expect(add).toBeEnabled();
-  await dialog.getByRole('button',{name:'إنقاص كمية عينة'}).click();
+  await dialog.getByRole('button',{name:'إنقاص عدد عينة'}).click();
   await expect(add).toBeDisabled();
   await qty.fill('49');
   await expect(dialog.getByText(/المتاح من عينة 48 فقط/)).toBeVisible();

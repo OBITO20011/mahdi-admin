@@ -2,30 +2,32 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Owner-approved local mobile admin design C and quick B controls. UI only. No hosted access, sale changes, fonts, storefront, commit or publish.",
-  "baselineSha": "bb4d8e376ca3f5f932874bda0acb3bdab36487ce",
+  "objective": "PR 143 CI correction for existing profile email display contract",
+  "baselineSha": "4ac782f66e15ad5dd2958424ea62f63b918a57fe",
   "branch": "codex/mobile-admin-20261218",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-17T22:59:29.558Z",
-  "checkpointedAt": "2026-12-18T00:02:45.354Z",
+  "startedAt": "2026-12-18T00:11:46.878Z",
+  "checkpointedAt": "2026-12-18T00:14:28.238Z",
   "inProgress": [],
   "completed": [
     "Batch 2 phone screens and sheets, full amounts, explicit physical count, parcel controls, purchasing tabs and login/staff spacing. See NawasrahLocalValidation/admin-mobile-followup-20261218/BATCH_TWO_AR.html and REVIEW_AR.md.",
     "Access inventories match HEAD modulo file hashes and source lines. Bound exact inverse history and verified ADMIN_MOBILE_BOTH.patch with git apply --reverse --check.",
     "Local batch 1: five admin workbenches, POS partial summary, receiving steppers, reversible product list/grid, orders filters and return progress.",
-    "Rebound hashes after identical access inventories. Existing probe results preserved, no live probe. Comparison at NawasrahLocalValidation/admin-mobile-implementation-20261218/BATCH_ONE_AR.html."
+    "Rebound hashes after identical access inventories. Existing probe results preserved, no live probe. Comparison at NawasrahLocalValidation/admin-mobile-implementation-20261218/BATCH_ONE_AR.html.",
+    "Preserved the one-line profile email contract and disambiguated mobile parcel stepper accessible names. Rebound source hashes; 66 table access entries and 249 service names remain identical."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "Batch 2: 146 focused checks, 44 WebKit/Chromium mobile cases, 17 targeted regression cases, 12 final repeat cases, typecheck, scoped ESLint, isolated gallery 23 pairs at both widths.",
-    "92 focused tests, typecheck, scoped ESLint and historical source projection.",
-    "12 mobile cases (WebKit/Chromium); 15 browser regression cases including dark POS contrast fixed and rechecked."
+    "Profile light/dark 390 and full-title contract: 3 passed.",
+    "More light/dark 390 and POS three line modes exact typed request: 3 passed.",
+    "Mixed parcel phone stepper: WebKit and Chromium passed.",
+    "12 focused source checks passed."
   ],
   "testsRemaining": [
-    "Owner review and physical iPhone trial before any delivery. Full CI not run locally."
+    "Full CI for PR 143."
   ],
   "findings": [],
   "blockers": [],
@@ -33,8 +35,8 @@
   "prohibitions": [
     "Local only. No commit, push, merge, deployment, demo update, hosted access, database/RPC, font or storefront changes."
   ],
-  "nextExactAction": "Review owner-approved admin mobile PR after GitHub CI. Do not merge until approved.",
-  "workingTreeFingerprint": "C825B2F53B4C59C0C728344F6B9E8C8B16946199EDD333618AF2FABB9840C6BB",
-  "filesTouchedCount": 26,
-  "filesTouchedManifestSha256": "fcd1bd811306ffa34faf641f226f1acafdd31dceb69426783837d4d98e57eef2"
+  "nextExactAction": "Review completed full CI on PR 143; hold draft for owner.",
+  "workingTreeFingerprint": "B22CB7D08B35D6397A37478BF4D9C2F67C5B757F311481EDA624B0D1DC7D5A24",
+  "filesTouchedCount": 9,
+  "filesTouchedManifestSha256": "c9a5d85493817e6c60991d51de5b1f0a3b97f68e56b21b5a9cf40babde4e5179"
 }

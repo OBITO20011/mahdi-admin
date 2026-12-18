@@ -39,12 +39,12 @@ export function PosParcelBuilder({option, initialComponents, onClose, onAdd}: {o
         return <div key={c.productId} className="nw-parcel-part flex items-center justify-between gap-3">
           <label htmlFor={inputId}>{name} <small>{option.quantityTracked===false?(c.manualAvailable?'متوفر يدوياً':'غير متوفر — يحتاج تأكيداً'):`المتاح: ${c.availableQuantity}`}</small></label>
           <div className="nw-parcel-controls">
-            <button type="button" className="hidden" aria-label={`إنقاص كمية ${name}`}
+            <button type="button" className="hidden" aria-label={`إنقاص عدد ${name}`}
               disabled={qty <= 0 || !Number.isSafeInteger(qty)} onClick={() => setQty(qty - 1)}>−</button>
             <input id={inputId} inputMode="numeric" enterKeyHint="next" type="number" min={0} max={max} step={1} value={qty}
               aria-label={`كمية ${name}`} className="min-h-11 w-20 rounded-xl border border-nw-border bg-nw-surface-2 p-2 text-nw-text"
               onChange={e => setQty(Number(e.target.value))}/>
-            <button type="button" className="hidden" aria-label={`زيادة كمية ${name}`}
+            <button type="button" className="hidden" aria-label={`زيادة عدد ${name}`}
               disabled={qty >= (max ?? 0) || total >= option.unitsPerParcel || qty < 0 || !Number.isSafeInteger(qty)}
               onClick={() => setQty(qty + 1)}>+</button>
           </div>
