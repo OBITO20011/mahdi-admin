@@ -321,7 +321,7 @@ export const ReceiveGoodsModal = ({
         </div>
 
         {/* Body Form */}
-        <form onSubmit={handleSubmit} className="p-5 space-y-4 overflow-y-auto flex-1 text-xs">
+        <form onSubmit={handleSubmit} className="nw-po-receipt p-5 space-y-4 overflow-y-auto flex-1 text-xs">
           {errorMsg && (
             <div className="bg-nw-bad-bg border border-nw-border p-3 rounded-2xl text-nw-bad flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0 text-nw-bad" />

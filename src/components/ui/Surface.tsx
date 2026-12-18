@@ -57,7 +57,7 @@ interface PageHeaderProps {
 
 /** Page header bar: 22px title, short description, wrapping actions. */
 export const PageHeader: React.FC<PageHeaderProps> = ({ title, description, actions }) => (
-  <header className="flex flex-wrap items-center justify-between gap-3 border-b border-nw-border bg-nw-surface px-4 py-4 sm:px-8 sm:py-5">
+  <header className="nw-admin-title flex flex-wrap items-center justify-between gap-3 border-b border-nw-border bg-nw-surface px-4 py-4 sm:px-8 sm:py-5">
     <div className="min-w-0">
       <h1 className="m-0 text-[22px] font-bold text-nw-text">{title}</h1>
       {description && <p className="m-0 mt-1 text-[13px] text-nw-muted">{description}</p>}

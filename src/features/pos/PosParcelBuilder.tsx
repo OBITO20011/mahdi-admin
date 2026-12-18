@@ -26,12 +26,30 @@ export function PosParcelBuilder({option, initialComponents, onClose, onAdd}: {o
   return <Modal isOpen onClose={onClose} title={`تركيب طرد: ${option.nameAr}`}>
     <div className="space-y-4 p-4" data-unsaved={total > 0 ? 'true' : undefined}>
       <p role="status">المختار: {total} / {option.unitsPerParcel} باكيت — السعر {(option.parcelPriceInMinorUnits / 1000).toFixed(3)} د.أ</p>
-      {option.components.map(c => <label key={c.productId} className="flex items-center justify-between gap-3">
-        <span>{c.flavorNameAr || c.nameAr} <small>{option.quantityTracked===false?(c.manualAvailable?'متوفر يدوياً':'غير متوفر — يحتاج تأكيداً'):`المتاح: ${c.availableQuantity}`}</small></span>
-        <input inputMode="numeric" enterKeyHint="next" type="number" min={0} max={option.quantityTracked===false?option.unitsPerParcel:c.availableQuantity} step={1} value={quantities[c.productId] || 0}
-          aria-label={`كمية ${c.flavorNameAr || c.nameAr}`} className="min-h-11 w-20 rounded-xl border border-nw-border bg-nw-surface-2 p-2 text-nw-text"
-          onChange={e => setQuantities(q => ({...q, [c.productId]: Number(e.target.value)}))}/>
-      </label>)}
+      <p className="nw-parcel-remaining hidden" aria-live="polite">
+        {total === option.unitsPerParcel ? 'اكتمل عدد الباكيتات' : total < option.unitsPerParcel
+          ? `المتبقي للطرد: ${option.unitsPerParcel - total}` : `الكمية الزائدة: ${total - option.unitsPerParcel}`}
+      </p>
+      {option.components.map(c => {
+        const name = c.flavorNameAr || c.nameAr;
+        const qty = quantities[c.productId] || 0;
+        const max = option.quantityTracked === false ? option.unitsPerParcel : c.availableQuantity;
+        const setQty = (value: number) => setQuantities(q => ({...q, [c.productId]: value}));
+        const inputId = `${shortagesId}-${c.productId}`;
+        return <div key={c.productId} className="nw-parcel-part flex items-center justify-between gap-3">
+          <label htmlFor={inputId}>{name} <small>{option.quantityTracked===false?(c.manualAvailable?'متوفر يدوياً':'غير متوفر — يحتاج تأكيداً'):`المتاح: ${c.availableQuantity}`}</small></label>
+          <div className="nw-parcel-controls">
+            <button type="button" className="hidden" aria-label={`إنقاص عدد ${name}`}
+              disabled={qty <= 0 || !Number.isSafeInteger(qty)} onClick={() => setQty(qty - 1)}>−</button>
+            <input id={inputId} inputMode="numeric" enterKeyHint="next" type="number" min={0} max={max} step={1} value={qty}
+              aria-label={`كمية ${name}`} className="min-h-11 w-20 rounded-xl border border-nw-border bg-nw-surface-2 p-2 text-nw-text"
+              onChange={e => setQty(Number(e.target.value))}/>
+            <button type="button" className="hidden" aria-label={`زيادة عدد ${name}`}
+              disabled={qty >= (max ?? 0) || total >= option.unitsPerParcel || qty < 0 || !Number.isSafeInteger(qty)}
+              onClick={() => setQty(qty + 1)}>+</button>
+          </div>
+        </div>;
+      })}
       {stockShortages.length > 0 && (
         <ul id={shortagesId} aria-live="polite" className="text-sm text-nw-bad">
           {stockShortages.map(c => <li key={c.productId}>المتاح من {c.flavorNameAr || c.nameAr} {c.availableQuantity ?? 0} فقط</li>)}

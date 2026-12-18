@@ -155,7 +155,7 @@ export const AllModals: React.FC<{operatingMode?:OperatingMode;modeVerified?:boo
         isOpen={currentModal === 'stock_count'}
         onClose={closeModal}
         title="جرد صنف"
-        subtitle="أدخل الكمية الفعلية، والنظام يحفظ الفرق تلقائيًا"
+        subtitle="راجع الفرق قبل اعتماد الجرد"
       >
         <StockCountModal productId={stockCountProductId} onClose={closeModal} />
       </Modal>
@@ -203,6 +203,7 @@ export const AllModals: React.FC<{operatingMode?:OperatingMode;modeVerified?:boo
       {/* 8. Add / Edit User Modal */}
       <Modal
         isOpen={currentModal === 'storefront_settings'}
+        plainHeader
         onClose={closeModal}
         title="إدارة المتجر الإلكتروني"
         subtitle="إعدادات واحدة بسيطة تتحكم بالموقع وطلبات العملاء مباشرة"

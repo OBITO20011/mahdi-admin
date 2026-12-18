@@ -15,6 +15,8 @@ import {
   Edit3,
   Eye,
   FolderTree,
+  LayoutGrid,
+  List,
   Package,
   Palette,
   Plus,
@@ -68,6 +70,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
   const {openModal, cacheProductPage} = useAppStoreActions();
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [compactGrid, setCompactGrid] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [sortBy, setSortBy] = useState<SortOption>('name');
@@ -397,13 +400,19 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
         </div>
       </Card>
 
-      <div className="flex items-center justify-between px-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <h3 className="font-black text-nw-text">
           المنتجات
           <span className="mr-1.5 rounded-full bg-nw-mute-bg px-2 py-0.5 text-xs text-nw-muted">
             {productPage.totalCount}
           </span>
         </h3>
+        <div className="sm:hidden">
+          <UiButton variant="plain" type="button" onClick={() => setCompactGrid(current => !current)}>
+            {compactGrid ? <List className="h-4 w-4" /> : <LayoutGrid className="h-4 w-4" />}
+            {compactGrid ? 'عرض القائمة' : 'عرض عمودين'}
+          </UiButton>
+        </div>
         {(searchQuery ||
           selectedCategory !== 'all' ||
           statusFilter !== 'all' ||
@@ -445,7 +454,9 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
           </UiButton>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-2 xl:grid-cols-3">
+        <div className={compactGrid
+          ? 'grid grid-cols-2 gap-2 md:grid-cols-2 xl:grid-cols-3'
+          : 'nw-product-rows grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3'}>
           {filteredProducts.map((product) => (
             <ProductCatalogCard
               key={product.id}

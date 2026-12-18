@@ -105,6 +105,7 @@ export function AftercareWizard215({order,context,ownerAllowed,disabled,onBusyCh
   return <FormFields className="min-w-0 space-y-4 rounded-xl border border-nw-primary bg-nw-surface p-3" data-testid="aftercare215-wizard" aria-busy={busy}>
     <div className="flex items-start justify-between gap-2"><div><p className="text-sm text-nw-muted">{step} من 6 · {order.orderNumber}</p><h3 ref={heading} tabIndex={-1} className="text-lg font-bold text-nw-text">{titles[step-1]}</h3></div>
       <UiButton disabled={busy} onClick={()=>{changed();setOpen(false);}}>إغلاق</UiButton></div>
+    <progress className="nw-return-progress hidden" aria-label="تقدّم خطوات المرتجع" value={step} max={6}/>
     {error&&<p ref={alert} tabIndex={-1} role="alert" className="rounded-lg bg-nw-bad-bg p-3 text-sm text-nw-bad">{error}</p>}
     <fieldset disabled={locked} className="min-w-0 space-y-3">
     {step===1&&<div className="grid gap-2"><UiButton variant={intent==='refund'?'primary':'secondary'} onClick={()=>{changed();setIntent('refund');}}>يرجّع ويسترد</UiButton>

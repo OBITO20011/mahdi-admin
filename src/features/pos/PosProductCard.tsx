@@ -15,7 +15,7 @@ export function PosProductCard({product,stock,parcelQuantity,unitQuantity,disabl
   const unsafeParcel=unsafeLiteParcelPrice(!quantityTracked,unitsPerPackage,product.salePackagePrice,product.retailPrice);
   const methods=[...(parcel?[{mode:'legacy_single_sku_parcel' as const,label:packageLabel,price:product.salePackagePrice,quantity:parcelQuantity}]:[]),
     ...(unit?[{mode:'base_unit' as const,label:singleSaleUnitLabel(product.unit,true),price:product.retailPrice,quantity:unitQuantity}]:[])];
-  return <article data-pos-product={product.id} className={'min-w-0 space-y-3 rounded-2xl border bg-nw-surface p-3 '+(parcelQuantity+unitQuantity>0?'border-nw-primary ring-1 ring-nw-primary':'border-nw-border')}>
+  return <article data-pos-product={product.id} data-in-basket={parcelQuantity+unitQuantity>0} className={'min-w-0 space-y-3 rounded-2xl border bg-nw-surface p-3 '+(parcelQuantity+unitQuantity>0?'border-nw-primary ring-1 ring-nw-primary':'border-nw-border')}>
     <div className="flex min-w-0 items-center gap-3">
       <ProductGlyph name={product.nameAr} image={product.imageUrl} className="h-14 w-14 shrink-0"/>
       <div className="min-w-0"><h3 className="break-words text-sm font-bold">{product.nameAr}</h3>
@@ -35,7 +35,7 @@ export function PosProductCard({product,stock,parcelQuantity,unitQuantity,disabl
             aria-label={`إضافة ${method.label} من ${product.nameAr}`} disabled={disabled||!priceReady||(unsafeParcel&&method.mode!=='base_unit')||(quantityTracked&&stock<(method.mode==='base_unit'?1:product.unitsPerSalePackage??1))}
             onKeyDown={event=>{if(event.key==='Enter'&&event.repeat)event.preventDefault();}}
             onClick={()=>onAdd(method.mode)} className="min-w-0 flex-wrap justify-start px-2 text-xs">
-            + {method.label} {priceReady?<MoneyText amount={method.price!}/>:<span>السعر غير متاح</span>}
+            <span aria-hidden="true">+</span> {method.label} {priceReady?<MoneyText amount={method.price!}/>:<span>السعر غير متاح</span>}
           </UiButton>
           <output data-pos-product-quantity={index===0?product.id:undefined} data-pos-method-quantity={method.mode}
             aria-label={`عدد ${method.label} ${product.nameAr}`} className="nw-num min-w-5 text-center font-bold">{method.quantity}</output>

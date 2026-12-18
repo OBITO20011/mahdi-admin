@@ -2,36 +2,41 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "codex",
-  "objective": "Owner-approved rehearsal UI fixes 26–29",
-  "baselineSha": "d5fd602033b5604c44324c1114fb83c262b6b8b3",
-  "branch": "codex/rehearsal-ui-26-29",
+  "objective": "PR 143 CI correction for existing profile email display contract",
+  "baselineSha": "4ac782f66e15ad5dd2958424ea62f63b918a57fe",
+  "branch": "codex/mobile-admin-20261218",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-02T22:28:21.991Z",
-  "checkpointedAt": "2026-12-02T22:44:02.225Z",
+  "startedAt": "2026-12-18T00:11:46.878Z",
+  "checkpointedAt": "2026-12-18T00:14:28.238Z",
   "inProgress": [],
   "completed": [
-    "26: Password and TOTP unlock use the verified session; timeout and late responses keep the app locked.",
-    "27–29: Show partial website payment, Arabic cash labels, and the existing net supplier balances."
+    "Batch 2 phone screens and sheets, full amounts, explicit physical count, parcel controls, purchasing tabs and login/staff spacing. See NawasrahLocalValidation/admin-mobile-followup-20261218/BATCH_TWO_AR.html and REVIEW_AR.md.",
+    "Access inventories match HEAD modulo file hashes and source lines. Bound exact inverse history and verified ADMIN_MOBILE_BOTH.patch with git apply --reverse --check.",
+    "Local batch 1: five admin workbenches, POS partial summary, receiving steppers, reversible product list/grid, orders filters and return progress.",
+    "Rebound hashes after identical access inventories. Existing probe results preserved, no live probe. Comparison at NawasrahLocalValidation/admin-mobile-implementation-20261218/BATCH_ONE_AR.html.",
+    "Preserved the one-line profile email contract and disambiguated mobile parcel stepper accessible names. Rebound source hashes; 66 table access entries and 249 service names remain identical."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "Chromium and WebKit: 12/12 targeted browser cases; 60/60 focused tests; scoped strict ESLint.",
-    "Agent preflight at 226/186 and exact legacy source projection; current table and service calls unchanged."
+    "Profile light/dark 390 and full-title contract: 3 passed.",
+    "More light/dark 390 and POS three line modes exact typed request: 3 passed.",
+    "Mixed parcel phone stepper: WebKit and Chromium passed.",
+    "12 focused source checks passed."
   ],
   "testsRemaining": [
-    "Full CI at the exact draft head"
+    "Full CI for PR 143."
   ],
   "findings": [],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
-    "No merge, deployment, hosted ERP access, database/RPC, or font changes."
+    "Local only. No commit, push, merge, deployment, demo update, hosted access, database/RPC, font or storefront changes."
   ],
-  "nextExactAction": "Check full CI on the exact rehearsal UI draft head and leave the PR unmerged.",
-  "workingTreeFingerprint": "F5A5310ACD4149229E5A012E084D9253F4BB7AA295D5DB0A0E94230878447707",
-  "filesTouchedCount": 22,
-  "filesTouchedManifestSha256": "16a96ce220b3c2ebdde4cdcdcdb3b149c3850ed15796a32a1ec72e822ce29fcf"
+  "nextExactAction": "Review completed full CI on PR 143; hold draft for owner.",
+  "workingTreeFingerprint": "B22CB7D08B35D6397A37478BF4D9C2F67C5B757F311481EDA624B0D1DC7D5A24",
+  "filesTouchedCount": 9,
+  "filesTouchedManifestSha256": "c9a5d85493817e6c60991d51de5b1f0a3b97f68e56b21b5a9cf40babde4e5179"
 }
