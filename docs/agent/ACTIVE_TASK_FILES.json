@@ -3,6 +3,10 @@
   "files": [
     {
       "code": " M",
+      "path": "docs/agent/project-state.json"
+    },
+    {
+      "code": " M",
       "path": "docs/operations/SERVICE_ACCESS_AFTER_226.json"
     },
     {
@@ -23,7 +27,27 @@
     },
     {
       "code": " M",
-      "path": "e2e/admin-mobile-ux.spec.ts"
+      "path": "e2e/package-f-customers.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-f-financial.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-f-purchasing.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-f-withdrawals.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/phase6-package-a.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/phase6-package-c.spec.ts"
     },
     {
       "code": " M",
@@ -31,11 +55,27 @@
     },
     {
       "code": " M",
-      "path": "src/features/pos/PosParcelBuilder.tsx"
+      "path": "src/features/accounts/RecordCustomerPaymentModal.tsx"
     },
     {
       "code": " M",
-      "path": "src/styles/mobile-workbench.css"
+      "path": "src/features/crm/CustomerCollectionModal.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/features/directReceiving/RecordSupplierPaymentModal.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/features/expenses/ExpenseFormModal.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/features/purchases/SupplierPaymentModal.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/features/shifts/OwnerWithdrawalsPanel.tsx"
     }
   ]
 }

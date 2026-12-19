@@ -38,9 +38,11 @@ export const RecordSupplierPaymentModal: React.FC<RecordSupplierPaymentModalProp
   const [notes, setNotes] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const paymentIdempotencyKey = useRef(createSupplierReceiptPaymentIdempotencyKey());
+  const submittingRef = useRef(false);
 
   const drawer = useDrawerShortfallConfirm();
   const handleSubmit = async () => {
+    if (submittingRef.current || isSubmitting) return;
     if (paymentAmountJod <= 0) {
       setToast('مبلغ الدفعة يجب أن يكون أكبر من صفر.', 'error');
       return;
@@ -53,6 +55,7 @@ export const RecordSupplierPaymentModal: React.FC<RecordSupplierPaymentModalProp
 
     if (!drawer.confirmCash(paymentAmountJod, paymentMethod === 'cash')) return;
 
+    submittingRef.current = true;
     setIsSubmitting(true);
     try {
       const amountInMinor = Math.round(paymentAmountJod * 1000);
@@ -77,6 +80,7 @@ export const RecordSupplierPaymentModal: React.FC<RecordSupplierPaymentModalProp
       }
 
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };

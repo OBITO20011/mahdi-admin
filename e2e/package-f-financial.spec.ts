@@ -64,6 +64,50 @@ for(const theme of ['light','dark'])test(`report ${theme} keeps integrity warnin
  expect(await h.evaluate(e=>getComputedStyle(e).color)).toBe('rgb(15, 27, 45)');
  await expect(page.getByText('تكلفة الاستبدال',{exact:true})).toBeVisible();
 });
+test('two cash expense clicks in the same turn submit once; rejected request can be retried',async({page})=>{
+ const captured:unknown[]=[];
+ let release!:()=>void;
+ const pending=new Promise<void>(resolve=>{release=resolve;});
+ await page.route('**/rest/v1/rpc/create_operational_expense',async route=>{
+  captured.push(route.request().postDataJSON());
+  await pending;
+  await route.fulfill({status:400,json:{message:'ISOLATED_EXPENSE_REJECTION',code:'P0001'}});
+ });
+ await page.goto('/e2e/package-f-financial-harness.html?view=expense-form');
+ const d=page.getByRole('dialog');await expect(d).toHaveAttribute('data-state','open');
+ await d.getByLabel('فئة المصروف',{exact:true}).selectOption('نقل ومحروقات');
+ await d.getByLabel('المبلغ (د.أ) *',{exact:true}).fill('1.000');
+ await d.getByLabel('البيان / الوصف *',{exact:true}).fill('مصروف فحص');
+ const save=d.getByRole('button',{name:'اعتماد وتسجيل المصروف',exact:true});
+ await expect(save).toBeEnabled();
+ await save.evaluate((button:HTMLButtonElement)=>{button.click();button.click();});
+ await expect(d.locator('[aria-busy="true"]')).toHaveCount(1);
+ await expect.poll(()=>captured.length).toBeGreaterThanOrEqual(1);
+ release();
+ await expect(save).toBeEnabled();
+ const payload={p_branch_id:cashIds.branch,p_category:'نقل ومحروقات',p_description:'مصروف فحص',p_amount_in_minor_units:1000,p_payment_method:'cash',p_reference_number:null};
+ expect(captured).toEqual([payload]);
+ await save.click();
+ await expect.poll(()=>captured.length).toBe(2);
+ expect(captured).toEqual([payload,payload]);
+});
+
+test('expense category starts empty and must be explicitly selected',async({page})=>{
+ await page.goto('/e2e/package-f-financial-harness.html?view=expense-form');
+ const d=page.getByRole('dialog');await expect(d).toHaveAttribute('data-state','open');
+ const category=d.getByLabel('فئة المصروف',{exact:true});
+ await expect(category).toHaveValue('');
+ await expect(d.getByText('اختر فئة المصروف قبل التسجيل.',{exact:true})).toBeVisible();
+ await d.getByLabel('المبلغ (د.أ) *',{exact:true}).fill('1.000');
+ await d.getByLabel('البيان / الوصف *',{exact:true}).fill('مصروف فحص');
+ const save=d.getByRole('button',{name:'اعتماد وتسجيل المصروف',exact:true});
+ await expect(save).toBeDisabled();
+ await category.selectOption('إيجار');
+ await expect(save).toBeEnabled();
+ await category.selectOption('');
+ await expect(save).toBeDisabled();
+});
+
 test('expense Cash/CliQ payloads unchanged;missing CliQ reference blocks;busy guards close',async({page})=>{
  const captured:unknown[]=[];let release!:()=>void;
  await page.route('**/rest/v1/rpc/create_operational_expense',async route=>{
@@ -72,6 +116,7 @@ test('expense Cash/CliQ payloads unchanged;missing CliQ reference blocks;busy gu
  });
  await page.goto('/e2e/package-f-financial-harness.html?view=expense-form');
  const d=page.getByRole('dialog');await expect(d).toHaveAttribute('data-state','open');
+ await d.getByLabel('فئة المصروف',{exact:true}).selectOption('إيجار');
  await d.getByLabel('المبلغ (د.أ) *',{exact:true}).fill('12.345');
  await d.getByLabel('البيان / الوصف *',{exact:true}).fill('  فاتورة الكهرباء  ');
  await d.getByRole('button',{name:'CliQ',exact:true}).click();

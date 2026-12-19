@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { AlertTriangle, Banknote, Smartphone } from 'lucide-react';
 import {
   useAppStoreActions,
@@ -28,16 +28,18 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
   const currentShift = useAppStoreSelector((state) => state.currentShift);
   const drawer = useDrawerShortfallConfirm();
   const { addExpense, setActiveTab } = useAppStoreActions();
-  const [category, setCategory] = useState(EXPENSE_CATEGORIES[0]);
+  const [category, setCategory] = useState('');
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<'cash' | 'cliq'>('cash');
   const [referenceNumber, setReferenceNumber] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const savingRef = useRef(false);
 
   const numericAmount = Number(amount);
   const isValid =
     Boolean(currentShift) &&
+    EXPENSE_CATEGORIES.includes(category) &&
     Number.isFinite(numericAmount) &&
     numericAmount > 0 &&
     description.trim().length >= 2;
@@ -68,8 +70,9 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
   }
 
   const handleSubmit = async () => {
-    if (!isValid || isSaving) return;
+    if (!isValid || isSaving || savingRef.current) return;
     if (!drawer.confirmCash(numericAmount, paymentMethod === 'cash', currentShift.branchId)) return;
+    savingRef.current = true;
     setIsSaving(true);
     try {
       const success = await addExpense(
@@ -83,6 +86,7 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
       if (success) onClose();
 
     } finally {
+      savingRef.current = false;
       setIsSaving(false);
     }
   };
@@ -99,14 +103,18 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
           id="expense-category"
           value={category}
           onChange={(event) => setCategory(event.target.value)}
+          required
+          aria-describedby={category === '' ? 'expense-category-help' : undefined}
           className="w-full rounded-xl border border-nw-border bg-nw-surface-2 p-2.5 text-nw-text"
         >
+          <option value="">اختر الفئة</option>
           {EXPENSE_CATEGORIES.map((item) => (
             <option key={item} value={item}>
               {item}
             </option>
           ))}
         </select>
+        {category === '' && <p id="expense-category-help" className="mt-1 text-xs text-nw-muted">اختر فئة المصروف قبل التسجيل.</p>}
       </div>
 
       <div>

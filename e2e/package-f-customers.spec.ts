@@ -235,7 +235,7 @@ test('profile «تحصيل من الزبون» previews oldest-first allocation 
     // Owner 2026-11-20: the CliQ reference is optional; a typed one is still sent trimmed.
     await dialog.getByLabel('رقم مرجع CliQ (اختياري)').fill(' REF-45 ');
     await dialog.getByLabel('ملاحظات (اختياري)').fill(' دفعة جزئية ');
-    await save.click();await expect.poll(()=>writes.length).toBe(1);
+    await save.evaluate((button:HTMLButtonElement)=>{button.click();button.click();});await expect.poll(()=>writes.length).toBe(1);
     await expect(dialog.getByRole('button',{name:'جارٍ الحفظ…'})).toBeDisabled();
     expect(Object.keys(writes[0])).toContain('p_branch_id'); // active branch for an opening part in cash/CliQ
     const {p_branch_id:_branch,...payload}=writes[0];

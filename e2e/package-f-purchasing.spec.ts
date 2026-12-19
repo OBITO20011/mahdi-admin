@@ -115,7 +115,7 @@ test('list and detail submission payloads match with distinct stable intent keys
   const dialog=page.getByRole('dialog',{name:'دفعة المورد',exact:true});
   await expect(dialog.getByRole('combobox').nth(1)).toHaveValue(purchaseOrders[2].id);
   await dialog.getByRole('spinbutton').fill('100');
-  await dialog.getByRole('button',{name:'تأكيد وطباعة سند الصرف',exact:true}).click();
+  await dialog.getByRole('button',{name:'تأكيد وطباعة سند الصرف',exact:true}).evaluate((button:HTMLButtonElement)=>{button.click();button.click();});
   await expect(dialog.getByText('ISOLATED_PROBE_REJECTION',{exact:true})).toBeVisible();
  };
  await payment(false);await payment(true);
