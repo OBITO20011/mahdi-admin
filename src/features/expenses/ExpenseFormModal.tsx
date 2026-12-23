@@ -4,7 +4,7 @@ import {
   useAppStoreActions,
   useAppStoreSelector,
 } from '../../stores/useAppStore';
-import {FormFields, UiButton} from '../../components/ui';
+import {FormFields, UiButton, formatUiTime} from '../../components/ui';
 import { useDrawerShortfallConfirm } from '../../hooks/useDrawerShortfallConfirm';
 import {cliqReferenceForServer} from '../../utils/cliqReference';
 
@@ -27,7 +27,8 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
 }) => {
   const currentShift = useAppStoreSelector((state) => state.currentShift);
   const drawer = useDrawerShortfallConfirm();
-  const { addExpense, setActiveTab } = useAppStoreActions();
+  const expenses = useAppStoreSelector((state) => state.expenses);
+  const { addExpense, refreshExpenseShiftCenterFromSupabase, setActiveTab } = useAppStoreActions();
   const [category, setCategory] = useState('');
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
@@ -35,6 +36,9 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
   const [referenceNumber, setReferenceNumber] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const savingRef = useRef(false);
+  // A lost response may hide a saved expense; the operator checks before a new write.
+  const [isChecking, setIsChecking] = useState(false);
+  const [unconfirmed, setUnconfirmed] = useState<'unread' | 'read' | null>(null);
 
   const numericAmount = Number(amount);
   const isValid =
@@ -69,13 +73,39 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
     );
   }
 
+  const latestExpenses = expenses
+    .filter((expense) => expense.shiftId === currentShift.id && !expense.isReversed)
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
+    .slice(0, 5);
+
+  const readLatestExpenses = async () => {
+    try {
+      await refreshExpenseShiftCenterFromSupabase();
+      setUnconfirmed('read');
+    } catch {
+      setUnconfirmed('unread');
+    }
+  };
+
+  const handleRecheck = async () => {
+    if (savingRef.current) return;
+    savingRef.current = true;
+    setIsChecking(true);
+    try {
+      await readLatestExpenses();
+    } finally {
+      savingRef.current = false;
+      setIsChecking(false);
+    }
+  };
+
   const handleSubmit = async () => {
     if (!isValid || isSaving || savingRef.current) return;
     if (!drawer.confirmCash(numericAmount, paymentMethod === 'cash', currentShift.branchId)) return;
     savingRef.current = true;
     setIsSaving(true);
     try {
-      const success = await addExpense(
+      const result = await addExpense(
         category,
         numericAmount,
         description.trim(),
@@ -83,7 +113,11 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
         cliqReferenceForServer(paymentMethod, referenceNumber) ?? ''
       );
 
-      if (success) onClose();
+      if (result === 'unknown') await readLatestExpenses();
+      else {
+        setUnconfirmed(null);
+        if (result) onClose();
+      }
 
     } finally {
       savingRef.current = false;
@@ -184,14 +218,31 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
         />
       </div>
 
+      {unconfirmed && <section role="alert" data-testid="expense-unconfirmed" className="space-y-2 rounded-xl border border-nw-border bg-nw-warn-bg p-3 text-nw-text">
+        <p className="m-0 font-bold text-nw-warn">انقطع الاتصال ولم نتأكد من تسجيل المصروف.</p>
+        {unconfirmed === 'unread' ? <p className="m-0">تعذر تحميل المصروفات المسجلة. تحقق من الاتصال ثم أعد التحقق قبل التسجيل مجدداً.</p> : <>
+          <p className="m-0">آخر المصروفات المسجلة في هذه الوردية:</p>
+          <ul className="m-0 list-none space-y-1 p-0">
+            {latestExpenses.length === 0 && <li>لا توجد مصروفات مسجلة.</li>}
+            {latestExpenses.map((expense) => <li key={expense.id}>
+              {expense.category} · {expense.amount.toFixed(3)} د.أ · {expense.description} · <bdi dir="ltr">{formatUiTime(expense.createdAt)}</bdi>
+            </li>)}
+          </ul>
+          <p className="m-0">إذا كان المصروف في القائمة فأغلق النافذة. إذا لم يكن فيها فسجّله من جديد.</p>
+        </>}
+        <div className="flex flex-wrap gap-2">
+          <UiButton type="button" disabled={isSaving || isChecking} onClick={() => void handleRecheck()}>إعادة التحقق</UiButton>
+          <UiButton type="button" disabled={isSaving || isChecking} onClick={onClose}>المصروف مسجّل، إغلاق</UiButton>
+        </div>
+      </section>}
       {drawer.warningNode}
       <UiButton variant="accent"
         type="button"
-        disabled={!isValid || isSaving}
+        disabled={!isValid || isSaving || isChecking || unconfirmed === 'unread'}
         onClick={() => void handleSubmit()}
         className="sticky bottom-0 z-10 w-full text-sm shadow-lg"
       >
-        {isSaving ? 'جاري تسجيل المصروف...' : 'اعتماد وتسجيل المصروف'}
+        {isSaving ? 'جاري تسجيل المصروف...' : unconfirmed ? 'غير مسجّل، سجّله الآن' : 'اعتماد وتسجيل المصروف'}
       </UiButton>
     </FormFields>
   );

@@ -161,6 +161,12 @@ test('open shift and empty cancellation preserve exact store/service request and
   expect(sent[1].args).toEqual({p_shift_id:cashIds.shift,p_reason:'فتح بالخطأ'});
 });
 
+test('a shift with an owner withdrawal cannot be cancelled as empty',async({page})=>{
+  await page.goto(url('withdrawals'));await page.locator('summary').filter({hasText:'تصحيح استثنائي'}).click();
+  await expect(page.getByTestId('shift-cancel-blocked')).toContainText('سحب مالك');
+  await expect(page.getByRole('button',{name:'إلغاء وردية فُتحت بالخطأ',exact:true})).toHaveCount(0);
+});
+
 test('archive keeps all six filter values and server paging,not visible-row filtering',async({page})=>{
   const requests:Record<string,unknown>[]=[];
   await page.route('**/rest/v1/rpc/get_cash_shift_archive_page',async route=>{requests.push(route.request().postDataJSON());await route.fulfill({json:{success:true,items:recentCashShifts.map(shiftRpcFixture),totalCount:64,limit:25,hasMore:true,cashiers:[{id:cashIds.actor,name:'أحمد'}]}});});

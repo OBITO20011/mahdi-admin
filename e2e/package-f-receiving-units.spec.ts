@@ -48,7 +48,7 @@ test('direct base choice cannot send package contents;no-package bottle and repe
  await rows.nth(1).getByRole('radio',{name:'شوال',exact:true}).click();
  await rows.nth(1).getByLabel('كم شوال؟',{exact:true}).fill('2');
  await rows.nth(1).getByLabel('سعر شوال',{exact:true}).fill('0.050');
- await page.getByRole('button',{name:'حفظ واستلام البضاعة',exact:true}).click();
+ await page.getByRole('button',{name:'حفظ واستلام البضاعة',exact:true}).click();await page.getByRole('button',{name:'الأسعار صحيحة، احفظ السند',exact:true}).click();
  await expect.poll(()=>captured.length).toBe(1);
  const lines=captured[0].p_lines as Array<{commercial_quantity:number;gross_amount_in_minor_units:number;components:Array<{product_id:string;base_quantity:number}>}>;
  expect(lines.map(line=>[line.commercial_quantity,line.gross_amount_in_minor_units,line.components[0].base_quantity])).toEqual([[24,1000,24],[2,100,2]]);

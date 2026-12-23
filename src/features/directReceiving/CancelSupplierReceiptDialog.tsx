@@ -42,9 +42,12 @@ export const CancelSupplierReceiptDialog: React.FC<
   }, [receipt]);
 
   if (!receipt) return null;
+  // Money that left a closed shift or a bank account cannot be returned by this action.
+  const lockedPayments = preview?.payments.some(payment => payment.method !== 'cash' || payment.cashShiftStatus !== 'open') ?? false;
+  const drawerRefund = preview && !lockedPayments ? preview.paymentsTotal : 0;
 
   const handleConfirm = async () => {
-    if (isSubmitting || !preview) return;
+    if (isSubmitting || !preview || lockedPayments) return;
     const trimmedReason = reason.trim();
     if (!trimmedReason) {
       setToast('اكتب سبب إلغاء سند الاستلام.', 'error');
@@ -153,12 +156,19 @@ export const CancelSupplierReceiptDialog: React.FC<
           <h4 className="font-bold">الدفعات التي ستُعكس</h4>
           {preview.payments.length === 0 && <p>لا توجد دفعات فعالة لهذا السند.</p>}
           {preview.payments.map(payment => <div key={payment.id} className="border-b border-nw-border pb-2">
-            <p>{formatJod((payment.amount / 1000))} {CURRENCY} — {({cash: 'نقداً', cliq: 'CliQ', bank_transfer: 'تحويل بنكي', check: 'شيك', card: 'بطاقة'} as Record<string, string>)[payment.method] || payment.method} — {formatUiDate(payment.date, {year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</p>
+            <p>{formatJod((payment.amount / 1000))} {CURRENCY} — {({cash: 'نقداً', cliq: 'CliQ', bank_transfer: 'تحويل بنكي', bank: 'تحويل بنكي', transfer: 'تحويل بنكي', check: 'شيك', card: 'بطاقة'} as Record<string, string>)[payment.method] || payment.method} — {formatUiDate(payment.date, {year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</p>
             {payment.method === 'cash' && payment.cashShiftStatus === 'closed' && <p className="text-nw-warn">هذه دفعة نقدية من وردية مغلقة؛ سيُسجّل عكسها، وليس دفع مبلغ جديد من تلك الوردية.</p>}
           </div>)}
           <p>رصيد المورد قبل: {formatJod((preview.supplierBalanceBefore / 1000))} {CURRENCY}</p>
           <p>رصيد المورد بعد: {formatJod((preview.supplierBalanceAfter / 1000))} {CURRENCY}</p>
         </section>}
+
+        {lockedPayments && <p role="alert" data-testid="receipt-cancel-blocked" className="rounded-xl border border-nw-border bg-nw-bad-bg p-3 font-bold leading-6 text-nw-bad">
+          لا يمكن إلغاء هذا السند من هنا؛ عليه دفعة غير نقدية أو دفعة من وردية مغلقة، وإلغاؤه يُخفي المبلغ من الحسابات. راجع المالك قبل أي إجراء.
+        </p>}
+        {drawerRefund > 0 && <p role="status" className="rounded-xl border border-nw-border bg-nw-warn-bg p-3 font-bold leading-6 text-nw-warn">
+          استلم {formatJod(drawerRefund / 1000)} {CURRENCY} من المورد وأعدها إلى الدرج قبل التأكيد.
+        </p>}
 
         <div>
           <label className="mb-1 block font-bold text-nw-text">
@@ -190,7 +200,7 @@ export const CancelSupplierReceiptDialog: React.FC<
           <UiButton variant="plain"
             type="button"
             onClick={handleConfirm}
-            disabled={isSubmitting || isLoading || !preview || !reason.trim()}
+            disabled={isSubmitting || isLoading || !preview || lockedPayments || !reason.trim()}
             className="flex items-center gap-1.5 rounded-xl border border-nw-border bg-nw-bad-bg px-4 py-2 font-extrabold text-nw-text transition hover:bg-nw-bad-bg disabled:opacity-50 h-auto min-h-11 min-w-0 whitespace-normal"
           >
             {isSubmitting ? (

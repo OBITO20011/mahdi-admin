@@ -108,6 +108,8 @@ import {
   serializeAppPreferences,
   writePersistedAppPreferences,
 } from './appStorePreferences';
+import { businessErrorMessage } from '../utils/businessError';
+import { currentUnitCostInMinorUnits, fetchProductCostState } from '../services/supabase/productCost.service';
 import { ReferenceDataStoreSlice } from './referenceData.storeSlice';
 import { StockNotificationsStoreSlice } from './stockNotifications.storeSlice';
 import {
@@ -118,6 +120,10 @@ import {
 } from './modalTypes';
 
 export { shallowEqual } from './storeSelectors';
+
+/** The request may have been saved although its response never arrived. */
+const isUnconfirmedWrite = (message: string) =>
+  /timeout|timed out|network|failed to fetch|fetch failed|load failed/iu.test(message);
 
 const UNAUTHENTICATED_USER: User = {
   id: '',
@@ -1494,6 +1500,20 @@ class StoreEngine {
       return { success: false, error: 'المستودع مطلوب لتنفيذ الجرد.' };
     }
 
+    const balance = prod.warehouseBalances?.find((item) => item.warehouseId === warehouseId);
+    if (params.actualQuantity > (balance?.onHandQuantity ?? prod.onHandQuantity)) {
+      // Units added at zero cost would lower the average cost of later receipts.
+      const missingCost = await fetchProductCostState(params.productId)
+        .then((state) => !(currentUnitCostInMinorUnits(state) > 0), () => null);
+      if (missingCost !== false) {
+        const error = missingCost
+          ? `لا توجد تكلفة مسجلة للصنف ${prod.nameAr}. سجّل تكلفته أو استلمه من المورد قبل زيادة كميته بالجرد.`
+          : 'تعذر التحقق من تكلفة الصنف. لم تُحفظ الزيادة؛ تحقق من الاتصال وحاول مجدداً.';
+        this.setToast(error, 'error');
+        return { success: false, error };
+      }
+    }
+
     const result = await adjustInventoryStockInSupabase({
       productId: params.productId,
       warehouseId,
@@ -1991,7 +2011,8 @@ class StoreEngine {
         paymentMethod,
         referenceNumber,
       });
-      await this.refreshExpenseShiftCenterFromSupabase();
+      // The expense is saved; a failed refresh must not invite a second write.
+      await this.refreshExpenseShiftCenterFromSupabase().catch(() => undefined);
       this.setToast(result.message, 'success');
       return true;
     } catch (error) {
@@ -2000,6 +2021,7 @@ class StoreEngine {
       // the canonical server state rather than stale React state.
       const message =
         error instanceof Error ? error.message : 'تعذر تسجيل المصروف.';
+      if (isUnconfirmedWrite(message)) return 'unknown' as const;
       if (message.includes('افتح وردية الصندوق')) {
         await this.refreshExpenseShiftCenterFromSupabase().catch(() => undefined);
         this.setToast(
@@ -2008,10 +2030,7 @@ class StoreEngine {
         );
         return false;
       }
-      this.setToast(
-        message,
-        'error'
-      );
+      this.setToast(businessErrorMessage(message), 'error');
       return false;
     }
   }
@@ -2024,7 +2043,7 @@ class StoreEngine {
       return true;
     } catch (error) {
       this.setToast(
-        error instanceof Error ? error.message : 'تعذر عكس المصروف.',
+        businessErrorMessage(error || 'تعذر عكس المصروف.'),
         'error'
       );
       return false;
@@ -2050,7 +2069,7 @@ class StoreEngine {
       return true;
     } catch (error) {
       this.setToast(
-        error instanceof Error ? error.message : 'تعذر إغلاق الوردية.',
+        businessErrorMessage(error || 'تعذر إغلاق الوردية.'),
         'error'
       );
       return false;
@@ -2073,7 +2092,7 @@ class StoreEngine {
       return true;
     } catch (error) {
       this.setToast(
-        error instanceof Error ? error.message : 'تعذر إلغاء الوردية.',
+        businessErrorMessage(error || 'تعذر إلغاء الوردية.'),
         'error'
       );
       return false;
@@ -2096,7 +2115,7 @@ class StoreEngine {
       return result;
     } catch (error) {
       this.setToast(
-        error instanceof Error ? error.message : 'تعذر عكس عمليات الوردية.',
+        businessErrorMessage(error || 'تعذر عكس عمليات الوردية.'),
         'error'
       );
       return null;

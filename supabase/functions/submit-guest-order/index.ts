@@ -7,6 +7,13 @@ import {
   safeGatewayMessage,
   verifyTurnstileToken,
 } from './security.ts';
+import {
+  OPEN_ORDERS_MESSAGE,
+  QUANTITY_LIMIT_MESSAGE,
+  checkGuestReservation,
+  exceedsQuantityLimits,
+  guestOrderLimits,
+} from './orderGuard.ts';
 import {decodeOperatingMode,liteGuestParameters} from './operatingMode.ts';
 
 declare const Deno: {
@@ -218,6 +225,11 @@ export async function handleGuestOrderRequest(
       code: 'too_many_line_items',
     }, 400, origin);
   }
+  const limits = guestOrderLimits(getEnv);
+  if (exceedsQuantityLimits(items, limits)) {
+    logSecurityEvent('order_quantity_limited', requestId);
+    return jsonResponse({error: QUANTITY_LIMIT_MESSAGE, code: 'quantity_limit'}, 400, origin);
+  }
   if (!turnstileToken || turnstileToken.length > MAX_TURNSTILE_TOKEN_LENGTH) {
     logSecurityEvent('turnstile_missing', requestId);
     return jsonResponse({
@@ -297,6 +309,24 @@ export async function handleGuestOrderRequest(
     const modeResponse=await callRpc(supabaseUrl,serviceRoleKey,'lite1_operating_mode',{p_guest_key:idempotencyKey},fetchImpl);
     const fullAccounting=decodeOperatingMode(modeResponse.ok,modeResponse.status,await modeResponse.json());
     quantityCounterMode=!fullAccounting;
+    if (fullAccounting) {
+      const guard = await checkGuestReservation({
+        supabaseUrl, serviceRoleKey, publicKey: getEnv('SUPABASE_ANON_KEY'), idempotencyKey, items, limits, fetchImpl,
+      });
+      if (guard === 'unavailable') logSecurityEvent('reservation_guard_unavailable', requestId);
+      if (guard === 'quantity_limit' || guard === 'too_many_open_orders') {
+        logSecurityEvent('reservation_guard_rejected', requestId, {reason: guard});
+        await callRpc(supabaseUrl, serviceRoleKey, 'finalize_guest_order_gateway', {
+          p_idempotency_key: idempotencyKey,
+          p_outcome: 'order_rejected',
+          p_order_id: null,
+        }, fetchImpl).catch(() => logSecurityEvent('gateway_finalize_error', requestId));
+        return jsonResponse({
+          error: guard === 'quantity_limit' ? QUANTITY_LIMIT_MESSAGE : OPEN_ORDERS_MESSAGE,
+          code: guard,
+        }, 409, origin);
+      }
+    }
     const rpcName = fullAccounting ? 'submit_guest_customer_order_v2' : 'lite1_guest2';
     const rpcPayload = {
       p_idempotency_key: idempotencyKey,
@@ -374,19 +404,28 @@ export async function handleGuestOrderRequest(
     const message=typeof orderResult.message==='string'?orderResult.message:'';
     const parcelOnly=orderResult.code==='23514'&&message.startsWith('PARCEL209_UNIT_SALE_FORBIDDEN:');
     const changedFamily=orderResult.code==='40001'&&message.startsWith('PARCEL209_FAMILY_CHANGED_RETRY:');
+    const quoteChanged=message.startsWith('PHASE3_CUSTOMER_QUOTE_STALE:');
     const quantityUnavailable=quantityCounterMode&&orderResult.code==='P0001'&&message==='QUANTITY223_INSUFFICIENT';
     return jsonResponse({
       error: quantityUnavailable?'الكمية المطلوبة غير متوفرة حالياً، قلّل الكمية.':parcelOnly?'أحد الأصناف بيتباع بالطرد بس. احذف سطر المفرد واختر طرداً؛ لم تتغيّر السلة تلقائياً.'
         :changedFamily?'تغيّرت نكهات أحد الأصناف. حدّث السلة وراجعها قبل إرسال طلب جديد.'
+        :quoteChanged?'تغيّر سعر أحد الأصناف أو أجرة التوصيل. راجع الإجمالي المحدّث ثم أرسل الطلب من جديد.'
         :'تعذر إكمال الطلب بهذه البيانات. راجع الكميات وحاول مرة أخرى.',
-      code: quantityUnavailable?'quantity_unavailable':parcelOnly?'parcel_only_sale_required':changedFamily?'product_methods_changed':'order_rejected',
+      code: quantityUnavailable?'quantity_unavailable':parcelOnly?'parcel_only_sale_required':changedFamily?'product_methods_changed':quoteChanged?'quote_changed':'order_rejected',
     }, 400, origin);
   }
 
   logSecurityEvent('guest_order_accepted', requestId, {
     idempotentReplay: orderResult.idempotent_replay === true,
   });
-  return jsonResponse(orderResult, 200, origin);
+  // Do not reveal whether this phone already belongs to a customer. Installed
+  // store versions require both ids to be present, so they carry the order id.
+  return jsonResponse({
+    ...orderResult,
+    customer_id: orderId,
+    customer_address_id: orderId,
+    customer_reused: false,
+  }, 200, origin);
 }
 
 if (typeof Deno !== 'undefined') {

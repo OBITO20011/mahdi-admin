@@ -485,6 +485,23 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
     [isStale]
   );
 
+  // Checkout needs the current fee, not the cached one. Null means unreadable.
+  const readCurrentStorefrontSettings = useCallback(async () => {
+    try {
+      const settings = await fetchPublicStorefrontSettings();
+      setStorefrontSettings(settings);
+      setSettingsUnavailable(false);
+      lastLoadedAtRef.current.settings = Date.now();
+      return settings;
+    } catch (error) {
+      console.error('[Storefront settings]', error);
+      return null;
+    }
+  }, []);
+  useEffect(() => {
+    if (checkoutOpen) void readCurrentStorefrontSettings();
+  }, [checkoutOpen, readCurrentStorefrontSettings]);
+
   const loadStorefrontOffers = useCallback(
     async (force = false) => {
       if (!force && !isStale('offers', OFFERS_STALE_TIME_MS)) return;
@@ -2337,6 +2354,7 @@ function StorefrontApp({ trackingToken }: { trackingToken: string }) {
         onRefreshAvailability={refreshAvailabilityAfterRejection}
         coordinator={checkoutCoordinator}
         onClose={() => setCheckoutOpen(false)}
+        onReadCurrentSettings={readCurrentStorefrontSettings}
         onRetryStorefrontSettings={() => void loadStorefrontSettings(true)}
         onOpenPrivacyPolicy={() => setPrivacyPolicyOpen(true)}
         onOrderCreated={handleOrderCreated}

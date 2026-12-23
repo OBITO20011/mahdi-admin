@@ -57,6 +57,8 @@ test('supplier payment Escape is blocked during request and busy clears after re
     calls++; await held;
     await route.fulfill({status: 400, json: {message: 'TEST_PAYMENT_REJECTED'}});
   });
+  await page.route('**/rest/v1/suppliers?*', route => route.fulfill({json: [{
+    id: '66660000-0000-4000-8000-000000000092', company_name: 'مورد اختبار', is_active: true, current_balance_in_minor_units: 2000}]}));
   await page.goto(url);
   await page.getByRole('button', {name: 'فتح دفعة المورد'}).click();
   const dialog = page.getByRole('dialog', {name: 'دفعة المورد'});

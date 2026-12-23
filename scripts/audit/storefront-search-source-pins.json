@@ -4,7 +4,7 @@
   "entries": {
     "customer-web/src/App.tsx": {
       "before": "b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b",
-      "after": "2d0c06cf2e342dd2c821a74b0ea862cc3544a72ef6339b6341057ae8da63563d",
+      "after": "3b06a554531fa26da3224c771ab2a65d4b3c1eba6fcab82d6355e56422dde39c",
       "inverse": [
         {
           "start": 17,
@@ -45,7 +45,7 @@
           "beforeLines": []
         },
         {
-          "start": 142,
+          "start": 143,
           "afterCount": 2,
           "beforeLines": []
         },
@@ -105,24 +105,28 @@
           "beforeLines": [
             "      if (catalogRequestKeyRef.current === catalogQueryKey && pendingLoadRef.current.catalog) {",
             "        return pendingLoadRef.current.catalog;",
-            "      }"
+            "      }",
+            "",
+            "      const requestSequence = ++catalogRequestSequenceRef.current;",
+            "      catalogRequestKeyRef.current = catalogQueryKey;"
           ]
         },
         {
           "start": 390,
           "afterCount": 1,
           "beforeLines": [
-            "      const requestSequence = ++catalogRequestSequenceRef.current;",
-            "      catalogRequestKeyRef.current = catalogQueryKey;",
-            "",
             "      const request = (async () => {"
           ]
         },
         {
           "start": 394,
-          "afterCount": 5,
+          "afterCount": 6,
+          "beforeLines": []
+        },
+        {
+          "start": 401,
+          "afterCount": 18,
           "beforeLines": [
-            "        try {",
             "          const catalog = await fetchPublicProductCatalog(catalogQuery);",
             "          if (requestSequence !== catalogRequestSequenceRef.current) return;",
             "          setProducts(catalog.items);",
@@ -132,8 +136,13 @@
             "          setCatalogTotal(catalog.total);",
             "          setLoadError(null);",
             "          setLastUpdatedAt(new Date());",
-            "          lastLoadedAtRef.current.catalog = Date.now();",
-            "        } catch (error) {",
+            "          lastLoadedAtRef.current.catalog = Date.now();"
+          ]
+        },
+        {
+          "start": 420,
+          "afterCount": 5,
+          "beforeLines": [
             "          if (requestSequence !== catalogRequestSequenceRef.current) return;",
             "          const message =",
             "            error instanceof Error",
@@ -146,13 +155,8 @@
             "            setIsRefreshing(false);",
             "          }",
             "        }",
-            "      })();"
-          ]
-        },
-        {
-          "start": 400,
-          "afterCount": 25,
-          "beforeLines": [
+            "      })();",
+            "",
             "      pendingLoadRef.current.catalog = request;",
             "      try {",
             "        await request;",
@@ -176,31 +180,36 @@
           ]
         },
         {
-          "start": 430,
+          "start": 431,
           "afterCount": 2,
           "beforeLines": []
         },
         {
-          "start": 557,
+          "start": 487,
+          "afterCount": 17,
+          "beforeLines": []
+        },
+        {
+          "start": 574,
           "afterCount": 1,
           "beforeLines": [
             "    const delayMs = searchQuery.trim() ? 250 : 0;"
           ]
         },
         {
-          "start": 559,
+          "start": 576,
           "afterCount": 2,
           "beforeLines": []
         },
         {
-          "start": 564,
+          "start": 581,
           "afterCount": 1,
           "beforeLines": [
             "  }, [catalogQueryKey, loadCatalog, searchQuery]);"
           ]
         },
         {
-          "start": 854,
+          "start": 871,
           "afterCount": 2,
           "beforeLines": [
             "    () => (searchQuery.trim() ? products.slice(0, 5) : []),",
@@ -208,49 +217,49 @@
           ]
         },
         {
-          "start": 1092,
+          "start": 1109,
           "afterCount": 2,
           "beforeLines": [
             "    itemsToRefresh: CartItem[] = cartItems"
           ]
         },
         {
-          "start": 1098,
+          "start": 1115,
           "afterCount": 1,
           "beforeLines": [
             "    if (unresolvedCheckoutAttempt) {"
           ]
         },
         {
-          "start": 1111,
+          "start": 1128,
           "afterCount": 1,
           "beforeLines": [
             "    if (snapshotProductIds.length === 0 && parcelFamilyIds.length === 0) return { items: [] };"
           ]
         },
         {
-          "start": 1113,
+          "start": 1130,
           "afterCount": 1,
           "beforeLines": [
             "    const snapshotKey = [...snapshotProductIds, ...parcelFamilyIds].sort().join(',');"
           ]
         },
         {
-          "start": 1145,
+          "start": 1162,
           "afterCount": 1,
           "beforeLines": [
             "          if(option.quantityTracked===false&&item.parcelInstances.some(instance=>instance.components.some(c=>!option.components.some(fresh=>fresh.productId===c.productId&&fresh.manualAvailable===true))))throw Error('تغيّر توفر إحدى النكهات؛ راجع الطرد قبل المتابعة.');"
           ]
         },
         {
-          "start": 1157,
+          "start": 1174,
           "afterCount": 1,
           "beforeLines": [
             "              throw new Error(`الكمية المطلوبة من ${component.flavorNameAr || component.nameAr} لم تعد متاحة.`);"
           ]
         },
         {
-          "start": 1161,
+          "start": 1178,
           "afterCount": 32,
           "beforeLines": [
             "        const persistedItems = await mutateCart((currentItems) =>",
@@ -270,116 +279,116 @@
           ]
         },
         {
-          "start": 1205,
+          "start": 1222,
           "afterCount": 1,
           "beforeLines": [
             "        return { items: persistedItems };"
           ]
         },
         {
-          "start": 1219,
+          "start": 1236,
           "afterCount": 1,
           "beforeLines": [
             "  }, [cartItems, cartStorageRecovery, commerceSnapshot.cart.envelope?.revision, mutateCart, unresolvedCheckoutAttempt]);"
           ]
         },
         {
-          "start": 1231,
+          "start": 1249,
           "afterCount": 14,
           "beforeLines": []
         },
         {
-          "start": 1315,
+          "start": 1332,
           "afterCount": 1,
           "beforeLines": [
             "    setSearchQuery('');"
           ]
         },
         {
-          "start": 1351,
+          "start": 1368,
           "afterCount": 1,
           "beforeLines": [
             "    setSearchQuery('');"
           ]
         },
         {
-          "start": 1378,
+          "start": 1395,
           "afterCount": 1,
           "beforeLines": [
             "    setSearchQuery('');"
           ]
         },
         {
-          "start": 1394,
+          "start": 1411,
           "afterCount": 1,
           "beforeLines": [
             "  }, [catalogCategories]);"
           ]
         },
         {
-          "start": 1407,
+          "start": 1424,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1412,
+          "start": 1429,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 1455,
+          "start": 1473,
           "afterCount": 14,
           "beforeLines": []
         },
         {
-          "start": 1639,
+          "start": 1656,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 1641,
+          "start": 1658,
           "afterCount": 1,
           "beforeLines": [
             "          setSearchQuery(value);"
           ]
         },
         {
-          "start": 1665,
+          "start": 1682,
           "afterCount": 1,
           "beforeLines": [
             "        onSuggestionSelect={(product) => { setSearchQuery(''); openProductDetails(product); }}"
           ]
         },
         {
-          "start": 1668,
+          "start": 1685,
           "afterCount": 1,
           "beforeLines": [
             "      <NetworkStatusBanner"
           ]
         },
         {
-          "start": 1674,
+          "start": 1691,
           "afterCount": 1,
           "beforeLines": [
             "      />"
           ]
         },
         {
-          "start": 1676,
+          "start": 1693,
           "afterCount": 4,
           "beforeLines": [
             "      {!settingsTrusted && ("
           ]
         },
         {
-          "start": 1681,
+          "start": 1698,
           "afterCount": 1,
           "beforeLines": [
             "          role={settingsUnavailable ? 'alert' : 'status'}"
           ]
         },
         {
-          "start": 1687,
+          "start": 1704,
           "afterCount": 1,
           "beforeLines": [
             "              {settingsUnavailable",
@@ -388,7 +397,7 @@
           ]
         },
         {
-          "start": 1689,
+          "start": 1706,
           "afterCount": 1,
           "beforeLines": [
             "            {settingsUnavailable && (",
@@ -396,7 +405,7 @@
           ]
         },
         {
-          "start": 1695,
+          "start": 1712,
           "afterCount": 1,
           "beforeLines": [
             "              </button>",
@@ -404,43 +413,43 @@
           ]
         },
         {
-          "start": 1721,
+          "start": 1738,
           "afterCount": 2,
           "beforeLines": [
             "        {settingsTrusted && storefrontSettings.showOffers && ("
           ]
         },
         {
-          "start": 1727,
+          "start": 1744,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 1754,
+          "start": 1771,
           "afterCount": 1,
           "beforeLines": [
             "              <CategoryShowcase"
           ]
         },
         {
-          "start": 1760,
+          "start": 1777,
           "afterCount": 1,
           "beforeLines": [
             "              />"
           ]
         },
         {
-          "start": 1829,
+          "start": 1846,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 1839,
+          "start": 1856,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 1913,
+          "start": 1930,
           "afterCount": 7,
           "beforeLines": [
             "              <div className=\"mt-3 flex flex-wrap items-center justify-between gap-2 px-1\">",
@@ -451,7 +460,7 @@
           ]
         },
         {
-          "start": 1933,
+          "start": 1950,
           "afterCount": 6,
           "beforeLines": [
             "            <div id=\"catalog-products\" className=\"scroll-mt-40\">",
@@ -473,36 +482,41 @@
           ]
         },
         {
-          "start": 1979,
+          "start": 1996,
           "afterCount": 1,
           "beforeLines": [
             "              <div data-testid=\"catalog-products-grid\" className=\"mt-6 grid grid-cols-2 gap-3 min-[380px]:grid-cols-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4\">"
           ]
         },
         {
-          "start": 1996,
+          "start": 2013,
           "afterCount": 1,
           "beforeLines": [
             "            {!isLoading && !loadError && catalogTotal > STOREFRONT_CATALOG_PAGE_SIZE && ("
           ]
         },
         {
-          "start": 2211,
+          "start": 2228,
           "afterCount": 1,
           "beforeLines": [
             "      <CategoryDrawer"
           ]
         },
         {
-          "start": 2218,
+          "start": 2235,
           "afterCount": 1,
           "beforeLines": [
             "      />"
           ]
         },
         {
-          "start": 2335,
+          "start": 2352,
           "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 2356,
+          "afterCount": 1,
           "beforeLines": []
         }
       ]
@@ -636,7 +650,7 @@
     },
     "docs/agent/project-state.json": {
       "before": "3b07a95ad005e2cc96d83bf729d60d19dfc04cacbf1a4e17d8f1230a0ccc8100",
-      "after": "9579eaba74c73540f4a39829113f49086a5b7a3f73a180d21d46efe1a0a1c20e",
+      "after": "946ec3da583c6ab83d896d09c4f307f1a1fed5f78f74fd25546973c1422e86d3",
       "inverse": [
         {
           "start": 3,
@@ -649,7 +663,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "020624a48b9ffda28aa0da86ff279e646460c323096788bcc7a8450fb6816aa6",
+      "after": "99b3cb9d60f37a3c8d917b809dd51a8b6feee2d8dfa2d364d942054da58206e9",
       "inverse": [
         {
           "start": 2,
@@ -757,6 +771,13 @@
           ]
         },
         {
+          "start": 297,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"aa29ffbf8a349f7a486b02ed620c9a3063a081bf11842c3e7d5baf55bcf110c1\""
+          ]
+        },
+        {
           "start": 309,
           "afterCount": 1,
           "beforeLines": [
@@ -827,286 +848,959 @@
           ]
         },
         {
-          "start": 553,
+          "start": 547,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 557,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
           ]
         },
         {
-          "start": 557,
+          "start": 561,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"c50f6d1f4005088933ec3ebbf77617640f3675bd43f2ce600c0f5bc8fe601381\""
           ]
         },
         {
-          "start": 569,
+          "start": 573,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
-          "start": 611,
+          "start": 615,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 633,
+          "start": 637,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
           ]
         },
         {
-          "start": 641,
+          "start": 645,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e0303a05df3b89192d29efee07000622373029f6ac89304df07b79815038d5a6\""
           ]
         },
         {
-          "start": 665,
+          "start": 669,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7811b214162861f143e23b46a8d8123c3c7c1ab1020fbb8a9072a1d6d8e504e3\""
           ]
         },
         {
-          "start": 669,
+          "start": 673,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7322919f5085bc549c05f4a1b5bbb27f696156961a51436cdce0ad31e223fa69\""
           ]
         },
         {
-          "start": 685,
+          "start": 689,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877\""
           ]
         },
         {
-          "start": 701,
+          "start": 705,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
-          "start": 709,
+          "start": 713,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
           ]
         },
         {
-          "start": 717,
+          "start": 721,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"a67a2c2d2abc58d5a077b1610dd6e11aa19ad2092c72615dbae590b69f6a07b5\""
           ]
         },
         {
-          "start": 721,
+          "start": 725,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
           ]
         },
         {
-          "start": 753,
+          "start": 757,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70\""
           ]
         },
         {
-          "start": 961,
+          "start": 777,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"848e18ba83745d2ba60233bbbf76cf9f1be99c019e95fdad84da6ef64d2f76fe\""
+          ]
+        },
+        {
+          "start": 929,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"62f1b1d863d3aad853f937a1a9c430bcd82d59d5dedc1a8f8fde0108eaf3ba6b\""
+          ]
+        },
+        {
+          "start": 965,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9189039e3885d08c1460d3bf5a2c72659f10ad187e9264eeea53c46ed6e302ac\""
           ]
         },
         {
-          "start": 1021,
+          "start": 1025,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
-          "start": 1073,
+          "start": 1077,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e1fa00d0562f3c7e3d5dccd8b505dd1f8866b3eb5ee8eae1b02e780962242e9a\""
           ]
         },
         {
-          "start": 1157,
+          "start": 1161,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
           ]
         },
         {
-          "start": 1161,
+          "start": 1165,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
           ]
         },
         {
-          "start": 1177,
+          "start": 1181,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
           ]
         },
         {
-          "start": 1181,
+          "start": 1185,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
-          "start": 1237,
+          "start": 1241,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
           ]
         },
         {
-          "start": 1307,
+          "start": 1311,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1389,
+          "start": 1393,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 1413,
+          "start": 1417,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 1437,
+          "start": 1441,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1451,
+          "start": 1455,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1469,
+          "start": 1473,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
           ]
         },
         {
-          "start": 1477,
+          "start": 1481,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 1497,
+          "start": 1501,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1525,
+          "start": 1529,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 1545,
+          "start": 1549,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1577,
+          "start": 1581,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1581,
+          "start": 1585,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 1657,
+          "start": 1661,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 1661,
+          "start": 1665,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1665,
+          "start": 1669,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
           ]
         },
         {
-          "start": 1677,
+          "start": 1681,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1723,
+          "start": 1727,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1741,
+          "start": 1745,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
           ]
         },
         {
-          "start": 1769,
+          "start": 1773,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 56356,
+          "start": 1837,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4675f8039cfd6724ca025524dd5b92409d039dc0ad386bdd39ce65698e5a7334\""
+          ]
+        },
+        {
+          "start": 1843,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 18602,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:193\",",
+            "      \"name\": \"lite1_pos_options2\","
+          ]
+        },
+        {
+          "start": 18607,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"lite1_pos_options2(uuid)\","
+          ]
+        },
+        {
+          "start": 18611,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"lite1_pos_options2\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18614,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:193\",",
+            "      \"name\": \"lite1_pos_options2\","
+          ]
+        },
+        {
+          "start": 18619,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"lite1_pos_options2(uuid)\","
+          ]
+        },
+        {
+          "start": 18623,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"lite1_pos_options2\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18626,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:193\",",
+            "      \"name\": \"lite1_pos_options2\","
+          ]
+        },
+        {
+          "start": 18631,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"lite1_pos_options2(uuid)\","
+          ]
+        },
+        {
+          "start": 18635,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"lite1_pos_options2\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18638,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:194\",",
+            "      \"name\": \"get_pos_parcel_options225\","
+          ]
+        },
+        {
+          "start": 18643,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_parcel_options225(uuid)\","
+          ]
+        },
+        {
+          "start": 18647,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_parcel_options225\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18650,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:194\",",
+            "      \"name\": \"get_pos_parcel_options225\","
+          ]
+        },
+        {
+          "start": 18655,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_parcel_options225(uuid)\","
+          ]
+        },
+        {
+          "start": 18659,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_parcel_options225\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18662,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:194\",",
+            "      \"name\": \"get_pos_parcel_options225\","
+          ]
+        },
+        {
+          "start": 18667,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_parcel_options225(uuid)\","
+          ]
+        },
+        {
+          "start": 18671,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_parcel_options225\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18674,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:196\",",
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\","
+          ]
+        },
+        {
+          "start": 18679,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_configurable_parcel_options_v1(uuid)\","
+          ]
+        },
+        {
+          "start": 18683,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_configurable_parcel_options_v1\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18686,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:196\",",
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\","
+          ]
+        },
+        {
+          "start": 18691,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_configurable_parcel_options_v1(uuid)\","
+          ]
+        },
+        {
+          "start": 18695,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_configurable_parcel_options_v1\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18698,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:196\",",
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\","
+          ]
+        },
+        {
+          "start": 18703,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_configurable_parcel_options_v1(uuid)\","
+          ]
+        },
+        {
+          "start": 18707,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_configurable_parcel_options_v1\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 20963,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 20976,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 20989,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 21002,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 21015,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 21028,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 30488,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:261\","
+          ]
+        },
+        {
+          "start": 30503,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:297\","
+          ]
+        },
+        {
+          "start": 30515,
+          "afterCount": 15,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:334\","
+          ]
+        },
+        {
+          "start": 30563,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:334\","
+          ]
+        },
+        {
+          "start": 30576,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:345\","
+          ]
+        },
+        {
+          "start": 30590,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:362\","
+          ]
+        },
+        {
+          "start": 30606,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:193\",",
+            "      \"name\": \"lite1_pos_options2\","
+          ]
+        },
+        {
+          "start": 30611,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"lite1_pos_options2(uuid)\","
+          ]
+        },
+        {
+          "start": 30615,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"lite1_pos_options2\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30617,
+          "afterCount": 3,
+          "beforeLines": [
+            "      \"message\": \"LITE1_MODE_DISABLED\",",
+            "      \"outcome\": \"body_validation_or_error\",",
+            "      \"sqlstate\": \"P0001\""
+          ]
+        },
+        {
+          "start": 30622,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:193\",",
+            "      \"name\": \"lite1_pos_options2\","
+          ]
+        },
+        {
+          "start": 30627,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"lite1_pos_options2(uuid)\","
+          ]
+        },
+        {
+          "start": 30631,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"lite1_pos_options2\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30633,
+          "afterCount": 3,
+          "beforeLines": [
+            "      \"message\": \"ليس لديك صلاحية نموذج البيع دون تتبع المخزون.\",",
+            "      \"outcome\": \"body_validation_or_error\",",
+            "      \"sqlstate\": \"P0001\""
+          ]
+        },
+        {
+          "start": 30638,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:193\",",
+            "      \"name\": \"lite1_pos_options2\","
+          ]
+        },
+        {
+          "start": 30643,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"lite1_pos_options2(uuid)\","
+          ]
+        },
+        {
+          "start": 30647,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"lite1_pos_options2\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30649,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"message\": \"ليس لديك صلاحية نموذج البيع دون تتبع المخزون.\","
+          ]
+        },
+        {
+          "start": 30654,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:194\",",
+            "      \"name\": \"get_pos_parcel_options225\","
+          ]
+        },
+        {
+          "start": 30659,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_parcel_options225(uuid)\","
+          ]
+        },
+        {
+          "start": 30663,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_parcel_options225\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30670,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:194\",",
+            "      \"name\": \"get_pos_parcel_options225\","
+          ]
+        },
+        {
+          "start": 30675,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_parcel_options225(uuid)\","
+          ]
+        },
+        {
+          "start": 30679,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_parcel_options225\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30686,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:194\",",
+            "      \"name\": \"get_pos_parcel_options225\","
+          ]
+        },
+        {
+          "start": 30691,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_parcel_options225(uuid)\","
+          ]
+        },
+        {
+          "start": 30695,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_parcel_options225\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30702,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:196\",",
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\","
+          ]
+        },
+        {
+          "start": 30707,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_configurable_parcel_options_v1(uuid)\","
+          ]
+        },
+        {
+          "start": 30711,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_configurable_parcel_options_v1\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30713,
+          "afterCount": 3,
+          "beforeLines": [
+            "      \"message\": \"success rolled back\",",
+            "      \"outcome\": \"success_rolled_back\",",
+            "      \"sqlstate\": null"
+          ]
+        },
+        {
+          "start": 30718,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:196\",",
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\","
+          ]
+        },
+        {
+          "start": 30723,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_configurable_parcel_options_v1(uuid)\","
+          ]
+        },
+        {
+          "start": 30727,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_configurable_parcel_options_v1\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30729,
+          "afterCount": 3,
+          "beforeLines": [
+            "      \"message\": \"success rolled back\",",
+            "      \"outcome\": \"success_rolled_back\",",
+            "      \"sqlstate\": null"
+          ]
+        },
+        {
+          "start": 30734,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:196\",",
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\","
+          ]
+        },
+        {
+          "start": 30739,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_configurable_parcel_options_v1(uuid)\","
+          ]
+        },
+        {
+          "start": 30743,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_configurable_parcel_options_v1\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30745,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"message\": \"ليس لديك صلاحية قراءة طرود الكاشير.\","
+          ]
+        },
+        {
+          "start": 33603,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 33620,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 33637,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 33654,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 33671,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 33688,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 45540,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:261\","
+          ]
+        },
+        {
+          "start": 45559,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:297\","
+          ]
+        },
+        {
+          "start": 45575,
+          "afterCount": 19,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:334\","
+          ]
+        },
+        {
+          "start": 45625,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"probe\": 764,"
+          ]
+        },
+        {
+          "start": 45631,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:334\","
+          ]
+        },
+        {
+          "start": 45642,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"probe\": 765,"
+          ]
+        },
+        {
+          "start": 45648,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:345\","
+          ]
+        },
+        {
+          "start": 45660,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"probe\": 766,"
+          ]
+        },
+        {
+          "start": 45666,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:362\","
+          ]
+        },
+        {
+          "start": 45678,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"probe\": 767,"
+          ]
+        },
+        {
+          "start": 56396,
           "afterCount": 1,
           "beforeLines": [
             "  \"endedAt\": \"2026-11-25T20:32:28.750Z\""
@@ -1116,7 +1810,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "56b5125bb3266234d1687e67621d63f9429c225fbbe1df100a3d9eb9c012b9fe",
+      "after": "a66e5334a584d25cc480b73073a7668407bcd7a8f4d7d321fc9cf3b1382da2c1",
       "inverse": [
         {
           "start": 2,
@@ -1224,6 +1918,13 @@
           ]
         },
         {
+          "start": 297,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"aa29ffbf8a349f7a486b02ed620c9a3063a081bf11842c3e7d5baf55bcf110c1\""
+          ]
+        },
+        {
           "start": 309,
           "afterCount": 1,
           "beforeLines": [
@@ -1294,286 +1995,959 @@
           ]
         },
         {
-          "start": 553,
+          "start": 547,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 557,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
           ]
         },
         {
-          "start": 557,
+          "start": 561,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"c50f6d1f4005088933ec3ebbf77617640f3675bd43f2ce600c0f5bc8fe601381\""
           ]
         },
         {
-          "start": 569,
+          "start": 573,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
-          "start": 611,
+          "start": 615,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 633,
+          "start": 637,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
           ]
         },
         {
-          "start": 641,
+          "start": 645,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e0303a05df3b89192d29efee07000622373029f6ac89304df07b79815038d5a6\""
           ]
         },
         {
-          "start": 665,
+          "start": 669,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7811b214162861f143e23b46a8d8123c3c7c1ab1020fbb8a9072a1d6d8e504e3\""
           ]
         },
         {
-          "start": 669,
+          "start": 673,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7322919f5085bc549c05f4a1b5bbb27f696156961a51436cdce0ad31e223fa69\""
           ]
         },
         {
-          "start": 685,
+          "start": 689,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877\""
           ]
         },
         {
-          "start": 701,
+          "start": 705,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
-          "start": 709,
+          "start": 713,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
           ]
         },
         {
-          "start": 717,
+          "start": 721,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"a67a2c2d2abc58d5a077b1610dd6e11aa19ad2092c72615dbae590b69f6a07b5\""
           ]
         },
         {
-          "start": 721,
+          "start": 725,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
           ]
         },
         {
-          "start": 753,
+          "start": 757,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70\""
           ]
         },
         {
-          "start": 961,
+          "start": 777,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"848e18ba83745d2ba60233bbbf76cf9f1be99c019e95fdad84da6ef64d2f76fe\""
+          ]
+        },
+        {
+          "start": 929,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"62f1b1d863d3aad853f937a1a9c430bcd82d59d5dedc1a8f8fde0108eaf3ba6b\""
+          ]
+        },
+        {
+          "start": 965,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9189039e3885d08c1460d3bf5a2c72659f10ad187e9264eeea53c46ed6e302ac\""
           ]
         },
         {
-          "start": 1021,
+          "start": 1025,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
-          "start": 1073,
+          "start": 1077,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e1fa00d0562f3c7e3d5dccd8b505dd1f8866b3eb5ee8eae1b02e780962242e9a\""
           ]
         },
         {
-          "start": 1157,
+          "start": 1161,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
           ]
         },
         {
-          "start": 1161,
+          "start": 1165,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
           ]
         },
         {
-          "start": 1177,
+          "start": 1181,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
           ]
         },
         {
-          "start": 1181,
+          "start": 1185,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
-          "start": 1237,
+          "start": 1241,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
           ]
         },
         {
-          "start": 1307,
+          "start": 1311,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1389,
+          "start": 1393,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 1413,
+          "start": 1417,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 1437,
+          "start": 1441,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1451,
+          "start": 1455,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1469,
+          "start": 1473,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
           ]
         },
         {
-          "start": 1477,
+          "start": 1481,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 1497,
+          "start": 1501,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1525,
+          "start": 1529,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 1545,
+          "start": 1549,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1577,
+          "start": 1581,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1581,
+          "start": 1585,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 1657,
+          "start": 1661,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 1661,
+          "start": 1665,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1665,
+          "start": 1669,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
           ]
         },
         {
-          "start": 1677,
+          "start": 1681,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1723,
+          "start": 1727,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1741,
+          "start": 1745,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
           ]
         },
         {
-          "start": 1769,
+          "start": 1773,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 56356,
+          "start": 1837,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4675f8039cfd6724ca025524dd5b92409d039dc0ad386bdd39ce65698e5a7334\""
+          ]
+        },
+        {
+          "start": 1843,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 18602,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:193\",",
+            "      \"name\": \"lite1_pos_options2\","
+          ]
+        },
+        {
+          "start": 18607,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"lite1_pos_options2(uuid)\","
+          ]
+        },
+        {
+          "start": 18611,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"lite1_pos_options2\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18614,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:193\",",
+            "      \"name\": \"lite1_pos_options2\","
+          ]
+        },
+        {
+          "start": 18619,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"lite1_pos_options2(uuid)\","
+          ]
+        },
+        {
+          "start": 18623,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"lite1_pos_options2\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18626,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:193\",",
+            "      \"name\": \"lite1_pos_options2\","
+          ]
+        },
+        {
+          "start": 18631,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"lite1_pos_options2(uuid)\","
+          ]
+        },
+        {
+          "start": 18635,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"lite1_pos_options2\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18638,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:194\",",
+            "      \"name\": \"get_pos_parcel_options225\","
+          ]
+        },
+        {
+          "start": 18643,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_parcel_options225(uuid)\","
+          ]
+        },
+        {
+          "start": 18647,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_parcel_options225\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18650,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:194\",",
+            "      \"name\": \"get_pos_parcel_options225\","
+          ]
+        },
+        {
+          "start": 18655,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_parcel_options225(uuid)\","
+          ]
+        },
+        {
+          "start": 18659,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_parcel_options225\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18662,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:194\",",
+            "      \"name\": \"get_pos_parcel_options225\","
+          ]
+        },
+        {
+          "start": 18667,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_parcel_options225(uuid)\","
+          ]
+        },
+        {
+          "start": 18671,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_parcel_options225\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18674,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:196\",",
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\","
+          ]
+        },
+        {
+          "start": 18679,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_configurable_parcel_options_v1(uuid)\","
+          ]
+        },
+        {
+          "start": 18683,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_configurable_parcel_options_v1\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18686,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:196\",",
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\","
+          ]
+        },
+        {
+          "start": 18691,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_configurable_parcel_options_v1(uuid)\","
+          ]
+        },
+        {
+          "start": 18695,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_configurable_parcel_options_v1\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 18698,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:196\",",
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\","
+          ]
+        },
+        {
+          "start": 18703,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_configurable_parcel_options_v1(uuid)\","
+          ]
+        },
+        {
+          "start": 18707,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_configurable_parcel_options_v1\\\"('92600000-0000-4000-8000-000000000201'::uuid)\""
+          ]
+        },
+        {
+          "start": 20963,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 20976,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 20989,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 21002,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 21015,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 21028,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 30488,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:261\","
+          ]
+        },
+        {
+          "start": 30503,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:297\","
+          ]
+        },
+        {
+          "start": 30515,
+          "afterCount": 15,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:334\","
+          ]
+        },
+        {
+          "start": 30563,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:334\","
+          ]
+        },
+        {
+          "start": 30576,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:345\","
+          ]
+        },
+        {
+          "start": 30590,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:362\","
+          ]
+        },
+        {
+          "start": 30606,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:193\",",
+            "      \"name\": \"lite1_pos_options2\","
+          ]
+        },
+        {
+          "start": 30611,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"lite1_pos_options2(uuid)\","
+          ]
+        },
+        {
+          "start": 30615,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"lite1_pos_options2\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30617,
+          "afterCount": 3,
+          "beforeLines": [
+            "      \"message\": \"LITE1_MODE_DISABLED\",",
+            "      \"outcome\": \"body_validation_or_error\",",
+            "      \"sqlstate\": \"P0001\""
+          ]
+        },
+        {
+          "start": 30622,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:193\",",
+            "      \"name\": \"lite1_pos_options2\","
+          ]
+        },
+        {
+          "start": 30627,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"lite1_pos_options2(uuid)\","
+          ]
+        },
+        {
+          "start": 30631,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"lite1_pos_options2\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30633,
+          "afterCount": 3,
+          "beforeLines": [
+            "      \"message\": \"ليس لديك صلاحية نموذج البيع دون تتبع المخزون.\",",
+            "      \"outcome\": \"body_validation_or_error\",",
+            "      \"sqlstate\": \"P0001\""
+          ]
+        },
+        {
+          "start": 30638,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:193\",",
+            "      \"name\": \"lite1_pos_options2\","
+          ]
+        },
+        {
+          "start": 30643,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"lite1_pos_options2(uuid)\","
+          ]
+        },
+        {
+          "start": 30647,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"lite1_pos_options2\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30649,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"message\": \"ليس لديك صلاحية نموذج البيع دون تتبع المخزون.\","
+          ]
+        },
+        {
+          "start": 30654,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:194\",",
+            "      \"name\": \"get_pos_parcel_options225\","
+          ]
+        },
+        {
+          "start": 30659,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_parcel_options225(uuid)\","
+          ]
+        },
+        {
+          "start": 30663,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_parcel_options225\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30670,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:194\",",
+            "      \"name\": \"get_pos_parcel_options225\","
+          ]
+        },
+        {
+          "start": 30675,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_parcel_options225(uuid)\","
+          ]
+        },
+        {
+          "start": 30679,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_parcel_options225\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30686,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:194\",",
+            "      \"name\": \"get_pos_parcel_options225\","
+          ]
+        },
+        {
+          "start": 30691,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_parcel_options225(uuid)\","
+          ]
+        },
+        {
+          "start": 30695,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_parcel_options225\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30702,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:196\",",
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\","
+          ]
+        },
+        {
+          "start": 30707,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_configurable_parcel_options_v1(uuid)\","
+          ]
+        },
+        {
+          "start": 30711,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_configurable_parcel_options_v1\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30713,
+          "afterCount": 3,
+          "beforeLines": [
+            "      \"message\": \"success rolled back\",",
+            "      \"outcome\": \"success_rolled_back\",",
+            "      \"sqlstate\": null"
+          ]
+        },
+        {
+          "start": 30718,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:196\",",
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\","
+          ]
+        },
+        {
+          "start": 30723,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_configurable_parcel_options_v1(uuid)\","
+          ]
+        },
+        {
+          "start": 30727,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_configurable_parcel_options_v1\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30729,
+          "afterCount": 3,
+          "beforeLines": [
+            "      \"message\": \"success rolled back\",",
+            "      \"outcome\": \"success_rolled_back\",",
+            "      \"sqlstate\": null"
+          ]
+        },
+        {
+          "start": 30734,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"site\": \"src/features/pos/PosView.tsx:196\",",
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\","
+          ]
+        },
+        {
+          "start": 30739,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"identity\": \"get_pos_configurable_parcel_options_v1(uuid)\","
+          ]
+        },
+        {
+          "start": 30743,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"command\": \"SELECT public.\\\"get_pos_configurable_parcel_options_v1\\\"('92600000-0000-4000-8000-000000000201'::uuid)\","
+          ]
+        },
+        {
+          "start": 30745,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"message\": \"ليس لديك صلاحية قراءة طرود الكاشير.\","
+          ]
+        },
+        {
+          "start": 33603,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 33620,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 33637,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 33654,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 33671,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 33688,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 45540,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:261\","
+          ]
+        },
+        {
+          "start": 45559,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:297\","
+          ]
+        },
+        {
+          "start": 45575,
+          "afterCount": 19,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:334\","
+          ]
+        },
+        {
+          "start": 45625,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"probe\": 764,"
+          ]
+        },
+        {
+          "start": 45631,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:334\","
+          ]
+        },
+        {
+          "start": 45642,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"probe\": 765,"
+          ]
+        },
+        {
+          "start": 45648,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:345\","
+          ]
+        },
+        {
+          "start": 45660,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"probe\": 766,"
+          ]
+        },
+        {
+          "start": 45666,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"site\": \"supabase/functions/submit-guest-order/index.ts:362\","
+          ]
+        },
+        {
+          "start": 45678,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"probe\": 767,"
+          ]
+        },
+        {
+          "start": 56396,
           "afterCount": 1,
           "beforeLines": [
             "  \"endedAt\": \"2026-11-25T20:32:28.750Z\","
@@ -1583,7 +2957,7 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "546d40f53b5abe813345524bff2eb86abb333c935ab4a483d56ef386a6993dd4",
+      "after": "39b9398ba94e90efc3bf998e5b281cdcebed7880b3df7fd2820ca4e70219612a",
       "inverse": [
         {
           "start": 19,
@@ -1677,6 +3051,13 @@
           ]
         },
         {
+          "start": 295,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"aa29ffbf8a349f7a486b02ed620c9a3063a081bf11842c3e7d5baf55bcf110c1\""
+          ]
+        },
+        {
           "start": 307,
           "afterCount": 1,
           "beforeLines": [
@@ -1747,331 +3128,617 @@
           ]
         },
         {
-          "start": 551,
+          "start": 545,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 555,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
           ]
         },
         {
-          "start": 555,
+          "start": 559,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"c50f6d1f4005088933ec3ebbf77617640f3675bd43f2ce600c0f5bc8fe601381\""
           ]
         },
         {
-          "start": 567,
+          "start": 571,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
-          "start": 609,
+          "start": 613,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 631,
+          "start": 635,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
           ]
         },
         {
-          "start": 639,
+          "start": 643,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e0303a05df3b89192d29efee07000622373029f6ac89304df07b79815038d5a6\""
           ]
         },
         {
-          "start": 663,
+          "start": 667,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7811b214162861f143e23b46a8d8123c3c7c1ab1020fbb8a9072a1d6d8e504e3\""
           ]
         },
         {
-          "start": 667,
+          "start": 671,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7322919f5085bc549c05f4a1b5bbb27f696156961a51436cdce0ad31e223fa69\""
           ]
         },
         {
-          "start": 683,
+          "start": 687,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877\""
           ]
         },
         {
-          "start": 699,
+          "start": 703,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
-          "start": 707,
+          "start": 711,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
           ]
         },
         {
-          "start": 715,
+          "start": 719,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"a67a2c2d2abc58d5a077b1610dd6e11aa19ad2092c72615dbae590b69f6a07b5\""
           ]
         },
         {
-          "start": 719,
+          "start": 723,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
           ]
         },
         {
-          "start": 751,
+          "start": 755,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70\""
           ]
         },
         {
-          "start": 959,
+          "start": 775,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"848e18ba83745d2ba60233bbbf76cf9f1be99c019e95fdad84da6ef64d2f76fe\""
+          ]
+        },
+        {
+          "start": 927,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"62f1b1d863d3aad853f937a1a9c430bcd82d59d5dedc1a8f8fde0108eaf3ba6b\""
+          ]
+        },
+        {
+          "start": 963,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9189039e3885d08c1460d3bf5a2c72659f10ad187e9264eeea53c46ed6e302ac\""
           ]
         },
         {
-          "start": 1019,
+          "start": 1023,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
-          "start": 1071,
+          "start": 1075,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e1fa00d0562f3c7e3d5dccd8b505dd1f8866b3eb5ee8eae1b02e780962242e9a\""
           ]
         },
         {
-          "start": 1155,
+          "start": 1159,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
           ]
         },
         {
-          "start": 1159,
+          "start": 1163,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
           ]
         },
         {
-          "start": 1175,
+          "start": 1179,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
           ]
         },
         {
-          "start": 1179,
+          "start": 1183,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
-          "start": 1235,
+          "start": 1239,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
           ]
         },
         {
-          "start": 1305,
+          "start": 1309,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1387,
+          "start": 1391,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 1411,
+          "start": 1415,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 1435,
+          "start": 1439,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1449,
+          "start": 1453,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1467,
+          "start": 1471,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
           ]
         },
         {
-          "start": 1475,
+          "start": 1479,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 1495,
+          "start": 1499,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1523,
+          "start": 1527,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 1543,
+          "start": 1547,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1575,
+          "start": 1579,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1579,
+          "start": 1583,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 1655,
+          "start": 1659,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 1659,
+          "start": 1663,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1663,
+          "start": 1667,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
           ]
         },
         {
-          "start": 1675,
+          "start": 1679,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1721,
+          "start": 1725,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1739,
+          "start": 1743,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
           ]
         },
         {
-          "start": 1767,
+          "start": 1771,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 5844,
+          "start": 1835,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4675f8039cfd6724ca025524dd5b92409d039dc0ad386bdd39ce65698e5a7334\""
+          ]
+        },
+        {
+          "start": 1841,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 1852,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/features/pos/PosView.tsx:193\","
+          ]
+        },
+        {
+          "start": 1854,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 193,"
+          ]
+        },
+        {
+          "start": 1857,
+          "afterCount": 3,
+          "beforeLines": [
+            "      \"function\": \"loadOptions\",",
+            "      \"name\": \"lite1_pos_options2\",",
+            "      \"dynamic\": \"'lite1_pos_options2'\","
+          ]
+        },
+        {
+          "start": 1863,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"source\": \"client.rpc('lite1_pos_options2',args)\""
+          ]
+        },
+        {
+          "start": 1866,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/features/pos/PosView.tsx:194\","
+          ]
+        },
+        {
+          "start": 1868,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 194,"
+          ]
+        },
+        {
+          "start": 1871,
+          "afterCount": 3,
+          "beforeLines": [
+            "      \"function\": \"loadOptions\",",
+            "      \"name\": \"get_pos_parcel_options225\",",
+            "      \"dynamic\": \"'get_pos_parcel_options225'\","
+          ]
+        },
+        {
+          "start": 1877,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"source\": \"client.rpc('get_pos_parcel_options225',args)\""
+          ]
+        },
+        {
+          "start": 1880,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/features/pos/PosView.tsx:196\","
+          ]
+        },
+        {
+          "start": 1882,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 196,"
+          ]
+        },
+        {
+          "start": 1886,
+          "afterCount": 2,
+          "beforeLines": [
+            "      \"name\": \"get_pos_configurable_parcel_options_v1\",",
+            "      \"dynamic\": \"'get_pos_configurable_parcel_options_v1'\","
+          ]
+        },
+        {
+          "start": 1891,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"source\": \"client.rpc('get_pos_configurable_parcel_options_v1',args)\""
+          ]
+        },
+        {
+          "start": 2587,
+          "afterCount": 1,
+          "beforeLines": [
+            "        \"{\\n      p_receipt_id: receiptId,\\n      p_amount_in_minor_units: amountInMinorUnits,\\n      p_payment_method: paymentMethod,\\n      p_reference_number: referenceNumber || null,\\n      p_notes: notes || null,\\n      p_idempotency_key: idempotencyKey,\\n    }\""
+          ]
+        },
+        {
+          "start": 2589,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"source\": \"supabase.rpc('record_supplier_receipt_payment', {\\n      p_receipt_id: receiptId,\\n      p_amount_in_minor_units: amountInMinorUnits,\\n      p_payment_method: paymentMethod,\\n      p_reference_number: referenceNumber || null,\\n      p_notes: notes || null,\\n      p_idempotency_key: idempotencyKey,\\n    })\""
+          ]
+        },
+        {
+          "start": 2592,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:485\","
+          ]
+        },
+        {
+          "start": 2594,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 485,"
+          ]
+        },
+        {
+          "start": 2606,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:518\","
+          ]
+        },
+        {
+          "start": 2608,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 518,"
+          ]
+        },
+        {
+          "start": 5605,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 698,"
+          ]
+        },
+        {
+          "start": 5746,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 163,"
+          ]
+        },
+        {
+          "start": 5751,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 164,"
+          ]
+        },
+        {
+          "start": 5756,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 165,"
+          ]
+        },
+        {
+          "start": 5761,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 166,"
+          ]
+        },
+        {
+          "start": 5766,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 167,"
+          ]
+        },
+        {
+          "start": 5771,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 169,"
+          ]
+        },
+        {
+          "start": 5773,
+          "afterCount": 10,
+          "beforeLines": []
+        },
+        {
+          "start": 5862,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 10,"
           ]
         },
         {
-          "start": 5849,
+          "start": 5867,
           "afterCount": 1,
           "beforeLines": [
             "      \"source\": \"rpc(name,args)\","
           ]
         },
         {
-          "start": 5854,
+          "start": 5872,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 11,"
           ]
         },
         {
-          "start": 5859,
+          "start": 5877,
           "afterCount": 1,
           "beforeLines": [
             "      \"source\": \"rpc(originals[name],args)\","
           ]
         },
         {
-          "start": 5864,
+          "start": 5882,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 16,"
           ]
         },
         {
-          "start": 5869,
+          "start": 5887,
           "afterCount": 1,
           "beforeLines": [
             "      \"source\": \"rpc(name,args)\","
+          ]
+        },
+        {
+          "start": 5928,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 261,"
+          ]
+        },
+        {
+          "start": 5937,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 297,"
+          ]
+        },
+        {
+          "start": 5946,
+          "afterCount": 10,
+          "beforeLines": [
+            "      \"line\": 334,"
+          ]
+        },
+        {
+          "start": 5974,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 345,"
+          ]
+        },
+        {
+          "start": 5983,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 362,"
+          ]
+        },
+        {
+          "start": 5994,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 261,"
+          ]
+        },
+        {
+          "start": 6003,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 297,"
+          ]
+        },
+        {
+          "start": 6012,
+          "afterCount": 10,
+          "beforeLines": [
+            "      \"line\": 334,"
+          ]
+        },
+        {
+          "start": 6040,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 345,"
+          ]
+        },
+        {
+          "start": 6049,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 362,"
           ]
         }
       ]
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "1d67ca143c470615d70c30c58dc6838b9d0a6d4cb16e7826a16fb5f4124c43da",
+      "after": "ede893d34bde1c9a5f1fae63a4bcca2c37f245521ba71a08f1756817866f6bc6",
       "inverse": [
         {
           "start": 2,
@@ -2088,6 +3755,13 @@
           ]
         },
         {
+          "start": 197,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/features/pos/PosView.tsx:593\","
+          ]
+        },
+        {
           "start": 221,
           "afterCount": 1,
           "beforeLines": [
@@ -2095,10 +3769,24 @@
           ]
         },
         {
+          "start": 232,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/features/pos/PosView.tsx:593\","
+          ]
+        },
+        {
           "start": 256,
           "afterCount": 1,
           "beforeLines": [
             "            \"765944a3-db27-4365-8ff8-a4dc1f0e4b81\""
+          ]
+        },
+        {
+          "start": 267,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/features/pos/PosView.tsx:593\","
           ]
         },
         {
@@ -2211,6 +3899,90 @@
           "afterCount": 1,
           "beforeLines": [
             "            \"53eede90-2ec5-480d-b8af-2d230c59ae97\""
+          ]
+        },
+        {
+          "start": 1025,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:556\","
+          ]
+        },
+        {
+          "start": 1062,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:556\","
+          ]
+        },
+        {
+          "start": 1099,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:556\","
+          ]
+        },
+        {
+          "start": 1136,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:631\","
+          ]
+        },
+        {
+          "start": 1166,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:631\","
+          ]
+        },
+        {
+          "start": 1196,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:631\","
+          ]
+        },
+        {
+          "start": 1226,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:646\","
+          ]
+        },
+        {
+          "start": 1263,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:646\","
+          ]
+        },
+        {
+          "start": 1300,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:646\","
+          ]
+        },
+        {
+          "start": 1337,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:666\","
+          ]
+        },
+        {
+          "start": 1374,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:666\","
+          ]
+        },
+        {
+          "start": 1411,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:666\","
           ]
         },
         {
@@ -2942,6 +4714,13 @@
           ]
         },
         {
+          "start": 80528,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"aa29ffbf8a349f7a486b02ed620c9a3063a081bf11842c3e7d5baf55bcf110c1\""
+          ]
+        },
+        {
           "start": 80540,
           "afterCount": 1,
           "beforeLines": [
@@ -3012,286 +4791,317 @@
           ]
         },
         {
-          "start": 80784,
+          "start": 80778,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 80788,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
           ]
         },
         {
-          "start": 80788,
+          "start": 80792,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"c50f6d1f4005088933ec3ebbf77617640f3675bd43f2ce600c0f5bc8fe601381\""
           ]
         },
         {
-          "start": 80800,
+          "start": 80804,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
-          "start": 80842,
+          "start": 80846,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 80864,
+          "start": 80868,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
           ]
         },
         {
-          "start": 80872,
+          "start": 80876,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e0303a05df3b89192d29efee07000622373029f6ac89304df07b79815038d5a6\""
           ]
         },
         {
-          "start": 80896,
+          "start": 80900,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7811b214162861f143e23b46a8d8123c3c7c1ab1020fbb8a9072a1d6d8e504e3\""
           ]
         },
         {
-          "start": 80900,
+          "start": 80904,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7322919f5085bc549c05f4a1b5bbb27f696156961a51436cdce0ad31e223fa69\""
           ]
         },
         {
-          "start": 80916,
+          "start": 80920,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877\""
           ]
         },
         {
-          "start": 80932,
+          "start": 80936,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
-          "start": 80940,
+          "start": 80944,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
           ]
         },
         {
-          "start": 80948,
+          "start": 80952,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"a67a2c2d2abc58d5a077b1610dd6e11aa19ad2092c72615dbae590b69f6a07b5\""
           ]
         },
         {
-          "start": 80952,
+          "start": 80956,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
           ]
         },
         {
-          "start": 80984,
+          "start": 80988,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70\""
           ]
         },
         {
-          "start": 81192,
+          "start": 81008,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"848e18ba83745d2ba60233bbbf76cf9f1be99c019e95fdad84da6ef64d2f76fe\""
+          ]
+        },
+        {
+          "start": 81160,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"62f1b1d863d3aad853f937a1a9c430bcd82d59d5dedc1a8f8fde0108eaf3ba6b\""
+          ]
+        },
+        {
+          "start": 81196,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9189039e3885d08c1460d3bf5a2c72659f10ad187e9264eeea53c46ed6e302ac\""
           ]
         },
         {
-          "start": 81252,
+          "start": 81256,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
-          "start": 81304,
+          "start": 81308,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e1fa00d0562f3c7e3d5dccd8b505dd1f8866b3eb5ee8eae1b02e780962242e9a\""
           ]
         },
         {
-          "start": 81388,
+          "start": 81392,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
           ]
         },
         {
-          "start": 81392,
+          "start": 81396,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
           ]
         },
         {
-          "start": 81408,
+          "start": 81412,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
           ]
         },
         {
-          "start": 81412,
+          "start": 81416,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
-          "start": 81468,
+          "start": 81472,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
           ]
         },
         {
-          "start": 81538,
+          "start": 81542,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 81620,
+          "start": 81624,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 81644,
+          "start": 81648,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 81668,
+          "start": 81672,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 81682,
+          "start": 81686,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 81700,
+          "start": 81704,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
           ]
         },
         {
-          "start": 81708,
+          "start": 81712,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 81728,
+          "start": 81732,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 81756,
+          "start": 81760,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 81776,
+          "start": 81780,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 81808,
+          "start": 81812,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 81812,
+          "start": 81816,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 81888,
+          "start": 81892,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 81892,
+          "start": 81896,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 81896,
+          "start": 81900,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
           ]
         },
         {
-          "start": 81908,
+          "start": 81912,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 81954,
+          "start": 81958,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 81972,
+          "start": 81976,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
           ]
         },
         {
-          "start": 82000,
+          "start": 82004,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 82076,
+          "start": 82068,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4675f8039cfd6724ca025524dd5b92409d039dc0ad386bdd39ce65698e5a7334\""
+          ]
+        },
+        {
+          "start": 82074,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 82084,
           "afterCount": 4,
           "beforeLines": [
             "    \"orderId\": \"765944a3-db27-4365-8ff8-a4dc1f0e4b81\",",
@@ -3301,14 +5111,14 @@
           ]
         },
         {
-          "start": 82082,
+          "start": 82090,
           "afterCount": 1,
           "beforeLines": [
             "      \"b5e03e4f-7764-4126-a87a-0952503b89b0\""
           ]
         },
         {
-          "start": 88007,
+          "start": 88015,
           "afterCount": 1,
           "beforeLines": [
             "  \"endedAt\": \"2026-11-25T20:30:23.004Z\""
@@ -3318,7 +5128,7 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "0c819e4a4efaccff98d1f7853310650ca1b60da7ca29fd8a0cd819bf7836544b",
+      "after": "38105849f5b7b8b68c467407fa9e90c293b10480eee1ed39639d780d0b372b3c",
       "inverse": [
         {
           "start": 19,
@@ -3412,6 +5222,13 @@
           ]
         },
         {
+          "start": 295,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"aa29ffbf8a349f7a486b02ed620c9a3063a081bf11842c3e7d5baf55bcf110c1\""
+          ]
+        },
+        {
           "start": 307,
           "afterCount": 1,
           "beforeLines": [
@@ -3482,286 +5299,345 @@
           ]
         },
         {
-          "start": 551,
+          "start": 545,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 555,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72eac868fee121bd2f3cfa6c191507d69f787e6139d966b80a12a5671b9fd5f1\""
           ]
         },
         {
-          "start": 555,
+          "start": 559,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"c50f6d1f4005088933ec3ebbf77617640f3675bd43f2ce600c0f5bc8fe601381\""
           ]
         },
         {
-          "start": 567,
+          "start": 571,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4\""
           ]
         },
         {
-          "start": 609,
+          "start": 613,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 631,
+          "start": 635,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"132232f380c47077d1fec1accecd7a62c7305affb2f59b5e44fe69464f013911\""
           ]
         },
         {
-          "start": 639,
+          "start": 643,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e0303a05df3b89192d29efee07000622373029f6ac89304df07b79815038d5a6\""
           ]
         },
         {
-          "start": 663,
+          "start": 667,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7811b214162861f143e23b46a8d8123c3c7c1ab1020fbb8a9072a1d6d8e504e3\""
           ]
         },
         {
-          "start": 667,
+          "start": 671,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7322919f5085bc549c05f4a1b5bbb27f696156961a51436cdce0ad31e223fa69\""
           ]
         },
         {
-          "start": 683,
+          "start": 687,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"c394bad2fbd2f4396613715e10b71d603bea4dd33353f5e55f75f9c9c9c30877\""
           ]
         },
         {
-          "start": 699,
+          "start": 703,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"60eb10301e74bd6ab8f819bc8c5d91f8901f9b195c4095baffc86830bc235a5b\""
           ]
         },
         {
-          "start": 707,
+          "start": 711,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"788739a50e49bca9091b246f1d015b8bc5b4d2f2b15ddbedb865523ea735213c\""
           ]
         },
         {
-          "start": 715,
+          "start": 719,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"a67a2c2d2abc58d5a077b1610dd6e11aa19ad2092c72615dbae590b69f6a07b5\""
           ]
         },
         {
-          "start": 719,
+          "start": 723,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9ef2c5c0fa77e7f9814f5fb77207628951fe4a0b55d02c0c2c71f0f0cbab9107\""
           ]
         },
         {
-          "start": 751,
+          "start": 755,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70\""
           ]
         },
         {
-          "start": 959,
+          "start": 775,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"848e18ba83745d2ba60233bbbf76cf9f1be99c019e95fdad84da6ef64d2f76fe\""
+          ]
+        },
+        {
+          "start": 927,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"62f1b1d863d3aad853f937a1a9c430bcd82d59d5dedc1a8f8fde0108eaf3ba6b\""
+          ]
+        },
+        {
+          "start": 963,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"9189039e3885d08c1460d3bf5a2c72659f10ad187e9264eeea53c46ed6e302ac\""
           ]
         },
         {
-          "start": 1019,
+          "start": 1023,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"962b2a73f4d7728f8fc50f2b549ee402ec51591e32f22b8602d5f62e2d26ee7d\""
           ]
         },
         {
-          "start": 1071,
+          "start": 1075,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e1fa00d0562f3c7e3d5dccd8b505dd1f8866b3eb5ee8eae1b02e780962242e9a\""
           ]
         },
         {
-          "start": 1155,
+          "start": 1159,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"cd20d545115b5095482c03ab8139e3e9885988a355d81f86b4fb84d702c35620\""
           ]
         },
         {
-          "start": 1159,
+          "start": 1163,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"5d55c1b4b8cdf6e0da7e65e2a86a12a861162bca07e4124f62db24f4898b5add\""
           ]
         },
         {
-          "start": 1175,
+          "start": 1179,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c\""
           ]
         },
         {
-          "start": 1179,
+          "start": 1183,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ba401838a000f2cc521cce05df1ee88f8725a19af7169fa1abae6e853cdd71a4\""
           ]
         },
         {
-          "start": 1235,
+          "start": 1239,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7985a7ebf668b6a5519bbb484be074c0941258fe90a9fd5c1a0193d2b6101dee\""
           ]
         },
         {
-          "start": 1305,
+          "start": 1309,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1387,
+          "start": 1391,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"625ed1b33ef56f7e80533eec00a214f551179b117d4ede904a27fd84165c80b3\""
           ]
         },
         {
-          "start": 1411,
+          "start": 1415,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ef8874db2352ef148615e92202d8211d89db48f756d0e8ed634ed547519abc31\""
           ]
         },
         {
-          "start": 1435,
+          "start": 1439,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b74fcea10a91f1b3984e563506f8ed550948cb81a3baf5bbc7889c6f9c203c9b\""
           ]
         },
         {
-          "start": 1449,
+          "start": 1453,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1467,
+          "start": 1471,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d\""
           ]
         },
         {
-          "start": 1475,
+          "start": 1479,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"d1c9f687c7e639af4b10bea4180c26b187d69dc72a6d94958273aa25e02461f2\""
           ]
         },
         {
-          "start": 1495,
+          "start": 1499,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1083e728a2287739f0c586edacd2122f798e0b356fe1485a3e76793781d6e033\""
           ]
         },
         {
-          "start": 1523,
+          "start": 1527,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"db724ba1e96efd904d8c23dbe60de3ad0fb5a3635c6ada733efea9f2860b6168\""
           ]
         },
         {
-          "start": 1543,
+          "start": 1547,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
           ]
         },
         {
-          "start": 1575,
+          "start": 1579,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"e6d381e3f5111fc763511766c711b5a4c3dbec2e7a31d1fca32865e3b7b1e657\""
           ]
         },
         {
-          "start": 1579,
+          "start": 1583,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"72bc99d70fd1675a0b3550596e6822ea536269db42ae3bec27688840e6d26859\""
           ]
         },
         {
-          "start": 1655,
+          "start": 1659,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7512883055bacd4b0ac86af8ff508bbec9fa274a707592f4f79a80ab3ab144d\""
           ]
         },
         {
-          "start": 1659,
+          "start": 1663,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"b7789bd046e72879bc5ad3b6b43d07c6cf7e645d701031a47f2ca7a2eaf47692\""
           ]
         },
         {
-          "start": 1663,
+          "start": 1667,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"1a6fe01c8a2364c6168c4494be33c5b89eb34dd3e86819a2029a11326c641690\""
           ]
         },
         {
-          "start": 1675,
+          "start": 1679,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"7f173f519a15e842117b0de409dad3367943886022d0ce58720fc9bc73d9a521\""
           ]
         },
         {
-          "start": 1721,
+          "start": 1725,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 1739,
+          "start": 1743,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"af108f77db1b37e59a3c9059e7dd59382d2139111fd979c9fcfdc607e4386f40\""
           ]
         },
         {
-          "start": 1767,
+          "start": 1771,
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"f6c9a1c4804dd75eca71b4e886c5a5d5f806c392736d2347ff0fd7a70bef36e6\""
           ]
         },
         {
-          "start": 2239,
+          "start": 1835,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4675f8039cfd6724ca025524dd5b92409d039dc0ad386bdd39ce65698e5a7334\""
+          ]
+        },
+        {
+          "start": 1841,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 1852,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/features/pos/PosView.tsx:593\","
+          ]
+        },
+        {
+          "start": 1854,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 593,"
+          ]
+        },
+        {
+          "start": 2209,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:556\","
+          ]
+        },
+        {
+          "start": 2211,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 556,"
+          ]
+        },
+        {
+          "start": 2247,
           "afterCount": 1,
           "beforeLines": [
             "        \"src/features/directReceiving/CreateDirectReceiptModal.tsx\",",
@@ -3769,64 +5645,199 @@
           ]
         },
         {
-          "start": 4418,
+          "start": 2255,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:631\","
+          ]
+        },
+        {
+          "start": 2257,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 631,"
+          ]
+        },
+        {
+          "start": 2294,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:646\","
+          ]
+        },
+        {
+          "start": 2296,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 646,"
+          ]
+        },
+        {
+          "start": 2341,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"id\": \"src/services/supabase/directReceiving.service.ts:666\","
+          ]
+        },
+        {
+          "start": 2343,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 666,"
+          ]
+        },
+        {
+          "start": 3629,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 4426,
+          "start": 3670,
+          "afterCount": 2,
+          "beforeLines": [
+            "        \"supabase/functions/submit-guest-order/index.ts\""
+          ]
+        },
+        {
+          "start": 3771,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 5454,
+          "start": 3812,
+          "afterCount": 2,
+          "beforeLines": [
+            "        \"supabase/functions/submit-guest-order/index.ts\""
+          ]
+        },
+        {
+          "start": 3913,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 3954,
+          "afterCount": 2,
+          "beforeLines": [
+            "        \"supabase/functions/submit-guest-order/index.ts\""
+          ]
+        },
+        {
+          "start": 4055,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 4096,
+          "afterCount": 2,
+          "beforeLines": [
+            "        \"supabase/functions/submit-guest-order/index.ts\""
+          ]
+        },
+        {
+          "start": 4197,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 4238,
+          "afterCount": 2,
+          "beforeLines": [
+            "        \"supabase/functions/submit-guest-order/index.ts\""
+          ]
+        },
+        {
+          "start": 4436,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 4445,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 5351,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 698,"
+          ]
+        },
+        {
+          "start": 5361,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 698,"
+          ]
+        },
+        {
+          "start": 5371,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 698,"
+          ]
+        },
+        {
+          "start": 5473,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 647,"
           ]
         },
         {
-          "start": 5479,
+          "start": 5488,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"line\": 734,"
+          ]
+        },
+        {
+          "start": 5498,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 499,"
           ]
         },
         {
-          "start": 5484,
+          "start": 5503,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1484,"
           ]
         },
         {
-          "start": 5606,
+          "start": 5625,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1082,"
           ]
         },
         {
-          "start": 5611,
+          "start": 5630,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1088,"
           ]
         },
         {
-          "start": 5616,
+          "start": 5635,
           "afterCount": 1,
           "beforeLines": [
             "      \"line\": 1859,"
           ]
         },
         {
-          "start": 5620,
+          "start": 5639,
           "afterCount": 2,
           "beforeLines": [
             "      \"file\": \"customer-web/src/App.tsx\",",
             "      \"line\": 2015,"
           ]
+        },
+        {
+          "start": 5693,
+          "afterCount": 5,
+          "beforeLines": []
         }
       ]
     },
@@ -4087,7 +6098,7 @@
     },
     "src/features/directReceiving/CancelSupplierReceiptDialog.tsx": {
       "before": "3c8cde5d57e5cf9b3b8fec6e3572a03507d617ab50590505b0df490baf4eb280",
-      "after": "28ead85838fcdc3f07fc39d2051b5e1ca5b16f74b7bf8f90e8a99c2f495ca9b1",
+      "after": "e786897084837a2b368084466f213b595ac411932deb42894a894e14d9886b23",
       "inverse": [
         {
           "start": 7,
@@ -4104,25 +6115,56 @@
           ]
         },
         {
-          "start": 68,
+          "start": 44,
+          "afterCount": 3,
+          "beforeLines": []
+        },
+        {
+          "start": 49,
+          "afterCount": 1,
+          "beforeLines": [
+            "    if (isSubmitting || !preview) return;"
+          ]
+        },
+        {
+          "start": 71,
           "afterCount": 1,
           "beforeLines": [
             "          result.error ||"
           ]
         },
         {
-          "start": 88,
+          "start": 91,
           "afterCount": 1,
           "beforeLines": [
             "      setPreviewError(error instanceof Error ? error.message : 'تعذر التحقق من الإلغاء. أعد فتح السند.');"
           ]
         },
         {
-          "start": 177,
+          "start": 158,
+          "afterCount": 1,
+          "beforeLines": [
+            "            <p>{formatJod((payment.amount / 1000))} {CURRENCY} — {({cash: 'نقداً', cliq: 'CliQ', bank_transfer: 'تحويل بنكي', check: 'شيك', card: 'بطاقة'} as Record<string, string>)[payment.method] || payment.method} — {formatUiDate(payment.date, {year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</p>"
+          ]
+        },
+        {
+          "start": 165,
+          "afterCount": 7,
+          "beforeLines": []
+        },
+        {
+          "start": 187,
           "afterCount": 1,
           "beforeLines": [
             "          للحماية: إذا تم بيع الكمية أو حجزها لطلب زبون فلن يسمح Supabase",
             "          بإلغاء السند."
+          ]
+        },
+        {
+          "start": 202,
+          "afterCount": 1,
+          "beforeLines": [
+            "            disabled={isSubmitting || isLoading || !preview || !reason.trim()}"
           ]
         }
       ]
@@ -4399,7 +6441,7 @@
     },
     "e2e/package-d-pos.spec.ts": {
       "before": "23771ace64fd853fc37a2591029e516f2bd60eccc9d5167d0d86e2cbe3119e84",
-      "after": "17b10c83deb2bc91f12567bf2a0ec3ff7587aab563e39d57e15abf4fd9b0d2cf",
+      "after": "f3f3ea1bea92da39231dac8303e3250966ace8382a29a103b287bf2a9e376510",
       "inverse": [
         {
           "start": 62,
@@ -4410,15 +6452,25 @@
           "start": 66,
           "afterCount": 1,
           "beforeLines": []
+        },
+        {
+          "start": 79,
+          "afterCount": 28,
+          "beforeLines": []
         }
       ]
     },
     "e2e/package-f-cash.spec.ts": {
       "before": "b6d66d81366077ffd6d6f01c2faaaa33e3861dc5011cc893ab46a943715da0d4",
-      "after": "e0ab783053aa2ae3fecef4a4e1d1521ff41c68e3e26150a436544b189e1b8601",
+      "after": "e4a399f3337e911b643f57f18337444b991235b884ffe7e2e0464dd8391eeece",
       "inverse": [
         {
-          "start": 190,
+          "start": 163,
+          "afterCount": 6,
+          "beforeLines": []
+        },
+        {
+          "start": 196,
           "afterCount": 3,
           "beforeLines": []
         }
@@ -4437,7 +6489,7 @@
     },
     "src/features/orders/OrderDetailModal.tsx": {
       "before": "f28ac5b51122a803ac7364c673241d12ed5d08ec5ec83843af4e223708505573",
-      "after": "8befe58e7cb5100ceb50ca51d07a0ff565cdd397e2c3683b8476da8dfd00429e",
+      "after": "d8f35cd9c0246945c320486f2d13466b32d8dd13dd92bd0fa8177d4537e70fac",
       "inverse": [
         {
           "start": 2,
@@ -4454,12 +6506,22 @@
           ]
         },
         {
-          "start": 194,
+          "start": 34,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 144,
+          "afterCount": 16,
+          "beforeLines": []
+        },
+        {
+          "start": 211,
           "afterCount": 2,
           "beforeLines": []
         },
         {
-          "start": 304,
+          "start": 321,
           "afterCount": 3,
           "beforeLines": [
             "      setToast(",
@@ -4469,12 +6531,12 @@
           ]
         },
         {
-          "start": 310,
+          "start": 327,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 611,
+          "start": 628,
           "afterCount": 6,
           "beforeLines": [
             "                    onChange={(event) =>",
@@ -4483,12 +6545,20 @@
           ]
         },
         {
-          "start": 623,
+          "start": 640,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 1188,
+          "start": 1167,
+          "afterCount": 2,
+          "beforeLines": [
+            "            <b className={(order.amountDue || 0) > 0 ? 'text-nw-bad' : 'text-nw-ok'}>",
+            "              {(order.amountDue || 0).toFixed(3)}"
+          ]
+        },
+        {
+          "start": 1205,
           "afterCount": 1,
           "beforeLines": [
             "                      {entry.reason}"
@@ -4588,7 +6658,7 @@
     },
     "src/stores/useAppStore.ts": {
       "before": "98394d3e7e7e9b11855d7cbc96c652da3bc95644628779e83d4c191ea510fc6c",
-      "after": "ba524d7cd88148510058d078f2b7008562b839992307389143bfdf5ffcce872e",
+      "after": "250f2f5fc7fb8b823921268747429b2eea6950f880f542e31f29a2a33168ca99",
       "inverse": [
         {
           "start": 1,
@@ -4606,22 +6676,32 @@
           "beforeLines": []
         },
         {
-          "start": 214,
+          "start": 110,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 123,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 220,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 317,
+          "start": 323,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 326,
+          "start": 332,
           "afterCount": 8,
           "beforeLines": []
         },
         {
-          "start": 338,
+          "start": 344,
           "afterCount": 4,
           "beforeLines": [
             "    if (branches.length > 0) {",
@@ -4632,12 +6712,12 @@
           ]
         },
         {
-          "start": 467,
+          "start": 473,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 469,
+          "start": 475,
           "afterCount": 2,
           "beforeLines": [
             "      const center = await fetchExpenseShiftCenterFromSupabase(",
@@ -4646,59 +6726,59 @@
           ]
         },
         {
-          "start": 652,
+          "start": 658,
           "afterCount": 12,
           "beforeLines": []
         },
         {
-          "start": 667,
+          "start": 673,
           "afterCount": 2,
           "beforeLines": [
             "      this.state.activeBranch = branch;"
           ]
         },
         {
-          "start": 688,
+          "start": 694,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 786,
+          "start": 792,
           "afterCount": 1,
           "beforeLines": [
             "        this.setToast(`فشل تأكيد الطلب: ${res.error}`, 'error');"
           ]
         },
         {
-          "start": 789,
+          "start": 795,
           "afterCount": 1,
           "beforeLines": [
             "      this.setToast(res.message || 'تم قبول الطلب وحجز المخزون بنجاح');"
           ]
         },
         {
-          "start": 864,
+          "start": 870,
           "afterCount": 1,
           "beforeLines": [
             "        this.setToast(`فشل إلغاء الطلب: ${res.error}`, 'error');"
           ]
         },
         {
-          "start": 867,
+          "start": 873,
           "afterCount": 1,
           "beforeLines": [
             "      this.setToast(res.message || 'تم إلغاء الطلب وتحرير الكميات المحجوزة');"
           ]
         },
         {
-          "start": 936,
+          "start": 942,
           "afterCount": 1,
           "beforeLines": [
             "      this.setToast(`فشل تأكيد القبض والتسليم: ${res.error}`, 'error');"
           ]
         },
         {
-          "start": 941,
+          "start": 947,
           "afterCount": 1,
           "beforeLines": [
             "      res.message ||",
@@ -4706,28 +6786,28 @@
           ]
         },
         {
-          "start": 964,
+          "start": 970,
           "afterCount": 1,
           "beforeLines": [
             "      this.setToast(`فشل تسليم الطلب وتسجيل الحساب: ${result.error}`, 'error');"
           ]
         },
         {
-          "start": 968,
+          "start": 974,
           "afterCount": 1,
           "beforeLines": [
             "    this.setToast(result.message || 'تم تسليم الطلب وتحديث حساب العميل.');"
           ]
         },
         {
-          "start": 990,
+          "start": 996,
           "afterCount": 1,
           "beforeLines": [
             "      this.setToast(`فشل تسجيل المرتجع: ${result.error}`, 'error');"
           ]
         },
         {
-          "start": 999,
+          "start": 1005,
           "afterCount": 1,
           "beforeLines": [
             "      result.message ||",
@@ -4735,59 +6815,114 @@
           ]
         },
         {
-          "start": 1022,
+          "start": 1028,
           "afterCount": 1,
           "beforeLines": [
             "        this.setToast(`فشل تحديث حالة الطلب: ${res.error}`, 'error');"
           ]
         },
         {
-          "start": 1025,
+          "start": 1031,
           "afterCount": 1,
           "beforeLines": [
             "      this.setToast(res.message || `تم تحديث حالة الطلب إلى ${nextStatus}`);"
           ]
         },
         {
-          "start": 1032,
+          "start": 1038,
           "afterCount": 1,
           "beforeLines": [
             "      'تعذر تحديث الطلب لأن الاتصال بقاعدة بيانات Supabase غير متاح.',"
           ]
         },
         {
-          "start": 1067,
+          "start": 1073,
           "afterCount": 1,
           "beforeLines": [
             "      this.setToast(`فشل بدء التوصيل: ${result.error}`, 'error');"
           ]
         },
         {
-          "start": 1072,
+          "start": 1078,
           "afterCount": 1,
           "beforeLines": [
             "    this.setToast(result.message || 'بدأ التوصيل وتم تحديد وقت الوصول.');"
           ]
         },
         {
-          "start": 1605,
+          "start": 1502,
+          "afterCount": 14,
+          "beforeLines": []
+        },
+        {
+          "start": 1625,
           "afterCount": 3,
           "beforeLines": [
             "        this.state.activeBranch = br;"
           ]
         },
         {
-          "start": 1690,
+          "start": 1710,
           "afterCount": 3,
           "beforeLines": [
             "      this.state.activeBranch = br;"
           ]
         },
         {
-          "start": 1827,
+          "start": 1847,
           "afterCount": 1,
           "beforeLines": [
             "      this.setToast(result.error || 'فشلت عملية البيع المباشر.', 'error');"
+          ]
+        },
+        {
+          "start": 2013,
+          "afterCount": 2,
+          "beforeLines": [
+            "      await this.refreshExpenseShiftCenterFromSupabase();"
+          ]
+        },
+        {
+          "start": 2023,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 2032,
+          "afterCount": 1,
+          "beforeLines": [
+            "      this.setToast(",
+            "        message,",
+            "        'error'",
+            "      );"
+          ]
+        },
+        {
+          "start": 2045,
+          "afterCount": 1,
+          "beforeLines": [
+            "        error instanceof Error ? error.message : 'تعذر عكس المصروف.',"
+          ]
+        },
+        {
+          "start": 2071,
+          "afterCount": 1,
+          "beforeLines": [
+            "        error instanceof Error ? error.message : 'تعذر إغلاق الوردية.',"
+          ]
+        },
+        {
+          "start": 2094,
+          "afterCount": 1,
+          "beforeLines": [
+            "        error instanceof Error ? error.message : 'تعذر إلغاء الوردية.',"
+          ]
+        },
+        {
+          "start": 2117,
+          "afterCount": 1,
+          "beforeLines": [
+            "        error instanceof Error ? error.message : 'تعذر عكس عمليات الوردية.',"
           ]
         }
       ]
@@ -5228,7 +7363,7 @@
     },
     "customer-web/src/components/CheckoutModal.tsx": {
       "before": "28b5cbd72a1b793005c96a976247320b3b27869a153ef4c5bebff7d8637d213d",
-      "after": "e82a3d6a521023747d1a03b0b9d5b7120860f22ece10513fdd7c04071c03bae0",
+      "after": "7fb84609495d71156c8b248f394131ad215aa3b42a3d5979aca933529cac89d6",
       "inverse": [
         {
           "start": 69,
@@ -5243,101 +7378,116 @@
           "beforeLines": []
         },
         {
-          "start": 154,
+          "start": 89,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 166,
+          "start": 155,
           "afterCount": 2,
           "beforeLines": []
         },
         {
-          "start": 202,
+          "start": 168,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 172,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 212,
+          "start": 205,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 216,
           "afterCount": 4,
           "beforeLines": []
         },
         {
-          "start": 299,
+          "start": 302,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 609,
+          "start": 612,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 615,
+          "start": 618,
           "afterCount": 1,
           "beforeLines": [
             "    if (!recoveryAttempt && !validateForReview()) return;"
           ]
         },
         {
-          "start": 632,
+          "start": 629,
+          "afterCount": 7,
+          "beforeLines": []
+        },
+        {
+          "start": 642,
           "afterCount": 6,
           "beforeLines": []
         },
         {
-          "start": 654,
+          "start": 664,
           "afterCount": 1,
           "beforeLines": [
             "        attempt = await coordinator.prepare(request, items);"
           ]
         },
         {
-          "start": 707,
+          "start": 717,
           "afterCount": 3,
           "beforeLines": [
             "        outcome.status === 'UNKNOWN' || outcome.status === 'REJECTED'"
           ]
         },
         {
-          "start": 713,
-          "afterCount": 4,
+          "start": 723,
+          "afterCount": 5,
           "beforeLines": []
         },
         {
-          "start": 740,
+          "start": 751,
           "afterCount": 1,
           "beforeLines": [
             "      if (resolvedAttempt.status === 'VALID' && resolvedAttempt.attempt) {"
           ]
         },
         {
-          "start": 868,
+          "start": 879,
           "afterCount": 5,
           "beforeLines": []
         },
         {
-          "start": 950,
+          "start": 961,
           "afterCount": 1,
           "beforeLines": [
             "              {submitError && ("
           ]
         },
         {
-          "start": 960,
+          "start": 971,
           "afterCount": 1,
           "beforeLines": [
             "                {pendingAttempt?.serverState === 'UNKNOWN' ? 'البيانات مقفلة لهذه المحاولة' : 'تعديل البيانات'}"
           ]
         },
         {
-          "start": 962,
+          "start": 973,
           "afterCount": 1,
           "beforeLines": [
             "              <button type=\"button\" onClick={() => void handleSubmit()} disabled={isSubmitting || !turnstileToken || turnstileStatus !== 'verified'} className=\"flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-4 text-sm font-black text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-700 disabled:bg-slate-300\">"
           ]
         },
         {
-          "start": 1368,
+          "start": 1379,
           "afterCount": 5,
           "beforeLines": [
             "                      {promotionError.includes('PARCEL_COMPONENT_NOT_ALLOWED')",
@@ -5584,34 +7734,60 @@
     },
     "src/features/pos/PosView.tsx": {
       "before": "07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4",
-      "after": "27ba9083030afe92848e64450bbb5809fa85ee73f73cd7e965bc963457dd428f",
+      "after": "487c0d0f7ff7d8a67c6b741dc27680a888668d1285b007da0197f4bc18620779",
       "inverse": [
         {
-          "start": 600,
+          "start": 20,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 82,
+          "afterCount": 7,
+          "beforeLines": []
+        },
+        {
+          "start": 201,
+          "afterCount": 1,
+          "beforeLines": [
+            "      const result=await client.rpc('get_pos_parcel_options225',args);",
+            "      return result.data==null&&result.status===404&&result.error?.code==='PGRST202'&&result.error.message?.includes('get_pos_parcel_options225')",
+            "        ?client.rpc('get_pos_configurable_parcel_options_v1',args):result;"
+          ]
+        },
+        {
+          "start": 585,
+          "afterCount": 27,
+          "beforeLines": [
+            "    await executeSale('START_NEW', request);"
+          ]
+        },
+        {
+          "start": 632,
           "afterCount": 1,
           "beforeLines": [
             "      setToast(`تم حفظ البيع V2: ${result.data.orderNumber}`);"
           ]
         },
         {
-          "start": 739,
+          "start": 771,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 743,
+          "start": 775,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 779,
+          "start": 811,
           "afterCount": 6,
           "beforeLines": [
             "    <strong className=\"w-full text-2xl\"><MoneyText amount={totalAmount} currency /></strong>"
           ]
         },
         {
-          "start": 833,
+          "start": 865,
           "afterCount": 1,
           "beforeLines": [
             "          <section className=\"min-w-0 space-y-4\" aria-label=\"منتجات نقطة البيع\">"
@@ -5684,15 +7860,15 @@
     },
     "e2e/package-f-purchasing-harness.tsx": {
       "before": "0f2c960123cbd10b1b62748ad58a142160327c75a120330f97b9cd0575fe4029",
-      "after": "b69bea3aaef6c4688454f5e692fa362ac00bfb8e048496961e38b6890f60cdca",
+      "after": "7435830dd4af7fcdf2c569acf5438007c181b83eb7470934ce937a49e93c1a83",
       "inverse": [
         {
           "start": 71,
-          "afterCount": 7,
+          "afterCount": 8,
           "beforeLines": []
         },
         {
-          "start": 81,
+          "start": 82,
           "afterCount": 1,
           "beforeLines": [
             " const rows:Record<string,unknown>[]=(table==='suppliers'?[otherSupplierRow,supplierRow]:table==='warehouses'?[warehouseRow]:table==='branches'?[branchRow]:table==='units'?[{id:params.has('purchase205')?receivingRows[0].base_unit.id:'packet',code:'PKT',name_ar:'باكيت'},{id:params.has('purchase205')?'88888888-8888-4888-8888-000000000082':'carton',code:'CTN',name_ar:'كرتونة'}]:table==='purchase_orders'?poRows:table==='supplier_receipts'?[displayReceiptRow]:[]) as Record<string,unknown>[];"
@@ -5702,18 +7878,25 @@
     },
     "e2e/package-f-purchasing.spec.ts": {
       "before": "d2d74f3ba51ee2c232456edc3ce4b235c4daa6d9b7ad6bfc5745c09e4fa932e0",
-      "after": "ca2e7e2c68e08c3b0bb5f7166081819904f40873527b2c636c4ea9bbb5049e69",
+      "after": "01b8ef03ad26849d10b395a18426d790aa796b04d658c0a7ec9bae00fb5005a7",
       "inverse": [
         {
-          "start": 117,
+          "start": 51,
+          "afterCount": 2,
+          "beforeLines": [
+            "    await expect(dialog.getByRole('button',{name:'إلغاء السند وعكس دفعة 400.000',exact:true})).toBeEnabled();"
+          ]
+        },
+        {
+          "start": 118,
           "afterCount": 1,
           "beforeLines": [
             "  await dialog.getByRole('button',{name:'تأكيد وطباعة سند الصرف',exact:true}).click();"
           ]
         },
         {
-          "start": 130,
-          "afterCount": 23,
+          "start": 131,
+          "afterCount": 41,
           "beforeLines": []
         }
       ]
@@ -5738,20 +7921,42 @@
     },
     "src/features/directReceiving/CreateDirectReceiptModal.tsx": {
       "before": "9c5b30148c56040593f5a84e7956228772f589a7021cd520204c0221967469c9",
-      "after": "aa21865ee3720f2883b0317cbb6610cab5a3e1ea14dfbf68ccfc10b2f0aef3c8",
+      "after": "6456bce0045802d7f6a6e265a7e087e139173e603dad51245edbc24200ffc65e",
       "inverse": [
         {
-          "start": 1100,
+          "start": 425,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 503,
+          "afterCount": 5,
+          "beforeLines": []
+        },
+        {
+          "start": 1109,
           "afterCount": 1,
           "beforeLines": [
             "                  نقدي (Cash)"
+          ]
+        },
+        {
+          "start": 1199,
+          "afterCount": 9,
+          "beforeLines": []
+        },
+        {
+          "start": 1239,
+          "afterCount": 1,
+          "beforeLines": [
+            "              <span>حفظ واستلام البضاعة</span>"
           ]
         }
       ]
     },
     "src/features/directReceiving/DirectReceivingView.tsx": {
       "before": "be388ae692d48a7d568d974e91cb6de1497225d4308d33cc96507a923a14e783",
-      "after": "696dda402dc7582ff76f5a8ef503ac336912bd9d91072b45523d3479da74be45",
+      "after": "40a4b024f64fff286ff74e9ee1b224091a00ba647acf9561b808e60733cc6a31",
       "inverse": [
         {
           "start": 15,
@@ -5788,41 +7993,46 @@
         },
         {
           "start": 250,
-          "afterCount": 4,
+          "afterCount": 8,
           "beforeLines": [
             "      outstandingDueJod: (receiptSummary.dueInMinorUnits / 1000).toFixed(3),"
           ]
         },
         {
-          "start": 257,
+          "start": 261,
           "afterCount": 1,
           "beforeLines": [
             "  }, [receiptSummary, suppliers]);"
           ]
         },
         {
-          "start": 308,
+          "start": 312,
           "afterCount": 1,
           "beforeLines": [
             "      <Card padded={false} className=\"bg-nw-surface    border border-nw-border p-4 rounded-2xl shadow-lg flex flex-wrap items-center justify-between gap-3\">"
           ]
         },
         {
-          "start": 372,
+          "start": 376,
           "afterCount": 1,
           "beforeLines": [
             "          <span className=\"text-[10px] text-nw-muted font-bold block\">المتبقي للموردين (ذمم)</span>"
           ]
         },
         {
-          "start": 374,
+          "start": 378,
           "afterCount": 1,
           "beforeLines": [
             "            {formatJod(Number(kpiMetrics.outstandingDueJod))} {CURRENCY}"
           ]
         },
         {
-          "start": 1038,
+          "start": 380,
+          "afterCount": 3,
+          "beforeLines": []
+        },
+        {
+          "start": 1045,
           "afterCount": 1,
           "beforeLines": [
             "          setSuppliers((current) => {"
@@ -5832,30 +8042,64 @@
     },
     "src/features/directReceiving/RecordSupplierPaymentModal.tsx": {
       "before": "548a18abdf1f2762b6bb3200673e5bda9abc30f194ed1db3f6051b026664398c",
-      "after": "814cb86986a3777c69126e604df61d88811bb0d519c9396d833c1f153301ea44",
+      "after": "3ef6c9246484cd9a488bf937322f29957e6443b06d01e97428f1c66094a611e0",
       "inverse": [
         {
-          "start": 40,
+          "start": 6,
+          "afterCount": 1,
+          "beforeLines": [
+            "import React, { useRef, useState } from 'react';"
+          ]
+        },
+        {
+          "start": 9,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 44,
+          "start": 35,
+          "afterCount": 6,
+          "beforeLines": []
+        },
+        {
+          "start": 47,
+          "afterCount": 24,
+          "beforeLines": []
+        },
+        {
+          "start": 74,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 57,
+          "start": 87,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 82,
+          "start": 90,
+          "afterCount": 9,
+          "beforeLines": []
+        },
+        {
+          "start": 121,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 129,
+          "start": 140,
+          "afterCount": 14,
+          "beforeLines": []
+        },
+        {
+          "start": 164,
+          "afterCount": 1,
+          "beforeLines": [
+            "            max={remainingDueJod}"
+          ]
+        },
+        {
+          "start": 182,
           "afterCount": 1,
           "beforeLines": [
             "              نقدي (Cash)"
@@ -6319,37 +8563,42 @@
     },
     "src/features/purchases/PurchasesView.tsx": {
       "before": "7811b214162861f143e23b46a8d8123c3c7c1ab1020fbb8a9072a1d6d8e504e3",
-      "after": "44c288583897bd5fc75ac7cdc8ad208ea5b340dc6791be40bcdac9ee43fc1e6e",
+      "after": "000dc880331cd762933edea7fb261ebbfb800d7e6bdea9f4e4f5d08ea7f2c20c",
       "inverse": [
         {
-          "start": 382,
+          "start": 248,
+          "afterCount": 3,
+          "beforeLines": []
+        },
+        {
+          "start": 385,
           "afterCount": 1,
           "beforeLines": [
             "      <Card padded={false} className=\"flex items-center gap-1.5 bg-nw-surface p-1.5 rounded-2xl border border-nw-border text-xs font-bold overflow-x-auto scrollbar-none\">"
           ]
         },
         {
-          "start": 384,
+          "start": 387,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 397,
+          "start": 400,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 410,
+          "start": 413,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 423,
+          "start": 426,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 436,
+          "start": 439,
           "afterCount": 1,
           "beforeLines": []
         }
@@ -6421,13 +8670,25 @@
     },
     "src/features/crm/CustomerCollectionModal.tsx": {
       "before": "116d4a378694f0fe18cca33d54c45cb82c0913d5e1632470413881baf0a6c9da",
-      "after": "7266318c43b7f3f7c0996d4d312a3abfdc27866b2f073cbedf7ffa815a337761",
+      "after": "41741cc47ec13388729d9be956c91d8f610042e85908085c77f1db5d146b3a39",
       "inverse": [
         {
           "start": 0,
           "afterCount": 1,
           "beforeLines": [
             "import React, { useCallback, useEffect, useId, useState } from 'react';"
+          ]
+        },
+        {
+          "start": 10,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 24,
+          "afterCount": 0,
+          "beforeLines": [
+            "const errorText = (error: unknown) => (error instanceof Error ? error.message : 'تعذر تنفيذ العملية.');"
           ]
         },
         {
@@ -6490,7 +8751,7 @@
     },
     "src/features/expenses/ExpenseFormModal.tsx": {
       "before": "cb6b8adae7fd772e63906a5f8b8761b0681b01146b0801bbf907a688c88588b2",
-      "after": "5cb6615b08b1aa1c06b6e29b54315a1f0434dfdf9530c9b2d5894cf25c7f198e",
+      "after": "6eeaea6c0e79e16241f89624c734929e530db86db869dbf6319d00f7c0d3751b",
       "inverse": [
         {
           "start": 0,
@@ -6500,59 +8761,105 @@
           ]
         },
         {
-          "start": 30,
+          "start": 6,
           "afterCount": 1,
           "beforeLines": [
+            "import {FormFields, UiButton} from '../../components/ui';"
+          ]
+        },
+        {
+          "start": 29,
+          "afterCount": 3,
+          "beforeLines": [
+            "  const { addExpense, setActiveTab } = useAppStoreActions();",
             "  const [category, setCategory] = useState(EXPENSE_CATEGORIES[0]);"
           ]
         },
         {
-          "start": 36,
+          "start": 37,
+          "afterCount": 4,
+          "beforeLines": []
+        },
+        {
+          "start": 45,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 41,
-          "afterCount": 1,
+          "start": 75,
+          "afterCount": 26,
           "beforeLines": []
         },
         {
-          "start": 72,
+          "start": 102,
           "afterCount": 1,
           "beforeLines": [
             "    if (!isValid || isSaving) return;"
           ]
         },
         {
-          "start": 74,
+          "start": 104,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 88,
+          "start": 107,
+          "afterCount": 1,
+          "beforeLines": [
+            "      const success = await addExpense("
+          ]
+        },
+        {
+          "start": 115,
+          "afterCount": 5,
+          "beforeLines": [
+            "      if (success) onClose();"
+          ]
+        },
+        {
+          "start": 122,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 105,
+          "start": 139,
           "afterCount": 2,
           "beforeLines": []
         },
         {
-          "start": 109,
+          "start": 143,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 116,
+          "start": 150,
           "afterCount": 1,
           "beforeLines": []
+        },
+        {
+          "start": 220,
+          "afterCount": 17,
+          "beforeLines": []
+        },
+        {
+          "start": 240,
+          "afterCount": 1,
+          "beforeLines": [
+            "        disabled={!isValid || isSaving}"
+          ]
+        },
+        {
+          "start": 244,
+          "afterCount": 1,
+          "beforeLines": [
+            "        {isSaving ? 'جاري تسجيل المصروف...' : 'اعتماد وتسجيل المصروف'}"
+          ]
         }
       ]
     },
     "src/features/shifts/OwnerWithdrawalsPanel.tsx": {
       "before": "e3c6f3dbbe7b3449fb7024177b4c1ff6793093708d9ed2e777f48d3a19332d70",
-      "after": "578a77ec39ca8f9f792509ed533f44464e82c8264626213dcabeefe64a68c006",
+      "after": "0411a74e7cc56dcc101e7536307448bb4e76cc27cc966b6d7ba3f65ec872c414",
       "inverse": [
         {
           "start": 0,
@@ -6562,39 +8869,61 @@
           ]
         },
         {
-          "start": 37,
+          "start": 10,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 15,
+          "afterCount": 1,
+          "beforeLines": [
+            "const toMinor = (value: string) => {",
+            "  const match = /^(\\d+)(?:\\.(\\d{1,3}))?$/u.exec(value.trim());",
+            "  return match ? Number(match[1]) * 1000 + Number((match[2] ?? '').padEnd(3, '0')) : null;",
+            "};"
+          ]
+        },
+        {
+          "start": 17,
+          "afterCount": 0,
+          "beforeLines": [
+            "const errorText = (error: unknown) => (error instanceof Error ? error.message : 'تعذر تنفيذ العملية.');"
+          ]
+        },
+        {
+          "start": 35,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 53,
+          "start": 51,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 58,
+          "start": 56,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 65,
+          "start": 63,
           "afterCount": 1,
           "beforeLines": [
             "    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }"
           ]
         },
         {
-          "start": 69,
+          "start": 67,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 72,
+          "start": 70,
           "afterCount": 1,
           "beforeLines": []
         },
         {
-          "start": 79,
+          "start": 77,
           "afterCount": 1,
           "beforeLines": [
             "    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }"
@@ -6617,15 +8946,15 @@
     },
     "e2e/package-f-financial.spec.ts": {
       "before": "e5eb16db17e2e5ddce04be62392411667ad0c75c19d8261150e80283167df632",
-      "after": "b65e6e0e1d3b346c3612c9c7e7bb50484a5aa6f6cd8fa700799ac760c196b1e0",
+      "after": "57e2d960e1e8439438efe62efe91925286bd8620104764a943d0a91a2b2e05db",
       "inverse": [
         {
           "start": 66,
-          "afterCount": 44,
+          "afterCount": 66,
           "beforeLines": []
         },
         {
-          "start": 118,
+          "start": 140,
           "afterCount": 1,
           "beforeLines": []
         }
@@ -6663,19 +8992,270 @@
     },
     "e2e/phase6-package-c.spec.ts": {
       "before": "f9b2ebaec7f7915f15dd2201f824e956ea13450097baeac8a4fd34d1bdee79af",
-      "after": "baf8197a71eee3f419ccdcd8b163ecc2e2da4e51427de71dbe6a28644063852d",
+      "after": "bbba1407620c52c1617fda2c409094f3149941ab99e655c711cea743bab6e886",
       "inverse": [
         {
-          "start": 62,
+          "start": 59,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 64,
           "afterCount": 1,
           "beforeLines": [
             "  await dialog.getByRole('button', {name: 'تأكيد تسجيل الدفعة'}).click();"
           ]
         },
         {
-          "start": 68,
+          "start": 70,
           "afterCount": 1,
           "beforeLines": []
+        }
+      ]
+    },
+    "src/features/directReceiving/SupplierReceiptDetailView.tsx": {
+      "before": "aa29ffbf8a349f7a486b02ed620c9a3063a081bf11842c3e7d5baf55bcf110c1",
+      "after": "0d2a20e49f3577ae43b0d2ce8fd3bc72680844f02490e20a12e857a212ee6e09",
+      "inverse": [
+        {
+          "start": 205,
+          "afterCount": 1,
+          "beforeLines": [
+            "              {receipt.status==='cancelled'?'ملغى / معكوس':receipt.amountPaidInMinorUnits===0?'آجل / ذمة':Array.from(new Set((receipt.payments??[]).filter(payment=>!payment.isReversed&&payment.amountInMinorUnits>0).map(payment=>payment.paymentMethod))).map(method=>({cash:'نقدي',cliq:'CliQ',bank_transfer:'تحويل',cheque:'شيك',card:'بطاقة'}[method]??method)).join(' / ')||'تفصيل طرق الدفع غير متاح'}"
+          ]
+        }
+      ]
+    },
+    "src/features/shifts/ShiftsView.tsx": {
+      "before": "848e18ba83745d2ba60233bbbf76cf9f1be99c019e95fdad84da6ef64d2f76fe",
+      "after": "d649b67223a2007c8618d960395d997f745669889548bb5eccf72033f85a7dbd",
+      "inverse": [
+        {
+          "start": 175,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 178,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 393,
+          "afterCount": 5,
+          "beforeLines": [
+            "            {!showCancelPanel ? ("
+          ]
+        }
+      ]
+    },
+    "src/services/supabase/directReceiving.service.ts": {
+      "before": "62f1b1d863d3aad853f937a1a9c430bcd82d59d5dedc1a8f8fde0108eaf3ba6b",
+      "after": "dfc68823e3c9c4dbd23bbee433343db0e29405b1cbed3aa42bc65f631a2e0ffc",
+      "inverse": [
+        {
+          "start": 456,
+          "afterCount": 2,
+          "beforeLines": [
+            "      p_payment_method: paymentMethod,"
+          ]
+        }
+      ]
+    },
+    "supabase/functions/submit-guest-order/index.ts": {
+      "before": "4675f8039cfd6724ca025524dd5b92409d039dc0ad386bdd39ce65698e5a7334",
+      "after": "51a293d1267c96b4d15f1d81de7f7e667ed75be6e9e00b25b1cb989693ed6a3b",
+      "inverse": [
+        {
+          "start": 9,
+          "afterCount": 7,
+          "beforeLines": []
+        },
+        {
+          "start": 227,
+          "afterCount": 5,
+          "beforeLines": []
+        },
+        {
+          "start": 311,
+          "afterCount": 18,
+          "beforeLines": []
+        },
+        {
+          "start": 406,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 411,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 413,
+          "afterCount": 1,
+          "beforeLines": [
+            "      code: quantityUnavailable?'quantity_unavailable':parcelOnly?'parcel_only_sale_required':changedFamily?'product_methods_changed':'order_rejected',"
+          ]
+        },
+        {
+          "start": 420,
+          "afterCount": 8,
+          "beforeLines": [
+            "  return jsonResponse(orderResult, 200, origin);"
+          ]
+        }
+      ]
+    },
+    "src/features/pos/cartPriceCheck.ts": {
+      "before": null,
+      "after": "55b72725a3d8d1d4b0ff4915badd5bfccdc546116e1a9107d8b81f363fc281af"
+    },
+    "supabase/functions/submit-guest-order/orderGuard.ts": {
+      "before": null,
+      "after": "397e7ad05f07f00091f1e883ef37355674cb1f078d191dd5d6272e06cb901f9d"
+    },
+    "tests/guest-order-reservation-guard.test.ts": {
+      "before": null,
+      "after": "d519f85ddc7f66a88f78105772385b4940adcd6335c16c0c07fb70d1c269ef88"
+    },
+    "tests/pos-cart-price-check.test.ts": {
+      "before": null,
+      "after": "4dc44ac058143c438f19a26f7d6709cfe691588a2028bc1bb225c16a81d9fb16"
+    },
+    "e2e/admin-direct-receiving-recovery.spec.ts": {
+      "before": "2075cfee9ddec5b30c72616a7bb396178fa144e65a5d5e9e1d7800c47e788705",
+      "after": "29721951081362b29bd71c9f03bf1b458e5b98d574396b92296a72f3eb5e600c",
+      "inverse": [
+        {
+          "start": 169,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 222,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/on225-receipt-price-review.spec.ts": {
+      "before": "ce26d0994e9846a6f26d9282212fb6c0865d71bd1259e0729ef908e577f71e19",
+      "after": "8f34779430ddd27a4ff838389ef5d02c905e1eaac193888daca1be06d95ce870",
+      "inverse": [
+        {
+          "start": 43,
+          "afterCount": 3,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-product-receiving205.spec.ts": {
+      "before": "f8fecac073382d02ee4c12fb171a6b94acf10f3fcb2d783f9ab3de9bd7815cae",
+      "after": "b91251af36dc3f8314842adb636ecf26fb3d29b0b79e25a5f9b416ac0ff8995a",
+      "inverse": [
+        {
+          "start": 38,
+          "afterCount": 1,
+          "beforeLines": [
+            "  await page.getByRole('button',{name:'حفظ واستلام البضاعة',exact:true}).click();await expect.poll(()=>receipts.length).toBe(1);expect(receipts[0].p_lines).toEqual([expect.objectContaining({line_kind:'base_unit',commercial_quantity:200,gross_amount_in_minor_units:140000,components:[expect.objectContaining({base_quantity:200})]})]);"
+          ]
+        },
+        {
+          "start": 87,
+          "afterCount": 1,
+          "beforeLines": [
+            "  await page.goto(url('create-direct','light','&roundingSale205=1'));const row=await addProduct(page);await expect(row.getByLabel('سعر طرد',{exact:true})).toHaveValue('1');await row.getByLabel('سعر طرد',{exact:true}).fill('1.005');await expect(row.getByText(/سعر البيع أقل من الشراء الجديد/)).toBeVisible();await expect(row.getByText(/ربح الطرد التقريبي أصبح -0.005 بدل 0.000/)).toBeVisible();await page.getByRole('button',{name:'حفظ واستلام البضاعة',exact:true}).click();await expect.poll(()=>receipts.length).toBe(1);expect(receipts[0].p_lines).toEqual([expect.objectContaining({commercial_quantity:24,gross_amount_in_minor_units:1005,components:[expect.objectContaining({base_quantity:24})]})]);"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-receiving-units.spec.ts": {
+      "before": "22705682b22b1d764c3d79e72ca7e35c57c8b2a28fcbc2636375c29b2b2471f4",
+      "after": "746c644f7c34efee4d00e24bb3fd166c7552829877424cee42ddafd6d2d64ad9",
+      "inverse": [
+        {
+          "start": 50,
+          "afterCount": 1,
+          "beforeLines": [
+            " await page.getByRole('button',{name:'حفظ واستلام البضاعة',exact:true}).click();"
+          ]
+        }
+      ]
+    },
+    "tests/core-webkit-ci-shards.test.ts": {
+      "before": "dc8b980d1f8ee930532d43a135d35b829af17b15ef480288b2b0252a921a6707",
+      "after": "72c56e98f3eafc0c448f16a88915f79f89af3e65ba613df8df22fb264769415f",
+      "inverse": [
+        {
+          "start": 0,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 78,
+          "afterCount": 4,
+          "beforeLines": [
+            " assert.deepEqual(pathsBeforeParcel226(supabaseChanges),[sql]);"
+          ]
+        }
+      ]
+    },
+    "e2e/package-e-supplier-ux.spec.ts": {
+      "before": "863b7407430cea9b7a6f53f71d8b6bdf3ad339d4b4e025549a7e578cb596660a",
+      "after": "2744536bd271822503c3526be05f9af39eba418f9f6ab0ebbb0e488abb8661fb",
+      "inverse": [
+        {
+          "start": 5,
+          "afterCount": 1,
+          "beforeLines": [
+            "  payments: [{id: 'payment', amount: 400000, method: 'cash', date: '2026-10-08T08:00:00Z', cashShiftId: 'shift', cashShiftStatus: 'closed'}]};"
+          ]
+        },
+        {
+          "start": 7,
+          "afterCount": 1,
+          "beforeLines": [
+            "test('paid receipt confirmation includes authoritative payment/balances and closed shift; changed facts require another confirmation', async ({page}) => {"
+          ]
+        },
+        {
+          "start": 18,
+          "afterCount": 1,
+          "beforeLines": [
+            "  await expect(section).toContainText('وردية مغلقة');"
+          ]
+        },
+        {
+          "start": 30,
+          "afterCount": 14,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/phase6-package-c-harness.tsx": {
+      "before": "23b1cd7162bfbaa8b2ccea14c556d80b46c6001c4844ffe4d50d7ba9fb2f4c8a",
+      "after": "0d030341834d8d469aefdcab0957d94974bebef7aea53c2495c40807212dc1b3",
+      "inverse": [
+        {
+          "start": 65,
+          "afterCount": 1,
+          "beforeLines": [
+            "        receiptNumber: 'SUP-TEST', supplierName: 'مورد اختبار', amountDueInMinorUnits: 2000} as SupplierReceipt}"
+          ]
+        }
+      ]
+    },
+    "tests/bounded-rpc-names.test.ts": {
+      "before": "db1ef11fab27fcfb5c3476f8bc3e05fecd41dd6e5c0935481ac1eeb0831cc286",
+      "after": "d467f7d4ac15592716a7ebd711c4d5df11c411bf95b9520fa6379f614e087c30",
+      "inverse": [
+        {
+          "start": 28,
+          "afterCount": 1,
+          "beforeLines": [
+            " const optionNames=['lite1_pos_options2','get_pos_parcel_options225','get_pos_configurable_parcel_options_v1'];"
+          ]
         }
       ]
     }

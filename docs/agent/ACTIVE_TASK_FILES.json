@@ -3,6 +3,14 @@
   "files": [
     {
       "code": " M",
+      "path": "customer-web/src/App.tsx"
+    },
+    {
+      "code": " M",
+      "path": "customer-web/src/components/CheckoutModal.tsx"
+    },
+    {
+      "code": " M",
       "path": "docs/agent/project-state.json"
     },
     {
@@ -27,7 +35,23 @@
     },
     {
       "code": " M",
-      "path": "e2e/package-f-customers.spec.ts"
+      "path": "e2e/admin-direct-receiving-recovery.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/on225-receipt-price-review.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-d-pos.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-e-supplier-ux.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-f-cash.spec.ts"
     },
     {
       "code": " M",
@@ -35,15 +59,23 @@
     },
     {
       "code": " M",
+      "path": "e2e/package-f-product-receiving205.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-f-purchasing-harness.tsx"
+    },
+    {
+      "code": " M",
       "path": "e2e/package-f-purchasing.spec.ts"
     },
     {
       "code": " M",
-      "path": "e2e/package-f-withdrawals.spec.ts"
+      "path": "e2e/package-f-receiving-units.spec.ts"
     },
     {
       "code": " M",
-      "path": "e2e/phase6-package-a.spec.ts"
+      "path": "e2e/phase6-package-c-harness.tsx"
     },
     {
       "code": " M",
@@ -55,11 +87,19 @@
     },
     {
       "code": " M",
-      "path": "src/features/accounts/RecordCustomerPaymentModal.tsx"
+      "path": "src/features/crm/CustomerCollectionModal.tsx"
     },
     {
       "code": " M",
-      "path": "src/features/crm/CustomerCollectionModal.tsx"
+      "path": "src/features/directReceiving/CancelSupplierReceiptDialog.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/features/directReceiving/CreateDirectReceiptModal.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/features/directReceiving/DirectReceivingView.tsx"
     },
     {
       "code": " M",
@@ -67,15 +107,67 @@
     },
     {
       "code": " M",
+      "path": "src/features/directReceiving/SupplierReceiptDetailView.tsx"
+    },
+    {
+      "code": " M",
       "path": "src/features/expenses/ExpenseFormModal.tsx"
     },
     {
       "code": " M",
-      "path": "src/features/purchases/SupplierPaymentModal.tsx"
+      "path": "src/features/orders/OrderDetailModal.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/features/pos/PosView.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/features/purchases/PurchasesView.tsx"
     },
     {
       "code": " M",
       "path": "src/features/shifts/OwnerWithdrawalsPanel.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/features/shifts/ShiftsView.tsx"
+    },
+    {
+      "code": " M",
+      "path": "src/services/supabase/directReceiving.service.ts"
+    },
+    {
+      "code": " M",
+      "path": "src/stores/useAppStore.ts"
+    },
+    {
+      "code": " M",
+      "path": "supabase/functions/submit-guest-order/index.ts"
+    },
+    {
+      "code": " M",
+      "path": "tests/bounded-rpc-names.test.ts"
+    },
+    {
+      "code": " M",
+      "path": "tests/core-webkit-ci-shards.test.ts"
+    },
+    {
+      "code": "??",
+      "path": "src/features/pos/cartPriceCheck.ts"
+    },
+    {
+      "code": "??",
+      "path": "supabase/functions/submit-guest-order/orderGuard.ts"
+    },
+    {
+      "code": "??",
+      "path": "tests/guest-order-reservation-guard.test.ts"
+    },
+    {
+      "code": "??",
+      "path": "tests/pos-cart-price-check.test.ts"
     }
   ]
 }

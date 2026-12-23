@@ -69,7 +69,8 @@ client.rpc=(name,args)=>{
  payments:[{id:receipt.payments![0].id,amount:400000,method:'cash',date:receipt.receivedAt,cashShiftId:'fixture-closed-shift',cashShiftStatus:'closed'}]});
  return originalRpc(name,args); // Writes always retain the original isolated transport.
 };
-const supplierRows = [otherSupplierRow, supplierRow];
+const supplierRows = [otherSupplierRow, params.has('supplierBalance')
+  ? {...supplierRow, current_balance_in_minor_units: Number(params.get('supplierBalance'))} : supplierRow];
 if (params.has('supplierBalances')) {
   supplierRows.push(
     {...supplierRow, id: 'opening-only-supplier', company_name: 'مورد برصيد افتتاحي', is_active: false, current_balance_in_minor_units: 20500},

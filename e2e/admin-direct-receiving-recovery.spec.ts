@@ -167,6 +167,7 @@ const openReadyModal = async (page: Page) => {
 
 const submitAndWaitForResolver = async (page: Page, backend: IsolatedBackend) => {
   await page.getByRole('button', {name: 'حفظ واستلام البضاعة'}).click();
+  await page.getByRole('button', {name: 'الأسعار صحيحة، احفظ السند'}).click();
   await expect(page.getByText('جاري حفظ سند الاستلام وتحديث المخزون...')).toBeVisible();
   await expect.poll(() => backend.resolverCallCount).toBe(1);
   expect(backend.createCallCount).toBe(1);
@@ -219,6 +220,7 @@ test('resolver transport failure shows a sanitized fallback and terminates loadi
   const backend = await installIsolatedBackend(page, 'failure');
   await openReadyModal(page);
   await page.getByRole('button', {name: 'حفظ واستلام البضاعة'}).click();
+  await page.getByRole('button', {name: 'الأسعار صحيحة، احفظ السند'}).click();
 
   await expectBlockedReviewState(page);
   await expect(page.getByRole('alert')).toContainText('راجع سندات الاستلام');

@@ -49,7 +49,8 @@ for(const theme of ['light','dark']){
    if(view==='create-direct')await expect(dialog.getByRole('combobox').first()).toContainText('شركة النواصرة للتوريد');
    if(view==='cancel'){
     await expect(dialog.getByText('هذه دفعة نقدية من وردية مغلقة',{exact:false})).toBeVisible();
-    await expect(dialog.getByRole('button',{name:'إلغاء السند وعكس دفعة 400.000',exact:true})).toBeEnabled();
+    await expect(dialog.getByRole('button',{name:'إلغاء السند وعكس دفعة 400.000',exact:true})).toBeDisabled();
+    await expect(dialog.getByTestId('receipt-cancel-blocked')).toBeVisible();
    }
    await audit(page);
    const fields=await dialog.locator('input:not([type="checkbox"]),select,textarea').evaluateAll(es=>es.filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect().height));
@@ -129,11 +130,29 @@ test('list and detail submission payloads match with distinct stable intent keys
  expect(captured[2]).toMatchObject({p_supplier_id:supplierId,p_purchase_order_id:purchaseOrders[2].id,p_amount_in_minor_units:100000,p_payment_method:'cash'});
 });
 
-test('receiving shows net supplier balances including inactive opening balances and advances', async ({page}) => {
+test('receiving shows supplier dues and advances separately, including inactive opening balances', async ({page}) => {
   await page.goto('/e2e/package-f-purchasing-harness.html?supplierBalances');
   await page.getByRole('button', {name: 'الاستلام المباشر', exact: true}).click();
-  await expect(page.getByText('صافي أرصدة الموردين', {exact: true}).locator('..')).toContainText('817.250');
+  const dues = page.getByText('مستحقات الموردين', {exact: true}).locator('..');
+  await expect(dues).toContainText('820.500');
+  await expect(dues).toContainText('دفعات مقدمة للموردين: 3.250');
   await expect(page.getByRole('button', {name: 'دليل الموردين (3)', exact: true})).toBeVisible();
+});
+
+test('a receipt payment is capped by the supplier balance and sends a bank method the database accepts', async ({page}) => {
+  const sent: Record<string, unknown>[] = [];
+  await page.route('**/rest/v1/rpc/record_supplier_receipt_payment', route => {
+    sent.push(route.request().postDataJSON());
+    return route.fulfill({status: 400, json: {code: 'P0001', message: 'ISOLATED_PAYMENT_REJECTION'}});
+  });
+  await page.goto('/e2e/package-f-purchasing-harness.html?view=receipt-payment&supplierBalance=150000');
+  const dialog = page.getByRole('dialog', {name: 'دفعة السند', exact: true});
+  await expect(dialog.getByTestId('supplier-balance-warning')).toContainText('150.000');
+  await expect(dialog.locator('input[type="number"]').first()).toHaveValue('150');
+  await dialog.getByRole('button', {name: 'تحويل بنكي', exact: true}).click();
+  await dialog.getByRole('button', {name: 'تأكيد تسجيل الدفعة', exact: true}).click();
+  await expect.poll(() => sent.length).toBe(1);
+  expect(sent[0]).toMatchObject({p_amount_in_minor_units: 150000, p_payment_method: 'bank'});
 });
 
 test('supplier cash payment options use Arabic across the three forms', async ({page}) => {

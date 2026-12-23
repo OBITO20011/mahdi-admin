@@ -1,3 +1,4 @@
+import {sourceBeforeStorefrontSearch} from '../scripts/audit/source-before-storefront-search.mjs';
 import {pathsBeforeParcel226} from '../scripts/audit/source-before-parcel226.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -75,7 +76,10 @@ test('CI inverse preserves literal old sources and old pins; unknown byte,null a
  assert.match(execFileSync(process.execPath,['scripts/testing/build-inventory224-history.mjs','--check'],{encoding:'utf8'}),/"ok":true/u);
  const sql='supabase/migrations/225_on_independent_prices.sql';
  const supabaseChanges=execFileSync('git',['diff','--name-only',baseline,'--','supabase'],{encoding:'utf8'}).trim().split(/\r?\n/u);
- assert.deepEqual(pathsBeforeParcel226(supabaseChanges),[sql]);
+ // The reservation guard is the only reviewed runtime edit since that baseline.
+ const gateway='supabase/functions/submit-guest-order/index.ts';
+ assert.deepEqual(pathsBeforeParcel226(supabaseChanges),[gateway,sql]);
+ assert.equal(sourceBeforeStorefrontSearch(gateway,readFileSync(gateway,'utf8')),canonicalLf(execFileSync('git',['show',baseline+':'+gateway],{encoding:'utf8'})));
  const sqlSource=readFileSync(sql,'utf8');
  assert.equal(sourceBeforeOnPrices225(sql,sqlSource),null);
  assert.equal(sourceBeforeOnPrices225(sql,sqlSource+'\nUNKNOWN_BYTE'),sqlSource+'\nUNKNOWN_BYTE');

@@ -63,7 +63,7 @@ function Harness() {
     </Modal>
     <Modal isOpen={supplier} onClose={() => setSupplier(false)} title="دفعة المورد">
       <RecordSupplierPaymentModal receipt={{id: '66660000-0000-4000-8000-000000000091',
-        receiptNumber: 'SUP-TEST', supplierName: 'مورد اختبار', amountDueInMinorUnits: 2000} as SupplierReceipt}
+        receiptNumber: 'SUP-TEST', supplierId: '66660000-0000-4000-8000-000000000092', supplierName: 'مورد اختبار', amountDueInMinorUnits: 2000} as SupplierReceipt}
         onClose={() => setSupplier(false)} onSuccess={noop}/>
     </Modal>
     <Modal isOpen={nested} onClose={() => setNested(false)} title="نافذة داخلية">

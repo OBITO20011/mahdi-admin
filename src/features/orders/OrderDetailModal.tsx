@@ -32,6 +32,7 @@ import { CustomerLocationCard } from './CustomerLocationCard';
 import { EditAddressModal } from './EditAddressModal';
 import { AdminAftercarePanel } from './AdminAftercarePanel';
 import { buildStorefrontTrackingUrl } from '../../services/supabase/orders.service';
+import {fetchCustomerOutstandingOrders} from '../../services/supabase/customerAccounts.service';
 import type { AdminAftercareCapability } from '../../services/supabase/salesAftercare.service';
 import {DocumentCorrectionAction} from '../corrections/DocumentCorrectionAction';
 import {SaleReceiptDialog} from '../receipts/SaleReceiptDialog';
@@ -141,6 +142,22 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
   const actualUnitNames=unitMode?.verified===true&&unitMode.mode==='sales-only';
   const [busy, setBusy] = useState(false);
   const [showReceipt, setShowReceipt] = useState(false);
+  // Returns lower the debt without changing the order's own paid amount.
+  const [currentDue, setCurrentDue] = useState<{orderId: string; amount: number} | null>(null);
+  const readsCurrentDue = order.accountingTracked !== false && Boolean(order.customerId)
+    && ['completed', 'delivered'].includes(order.status) && (order.amountDue || 0) > 0;
+  useEffect(() => {
+    if (!readsCurrentDue) return;
+    let active = true;
+    void fetchCustomerOutstandingOrders({search: order.orderNumber, pageSize: 100}).then(result => {
+      if (!active || !result.success) return;
+      const [outstanding] = result.orders.filter(item => item.id === order.id);
+      setCurrentDue({orderId: order.id, amount: outstanding?.amountDue ?? 0});
+    });
+    return () => {active = false;};
+  }, [readsCurrentDue, order.id, order.orderNumber, order.updatedAt]);
+  const amountDue = order.status === 'returned' ? 0
+    : readsCurrentDue && currentDue?.orderId === order.id ? currentDue.amount : order.amountDue || 0;
   const receiptBranch = useAppStoreSelector(state => state.branches.find(branch => branch.id === order.branchId));
   const receiptResult=(()=>{try{return {receipt:orderReceipt(order,receiptBranch,actualUnitNames),error:''};}
     catch(cause){return {receipt:null,error:cause instanceof Error?cause.message:'تعذر قراءة دليل الوصل.'};}})();
@@ -1148,8 +1165,8 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
           </div>
           <div className="rounded-xl bg-nw-surface p-2">
             <span className="block text-[9px] text-nw-muted">المتبقي</span>
-            <b className={(order.amountDue || 0) > 0 ? 'text-nw-bad' : 'text-nw-ok'}>
-              {(order.amountDue || 0).toFixed(3)}
+            <b className={amountDue > 0 ? 'text-nw-bad' : 'text-nw-ok'}>
+              {amountDue.toFixed(3)}
             </b>
           </div>
         </div>

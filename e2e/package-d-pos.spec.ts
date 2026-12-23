@@ -77,6 +77,34 @@ test('POS parcel builder requires exact allowed composition and edits one instan
   await add.click(); await expect(page.getByRole('heading', {name: 'السلة (1)'})).toBeVisible();
 });
 
+test('a price that changed since the cart was filled needs a second confirmation', async ({page}) => {
+  const branchId = '33333333-3333-4333-8333-333333333333';
+  let price = 1000;
+  const requests: Array<Record<string, unknown>> = [];
+  await page.route('**/rest/v1/rpc/search_admin_products', route => route.fulfill({json: [{
+    id: productId, sku: 'D2', name_ar: 'منتج الاختبار', warehouse_id: warehouseId,
+    available_quantity: 5, on_hand_quantity: 5, units_per_sale_unit: 1,
+    sale_price_in_minor_units: price, default_sale_price_in_minor_units: price, is_active: true,
+    sale_unit: {code: 'PACK', name_ar: 'طرد'},
+  }]}));
+  await page.route('**/rest/v1/rpc/get_pos_configurable_parcel_options_v1', route => route.fulfill({json: {options: []}}));
+  await page.route('**/rest/v1/rpc/get_open_pos_shift', route => route.fulfill({json: {success: true,
+    hasOpenShift: true, shift: {id: flavorId, branchId, shiftNumber: 'D2', startTime: '2026-10-07T00:00:00Z'}}}));
+  await page.route('**/rest/v1/rpc/create_pos_sale_v2', route => {
+    requests.push(route.request().postDataJSON());
+    return route.fulfill({status: 400, json: {code: 'P0001', message: 'ISOLATED_SALE_REJECTION'}});
+  });
+  await page.goto(url); await page.locator(`[data-pos-product-card="${productId}"]`).click();
+  const submit = page.getByRole('button', {name: /^إتمام البيع ·/});
+  await expect(submit).toContainText('1.000');
+  price = 1250;
+  await submit.click();
+  await expect(submit).toContainText('1.250');
+  expect(requests).toHaveLength(0);
+  await submit.click();
+  await expect.poll(() => requests.length).toBe(1);
+});
+
 test('POS unknown response reload recovers the immutable request instead of starting a new sale', async ({page}) => {
   const branchId = '33333333-3333-4333-8333-333333333333';
   const requests: Array<Record<string, unknown>> = [];

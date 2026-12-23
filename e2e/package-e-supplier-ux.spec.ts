@@ -3,9 +3,9 @@ import {test, expect} from './isolated-test';
 const receiptId = '92600000-0000-4000-8000-000000009001';
 const preview = {receiptId, receiptNumber: 'SR-1000', total: 1000000, payable: 1000000, paymentsTotal: 400000,
   supplierBalanceBefore: 600000, supplierBalanceAfter: 0,
-  payments: [{id: 'payment', amount: 400000, method: 'cash', date: '2026-10-08T08:00:00Z', cashShiftId: 'shift', cashShiftStatus: 'closed'}]};
+  payments: [{id: 'payment', amount: 400000, method: 'cash', date: '2026-10-08T08:00:00Z', cashShiftId: 'shift', cashShiftStatus: 'open'}]};
 
-test('paid receipt confirmation includes authoritative payment/balances and closed shift; changed facts require another confirmation', async ({page}) => {
+test('paid receipt confirmation includes authoritative payment/balances and the drawer refund; changed facts require another confirmation', async ({page}) => {
   let reads = 0, writes = 0;
   await page.route('**/rest/v1/rpc/preview_supplier_receipt_cancellation', route => {
     reads++;
@@ -16,7 +16,7 @@ test('paid receipt confirmation includes authoritative payment/balances and clos
   const section = page.getByRole('region', {name: 'الدفعات التي ستُعكس'});
   await expect(section).toContainText('400.000');
   await expect(section).toContainText('نقداً');
-  await expect(section).toContainText('وردية مغلقة');
+  await expect(page.getByRole('status').filter({hasText: 'من المورد وأعدها إلى الدرج'})).toContainText('400.000');
   await expect(section).toContainText('رصيد المورد قبل: 600.000');
   await expect(section).toContainText('رصيد المورد بعد: 0.000');
   const confirm = page.getByRole('button', {name: 'إلغاء السند وعكس دفعة 400.000'});
@@ -26,6 +26,20 @@ test('paid receipt confirmation includes authoritative payment/balances and clos
   await expect(section).toContainText('رصيد المورد قبل: 700.000');
   await confirm.click();
   await expect.poll(() => writes).toBe(1);
+});
+
+for (const [label, payment] of [
+  ['a closed shift', {method: 'cash', cashShiftStatus: 'closed'}],
+  ['a bank transfer', {method: 'bank', cashShiftStatus: null}],
+] as const) test(`a receipt paid from ${label} cannot be cancelled here`, async ({page}) => {
+  let writes = 0;
+  await page.route('**/rest/v1/rpc/preview_supplier_receipt_cancellation', route => route.fulfill({json:
+    {...preview, payments: [{...preview.payments[0], ...payment}]}}));
+  await page.route('**/rest/v1/rpc/cancel_supplier_receipt', route => {writes++; return route.fulfill({json: {success: true}});});
+  await page.goto('/e2e/package-e-supplier-ux-harness.html');
+  await expect(page.getByTestId('receipt-cancel-blocked')).toContainText('لا يمكن إلغاء هذا السند من هنا');
+  await expect(page.getByRole('button', {name: /^إلغاء السند/u})).toBeDisabled();
+  expect(writes).toBe(0);
 });
 
 test('failed confirmation read never allows cancellation', async ({page}) => {

@@ -1,40 +1,45 @@
 {
   "schemaVersion": 1,
   "status": "IDLE",
-  "owner": "codex",
-  "objective": "Approved cash submission guards, explicit expense category, and read-only inventory profit study",
-  "baselineSha": "0848e00a91666df6f6b7fa8baf6d321b767acfaf",
-  "branch": "codex/cash-submit-guard-20261218",
+  "owner": "claude",
+  "objective": "Fix independent-audit findings that need no database change",
+  "baselineSha": "5e057f12756ff48ac65654c8fc70adbbb94329af",
+  "branch": "claude/audit-fixes-20261223",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-18T01:07:08.565Z",
-  "checkpointedAt": "2026-12-18T01:14:43.564Z",
+  "startedAt": "2026-12-23T03:33:01.637Z",
+  "checkpointedAt": "2026-12-23T05:46:39.837Z",
   "inProgress": [],
   "completed": [
-    "M1: synchronous per-form submission guard for expense, owner cash withdrawal/reversal, supplier payment and direct receipt payment, customer collection preview/save/reverse and order payment. Existing RPC payloads and idempotency keys unchanged.",
-    "M3: explicit category selection before expense submission.",
-    "M2: read-only study at NawasrahLocalValidation/cash-submit-guard-20261218/M2_AR.md. No financial reader or inventory changes.",
-    "Access inventories matched HEAD, apart from source hashes and line references. Historical source projections regenerated."
+    "F-01/F-11/F-20: guest-order gateway limits quantity per order, stock share per product and open website orders in full mode; a changed quote has its own message; the response no longer reveals an existing customer.",
+    "F-02/F-14: a receipt payment is capped by the supplier balance and sends a bank method the database accepts.",
+    "F-03/F-04/F-06: receipt prices are reviewed before saving; receipts paid from a closed shift or a bank account, and shifts with owner withdrawals, cannot be cancelled from the screen.",
+    "F-05/F-08/F-09/F-16: zero-cost stock increases, unconfirmed expenses, changed POS prices and inactive debt customers stop before a write.",
+    "F-10/F-22/F-25: order due after returns, supplier dues and advances shown separately, Arabic error text.",
+    "Access diagnostics rerun on fresh isolated 226 stacks: same roles, grants and RPC names; one more call site of an existing gateway RPC."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "Pre-fix same-turn expense double-click reproduced two identical calls.",
-    "After fix 10 Chromium and 7 WebKit cases passed with one call, rejected-operation retry, preserved payload and category selection.",
-    "34 focused checks, typecheck and scoped strict ESLint passed."
+    "2341 admin and 244 storefront unit tests, typecheck and strict ESLint.",
+    "Affected desktop Chromium specs, including new guard cases.",
+    "Order gateway exercised against the isolated 226 stack."
   ],
   "testsRemaining": [
-    "Full exact-head GitHub PR CI."
+    "Full exact-head GitHub PR CI.",
+    "Live admin check on the isolated 226 stack."
   ],
-  "findings": [],
+  "findings": [
+    "Limits reduce but do not fully prevent stock reservation by many separate orders. F-07, F-12, F-13, F-15, F-17, F-18, F-19, F-21 and F-23 remain; complete F-02, F-03 and F-04 fixes need a migration after go-live."
+  ],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
-    "No migration, database, RPC, frozen functions, bridges, fonts or storefront changes. No deploy, merge or hosted application access."
+    "No migration, hosted access or deploy. Merge only at a green exact head."
   ],
-  "nextExactAction": "Wait for full CI on the cash submission draft then hand off to Claude. M2 remains study only.",
-  "workingTreeFingerprint": "0866199C8C446063871E265DF3E76582A72AFB54F12DC6F91A54D8836E98EA96",
-  "filesTouchedCount": 19,
-  "filesTouchedManifestSha256": "004264c410562d177946c9faa118bcb98a4e73f42267529dd9ea5da8586b1fe7"
+  "nextExactAction": "Wait for exact-head PR CI, finish the isolated live check, then merge under the owner's 2026-12-23 approval. No deploy.",
+  "workingTreeFingerprint": "22F24CE85E41F15E4BB2577692DAB6CF602F7D276F72F240F3F238D7A0369845",
+  "filesTouchedCount": 42,
+  "filesTouchedManifestSha256": "6b443714f3f4a54df0de66478a149a8358d468a175deac9ecacab089afc990a4"
 }

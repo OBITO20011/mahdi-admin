@@ -8,6 +8,7 @@ import {
   collectCustomerBalance, fetchCustomerCollections, newIdempotencyKey, previewCustomerCollection, reverseCustomerCollection,
   type CollectionMethod, type CollectionOperation, type CollectionPreview,
 } from '../../services/supabase/goLive.service';
+import {businessErrorMessage} from '../../utils/businessError';
 import {cliqReferenceForServer} from '../../utils/cliqReference';
 
 interface CustomerCollectionModalProps {
@@ -21,7 +22,6 @@ const Money: React.FC<{ minor: number }> = ({ minor }) => (
 );
 const methodLabel: Readonly<Record<string, string>> = { cash: 'كاش', cliq: 'CliQ', bank_transfer: 'تحويل بنكي',cheque:'شيك مؤجل' };
 const fieldClass = 'h-11 w-full rounded-xl border border-nw-border bg-nw-surface px-3 text-sm text-nw-text';
-const errorText = (error: unknown) => (error instanceof Error ? error.message : 'تعذر تنفيذ العملية.');
 
 /**
  * «تحصيل من الزبون»: one lump sum, allocated by the database oldest-first —
@@ -66,7 +66,7 @@ export const CustomerCollectionModal: React.FC<CustomerCollectionModalProps> = (
       setPreview({ ...result, minor: Number(minor), method });
       setKey(newIdempotencyKey('collect'));
       if (result.exceedsBalance) setError('المبلغ أكبر من مجموع دين العميل؛ خفّض المبلغ.');
-    } catch (e) { setError(errorText(e)); } finally { busyRef.current = false; setBusy(false); }
+    } catch (e) { setError(businessErrorMessage(e)); } finally { busyRef.current = false; setBusy(false); }
   };
 
   const save = async (event: React.FormEvent) => {
@@ -80,7 +80,7 @@ export const CustomerCollectionModal: React.FC<CustomerCollectionModalProps> = (
         branchId, reference: cliqReferenceForServer(method, reference) ?? '', notes, idempotencyKey: key });
       setToast(`تم التحصيل ${operation.operationNumber}`, 'success');
       onSuccess(); onClose();
-    } catch (e) { setError(errorText(e)); } finally { busyRef.current = false; setBusy(false); }
+    } catch (e) { setError(businessErrorMessage(e)); } finally { busyRef.current = false; setBusy(false); }
   };
 
   const reverse = async () => {
@@ -91,7 +91,7 @@ export const CustomerCollectionModal: React.FC<CustomerCollectionModalProps> = (
     try {
       await reverseCustomerCollection(reversing.operationId, reason);
       setReversing(null); setReason(''); await loadHistory(); onSuccess();
-    } catch (e) { setError(errorText(e)); } finally { busyRef.current = false; setBusy(false); }
+    } catch (e) { setError(businessErrorMessage(e)); } finally { busyRef.current = false; setBusy(false); }
   };
 
   if(receivingCheque)return <ChequeRegistrationForm direction="incoming" partyId={customerId} parties={[{id:customerId,name:'العميل المحدد للتحصيل'}]}

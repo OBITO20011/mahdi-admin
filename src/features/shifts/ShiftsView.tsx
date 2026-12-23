@@ -173,7 +173,10 @@ export const ShiftsView: React.FC<{operatingMode?:OperatingMode}> = ({operatingM
     }
   };
 
+  // The database emptiness check does not count owner withdrawals.
+  const hasOwnerWithdrawals = Boolean(currentShift?.ownerWithdrawals || currentShift?.ownerWithdrawalReturns);
   const handleCancelEmptyShift = async () => {
+    if (hasOwnerWithdrawals) return;
     if (cancelReason.trim().length < 2 || isCancelling) return;
     setIsCancelling(true);
     let success;
@@ -388,7 +391,11 @@ export const ShiftsView: React.FC<{operatingMode?:OperatingMode}> = ({operatingM
             <summary className="min-h-11 cursor-pointer py-2 font-bold text-nw-warn">تصحيح استثنائي</summary>
             <p className="mb-3 text-sm text-nw-text">للوردية التي فُتحت بالخطأ أو لتصحيح وردية كاملة بعد مراجعة المالك. لإنهاء يوم العمل استخدم «عدّ الدرج وإغلاق الوردية»؛ لا تستخدم الإلغاء أو العكس للإغلاق اليومي.</p>
           <div className="space-y-2 border-t border-nw-border pt-3">
-            {!showCancelPanel ? (
+            {hasOwnerWithdrawals ? (
+              <p role="note" data-testid="shift-cancel-blocked" className="m-0 rounded-xl border border-nw-border bg-nw-surface p-3 text-sm text-nw-text">
+                لا يمكن إلغاء هذه الوردية لأن فيها سحب مالك أو إرجاع سحب. أغلقها بعدّ الدرج.
+              </p>
+            ) : !showCancelPanel ? (
               <UiButton
                 type="button"
                 onClick={() => setShowCancelPanel(true)}
