@@ -3,7 +3,7 @@
   "files": [
     {
       "code": " M",
-      "path": "scripts/testing/product-workbook-runtime-view.mjs"
+      "path": "tests/product-workbook-runtime-view.test.ts"
     }
   ]
 }

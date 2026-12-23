@@ -9265,6 +9265,19 @@
           ]
         }
       ]
+    },
+    "tests/product-workbook-runtime-view.test.ts": {
+      "before": "41b6ead8c6b946c7f4d7e4ee0fe35b4cf85c3233c8e993631aa920143b753bab",
+      "after": "d457b6234837250166c118ba26da38699837df44a42924e41f2178724520c449",
+      "inverse": [
+        {
+          "start": 43,
+          "afterCount": 1,
+          "beforeLines": [
+            "test('historical source scope admits only two reviewed guest TS files, never SQL or another Edge function',()=>{const after='reviewed',pin={after:hash(after),before:null,beforeText:null};for(const file of ['supabase/functions/submit-guest-order/index.ts','supabase/functions/submit-guest-order/operatingMode.ts'])assert.equal(projectWorkbookRuntimeSource(file,after,pin),null);for(const file of ['supabase/functions/send-order-push/index.ts','supabase/functions/submit-guest-order/unreviewed.ts','supabase/migrations/219.sql'])assert.throws(()=>projectWorkbookRuntimeSource(file,after,pin),/SOURCE_SCOPE/);});"
+          ]
+        }
+      ]
     }
   },
   "heroMedia": {

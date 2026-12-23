@@ -7,7 +7,7 @@
   "branch": "claude/audit-fixes-20261223",
   "phase": "ON226_PARCEL_INTEGRITY",
   "startedAt": "2026-12-23T03:33:01.637Z",
-  "checkpointedAt": "2026-12-23T05:52:41.968Z",
+  "checkpointedAt": "2026-12-23T05:55:20.311Z",
   "inProgress": [],
   "completed": [
     "F-01/F-11/F-20: guest-order gateway limits quantity per order, stock share per product and open website orders in full mode; a changed quote has its own message; the response no longer reveals an existing customer.",
@@ -39,7 +39,7 @@
     "No migration, hosted access or deploy. Merge only at a green exact head."
   ],
   "nextExactAction": "Wait for exact-head PR CI, finish the isolated live check, then merge under the owner's 2026-12-23 approval. No deploy.",
-  "workingTreeFingerprint": "EBD27D43B8674B910034B73CADBEAE7B335834AC3CCA1BA8BB0ECA8C262DA1C5",
+  "workingTreeFingerprint": "81B455D565BB28C01DCEF8891471CBA2ADA5FA861CD7E46A894B2F496F52A032",
   "filesTouchedCount": 1,
-  "filesTouchedManifestSha256": "855212ff86a4286d3d704c4fa7762065b2ed32769e701aab41c87c74f6ff3a4b"
+  "filesTouchedManifestSha256": "dbb60cd1b526bffc7378e236ebb5da57d57191baa5a74f1a2cb927d783b16b31"
 }
