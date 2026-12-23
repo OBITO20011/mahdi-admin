@@ -97,8 +97,13 @@ for(const theme of ['light','dark'])for(const width of [390,820,1440]){
 test('stock adjustment forwards the same exact payload and keeps the busy Escape guard',async({page})=>{
  let payload:unknown,release!:()=>void;const barrier=new Promise<void>(resolve=>{release=resolve;});
  await page.route('**/rest/v1/rpc/adjust_inventory_stock',async route=>{payload=route.request().postDataJSON();await barrier;await route.fulfill({status:400,json:{message:'رفض معزول متعمد؛لم تكتب حركة',code:'FIXTURE_REJECTION'}});});
+ let unitCost=0,costReads=0;
+ await page.route('**/rest/v1/rpc/get_product_cost_state_v1',route=>{costReads++;return route.fulfill({json:{productId:'88888888-8888-4888-8888-000000000001',costPriceInMinorUnits:unitCost,wacCostExactInMinorUnits:null}});});
  await page.goto('/e2e/package-f-products-harness.html?view=stock&theme=light');const dialog=await stable(page);
  await dialog.getByLabel('الكمية',{exact:true}).fill('3');await dialog.getByLabel('ملاحظات إضافية',{exact:true}).fill('معاينة');
+ // A product without a recorded cost cannot be increased by a stock count.
+ await dialog.getByRole('button',{name:'تأكيد تعديل المخزون',exact:true}).click();
+ await expect.poll(()=>costReads).toBe(1);await expect(dialog.locator('form')).toHaveAttribute('aria-busy','false');expect(payload).toBeUndefined();unitCost=700;
  await dialog.getByRole('button',{name:'تأكيد تعديل المخزون',exact:true}).click();
  await expect.poll(()=>payload).toEqual({p_warehouse_id:'88888888-8888-4888-8888-000000000099',p_product_id:'88888888-8888-4888-8888-000000000001',p_actual_quantity:103,p_reason:'تسوية زيادة ظهرت أثناء الجرد (معاينة)',p_adjustment_type:'manual'});
  await expect(dialog.locator('form')).toHaveAttribute('aria-busy','true');await page.keyboard.press('Escape');await expect(dialog).toBeVisible();

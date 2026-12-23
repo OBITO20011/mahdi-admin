@@ -3,7 +3,15 @@
   "files": [
     {
       "code": " M",
-      "path": "tests/product-workbook-runtime-view.test.ts"
+      "path": "e2e/package-f-phone-polish.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "e2e/package-f-products.spec.ts"
+    },
+    {
+      "code": " M",
+      "path": "scripts/testing/run-on225-browser-golden.mjs"
     }
   ]
 }

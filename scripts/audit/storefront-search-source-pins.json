@@ -7298,10 +7298,20 @@
     },
     "e2e/package-f-products.spec.ts": {
       "before": "5a55d0e015349535b3db12ce3aa1a5e345f7be7ebac3de1df455adfbb45db690",
-      "after": "1acc55823dcb51fbf5e557f51c98b4c0edada5b3ad2dd8718ec66af818d341d9",
+      "after": "bb11c725d38338e7421e7aec25a2e7a8ddff8952fba4b207558bbf13a8409267",
       "inverse": [
         {
-          "start": 128,
+          "start": 99,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 103,
+          "afterCount": 3,
+          "beforeLines": []
+        },
+        {
+          "start": 132,
           "afterCount": 24,
           "beforeLines": []
         }
@@ -9275,6 +9285,33 @@
           "afterCount": 1,
           "beforeLines": [
             "test('historical source scope admits only two reviewed guest TS files, never SQL or another Edge function',()=>{const after='reviewed',pin={after:hash(after),before:null,beforeText:null};for(const file of ['supabase/functions/submit-guest-order/index.ts','supabase/functions/submit-guest-order/operatingMode.ts'])assert.equal(projectWorkbookRuntimeSource(file,after,pin),null);for(const file of ['supabase/functions/send-order-push/index.ts','supabase/functions/submit-guest-order/unreviewed.ts','supabase/migrations/219.sql'])assert.throws(()=>projectWorkbookRuntimeSource(file,after,pin),/SOURCE_SCOPE/);});"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-phone-polish.spec.ts": {
+      "before": "a28c067dcc16bb0280f57d1dfae4c39e5c28c315b048cb1e1c86875521f30931",
+      "after": "d982f88c52a987fb4d19d3f657df69341806bfd622f6841bf5c99ce6de4a0570",
+      "inverse": [
+        {
+          "start": 91,
+          "afterCount": 2,
+          "beforeLines": [
+            "    await expect(confirmation.getByText('هذه دفعة نقدية من وردية مغلقة', {exact: false})).toBeVisible();",
+            "    await expect(confirmation.getByRole('button', {name: 'إلغاء السند وعكس دفعة 400.000', exact: true})).toBeEnabled();"
+          ]
+        }
+      ]
+    },
+    "scripts/testing/run-on225-browser-golden.mjs": {
+      "before": "7cf864081cb71d700711c018ae46045cfccb33810954ff8c4bea51c178a6d50c",
+      "after": "91d826e6a0ebcd390afbe385e816a7705244c3bee18ba7553fb166ca62bfdeb2",
+      "inverse": [
+        {
+          "start": 123,
+          "afterCount": 3,
+          "beforeLines": [
+            "      const result=await submit('create_direct_supplier_receipt_v2',()=>button(page,'حفظ واستلام البضاعة').click());"
           ]
         }
       ]

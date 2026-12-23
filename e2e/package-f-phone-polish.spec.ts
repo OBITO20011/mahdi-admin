@@ -89,8 +89,8 @@ for (const theme of ['light', 'dark']) {
     await sheet.getByRole('button', {name: 'إلغاء السند وعكس المخزون', exact: true}).click();
     const confirmation = page.getByRole('dialog', {name: 'تأكيد إلغاء سند الاستلام', exact: true});
     await expect(confirmation).toHaveAttribute('data-state', 'open');
-    await expect(confirmation.getByText('هذه دفعة نقدية من وردية مغلقة', {exact: false})).toBeVisible();
-    await expect(confirmation.getByRole('button', {name: 'إلغاء السند وعكس دفعة 400.000', exact: true})).toBeEnabled();
+    await expect(confirmation.getByTestId('receipt-cancel-blocked')).toContainText('دفعة من وردية مغلقة');
+    await expect(confirmation.getByRole('button', {name: 'إلغاء السند وعكس دفعة 400.000', exact: true})).toBeDisabled();
   });
 }
 
