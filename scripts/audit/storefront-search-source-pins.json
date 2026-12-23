@@ -5920,12 +5920,19 @@
     },
     "scripts/testing/product-workbook-runtime-view.mjs": {
       "before": "f47a7e3748ba03153e4e58bbdee984813be922a66bfe489bd930b8e6694e9563",
-      "after": "049ba3bd8fc385bdbb0c6136c82bb598c0517e7ed59d2d07a3968140f5e78020",
+      "after": "74864187a978f9bb208aacab8117401426b328471c8ec2150863371f9a8c0771",
       "inverse": [
         {
           "start": 3,
           "afterCount": 1,
           "beforeLines": []
+        },
+        {
+          "start": 18,
+          "afterCount": 1,
+          "beforeLines": [
+            "const guestSourceFiles=new Set(['supabase/functions/submit-guest-order/index.ts','supabase/functions/submit-guest-order/operatingMode.ts']);"
+          ]
         },
         {
           "start": 100,
