@@ -203,7 +203,7 @@ export const SupplierReceiptDetailView: React.FC<SupplierReceiptDetailViewProps>
           <div>
             <span className="text-nw-muted print:text-nw-muted block text-[10px] font-bold">طريقة الدفع</span>
             <strong className="text-nw-text print:text-nw-text text-xs">
-              {receipt.status==='cancelled'?'ملغى / معكوس':receipt.amountPaidInMinorUnits===0?'آجل / ذمة':Array.from(new Set((receipt.payments??[]).filter(payment=>!payment.isReversed&&payment.amountInMinorUnits>0).map(payment=>payment.paymentMethod))).map(method=>({cash:'نقدي',cliq:'CliQ',bank_transfer:'تحويل',cheque:'شيك',card:'بطاقة'}[method]??method)).join(' / ')||'تفصيل طرق الدفع غير متاح'}
+              {receipt.status==='cancelled'?'ملغى / معكوس':receipt.amountPaidInMinorUnits===0?'آجل / ذمة':Array.from(new Set((receipt.payments??[]).filter(payment=>!payment.isReversed&&payment.amountInMinorUnits>0).map(payment=>payment.paymentMethod))).map(method=>({cash:'نقدي',cliq:'CliQ',bank_transfer:'تحويل',bank:'تحويل',transfer:'تحويل',cheque:'شيك',card:'بطاقة'}[method]??method)).join(' / ')||'تفصيل طرق الدفع غير متاح'}
             </strong>
           </div>
         </div>

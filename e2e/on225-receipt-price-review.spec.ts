@@ -41,6 +41,9 @@ for (const source of ['create-direct', 'receive'] as const) {
       await page.getByRole('textbox', { name: /ابحث/u }).first().fill('عصير');
       await page.locator('[data-receiving-product-result]').first().click();
       await page.getByRole('button', { name: 'حفظ واستلام البضاعة', exact: true }).click();
+      await expect(page.getByTestId('receipt-price-review')).toContainText('إجمالي السند');
+      expect(calls).toEqual([]);
+      await page.getByRole('button', { name: 'الأسعار صحيحة، احفظ السند', exact: true }).click();
     } else {
       const row = page.locator('[data-receiving-line]').first();
       await row.getByRole('radio', { name: 'طرد', exact: true }).click();

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-11-28T01:49:03.217Z",
+  "startedAt": "2026-12-23T05:34:03.754Z",
   "managedAccess": false,
   "migrationCeiling": 226,
   "manifest": [
@@ -191,11 +191,11 @@
     "225_on_independent_prices.sql",
     "226_parcel_price_integrity.sql"
   ],
-  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-table-access-8kUXg2",
+  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-table-access-ePyAoq",
   "stage": "rls-and-acl",
   "results": [
     {
-      "id": "src/features/pos/PosView.tsx:593",
+      "id": "src/features/pos/PosView.tsx:625",
       "table": "orders",
       "operation": "select",
       "role": "authenticated",
@@ -219,7 +219,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -230,7 +230,7 @@
       "appRole": "owner"
     },
     {
-      "id": "src/features/pos/PosView.tsx:593",
+      "id": "src/features/pos/PosView.tsx:625",
       "table": "orders",
       "operation": "select",
       "role": "authenticated",
@@ -254,7 +254,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -265,7 +265,7 @@
       "appRole": "admin"
     },
     {
-      "id": "src/features/pos/PosView.tsx:593",
+      "id": "src/features/pos/PosView.tsx:625",
       "table": "orders",
       "operation": "select",
       "role": "authenticated",
@@ -289,7 +289,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -324,7 +324,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -359,7 +359,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -394,7 +394,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -429,7 +429,7 @@
           "method": "eq",
           "args": [
             "id",
-            "f7e114c6-903e-4b72-9f98-de440892e048"
+            "d54307d8-48df-4f93-980c-0108cb30680f"
           ]
         },
         {
@@ -464,7 +464,7 @@
           "method": "eq",
           "args": [
             "id",
-            "f7e114c6-903e-4b72-9f98-de440892e048"
+            "d54307d8-48df-4f93-980c-0108cb30680f"
           ]
         },
         {
@@ -499,7 +499,7 @@
           "method": "eq",
           "args": [
             "id",
-            "f7e114c6-903e-4b72-9f98-de440892e048"
+            "d54307d8-48df-4f93-980c-0108cb30680f"
           ]
         },
         {
@@ -732,7 +732,7 @@
           "method": "eq",
           "args": [
             "id",
-            "0a7a63f1-c00c-4f8d-8967-d025c6e65218"
+            "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5"
           ]
         },
         {
@@ -767,7 +767,7 @@
           "method": "eq",
           "args": [
             "id",
-            "0a7a63f1-c00c-4f8d-8967-d025c6e65218"
+            "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5"
           ]
         },
         {
@@ -802,7 +802,7 @@
           "method": "eq",
           "args": [
             "id",
-            "0a7a63f1-c00c-4f8d-8967-d025c6e65218"
+            "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5"
           ]
         },
         {
@@ -837,7 +837,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e1943f83-078c-46da-af11-9c158fe0aeaf"
+            "1678e701-f690-46c3-a2ab-51bdd51981f1"
           ]
         },
         {
@@ -872,7 +872,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e1943f83-078c-46da-af11-9c158fe0aeaf"
+            "1678e701-f690-46c3-a2ab-51bdd51981f1"
           ]
         },
         {
@@ -907,7 +907,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e1943f83-078c-46da-af11-9c158fe0aeaf"
+            "1678e701-f690-46c3-a2ab-51bdd51981f1"
           ]
         },
         {
@@ -942,7 +942,7 @@
           "method": "eq",
           "args": [
             "id",
-            "0a7a63f1-c00c-4f8d-8967-d025c6e65218"
+            "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5"
           ]
         },
         {
@@ -977,7 +977,7 @@
           "method": "eq",
           "args": [
             "id",
-            "0a7a63f1-c00c-4f8d-8967-d025c6e65218"
+            "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5"
           ]
         },
         {
@@ -1012,7 +1012,7 @@
           "method": "eq",
           "args": [
             "id",
-            "0a7a63f1-c00c-4f8d-8967-d025c6e65218"
+            "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5"
           ]
         },
         {
@@ -1023,7 +1023,7 @@
       "appRole": "cashier"
     },
     {
-      "id": "src/services/supabase/directReceiving.service.ts:556",
+      "id": "src/services/supabase/directReceiving.service.ts:557",
       "table": "suppliers",
       "operation": "select",
       "role": "authenticated",
@@ -1060,7 +1060,7 @@
       "appRole": "owner"
     },
     {
-      "id": "src/services/supabase/directReceiving.service.ts:556",
+      "id": "src/services/supabase/directReceiving.service.ts:557",
       "table": "suppliers",
       "operation": "select",
       "role": "authenticated",
@@ -1097,7 +1097,7 @@
       "appRole": "admin"
     },
     {
-      "id": "src/services/supabase/directReceiving.service.ts:556",
+      "id": "src/services/supabase/directReceiving.service.ts:557",
       "table": "suppliers",
       "operation": "select",
       "role": "authenticated",
@@ -1134,7 +1134,7 @@
       "appRole": "cashier"
     },
     {
-      "id": "src/services/supabase/directReceiving.service.ts:631",
+      "id": "src/services/supabase/directReceiving.service.ts:632",
       "table": "units",
       "operation": "select",
       "role": "authenticated",
@@ -1164,7 +1164,7 @@
       "appRole": "owner"
     },
     {
-      "id": "src/services/supabase/directReceiving.service.ts:631",
+      "id": "src/services/supabase/directReceiving.service.ts:632",
       "table": "units",
       "operation": "select",
       "role": "authenticated",
@@ -1194,7 +1194,7 @@
       "appRole": "admin"
     },
     {
-      "id": "src/services/supabase/directReceiving.service.ts:631",
+      "id": "src/services/supabase/directReceiving.service.ts:632",
       "table": "units",
       "operation": "select",
       "role": "authenticated",
@@ -1224,7 +1224,7 @@
       "appRole": "cashier"
     },
     {
-      "id": "src/services/supabase/directReceiving.service.ts:646",
+      "id": "src/services/supabase/directReceiving.service.ts:647",
       "table": "warehouses",
       "operation": "select",
       "role": "authenticated",
@@ -1261,7 +1261,7 @@
       "appRole": "owner"
     },
     {
-      "id": "src/services/supabase/directReceiving.service.ts:646",
+      "id": "src/services/supabase/directReceiving.service.ts:647",
       "table": "warehouses",
       "operation": "select",
       "role": "authenticated",
@@ -1298,7 +1298,7 @@
       "appRole": "admin"
     },
     {
-      "id": "src/services/supabase/directReceiving.service.ts:646",
+      "id": "src/services/supabase/directReceiving.service.ts:647",
       "table": "warehouses",
       "operation": "select",
       "role": "authenticated",
@@ -1335,7 +1335,7 @@
       "appRole": "cashier"
     },
     {
-      "id": "src/services/supabase/directReceiving.service.ts:666",
+      "id": "src/services/supabase/directReceiving.service.ts:667",
       "table": "branches",
       "operation": "select",
       "role": "authenticated",
@@ -1372,7 +1372,7 @@
       "appRole": "owner"
     },
     {
-      "id": "src/services/supabase/directReceiving.service.ts:666",
+      "id": "src/services/supabase/directReceiving.service.ts:667",
       "table": "branches",
       "operation": "select",
       "role": "authenticated",
@@ -1409,7 +1409,7 @@
       "appRole": "admin"
     },
     {
-      "id": "src/services/supabase/directReceiving.service.ts:666",
+      "id": "src/services/supabase/directReceiving.service.ts:667",
       "table": "branches",
       "operation": "select",
       "role": "authenticated",
@@ -1550,7 +1550,7 @@
           "args": [
             "order_id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         }
@@ -1590,7 +1590,7 @@
           "args": [
             "order_id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         }
@@ -1630,7 +1630,7 @@
           "args": [
             "order_id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         }
@@ -1663,7 +1663,7 @@
           "args": [
             "id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         }
@@ -1696,7 +1696,7 @@
           "args": [
             "id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         }
@@ -1729,7 +1729,7 @@
           "args": [
             "id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         }
@@ -1900,7 +1900,7 @@
           "args": [
             "id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         }
@@ -1933,7 +1933,7 @@
           "args": [
             "id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         }
@@ -1966,7 +1966,7 @@
           "args": [
             "id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         }
@@ -1999,7 +1999,7 @@
           "args": [
             "id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         }
@@ -2032,7 +2032,7 @@
           "args": [
             "id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         }
@@ -2065,7 +2065,7 @@
           "args": [
             "id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         }
@@ -2098,7 +2098,7 @@
           "args": [
             "order_id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         },
@@ -2164,7 +2164,7 @@
           "args": [
             "order_id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         },
@@ -2230,7 +2230,7 @@
           "args": [
             "order_id",
             [
-              "e84ef017-0418-4aa6-914b-cfba23e5d613"
+              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
             ]
           ]
         },
@@ -2295,7 +2295,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -2330,7 +2330,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -2365,7 +2365,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -2400,7 +2400,7 @@
           "method": "eq",
           "args": [
             "order_id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -2437,7 +2437,7 @@
           "method": "eq",
           "args": [
             "order_id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -2474,7 +2474,7 @@
           "method": "eq",
           "args": [
             "order_id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -2512,7 +2512,7 @@
           "args": [
             "parcel_instance_id",
             [
-              "70fe423d-1b7b-4e66-a0da-4b004b5f6ecf"
+              "d2f2a32a-69a8-4207-b107-15bddc976a96"
             ]
           ]
         }
@@ -2545,7 +2545,7 @@
           "args": [
             "parcel_instance_id",
             [
-              "70fe423d-1b7b-4e66-a0da-4b004b5f6ecf"
+              "d2f2a32a-69a8-4207-b107-15bddc976a96"
             ]
           ]
         }
@@ -2578,7 +2578,7 @@
           "args": [
             "parcel_instance_id",
             [
-              "70fe423d-1b7b-4e66-a0da-4b004b5f6ecf"
+              "d2f2a32a-69a8-4207-b107-15bddc976a96"
             ]
           ]
         }
@@ -5439,7 +5439,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e1943f83-078c-46da-af11-9c158fe0aeaf"
+            "1678e701-f690-46c3-a2ab-51bdd51981f1"
           ]
         },
         {
@@ -5474,7 +5474,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e1943f83-078c-46da-af11-9c158fe0aeaf"
+            "1678e701-f690-46c3-a2ab-51bdd51981f1"
           ]
         },
         {
@@ -5509,7 +5509,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e1943f83-078c-46da-af11-9c158fe0aeaf"
+            "1678e701-f690-46c3-a2ab-51bdd51981f1"
           ]
         },
         {
@@ -7196,7 +7196,7 @@
             {
               "event_key": "audit-local-dispatch",
               "event_type": "new_order",
-              "entity_id": "e84ef017-0418-4aa6-914b-cfba23e5d613",
+              "entity_id": "3bf7fe83-4ecd-4d1f-825a-4023293d212d",
               "status": "processing"
             }
           ]
@@ -7229,7 +7229,7 @@
           "method": "eq",
           "args": [
             "id",
-            "e84ef017-0418-4aa6-914b-cfba23e5d613"
+            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
           ]
         },
         {
@@ -7268,7 +7268,7 @@
               "status": "failed",
               "failed_count": 1,
               "last_error": "isolated diagnostic",
-              "completed_at": "2026-11-28T01:49:12.563Z"
+              "completed_at": "2026-12-23T05:35:22.110Z"
             }
           ]
         },
@@ -7304,7 +7304,7 @@
               "status": "failed",
               "failed_count": 1,
               "last_error": "isolated diagnostic",
-              "completed_at": "2026-11-28T01:49:12.597Z"
+              "completed_at": "2026-12-23T05:35:22.117Z"
             }
           ]
         },
@@ -7338,9 +7338,9 @@
           "args": [
             {
               "failure_count": 0,
-              "last_success_at": "2026-11-28T01:49:12.628Z",
+              "last_success_at": "2026-12-23T05:35:22.127Z",
               "last_failure_message": null,
-              "updated_at": "2026-11-28T01:49:12.628Z"
+              "updated_at": "2026-12-23T05:35:22.127Z"
             }
           ]
         },
@@ -7375,9 +7375,9 @@
             {
               "is_active": false,
               "failure_count": 1,
-              "last_failure_at": "2026-11-28T01:49:12.639Z",
+              "last_failure_at": "2026-12-23T05:35:22.144Z",
               "last_failure_message": "isolated diagnostic",
-              "updated_at": "2026-11-28T01:49:12.639Z"
+              "updated_at": "2026-12-23T05:35:22.144Z"
             }
           ]
         },
@@ -7414,7 +7414,7 @@
               "delivered_count": 1,
               "failed_count": 0,
               "last_error": null,
-              "completed_at": "2026-11-28T01:49:12.653Z"
+              "completed_at": "2026-12-23T05:35:22.159Z"
             }
           ]
         },
@@ -31115,7 +31115,7 @@
         ],
         "rls": false,
         "kind": "r",
-        "name": "messages_2026_11_27",
+        "name": "messages_2026_12_22",
         "view": null,
         "owner": "supabase_realtime_admin",
         "schema": "realtime",
@@ -31228,7 +31228,7 @@
           }
         ],
         "forceRls": false,
-        "partition": "FOR VALUES FROM ('2026-11-27 00:00:00') TO ('2026-11-28 00:00:00')",
+        "partition": "FOR VALUES FROM ('2026-12-22 00:00:00') TO ('2026-12-23 00:00:00')",
         "persistence": "p",
         "replicaIdentity": "d"
       },
@@ -31240,7 +31240,7 @@
         ],
         "rls": false,
         "kind": "r",
-        "name": "messages_2026_11_28",
+        "name": "messages_2026_12_23",
         "view": null,
         "owner": "supabase_realtime_admin",
         "schema": "realtime",
@@ -31353,7 +31353,7 @@
           }
         ],
         "forceRls": false,
-        "partition": "FOR VALUES FROM ('2026-11-28 00:00:00') TO ('2026-11-29 00:00:00')",
+        "partition": "FOR VALUES FROM ('2026-12-23 00:00:00') TO ('2026-12-24 00:00:00')",
         "persistence": "p",
         "replicaIdentity": "d"
       },
@@ -31365,7 +31365,7 @@
         ],
         "rls": false,
         "kind": "r",
-        "name": "messages_2026_11_29",
+        "name": "messages_2026_12_24",
         "view": null,
         "owner": "supabase_realtime_admin",
         "schema": "realtime",
@@ -31478,7 +31478,7 @@
           }
         ],
         "forceRls": false,
-        "partition": "FOR VALUES FROM ('2026-11-29 00:00:00') TO ('2026-11-30 00:00:00')",
+        "partition": "FOR VALUES FROM ('2026-12-24 00:00:00') TO ('2026-12-25 00:00:00')",
         "persistence": "p",
         "replicaIdentity": "d"
       },
@@ -31490,7 +31490,7 @@
         ],
         "rls": false,
         "kind": "r",
-        "name": "messages_2026_11_30",
+        "name": "messages_2026_12_25",
         "view": null,
         "owner": "supabase_realtime_admin",
         "schema": "realtime",
@@ -31603,7 +31603,7 @@
           }
         ],
         "forceRls": false,
-        "partition": "FOR VALUES FROM ('2026-11-30 00:00:00') TO ('2026-12-01 00:00:00')",
+        "partition": "FOR VALUES FROM ('2026-12-25 00:00:00') TO ('2026-12-26 00:00:00')",
         "persistence": "p",
         "replicaIdentity": "d"
       },
@@ -31615,7 +31615,7 @@
         ],
         "rls": false,
         "kind": "r",
-        "name": "messages_2026_12_01",
+        "name": "messages_2026_12_26",
         "view": null,
         "owner": "supabase_realtime_admin",
         "schema": "realtime",
@@ -31728,7 +31728,7 @@
           }
         ],
         "forceRls": false,
-        "partition": "FOR VALUES FROM ('2026-12-01 00:00:00') TO ('2026-12-02 00:00:00')",
+        "partition": "FOR VALUES FROM ('2026-12-26 00:00:00') TO ('2026-12-27 00:00:00')",
         "persistence": "p",
         "replicaIdentity": "d"
       },
@@ -42085,133 +42085,133 @@
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_11_27_inserted_at_topic_idx",
+        "name": "messages_2026_12_22_inserted_at_topic_idx",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_11_27",
+        "table": "messages_2026_12_22",
         "valid": true,
         "schema": "realtime",
         "unique": false,
         "primary": false,
         "clustered": false,
-        "definition": "CREATE INDEX messages_2026_11_27_inserted_at_topic_idx ON realtime.messages_2026_11_27 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
+        "definition": "CREATE INDEX messages_2026_12_22_inserted_at_topic_idx ON realtime.messages_2026_12_22 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_11_27_pkey",
+        "name": "messages_2026_12_22_pkey",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_11_27",
+        "table": "messages_2026_12_22",
         "valid": true,
         "schema": "realtime",
         "unique": true,
         "primary": true,
         "clustered": false,
-        "definition": "CREATE UNIQUE INDEX messages_2026_11_27_pkey ON realtime.messages_2026_11_27 USING btree (id, inserted_at)",
+        "definition": "CREATE UNIQUE INDEX messages_2026_12_22_pkey ON realtime.messages_2026_12_22 USING btree (id, inserted_at)",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_11_28_inserted_at_topic_idx",
+        "name": "messages_2026_12_23_inserted_at_topic_idx",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_11_28",
+        "table": "messages_2026_12_23",
         "valid": true,
         "schema": "realtime",
         "unique": false,
         "primary": false,
         "clustered": false,
-        "definition": "CREATE INDEX messages_2026_11_28_inserted_at_topic_idx ON realtime.messages_2026_11_28 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
+        "definition": "CREATE INDEX messages_2026_12_23_inserted_at_topic_idx ON realtime.messages_2026_12_23 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_11_28_pkey",
+        "name": "messages_2026_12_23_pkey",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_11_28",
+        "table": "messages_2026_12_23",
         "valid": true,
         "schema": "realtime",
         "unique": true,
         "primary": true,
         "clustered": false,
-        "definition": "CREATE UNIQUE INDEX messages_2026_11_28_pkey ON realtime.messages_2026_11_28 USING btree (id, inserted_at)",
+        "definition": "CREATE UNIQUE INDEX messages_2026_12_23_pkey ON realtime.messages_2026_12_23 USING btree (id, inserted_at)",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_11_29_inserted_at_topic_idx",
+        "name": "messages_2026_12_24_inserted_at_topic_idx",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_11_29",
+        "table": "messages_2026_12_24",
         "valid": true,
         "schema": "realtime",
         "unique": false,
         "primary": false,
         "clustered": false,
-        "definition": "CREATE INDEX messages_2026_11_29_inserted_at_topic_idx ON realtime.messages_2026_11_29 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
+        "definition": "CREATE INDEX messages_2026_12_24_inserted_at_topic_idx ON realtime.messages_2026_12_24 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_11_29_pkey",
+        "name": "messages_2026_12_24_pkey",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_11_29",
+        "table": "messages_2026_12_24",
         "valid": true,
         "schema": "realtime",
         "unique": true,
         "primary": true,
         "clustered": false,
-        "definition": "CREATE UNIQUE INDEX messages_2026_11_29_pkey ON realtime.messages_2026_11_29 USING btree (id, inserted_at)",
+        "definition": "CREATE UNIQUE INDEX messages_2026_12_24_pkey ON realtime.messages_2026_12_24 USING btree (id, inserted_at)",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_11_30_inserted_at_topic_idx",
+        "name": "messages_2026_12_25_inserted_at_topic_idx",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_11_30",
+        "table": "messages_2026_12_25",
         "valid": true,
         "schema": "realtime",
         "unique": false,
         "primary": false,
         "clustered": false,
-        "definition": "CREATE INDEX messages_2026_11_30_inserted_at_topic_idx ON realtime.messages_2026_11_30 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
+        "definition": "CREATE INDEX messages_2026_12_25_inserted_at_topic_idx ON realtime.messages_2026_12_25 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_11_30_pkey",
+        "name": "messages_2026_12_25_pkey",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_11_30",
+        "table": "messages_2026_12_25",
         "valid": true,
         "schema": "realtime",
         "unique": true,
         "primary": true,
         "clustered": false,
-        "definition": "CREATE UNIQUE INDEX messages_2026_11_30_pkey ON realtime.messages_2026_11_30 USING btree (id, inserted_at)",
+        "definition": "CREATE UNIQUE INDEX messages_2026_12_25_pkey ON realtime.messages_2026_12_25 USING btree (id, inserted_at)",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_12_01_inserted_at_topic_idx",
+        "name": "messages_2026_12_26_inserted_at_topic_idx",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_12_01",
+        "table": "messages_2026_12_26",
         "valid": true,
         "schema": "realtime",
         "unique": false,
         "primary": false,
         "clustered": false,
-        "definition": "CREATE INDEX messages_2026_12_01_inserted_at_topic_idx ON realtime.messages_2026_12_01 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
+        "definition": "CREATE INDEX messages_2026_12_26_inserted_at_topic_idx ON realtime.messages_2026_12_26 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_12_01_pkey",
+        "name": "messages_2026_12_26_pkey",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_12_01",
+        "table": "messages_2026_12_26",
         "valid": true,
         "schema": "realtime",
         "unique": true,
         "primary": true,
         "clustered": false,
-        "definition": "CREATE UNIQUE INDEX messages_2026_12_01_pkey ON realtime.messages_2026_12_01 USING btree (id, inserted_at)",
+        "definition": "CREATE UNIQUE INDEX messages_2026_12_26_pkey ON realtime.messages_2026_12_26 USING btree (id, inserted_at)",
         "replicaIdentity": false
       },
       {
@@ -78057,11 +78057,11 @@
         "initiallyDeferred": false
       },
       {
-        "name": "messages_2026_11_27_pkey",
+        "name": "messages_2026_12_22_pkey",
         "type": "p",
         "local": false,
         "match": " ",
-        "table": "messages_2026_11_27",
+        "table": "messages_2026_12_22",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78077,7 +78077,7 @@
         "type": "c",
         "local": false,
         "match": " ",
-        "table": "messages_2026_11_27",
+        "table": "messages_2026_12_22",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78089,11 +78089,11 @@
         "initiallyDeferred": false
       },
       {
-        "name": "messages_2026_11_28_pkey",
+        "name": "messages_2026_12_23_pkey",
         "type": "p",
         "local": false,
         "match": " ",
-        "table": "messages_2026_11_28",
+        "table": "messages_2026_12_23",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78109,7 +78109,7 @@
         "type": "c",
         "local": false,
         "match": " ",
-        "table": "messages_2026_11_28",
+        "table": "messages_2026_12_23",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78121,11 +78121,11 @@
         "initiallyDeferred": false
       },
       {
-        "name": "messages_2026_11_29_pkey",
+        "name": "messages_2026_12_24_pkey",
         "type": "p",
         "local": false,
         "match": " ",
-        "table": "messages_2026_11_29",
+        "table": "messages_2026_12_24",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78141,7 +78141,7 @@
         "type": "c",
         "local": false,
         "match": " ",
-        "table": "messages_2026_11_29",
+        "table": "messages_2026_12_24",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78153,11 +78153,11 @@
         "initiallyDeferred": false
       },
       {
-        "name": "messages_2026_11_30_pkey",
+        "name": "messages_2026_12_25_pkey",
         "type": "p",
         "local": false,
         "match": " ",
-        "table": "messages_2026_11_30",
+        "table": "messages_2026_12_25",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78173,7 +78173,7 @@
         "type": "c",
         "local": false,
         "match": " ",
-        "table": "messages_2026_11_30",
+        "table": "messages_2026_12_25",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78185,11 +78185,11 @@
         "initiallyDeferred": false
       },
       {
-        "name": "messages_2026_12_01_pkey",
+        "name": "messages_2026_12_26_pkey",
         "type": "p",
         "local": false,
         "match": " ",
-        "table": "messages_2026_12_01",
+        "table": "messages_2026_12_26",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78205,7 +78205,7 @@
         "type": "c",
         "local": false,
         "match": " ",
-        "table": "messages_2026_12_01",
+        "table": "messages_2026_12_26",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -80458,7 +80458,7 @@
     },
     {
       "file": "src/features/crm/CustomerCollectionModal.tsx",
-      "sha256": "7266318c43b7f3f7c0996d4d312a3abfdc27866b2f073cbedf7ffa815a337761"
+      "sha256": "41741cc47ec13388729d9be956c91d8f610042e85908085c77f1db5d146b3a39"
     },
     {
       "file": "src/features/crm/CustomerDetailView.tsx",
@@ -80510,23 +80510,23 @@
     },
     {
       "file": "src/features/directReceiving/CancelSupplierReceiptDialog.tsx",
-      "sha256": "28ead85838fcdc3f07fc39d2051b5e1ca5b16f74b7bf8f90e8a99c2f495ca9b1"
+      "sha256": "e786897084837a2b368084466f213b595ac411932deb42894a894e14d9886b23"
     },
     {
       "file": "src/features/directReceiving/CreateDirectReceiptModal.tsx",
-      "sha256": "aa21865ee3720f2883b0317cbb6610cab5a3e1ea14dfbf68ccfc10b2f0aef3c8"
+      "sha256": "6456bce0045802d7f6a6e265a7e087e139173e603dad51245edbc24200ffc65e"
     },
     {
       "file": "src/features/directReceiving/DirectReceivingView.tsx",
-      "sha256": "696dda402dc7582ff76f5a8ef503ac336912bd9d91072b45523d3479da74be45"
+      "sha256": "40a4b024f64fff286ff74e9ee1b224091a00ba647acf9561b808e60733cc6a31"
     },
     {
       "file": "src/features/directReceiving/RecordSupplierPaymentModal.tsx",
-      "sha256": "814cb86986a3777c69126e604df61d88811bb0d519c9396d833c1f153301ea44"
+      "sha256": "3ef6c9246484cd9a488bf937322f29957e6443b06d01e97428f1c66094a611e0"
     },
     {
       "file": "src/features/directReceiving/SupplierReceiptDetailView.tsx",
-      "sha256": "aa29ffbf8a349f7a486b02ed620c9a3063a081bf11842c3e7d5baf55bcf110c1"
+      "sha256": "0d2a20e49f3577ae43b0d2ce8fd3bc72680844f02490e20a12e857a212ee6e09"
     },
     {
       "file": "src/features/directReceiving/SupplierReceiptItemsPreview.tsx",
@@ -80538,7 +80538,7 @@
     },
     {
       "file": "src/features/expenses/ExpenseFormModal.tsx",
-      "sha256": "5cb6615b08b1aa1c06b6e29b54315a1f0434dfdf9530c9b2d5894cf25c7f198e"
+      "sha256": "6eeaea6c0e79e16241f89624c734929e530db86db869dbf6319d00f7c0d3751b"
     },
     {
       "file": "src/features/expenses/ExpensesView.tsx",
@@ -80750,7 +80750,7 @@
     },
     {
       "file": "src/features/orders/OrderDetailModal.tsx",
-      "sha256": "8befe58e7cb5100ceb50ca51d07a0ff565cdd397e2c3683b8476da8dfd00429e"
+      "sha256": "d8f35cd9c0246945c320486f2d13466b32d8dd13dd92bd0fa8177d4537e70fac"
     },
     {
       "file": "src/features/orders/OrderReturnBadge.tsx",
@@ -80777,6 +80777,10 @@
       "sha256": "56768f2f300e7575aed8f9e0aabcc042777d3afa54cc4343d99ab2fa22055e91"
     },
     {
+      "file": "src/features/pos/cartPriceCheck.ts",
+      "sha256": "55b72725a3d8d1d4b0ff4915badd5bfccdc546116e1a9107d8b81f363fc281af"
+    },
+    {
       "file": "src/features/pos/partialPayment216.ts",
       "sha256": "0c028728e60befe91c8849ff59ad657b31188535548445fa14e5a5d91e367455"
     },
@@ -80798,7 +80802,7 @@
     },
     {
       "file": "src/features/pos/PosView.tsx",
-      "sha256": "27ba9083030afe92848e64450bbb5809fa85ee73f73cd7e965bc963457dd428f"
+      "sha256": "487c0d0f7ff7d8a67c6b741dc27680a888668d1285b007da0197f4bc18620779"
     },
     {
       "file": "src/features/pos/saleMethods.ts",
@@ -80894,7 +80898,7 @@
     },
     {
       "file": "src/features/purchases/PurchasesView.tsx",
-      "sha256": "44c288583897bd5fc75ac7cdc8ad208ea5b340dc6791be40bcdac9ee43fc1e6e"
+      "sha256": "000dc880331cd762933edea7fb261ebbfb800d7e6bdea9f4e4f5d08ea7f2c20c"
     },
     {
       "file": "src/features/purchases/ReceiveGoodsModal.tsx",
@@ -80982,7 +80986,7 @@
     },
     {
       "file": "src/features/shifts/OwnerWithdrawalsPanel.tsx",
-      "sha256": "578a77ec39ca8f9f792509ed533f44464e82c8264626213dcabeefe64a68c006"
+      "sha256": "0411a74e7cc56dcc101e7536307448bb4e76cc27cc966b6d7ba3f65ec872c414"
     },
     {
       "file": "src/features/shifts/SalesOnlyShiftClosingReportModal.tsx",
@@ -81002,7 +81006,7 @@
     },
     {
       "file": "src/features/shifts/ShiftsView.tsx",
-      "sha256": "848e18ba83745d2ba60233bbbf76cf9f1be99c019e95fdad84da6ef64d2f76fe"
+      "sha256": "d649b67223a2007c8618d960395d997f745669889548bb5eccf72033f85a7dbd"
     },
     {
       "file": "src/features/users/UserFormModal.tsx",
@@ -81154,7 +81158,7 @@
     },
     {
       "file": "src/services/supabase/directReceiving.service.ts",
-      "sha256": "62f1b1d863d3aad853f937a1a9c430bcd82d59d5dedc1a8f8fde0108eaf3ba6b"
+      "sha256": "dfc68823e3c9c4dbd23bbee433343db0e29405b1cbed3aa42bc65f631a2e0ffc"
     },
     {
       "file": "src/services/supabase/documentCorrections.service.ts",
@@ -81406,7 +81410,7 @@
     },
     {
       "file": "src/stores/useAppStore.ts",
-      "sha256": "ba524d7cd88148510058d078f2b7008562b839992307389143bfdf5ffcce872e"
+      "sha256": "250f2f5fc7fb8b823921268747429b2eea6950f880f542e31f29a2a33168ca99"
     },
     {
       "file": "src/stores/useAuthStore.ts",
@@ -81666,7 +81670,7 @@
     },
     {
       "file": "customer-web/src/App.tsx",
-      "sha256": "2d0c06cf2e342dd2c821a74b0ea862cc3544a72ef6339b6341057ae8da63563d"
+      "sha256": "3b06a554531fa26da3224c771ab2a65d4b3c1eba6fcab82d6355e56422dde39c"
     },
     {
       "file": "customer-web/src/components/AboutStorePage.tsx",
@@ -81698,7 +81702,7 @@
     },
     {
       "file": "customer-web/src/components/CheckoutModal.tsx",
-      "sha256": "e82a3d6a521023747d1a03b0b9d5b7120860f22ece10513fdd7c04071c03bae0"
+      "sha256": "7fb84609495d71156c8b248f394131ad215aa3b42a3d5979aca933529cac89d6"
     },
     {
       "file": "customer-web/src/components/CheckoutProgress.tsx",
@@ -82062,11 +82066,15 @@
     },
     {
       "file": "supabase/functions/submit-guest-order/index.ts",
-      "sha256": "4675f8039cfd6724ca025524dd5b92409d039dc0ad386bdd39ce65698e5a7334"
+      "sha256": "51a293d1267c96b4d15f1d81de7f7e667ed75be6e9e00b25b1cb989693ed6a3b"
     },
     {
       "file": "supabase/functions/submit-guest-order/operatingMode.ts",
       "sha256": "8017a4e9fdf504aba692714e22c66ab4123bb48a7c6ce2676e301c5160899872"
+    },
+    {
+      "file": "supabase/functions/submit-guest-order/orderGuard.ts",
+      "sha256": "397e7ad05f07f00091f1e883ef37355674cb1f078d191dd5d6272e06cb901f9d"
     },
     {
       "file": "supabase/functions/submit-guest-order/security.ts",
@@ -82074,13 +82082,13 @@
     }
   ],
   "fixture": {
-    "orderId": "e84ef017-0418-4aa6-914b-cfba23e5d613",
-    "operationId": "f7e114c6-903e-4b72-9f98-de440892e048",
-    "receiptId": "0a7a63f1-c00c-4f8d-8967-d025c6e65218",
-    "poId": "e1943f83-078c-46da-af11-9c158fe0aeaf",
+    "orderId": "3bf7fe83-4ecd-4d1f-825a-4023293d212d",
+    "operationId": "d54307d8-48df-4f93-980c-0108cb30680f",
+    "receiptId": "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5",
+    "poId": "1678e701-f690-46c3-a2ab-51bdd51981f1",
     "subscriptionId": "92600000-0000-4000-8000-000000000701",
     "instances": [
-      "70fe423d-1b7b-4e66-a0da-4b004b5f6ecf"
+      "d2f2a32a-69a8-4207-b107-15bddc976a96"
     ]
   },
   "access": [
@@ -88005,5 +88013,5 @@
     "zero_rows": 15,
     "other_error": 0
   },
-  "endedAt": "2026-11-28T01:50:15.499Z"
+  "endedAt": "2026-12-23T05:36:38.127Z"
 }

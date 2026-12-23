@@ -248,8 +248,12 @@ export const DirectReceivingView: React.FC = () => {
       todayCount: receiptSummary.todayCount,
       todayValueJod: (receiptSummary.todayTotalInMinorUnits / 1000).toFixed(3),
       todayPaidJod: (receiptSummary.todayPaidInMinorUnits / 1000).toFixed(3),
-      supplierBalanceJod: supplierAccounts.reduce(
-        (total, supplier) => total + Math.round(supplier.currentBalance * 1000),
+      supplierDueJod: supplierAccounts.reduce(
+        (total, supplier) => total + Math.max(Math.round(supplier.currentBalance * 1000), 0),
+        0,
+      ) / 1000,
+      supplierAdvanceJod: supplierAccounts.reduce(
+        (total, supplier) => total + Math.max(-Math.round(supplier.currentBalance * 1000), 0),
         0,
       ) / 1000,
       suppliersCount: suppliers.length,
@@ -370,10 +374,13 @@ export const DirectReceivingView: React.FC = () => {
         </Card>
 
         <Card padded={false} className="bg-nw-surface border border-nw-border p-3 rounded-2xl shadow space-y-1">
-          <span className="text-[10px] text-nw-muted font-bold block">صافي أرصدة الموردين</span>
+          <span className="text-[10px] text-nw-muted font-bold block">مستحقات الموردين</span>
           <span className="font-extrabold text-nw-bad text-sm block">
-            {formatJod(kpiMetrics.supplierBalanceJod)} {CURRENCY}
+            {formatJod(kpiMetrics.supplierDueJod)} {CURRENCY}
           </span>
+          {kpiMetrics.supplierAdvanceJod > 0 && <span className="text-[10px] text-nw-muted block">
+            دفعات مقدمة للموردين: {formatJod(kpiMetrics.supplierAdvanceJod)} {CURRENCY}
+          </span>}
         </Card>
 
         <Card padded={false} className="bg-nw-surface border border-nw-border p-3 rounded-2xl shadow space-y-1">

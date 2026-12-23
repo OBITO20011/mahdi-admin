@@ -454,7 +454,8 @@ export const recordSupplierReceiptPaymentInSupabase = async (
     const { data, error } = await supabase.rpc('record_supplier_receipt_payment', {
       p_receipt_id: receiptId,
       p_amount_in_minor_units: amountInMinorUnits,
-      p_payment_method: paymentMethod,
+      // The database accepts cash, bank, cliq and transfer.
+      p_payment_method: paymentMethod === 'bank_transfer' ? 'bank' : paymentMethod,
       p_reference_number: referenceNumber || null,
       p_notes: notes || null,
       p_idempotency_key: idempotencyKey,

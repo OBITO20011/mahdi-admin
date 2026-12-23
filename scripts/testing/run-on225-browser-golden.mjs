@@ -121,7 +121,9 @@ async function runDay(browserType,engine,device){
       await single.getByRole('radio',{name:'باكيت',exact:true}).click();
       await single.getByLabel('كم باكيت؟',{exact:true}).fill('2');
       await single.getByLabel('سعر باكيت',{exact:true}).fill(basePrice);
-      const result=await submit('create_direct_supplier_receipt_v2',()=>button(page,'حفظ واستلام البضاعة').click());
+      await button(page,'حفظ واستلام البضاعة').click();
+      await expect(page.getByTestId('receipt-price-review')).toContainText('إجمالي السند');
+      const result=await submit('create_direct_supplier_receipt_v2',()=>button(page,'الأسعار صحيحة، احفظ السند').click());
       assert.equal(result.success,true);
     };
     const sale=async(kind,quantity,price)=>{

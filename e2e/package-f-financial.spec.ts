@@ -92,6 +92,28 @@ test('two cash expense clicks in the same turn submit once; rejected request can
  expect(captured).toEqual([payload,payload]);
 });
 
+test('a lost expense response shows the saved expenses before another write is allowed',async({page})=>{
+ let writes=0;
+ await page.route('**/rest/v1/rpc/create_operational_expense',route=>{writes++;return route.abort('failed');});
+ await page.goto('/e2e/package-f-financial-harness.html?view=expense-form');
+ const d=page.getByRole('dialog');await expect(d).toHaveAttribute('data-state','open');
+ await d.getByLabel('فئة المصروف',{exact:true}).selectOption('نقل ومحروقات');
+ await d.getByLabel('المبلغ (د.أ) *',{exact:true}).fill('1.000');
+ await d.getByLabel('البيان / الوصف *',{exact:true}).fill('مصروف فحص');
+ await d.getByRole('button',{name:'اعتماد وتسجيل المصروف',exact:true}).click();
+ const notice=d.getByTestId('expense-unconfirmed');
+ await expect(notice).toContainText('انقطع الاتصال');
+ await expect(notice.getByRole('listitem')).toHaveCount(2);
+ await expect(notice).toContainText('فاتورة كهرباء الفرع');
+ await expect(notice).not.toContainText('تصحيح فاتورة النقل');
+ expect(writes).toBe(1);
+ await audit(page);
+ await d.getByRole('button',{name:'غير مسجّل، سجّله الآن',exact:true}).click();
+ await expect.poll(()=>writes).toBe(2);
+ await notice.getByRole('button',{name:'المصروف مسجّل، إغلاق',exact:true}).click();
+ await expect(d).toHaveCount(0);
+});
+
 test('expense category starts empty and must be explicitly selected',async({page})=>{
  await page.goto('/e2e/package-f-financial-harness.html?view=expense-form');
  const d=page.getByRole('dialog');await expect(d).toHaveAttribute('data-state','open');

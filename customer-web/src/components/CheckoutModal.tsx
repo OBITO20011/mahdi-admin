@@ -87,6 +87,7 @@ interface CheckoutModalProps {
   onRefreshAvailability: (attemptId: string) => Promise<boolean>;
   coordinator: CheckoutRecoveryCoordinator;
   onClose: () => void;
+  onReadCurrentSettings: () => Promise<PublicStorefrontSettings | null>;
   onRetryStorefrontSettings: () => void;
   onOpenPrivacyPolicy: () => void;
   onOrderCreated: (
@@ -153,6 +154,7 @@ function Field({ label, required, error, children }: FieldProps) {
 }
 
 const CHECKOUT_REVIEW_CHANGED = 'تغيّرت السلة أثناء المراجعة. راجع الكميات والأسعار المحدّثة قبل الإرسال.';
+const DELIVERY_FEE_CHANGED = 'تغيّرت أجرة التوصيل. راجع الإجمالي المحدّث ثم أرسل الطلب.';
 const inputClassName =
   'w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100';
 
@@ -168,6 +170,7 @@ export function CheckoutModal({
   onRefreshAvailability,
   coordinator,
   onClose,
+  onReadCurrentSettings,
   onRetryStorefrontSettings,
   onOpenPrivacyPolicy,
   onOrderCreated,
@@ -624,6 +627,13 @@ export function CheckoutModal({
     let attempt: PersistedCheckoutAttemptV2 | null = recoveryAttempt;
     try {
       if (!attempt) {
+        const currentSettings = await onReadCurrentSettings();
+        if (currentSettings && selectedDeliveryFee !== (deliveryZone === 'inside_ramtha'
+          ? currentSettings.insideRamthaDeliveryFeeInMinorUnits
+          : currentSettings.outsideRamthaDeliveryFeeInMinorUnits)) {
+          setSubmitError(DELIVERY_FEE_CHANGED);
+          return;
+        }
         const lines = buildGuestOrderV2Lines(items);
         const authoritativeQuote = await previewGuestPromotionV2(
           lines,
@@ -711,6 +721,7 @@ export function CheckoutModal({
           ? outcome.message
           : 'تحتاج محاولة الطلب إلى مراجعة قبل المتابعة.'
       );
+      if (outcome.status === 'REJECTED' && outcome.rejectionCode === 'quote_changed') await onReadCurrentSettings();
       if (outcome.status === 'REJECTED' &&
         ['order_rejected', 'quantity_unavailable'].includes(outcome.rejectionCode ?? '')) {
         if (await onRefreshAvailability(attempt.attemptId)) setSubmitError(CHECKOUT_STOCK_UNAVAILABLE);

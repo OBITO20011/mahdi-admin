@@ -423,6 +423,10 @@ export const CreateDirectReceiptModal: React.FC<CreateDirectReceiptModalProps> =
 
   // Main Action: Save Goods Receipt & Update Inventory
   const drawer = useDrawerShortfallConfirm();
+  // A receipt price cannot be corrected after its goods are sold, so prices are reviewed once.
+  const [reviewedPrices, setReviewedPrices] = useState<string | null>(null);
+  const priceSignature = JSON.stringify(items.map(item => [item.productId, item.packageQuantity, item.unitsPerPackage, item.pkgPriceJod, item.discountJod]));
+  const isPriceReviewOpen = reviewedPrices === priceSignature;
   const handleSubmitReceipt = async () => {
     if(editingProductId!==null)return;
     if (legacyReplayResolution) {
@@ -494,6 +498,11 @@ export const CreateDirectReceiptModal: React.FC<CreateDirectReceiptModalProps> =
         `المبلغ المدفوع (${amountPaidJod.toFixed(3)}) لا يمكن أن يتجاوز إجمالي سند الاستلام (${grandTotalJod.toFixed(3)}).`,
         'error'
       );
+      return;
+    }
+
+    if (!isPriceReviewOpen) {
+      setReviewedPrices(priceSignature);
       return;
     }
 
@@ -1188,6 +1197,15 @@ export const CreateDirectReceiptModal: React.FC<CreateDirectReceiptModalProps> =
         </details>
       </Card>
 
+      {isPriceReviewOpen && <section aria-live="polite" data-testid="receipt-price-review" className="space-y-2 rounded-2xl border border-nw-border bg-nw-warn-bg p-3 text-nw-text">
+        <p className="m-0 font-extrabold text-nw-warn">راجع الأسعار مع فاتورة المورد. لا يمكن تصحيح السعر بعد بيع أي قطعة من هذه البضاعة.</p>
+        <ul className="m-0 list-none space-y-1 p-0">
+          {items.map(item => <li key={item.clientLineId}>
+            {item.productName}: {item.packageQuantity} × {formatJod(item.pkgPriceJod)}{item.discountJod > 0 ? ` − خصم ${formatJod(item.discountJod)}` : ''} {CURRENCY}
+          </li>)}
+        </ul>
+        <p className="m-0 font-extrabold">إجمالي السند: {formatJod(grandTotalJod)} {CURRENCY}</p>
+      </section>}
       {drawer.warningNode}
       {/* Main Action Button */}
       <div className="pt-2 flex items-center justify-end gap-2 border-t border-nw-border">
@@ -1219,7 +1237,7 @@ export const CreateDirectReceiptModal: React.FC<CreateDirectReceiptModalProps> =
           ) : (
             <>
               <PackageCheck className="w-4 h-4 text-nw-text" />
-              <span>حفظ واستلام البضاعة</span>
+              <span>{isPriceReviewOpen ? 'الأسعار صحيحة، احفظ السند' : 'حفظ واستلام البضاعة'}</span>
             </>
           )}
         </UiButton>

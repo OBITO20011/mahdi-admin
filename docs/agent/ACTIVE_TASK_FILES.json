@@ -3,79 +3,15 @@
   "files": [
     {
       "code": " M",
-      "path": "docs/agent/project-state.json"
+      "path": "e2e/package-f-phone-polish.spec.ts"
     },
     {
       "code": " M",
-      "path": "docs/operations/SERVICE_ACCESS_AFTER_226.json"
+      "path": "e2e/package-f-products.spec.ts"
     },
     {
       "code": " M",
-      "path": "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/SERVICE_ACCESS_INVENTORY.json"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/TABLE_ACCESS_AFTER_226.json"
-    },
-    {
-      "code": " M",
-      "path": "docs/operations/TABLE_ACCESS_INVENTORY.json"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-customers.spec.ts"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-financial.spec.ts"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-purchasing.spec.ts"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-withdrawals.spec.ts"
-    },
-    {
-      "code": " M",
-      "path": "e2e/phase6-package-a.spec.ts"
-    },
-    {
-      "code": " M",
-      "path": "e2e/phase6-package-c.spec.ts"
-    },
-    {
-      "code": " M",
-      "path": "scripts/audit/storefront-search-source-pins.json"
-    },
-    {
-      "code": " M",
-      "path": "src/features/accounts/RecordCustomerPaymentModal.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/crm/CustomerCollectionModal.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/directReceiving/RecordSupplierPaymentModal.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/expenses/ExpenseFormModal.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/purchases/SupplierPaymentModal.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/shifts/OwnerWithdrawalsPanel.tsx"
+      "path": "scripts/testing/run-on225-browser-golden.mjs"
     }
   ]
 }

@@ -4,9 +4,10 @@ import {FormFields, Card, formatJod, UiButton} from '../../components/ui';
  * Allows recording payments against a specific direct receipt or supplier
  */
 
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { SupplierReceipt } from '../../types/directReceiving';
 import { recordSupplierReceiptPaymentInSupabase } from '../../services/supabase/directReceiving.service';
+import { fetchSuppliersFromSupabase } from '../../services/supabase/purchases.service';
 import { useAppStoreActions } from '../../stores/useAppStore';
 import { useDrawerShortfallConfirm } from '../../hooks/useDrawerShortfallConfirm';
 import { CURRENCY } from '../../constants';
@@ -32,6 +33,12 @@ export const RecordSupplierPaymentModal: React.FC<RecordSupplierPaymentModalProp
   const minorToJod = (fils: number) => fils / 1000;
   const remainingDueJod = minorToJod(receipt.amountDueInMinorUnits);
 
+  // Cheques and supplier credits lower the supplier balance but not the receipt due.
+  const [supplierBalanceJod, setSupplierBalanceJod] = useState<number | null>(null);
+  const [balanceError, setBalanceError] = useState(false);
+  const payableJod = supplierBalanceJod === null ? remainingDueJod
+    : Math.min(remainingDueJod, Math.max(supplierBalanceJod, 0));
+
   const [paymentAmountJod, setPaymentAmountJod] = useState<number>(remainingDueJod);
   const [paymentMethod, setPaymentMethod] = useState<string>('cash');
   const [referenceNumber, setReferenceNumber] = useState<string>('');
@@ -39,6 +46,29 @@ export const RecordSupplierPaymentModal: React.FC<RecordSupplierPaymentModalProp
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const paymentIdempotencyKey = useRef(createSupplierReceiptPaymentIdempotencyKey());
   const submittingRef = useRef(false);
+
+  const readSupplierBalance = useCallback(async (): Promise<number | null> => {
+    try {
+      const suppliers = await fetchSuppliersFromSupabase(true, { throwOnError: true });
+      const balance = suppliers.find(supplier => supplier.id === receipt.supplierId)?.currentBalance;
+      if (balance === undefined || !Number.isFinite(balance)) throw new Error('SUPPLIER_BALANCE_UNAVAILABLE');
+      setSupplierBalanceJod(balance);
+      setBalanceError(false);
+      return balance;
+    } catch {
+      setBalanceError(true);
+      return null;
+    }
+  }, [receipt.supplierId]);
+  useEffect(() => {
+    let active = true;
+    void readSupplierBalance().then(balance => {
+      if (active && balance !== null) {
+        setPaymentAmountJod(current => Math.min(current, remainingDueJod, Math.max(balance, 0)));
+      }
+    });
+    return () => { active = false; };
+  }, [readSupplierBalance, remainingDueJod]);
 
   const drawer = useDrawerShortfallConfirm();
   const handleSubmit = async () => {
@@ -58,6 +88,15 @@ export const RecordSupplierPaymentModal: React.FC<RecordSupplierPaymentModalProp
     submittingRef.current = true;
     setIsSubmitting(true);
     try {
+      const balance = await readSupplierBalance();
+      if (balance === null) {
+        setToast('تعذر التحقق من رصيد المورد. لم تُسجّل الدفعة؛ تحقق من الاتصال وحاول مجدداً.', 'error');
+        return;
+      }
+      if (Math.round(paymentAmountJod * 1000) > Math.round(balance * 1000)) {
+        setToast(`المبلغ أكبر من رصيد المورد الحالي (${formatJod(Math.max(balance, 0))} ${CURRENCY}). قد يكون السند مسدداً بشيك أو خصم.`, 'error');
+        return;
+      }
       const amountInMinor = Math.round(paymentAmountJod * 1000);
 
       const res = await recordSupplierReceiptPaymentInSupabase(
@@ -99,6 +138,20 @@ export const RecordSupplierPaymentModal: React.FC<RecordSupplierPaymentModalProp
             {formatJod(remainingDueJod)} {CURRENCY}
           </span>
         </div>
+        <div className="flex items-center justify-between text-xs">
+          <span className="text-nw-muted font-bold">رصيد المورد الحالي:</span>
+          <span className="font-extrabold text-nw-text">
+            {supplierBalanceJod === null ? '—' : <>{formatJod(supplierBalanceJod)} {CURRENCY}</>}
+          </span>
+        </div>
+        {payableJod < remainingDueJod && (
+          <p role="alert" data-testid="supplier-balance-warning" className="m-0 rounded-xl border border-nw-border bg-nw-warn-bg p-2 font-bold text-nw-warn">
+            مستحق السند لا يشمل الشيكات والخصومات. أكبر مبلغ يمكن دفعه الآن {formatJod(payableJod)} {CURRENCY}.
+          </p>
+        )}
+        {balanceError && (
+          <p role="alert" className="m-0 text-nw-warn">تعذر تحميل رصيد المورد. سنتحقق منه مجدداً قبل تسجيل الدفعة.</p>
+        )}
       </Card>
 
       <div className="space-y-3 bg-nw-bg p-3.5 rounded-2xl border border-nw-border">
@@ -109,7 +162,7 @@ export const RecordSupplierPaymentModal: React.FC<RecordSupplierPaymentModalProp
           <input inputMode="decimal" enterKeyHint="next" aria-label="مبلغ الدفعة المراد سدادها ( ) *"
             type="number"
             min="0.001"
-            max={remainingDueJod}
+            max={payableJod}
             step="0.001"
             value={paymentAmountJod}
             onChange={(e) => setPaymentAmountJod(Math.max(0, Number(e.target.value) || 0))}

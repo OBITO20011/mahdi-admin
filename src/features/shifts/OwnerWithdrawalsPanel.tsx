@@ -8,15 +8,13 @@ import {
   reverseOwnerWithdrawal,
   type ShiftOwnerWithdrawals,
 } from '../../services/supabase/ownerWithdrawals.service';
+import { businessErrorMessage } from '../../utils/businessError';
+import { parseJodToMinor } from '../goLive/goLiveImport';
 import type { Shift } from '../../types';
 
 const fieldClass = 'h-11 w-full rounded-xl border border-nw-border bg-nw-surface px-3 text-sm text-nw-text';
-const toMinor = (value: string) => {
-  const match = /^(\d+)(?:\.(\d{1,3}))?$/u.exec(value.trim());
-  return match ? Number(match[1]) * 1000 + Number((match[2] ?? '').padEnd(3, '0')) : null;
-};
+const toMinor = (value: string) => Number(parseJodToMinor(value) ?? 0);
 const jod = (minor: number) => (minor / 1000).toFixed(3);
-const errorText = (error: unknown) => (error instanceof Error ? error.message : 'تعذر تنفيذ العملية.');
 
 interface OwnerWithdrawalsPanelProps {
   shift: Shift;
@@ -63,7 +61,7 @@ export const OwnerWithdrawalsPanel: React.FC<OwnerWithdrawalsPanelProps> = ({ sh
       setNotice(`تم تسجيل السحب ${result.withdrawalNumber}.`);
       setAmount(''); setReason(''); setKey(newWithdrawalKey('owner-withdrawal'));
       await load(); onChanged();
-    } catch (e) { setError(errorText(e)); } finally { busyRef.current = false; setBusy(false); }
+    } catch (e) { setError(businessErrorMessage(e)); } finally { busyRef.current = false; setBusy(false); }
   };
 
   const reverse = async (withdrawalId: string) => {
@@ -77,7 +75,7 @@ export const OwnerWithdrawalsPanel: React.FC<OwnerWithdrawalsPanelProps> = ({ sh
       setNotice('أُعيد المبلغ إلى الدرج.');
       setReversing(null); setReverseReason(''); setReverseKey(newWithdrawalKey('owner-withdrawal-reversal'));
       await load(); onChanged();
-    } catch (e) { setError(errorText(e)); } finally { busyRef.current = false; setBusy(false); }
+    } catch (e) { setError(businessErrorMessage(e)); } finally { busyRef.current = false; setBusy(false); }
   };
 
   return (

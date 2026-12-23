@@ -18,6 +18,7 @@ import {runPosV2Attempt, readPosV2Recovery, inspectOrCancelPosV2Attempt} from '.
 import type {CreatePosSaleV2Input, PosV2ConfigurableParcelLine} from '../../services/supabase/posV2.service';
 import {PosParcelBuilder, type PosParcelOption} from './PosParcelBuilder';
 import {posCartLines, posStockDemand, posWarehouseAvailable, posV2Invoice, receiptBaseUnitNames, type PosCartItem} from './posV2Cart';
+import {readChangedCartPrices} from './cartPriceCheck';
 import {posSaleModeForProduct,posCartSaleMethodConflict,type PosSingleProductMode} from './saleMethods';
 import {PosProductCard} from './PosProductCard';
 import {singleSaleUnitLabel,packageSaleUnitLabel,unsafeLiteParcelPrice,PARCEL_DEFINITION_MESSAGE} from '../../../customer-web/src/utils/saleUnitLabels';
@@ -78,6 +79,13 @@ const BarcodeScannerModal = lazy(() =>
     default: module.BarcodeScannerModal,
   })),
 );
+
+/** Reads the priced parcel options, or the older reader where the newer one is not installed. */
+async function readFullParcelOptions(client:NonNullable<typeof supabase>,args:{p_warehouse_id:string}){
+  const result=await client.rpc('get_pos_parcel_options225',args);
+  return result.data==null&&result.status===404&&result.error?.code==='PGRST202'&&result.error.message?.includes('get_pos_parcel_options225')
+    ?client.rpc('get_pos_configurable_parcel_options_v1',args):result;
+}
 
 export const PosView: React.FC<{operatingMode?:OperatingMode;modeVerified?:boolean}> = ({operatingMode='full',modeVerified=true}) => {
   const salesOnly=operatingMode==='sales-only';
@@ -191,9 +199,7 @@ export const PosView: React.FC<{operatingMode?:OperatingMode;modeVerified?:boole
       if(!client)throw Error('POS_PARCEL_OPTIONS_UNAVAILABLE');
       const args={p_warehouse_id:warehouseId};
       if(salesOnly)return client.rpc('lite1_pos_options2',args);
-      const result=await client.rpc('get_pos_parcel_options225',args);
-      return result.data==null&&result.status===404&&result.error?.code==='PGRST202'&&result.error.message?.includes('get_pos_parcel_options225')
-        ?client.rpc('get_pos_configurable_parcel_options_v1',args):result;
+      return readFullParcelOptions(client,args);
     };
     if (warehouseId && client && modeVerified) void loadOptions()
       .then(({data, error}) => {
@@ -577,7 +583,33 @@ export const PosView: React.FC<{operatingMode?:OperatingMode;modeVerified?:boole
       finally{preparingSaleRef.current=false;setPreparingSale(false);}
       return;
     }
-    await executeSale('START_NEW', request);
+    preparingSaleRef.current=true;setPreparingSale(true);
+    try{
+      if(resolvedMethod==='debt'&&selectedCustomer){
+        const current=await fetchPosCustomersFromSupabase({page:1,pageSize:25,search:selectedCustomer.id});
+        if(!current.customers.some(customer=>customer.id===selectedCustomer.id)){
+          setToast('هذا العميل محذوف أو موقوف. اختر عميلاً آخر أو غيّر طريقة الدفع.','error');return;
+        }
+      }
+      const changes=await readChangedCartPrices(cartItems,await loadParcelPrices(cartItems));
+      if(changes.length){
+        const prices=new Map(changes.map(change=>[change.itemId,change.unitPrice]));
+        setCartItems(current=>current.map(item=>{
+          const unitPrice=prices.get(item.id);
+          return unitPrice===undefined?item:{...item,unitPrice,totalPrice:unitPrice*item.quantity};
+        }));
+        setToast(`تغيّر السعر: ${changes.map(change=>`${change.name} من ${change.previousPrice.toFixed(3)} إلى ${change.unitPrice.toFixed(3)}`).join('، ')}. راجع الإجمالي ثم أكّد البيع.`,'error');
+        return;
+      }
+      await executeSale('START_NEW', request);
+    }catch{setToast('تعذر التحقق من الأسعار الحالية؛ لم نرسل البيع. تحقق من الاتصال وحاول مجدداً.','error');}
+    finally{preparingSaleRef.current=false;setPreparingSale(false);}
+  };
+  const loadParcelPrices=async(items:PosCartItem[]):Promise<ReadonlyMap<string,number>>=>{
+    if(!supabase||!items.some(item=>item.v2Line.commercial_line_kind==='configurable_parcel'))return new Map();
+    const {data,error}=await readFullParcelOptions(supabase,{p_warehouse_id:warehouseId});
+    if(error||!Array.isArray(data?.options))throw new Error('POS_PARCEL_OPTIONS_UNAVAILABLE');
+    return new Map((data.options as PosParcelOption[]).map(option=>[option.parcelConfigurationId,option.parcelPriceInMinorUnits]));
   };
 
   const modeRef=useRef({operatingMode,modeVerified});modeRef.current={operatingMode,modeVerified};

@@ -246,6 +246,9 @@ export const PurchasesView: React.FC = () => {
 
   const handleToggleSupplierActive = async (supplier: Supplier) => {
     const nextActive = !(supplier.isActive ?? true);
+    if (!nextActive && Math.round(supplier.currentBalance * 1000) !== 0 && !window.confirm(
+      `رصيد المورد ${supplier.companyName} هو ${supplier.currentBalance.toFixed(3)} د.أ. بعد التعطيل لا يمكن دفعه بشيك أو تسوية رصيده. هل تريد التعطيل؟`
+    )) return;
     const res = await toggleSupplierActiveInSupabase(supplier.id, nextActive);
     if (res.success) {
       storeEngine.setToast(
