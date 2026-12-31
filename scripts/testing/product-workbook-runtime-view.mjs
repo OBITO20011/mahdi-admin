@@ -2,7 +2,7 @@ import {sourceBeforeOnUnitDisplay225,onUnitDisplay225Pins} from '../audit/source
 import {sourceBeforeOnPrices225,onPrices225Pins} from '../audit/source-before-on-prices225.mjs';
 import {sourceBeforeOn225OwnerFixes,on225OwnerFixesPins} from '../audit/source-before-on225-owner-fixes.mjs';
 import {sourceBeforeStorefrontSearch,storefrontSearchPins,storefrontSearchBaseline} from '../audit/source-before-storefront-search.mjs';
-import {sourceBeforeParcel226,parcel226Pins,parcel226Baseline} from '../audit/source-before-parcel226.mjs';
+import {sourceBeforeParcel226,pathsBeforeParcel226,parcel226Pins,parcel226Baseline} from '../audit/source-before-parcel226.mjs';
 import {sourceBeforeMessages227,messages227Pins,messages227Baseline} from '../audit/source-before-messages227.mjs';
 import {sourceBeforeInventory224,inventory224SourcePins,inventory224SourceBase} from '../audit/source-before-inventory224.mjs';
 import {sourceBeforeLatinDigits,latinDigitsSourcePins,latinDigitsSourceBase} from '../audit/source-before-latin-digits.mjs';
@@ -92,7 +92,7 @@ export function projectWorkbookRuntimeEvidence(raw,pin,layers,lookup=historicalT
  assert.equal(hash(text),pin.after,'HISTORICAL_VIEW_UNREVIEWED_EVIDENCE');return text;
 }
 export async function prepareWorkbookRuntimeView({schemaOnly=false}={}){
- const status=git(['status','--porcelain','-z']).toString('utf8').split('\0').filter(Boolean);assert.ok(status.every(line=>['docs/agent/ACTIVE_TASK.json','docs/agent/ACTIVE_TASK_FILES.json'].includes(line.slice(3))),'HISTORICAL_VIEW_REQUIRES_COMMITTED_SOURCES');assert.deepEqual(pathsBeforeD1Kit(pathsBeforeSalesOnlyPhase3(git(['diff','--name-only',baseline,'HEAD','--','supabase']).toString('utf8').trim().split('\n').filter(Boolean),baseline),baseline),[],'HISTORICAL_VIEW_SQL_CHANGED');
+ const status=git(['status','--porcelain','-z']).toString('utf8').split('\0').filter(Boolean);assert.ok(status.every(line=>['docs/agent/ACTIVE_TASK.json','docs/agent/ACTIVE_TASK_FILES.json'].includes(line.slice(3))),'HISTORICAL_VIEW_REQUIRES_COMMITTED_SOURCES');assert.deepEqual(pathsBeforeD1Kit(pathsBeforeSalesOnlyPhase3(pathsBeforeParcel226(git(['diff','--name-only',baseline,'HEAD','--','supabase']).toString('utf8').trim().split('\n').filter(Boolean),baseline),baseline),baseline),[],'HISTORICAL_VIEW_SQL_CHANGED');
  const head=git(['rev-parse','HEAD']).toString('utf8').trim(),dir=await mkdtemp(path.join(tmpdir(),prefix)),marker={root:path.resolve(dir),sourceRoot:root,head,baseline,nonce:randomUUID()},changed=[];
  const removedOnlyReviewedMigrations=[220,222,223];
  try{
@@ -101,7 +101,7 @@ export async function prepareWorkbookRuntimeView({schemaOnly=false}={}){
   git(['config','core.autocrlf','false'],dir);git(['checkout-index','--all'],dir);await noLinks(dir);await writeFile(path.join(dir,'.workbook-runtime-view.json'),JSON.stringify(marker));
   const migration227='supabase/migrations/227_owner_message_details.sql';
   for(const [file,pin] of Object.entries(messages227Pins)){
-   if(!sourceScope(file)&&file!==migration227)continue;
+   if(!sourceScope(file)&&!file.startsWith('supabase/functions/')&&file!==migration227)continue;
    const target=path.join(dir,file),raw=await readFile(target,'utf8');
    assert.equal(hash(raw.replaceAll('\r\n','\n')),pin.after,'HISTORICAL_MESSAGES227_UNREVIEWED_SOURCE:'+file);
    const before=sourceBeforeMessages227(file,raw);
@@ -111,7 +111,7 @@ export async function prepareWorkbookRuntimeView({schemaOnly=false}={}){
    changed.push({file,after:pin.after,before:pin.before});
   }
   for (const [file, pin] of Object.entries(storefrontSearchPins)) {
-   if (!sourceScope(file)) continue;
+   if (!sourceScope(file) && !file.startsWith('supabase/functions/')) continue;
    const target = path.join(dir, file);
    const raw = await readFile(target, 'utf8');
    assert.equal(hash(raw.replaceAll('\r\n', '\n')), pin.after, 'HISTORICAL_STOREFRONT_SEARCH_UNREVIEWED_SOURCE:' + file);
