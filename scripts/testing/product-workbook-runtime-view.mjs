@@ -54,6 +54,8 @@ const phase3LegacySources=Object.freeze([
  'src/utils/businessError.ts',
  'supabase/functions/_shared/owner-telegram-format.ts',
 ]);
+// The older Telegram gate reads these sources together with their own test.
+const telegramScope=file=>file.startsWith('supabase/functions/')||file==='tests/owner-telegram-dispatch217.test.ts';
 const sourceScope=file=>typeof file==='string'&&!file.includes('\\')&&!file.includes(':')&&!file.split('/').some(p=>p==='..'||p==='.'||p==='')&&(file.startsWith('src/')||file.startsWith('customer-web/src/')||featureHarnessFiles.has(file)||guestSourceFiles.has(file));
 const noLinks=async folder=>{for(const e of await readdir(folder,{withFileTypes:true})){const p=path.join(folder,e.name),s=await lstat(p);assert.ok(!s.isSymbolicLink(),'HISTORICAL_VIEW_UNEXPECTED_LINK');if(s.isDirectory())await noLinks(p);}};
 export function projectWorkbookRuntimeSource(file,raw,pin){assert.ok(sourceScope(file),'HISTORICAL_VIEW_SOURCE_SCOPE');assert.equal(hash(raw.replaceAll('\r\n','\n')),pin.after,'HISTORICAL_VIEW_UNREVIEWED_SOURCE:'+file);if(pin.beforeText===null)return null;assert.equal(hash(pin.beforeText),pin.before,'HISTORICAL_VIEW_BASELINE_CORRUPT');return pin.beforeText;}
@@ -99,7 +101,7 @@ export async function prepareWorkbookRuntimeView({schemaOnly=false}={}){
   // Git materializes raw objects without buffering a full archive or tar filename conversion.
   git(['config','core.autocrlf','false'],dir);git(['checkout-index','--all'],dir);await noLinks(dir);await writeFile(path.join(dir,'.workbook-runtime-view.json'),JSON.stringify(marker));
   for (const [file, pin] of Object.entries(storefrontSearchPins)) {
-   if (!sourceScope(file) && !file.startsWith('supabase/functions/')) continue;
+   if (!sourceScope(file) && !telegramScope(file)) continue;
    const target = path.join(dir, file);
    const raw = await readFile(target, 'utf8');
    assert.equal(hash(raw.replaceAll('\r\n', '\n')), pin.after, 'HISTORICAL_STOREFRONT_SEARCH_UNREVIEWED_SOURCE:' + file);
