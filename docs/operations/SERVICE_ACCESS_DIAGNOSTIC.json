@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-31T09:45:42.237Z",
-  "migrationCeiling": 226,
+  "startedAt": "2026-12-31T10:36:37.014Z",
+  "migrationCeiling": 227,
   "managedAccess": false,
-  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-service-access-qilhxA",
+  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-service-access-99kyXn",
   "sourceHashes": [
     {
       "file": "src/App.tsx",
@@ -1811,7 +1811,7 @@
     },
     {
       "file": "supabase/functions/_shared/owner-telegram-messages.ts",
-      "sha256": "33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372"
+      "sha256": "acaff4b658db266a3dee323617d4d51b52f22a017525fd971a5256279a728f55"
     },
     {
       "file": "supabase/functions/admin-ai-assistant/index.ts",
@@ -6303,6 +6303,25 @@
       "types": [],
       "identity": "enqueue_expired_order_business_alert()",
       "returnType": "trigger",
+      "configuration": [
+        "search_path=public, pg_temp"
+      ],
+      "securityDefiner": true
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "enqueue_low_stock_digest227_internal",
+      "names": [
+        "p_observed_at"
+      ],
+      "owner": "postgres",
+      "types": [
+        "timestamp with time zone"
+      ],
+      "identity": "enqueue_low_stock_digest227_internal(timestamp with time zone)",
+      "returnType": "void",
       "configuration": [
         "search_path=public, pg_temp"
       ],
@@ -48195,6 +48214,21 @@
     {
       "role": "anon",
       "allowed": false,
+      "identity": "enqueue_low_stock_digest227_internal(timestamp with time zone)"
+    },
+    {
+      "role": "authenticated",
+      "allowed": false,
+      "identity": "enqueue_low_stock_digest227_internal(timestamp with time zone)"
+    },
+    {
+      "role": "service_role",
+      "allowed": false,
+      "identity": "enqueue_low_stock_digest227_internal(timestamp with time zone)"
+    },
+    {
+      "role": "anon",
+      "allowed": false,
       "identity": "enqueue_order_automation_event()"
     },
     {
@@ -56398,7 +56432,7 @@
   ],
   "currentOldRefFunctions": [],
   "ok": true,
-  "endedAt": "2026-12-31T09:48:10.845Z",
+  "endedAt": "2026-12-31T10:38:03.946Z",
   "savedCatalogAssessment": {
     "storagePolicies": [
       {

@@ -57,9 +57,13 @@ export function futureMigrationViolations(sql) {
   // before/after definition hashes;private-table RLS setup is retained from
   // the reviewed prototype. No dynamic function DDL exemption.
   const reviewed220 = sha256(canonicalLf(sql)) === '08bcd03ce79dc1421a49b66c7a0c44cabfda4673adbefc9707afddfde7ef49fa';
+  // 227 replaces the body of one existing summary function. Only these exact
+  // migration bytes may do so; a new layer, overload or extra comment fails.
+  const reviewed227 = sha256(canonicalLf(sql)) === 'ac15cc9693ecdaf5e11cc544608d2f4078045eab4dd218e05f6ee78f9dd0ffa6';
   for (const match of code.matchAll(declaration)) if ((/_before_/iu.test(match[1]) || match[1] === 'public.phase6_financial_facts_before208_internal') &&
     !(existing214ReturnLeaf && match[1] === 'public.package_d_settle_sales_return_before_guard_internal' && /^create\s+or\s+replace\b/iu.test(match[0]))
-    && !((reviewed215 || reviewed216) && match[1] === 'public._get_cash_shift_closing_report_before_snapshot' && /^create\s+or\s+replace\b/iu.test(match[0])) && !(reviewed219 && ['public.phase6_financial_facts_before208_internal','public._get_home_dashboard_before133'].includes(match[1]) && /^create\s+or\s+replace\b/iu.test(match[0])) && !(reviewed220 && ['public.phase6_financial_facts_before208_internal','public._get_cash_shift_closing_report_before_snapshot'].includes(match[1]) && /^create\s+or\s+replace\b/iu.test(match[0]))) errors.push('NEW_BEFORE_FUNCTION');
+    && !((reviewed215 || reviewed216) && match[1] === 'public._get_cash_shift_closing_report_before_snapshot' && /^create\s+or\s+replace\b/iu.test(match[0])) && !(reviewed219 && ['public.phase6_financial_facts_before208_internal','public._get_home_dashboard_before133'].includes(match[1]) && /^create\s+or\s+replace\b/iu.test(match[0])) && !(reviewed220 && ['public.phase6_financial_facts_before208_internal','public._get_cash_shift_closing_report_before_snapshot'].includes(match[1]) && /^create\s+or\s+replace\b/iu.test(match[0]))
+    && !(reviewed227 && match[1] === 'public._build_business_summary_before_phase6' && /^create\s+or\s+replace\b/iu.test(match[0]))) errors.push('NEW_BEFORE_FUNCTION');
   for (const match of code.matchAll(/\balter\s+(?:function|procedure)\b[^;]*?\brename\s+to\s+("(?:[^"]|"")+"|[a-z_][a-z0-9_$]*)/giu))
     if (/_before_/iu.test(match[1]) && !(reviewed215 && ['tb215_finalize_before_exchange_internal','tb215_shift_before_exchange_internal','tb215_completion_before_exchange_internal'].includes(match[1]))) errors.push('NEW_BEFORE_RENAME');
   if (!reviewed220 && /\bpg_get_functiondef"?\s*\(/iu.test(code)) errors.push('FUNCTION_DEFINITION_INTROSPECTION_IN_MIGRATION');
