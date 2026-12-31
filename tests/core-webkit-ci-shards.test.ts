@@ -76,10 +76,10 @@ test('CI inverse preserves literal old sources and old pins; unknown byte,null a
  assert.match(execFileSync(process.execPath,['scripts/testing/build-inventory224-history.mjs','--check'],{encoding:'utf8'}),/"ok":true/u);
  const sql='supabase/migrations/225_on_independent_prices.sql';
  const supabaseChanges=execFileSync('git',['diff','--name-only',baseline,'--','supabase'],{encoding:'utf8'}).trim().split(/\r?\n/u);
- // The reservation guard is the only reviewed runtime edit since that baseline.
- const gateway='supabase/functions/submit-guest-order/index.ts';
- assert.deepEqual(pathsBeforeParcel226(supabaseChanges),[gateway,sql]);
- assert.equal(sourceBeforeStorefrontSearch(gateway,readFileSync(gateway,'utf8')),canonicalLf(execFileSync('git',['show',baseline+':'+gateway],{encoding:'utf8'})));
+ // The reservation guard and the owner message wording are the only reviewed runtime edits since that baseline.
+ const gateway='supabase/functions/submit-guest-order/index.ts',dispatcher='supabase/functions/owner-telegram-dispatch/handler.ts';
+ assert.deepEqual(pathsBeforeParcel226(supabaseChanges),[dispatcher,gateway,sql]);
+ for(const edited of [dispatcher,gateway])assert.equal(sourceBeforeStorefrontSearch(edited,readFileSync(edited,'utf8')),canonicalLf(execFileSync('git',['show',baseline+':'+edited],{encoding:'utf8'})));
  const sqlSource=readFileSync(sql,'utf8');
  assert.equal(sourceBeforeOnPrices225(sql,sqlSource),null);
  assert.equal(sourceBeforeOnPrices225(sql,sqlSource+'\nUNKNOWN_BYTE'),sqlSource+'\nUNKNOWN_BYTE');

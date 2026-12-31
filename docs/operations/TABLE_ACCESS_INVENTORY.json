@@ -1808,6 +1808,10 @@
       "sha256": "8f9e8d0a129c1b728840f3972ef82205783630097c05680c596b2447052fb292"
     },
     {
+      "file": "supabase/functions/_shared/owner-telegram-messages.ts",
+      "sha256": "33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372"
+    },
+    {
       "file": "supabase/functions/admin-ai-assistant/index.ts",
       "sha256": "b7663a899b5fbf868066716d5f3431fb9947dd04688b52878b2967276cd5dc5f"
     },
@@ -1821,7 +1825,7 @@
     },
     {
       "file": "supabase/functions/owner-telegram-dispatch/handler.ts",
-      "sha256": "93bea2151e8f7e488c64ee5242d9fb0bec178eedc6933152a903eaf1ef648e98"
+      "sha256": "aa0b71b0633c1fe57b1eff6d45cda42cfed858046a086246150f3612d4af0226"
     },
     {
       "file": "supabase/functions/owner-telegram-dispatch/index.ts",
@@ -5684,6 +5688,11 @@
     {
       "file": "supabase/functions/_shared/owner-telegram-format.ts",
       "line": 15,
+      "reason": "JavaScript Array/typed-array, not Supabase"
+    },
+    {
+      "file": "supabase/functions/_shared/owner-telegram-messages.ts",
+      "line": 25,
       "reason": "JavaScript Array/typed-array, not Supabase"
     },
     {

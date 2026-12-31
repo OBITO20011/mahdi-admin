@@ -2,44 +2,41 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "claude",
-  "objective": "Fix three display and entry errors found in the final check before the shop-owner session",
-  "baselineSha": "05c20db7e289bce3cc730fe6ed90fd4596cd1b16",
-  "branch": "claude/final-check-fixes-20261231",
+  "objective": "Owner-friendly Telegram wording for the five business messages and the new store hero video (draft only)",
+  "baselineSha": "270048f1d042d6a4dc1bc668eb306b5f116970e7",
+  "branch": "claude/telegram-video-20261231",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-31T08:33:47.451Z",
-  "checkpointedAt": "2026-12-31T09:12:27.499Z",
+  "startedAt": "2026-12-31T09:51:57.062Z",
+  "checkpointedAt": "2026-12-31T10:03:30.703Z",
   "inProgress": [],
   "completed": [
-    "Percentage discount codes: the field minimum now matches its 0.01 step, so whole percentages such as 10 can be saved.",
-    "Home stock alert reads the inventory screen low and out-of-stock counts instead of adding single-unit products as configuration issues.",
-    "POS shows a debt limit and the over-limit warning only when the customer has a limit above zero.",
-    "Access diagnostics rerun on fresh isolated 226 stacks: same roles, grants, RPC names and query counts; only the four edited source hashes changed."
+    "Owner-approved wording for the daily, weekly, shift-close, new-order and stock messages; other events keep the reviewed format.",
+    "The dispatcher uses the new wording and links; nothing was published and no message was sent.",
+    "New store hero video (desktop, phone and poster) at the existing file names; the phone file stays under its 1 MB limit.",
+    "Access diagnostics rerun on fresh isolated 226 stacks: 769 service probes with the same 18 expected denials, 193 table probes without errors, no grant or role change."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "Typecheck and strict ESLint.",
-    "Admin unit tests: 2342 of 2342.",
-    "53 affected desktop Chromium specs, including new cases for each fix.",
-    "Every spec that opens Home: 56 of 56 on desktop Chromium and mobile WebKit.",
-    "The three fixes checked on the real screens of an isolated copy of the local trial.",
-    "Service diagnostic: 769 probes, 18 expected denials. Table diagnostic: 193 probes, no denial or error."
+    "Admin unit tests: 2348 of 2350, then the two remaining history checks fixed and passed with their neighbours (36 of 36).",
+    "Store hero browser checks on Chromium and WebKit: 23 passed, 1 skipped.",
+    "Type checks and lint: no errors."
   ],
   "testsRemaining": [
-    "Full exact-head GitHub PR CI."
+    "GitHub checks on the draft pull request."
   ],
   "findings": [
-    "Flavor family parents hold no stock of their own, so they are excluded from the out-of-stock count, as on the inventory screen."
+    "The daily summary counts flavor families as out of stock (109 instead of 1 in the trial). The fix needs a migration and is planned as 227."
   ],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
     "No migration, hosted access or deploy. The owner approved the merge on 2026-12-31 only if every check is green at the exact head."
   ],
-  "nextExactAction": "Wait for exact-head PR CI, then merge under the owner's 2026-12-31 approval if every check is green. No deploy.",
-  "workingTreeFingerprint": "CB132E7D3AB3904F089A0F8EC5FF51184C025047F73F4FDA761622569F7565F7",
-  "filesTouchedCount": 1,
-  "filesTouchedManifestSha256": "b28b9aecf78e2b73316c18e8668a58418b92c428fceacce43bbc040d1ec4ff72"
+  "nextExactAction": "Owner reviews the draft pull request; merge and publish need separate approval.",
+  "workingTreeFingerprint": "D5053C6019874FC18F0C2C940BBFEAE4CFC57A123CAC3371DD934494F6FD25B3",
+  "filesTouchedCount": 22,
+  "filesTouchedManifestSha256": "75695b9a68040095798bd98f3d59e61574324014acacc1969adacdb934891a1f"
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-31T08:54:40.545Z",
+  "startedAt": "2026-12-31T09:48:12.308Z",
   "managedAccess": false,
   "migrationCeiling": 226,
   "manifest": [
@@ -191,7 +191,7 @@
     "225_on_independent_prices.sql",
     "226_parcel_price_integrity.sql"
   ],
-  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-table-access-SqtCzn",
+  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-table-access-8biXk0",
   "stage": "rls-and-acl",
   "results": [
     {
@@ -219,7 +219,7 @@
           "method": "eq",
           "args": [
             "id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -254,7 +254,7 @@
           "method": "eq",
           "args": [
             "id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -289,7 +289,7 @@
           "method": "eq",
           "args": [
             "id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -324,7 +324,7 @@
           "method": "eq",
           "args": [
             "id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -359,7 +359,7 @@
           "method": "eq",
           "args": [
             "id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -394,7 +394,7 @@
           "method": "eq",
           "args": [
             "id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -429,7 +429,7 @@
           "method": "eq",
           "args": [
             "id",
-            "06df5aa0-37d5-4479-bdfe-9ca6f421bd93"
+            "a568476c-bbd9-46ed-afcd-391c0238174b"
           ]
         },
         {
@@ -464,7 +464,7 @@
           "method": "eq",
           "args": [
             "id",
-            "06df5aa0-37d5-4479-bdfe-9ca6f421bd93"
+            "a568476c-bbd9-46ed-afcd-391c0238174b"
           ]
         },
         {
@@ -499,7 +499,7 @@
           "method": "eq",
           "args": [
             "id",
-            "06df5aa0-37d5-4479-bdfe-9ca6f421bd93"
+            "a568476c-bbd9-46ed-afcd-391c0238174b"
           ]
         },
         {
@@ -732,7 +732,7 @@
           "method": "eq",
           "args": [
             "id",
-            "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5"
+            "46ea732b-7e24-412a-a047-a7b4dfdfe5c3"
           ]
         },
         {
@@ -767,7 +767,7 @@
           "method": "eq",
           "args": [
             "id",
-            "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5"
+            "46ea732b-7e24-412a-a047-a7b4dfdfe5c3"
           ]
         },
         {
@@ -802,7 +802,7 @@
           "method": "eq",
           "args": [
             "id",
-            "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5"
+            "46ea732b-7e24-412a-a047-a7b4dfdfe5c3"
           ]
         },
         {
@@ -837,7 +837,7 @@
           "method": "eq",
           "args": [
             "id",
-            "82c85b29-85e0-485d-aab6-76e4fcff23b2"
+            "ac774f34-a648-45df-8bad-8cf84c10a7c1"
           ]
         },
         {
@@ -872,7 +872,7 @@
           "method": "eq",
           "args": [
             "id",
-            "82c85b29-85e0-485d-aab6-76e4fcff23b2"
+            "ac774f34-a648-45df-8bad-8cf84c10a7c1"
           ]
         },
         {
@@ -907,7 +907,7 @@
           "method": "eq",
           "args": [
             "id",
-            "82c85b29-85e0-485d-aab6-76e4fcff23b2"
+            "ac774f34-a648-45df-8bad-8cf84c10a7c1"
           ]
         },
         {
@@ -942,7 +942,7 @@
           "method": "eq",
           "args": [
             "id",
-            "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5"
+            "46ea732b-7e24-412a-a047-a7b4dfdfe5c3"
           ]
         },
         {
@@ -977,7 +977,7 @@
           "method": "eq",
           "args": [
             "id",
-            "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5"
+            "46ea732b-7e24-412a-a047-a7b4dfdfe5c3"
           ]
         },
         {
@@ -1012,7 +1012,7 @@
           "method": "eq",
           "args": [
             "id",
-            "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5"
+            "46ea732b-7e24-412a-a047-a7b4dfdfe5c3"
           ]
         },
         {
@@ -1550,7 +1550,7 @@
           "args": [
             "order_id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         }
@@ -1590,7 +1590,7 @@
           "args": [
             "order_id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         }
@@ -1630,7 +1630,7 @@
           "args": [
             "order_id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         }
@@ -1663,7 +1663,7 @@
           "args": [
             "id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         }
@@ -1696,7 +1696,7 @@
           "args": [
             "id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         }
@@ -1729,7 +1729,7 @@
           "args": [
             "id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         }
@@ -1900,7 +1900,7 @@
           "args": [
             "id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         }
@@ -1933,7 +1933,7 @@
           "args": [
             "id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         }
@@ -1966,7 +1966,7 @@
           "args": [
             "id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         }
@@ -1999,7 +1999,7 @@
           "args": [
             "id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         }
@@ -2032,7 +2032,7 @@
           "args": [
             "id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         }
@@ -2065,7 +2065,7 @@
           "args": [
             "id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         }
@@ -2098,7 +2098,7 @@
           "args": [
             "order_id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         },
@@ -2164,7 +2164,7 @@
           "args": [
             "order_id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         },
@@ -2230,7 +2230,7 @@
           "args": [
             "order_id",
             [
-              "86880287-fb8c-4738-b393-2ed2da6a02bb"
+              "84805580-02b6-44af-9f98-a655ff44e9e8"
             ]
           ]
         },
@@ -2295,7 +2295,7 @@
           "method": "eq",
           "args": [
             "id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -2330,7 +2330,7 @@
           "method": "eq",
           "args": [
             "id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -2365,7 +2365,7 @@
           "method": "eq",
           "args": [
             "id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -2400,7 +2400,7 @@
           "method": "eq",
           "args": [
             "order_id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -2437,7 +2437,7 @@
           "method": "eq",
           "args": [
             "order_id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -2474,7 +2474,7 @@
           "method": "eq",
           "args": [
             "order_id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -2512,7 +2512,7 @@
           "args": [
             "parcel_instance_id",
             [
-              "d8dda5e0-2925-4477-87db-c1df8cf16dfc"
+              "8a94f0cd-e6a7-4f37-8fd0-72861ff3cf41"
             ]
           ]
         }
@@ -2545,7 +2545,7 @@
           "args": [
             "parcel_instance_id",
             [
-              "d8dda5e0-2925-4477-87db-c1df8cf16dfc"
+              "8a94f0cd-e6a7-4f37-8fd0-72861ff3cf41"
             ]
           ]
         }
@@ -2578,7 +2578,7 @@
           "args": [
             "parcel_instance_id",
             [
-              "d8dda5e0-2925-4477-87db-c1df8cf16dfc"
+              "8a94f0cd-e6a7-4f37-8fd0-72861ff3cf41"
             ]
           ]
         }
@@ -5439,7 +5439,7 @@
           "method": "eq",
           "args": [
             "id",
-            "82c85b29-85e0-485d-aab6-76e4fcff23b2"
+            "ac774f34-a648-45df-8bad-8cf84c10a7c1"
           ]
         },
         {
@@ -5474,7 +5474,7 @@
           "method": "eq",
           "args": [
             "id",
-            "82c85b29-85e0-485d-aab6-76e4fcff23b2"
+            "ac774f34-a648-45df-8bad-8cf84c10a7c1"
           ]
         },
         {
@@ -5509,7 +5509,7 @@
           "method": "eq",
           "args": [
             "id",
-            "82c85b29-85e0-485d-aab6-76e4fcff23b2"
+            "ac774f34-a648-45df-8bad-8cf84c10a7c1"
           ]
         },
         {
@@ -7196,7 +7196,7 @@
             {
               "event_key": "audit-local-dispatch",
               "event_type": "new_order",
-              "entity_id": "86880287-fb8c-4738-b393-2ed2da6a02bb",
+              "entity_id": "84805580-02b6-44af-9f98-a655ff44e9e8",
               "status": "processing"
             }
           ]
@@ -7229,7 +7229,7 @@
           "method": "eq",
           "args": [
             "id",
-            "86880287-fb8c-4738-b393-2ed2da6a02bb"
+            "84805580-02b6-44af-9f98-a655ff44e9e8"
           ]
         },
         {
@@ -7268,7 +7268,7 @@
               "status": "failed",
               "failed_count": 1,
               "last_error": "isolated diagnostic",
-              "completed_at": "2026-12-31T08:55:41.477Z"
+              "completed_at": "2026-12-31T09:49:28.898Z"
             }
           ]
         },
@@ -7304,7 +7304,7 @@
               "status": "failed",
               "failed_count": 1,
               "last_error": "isolated diagnostic",
-              "completed_at": "2026-12-31T08:55:41.495Z"
+              "completed_at": "2026-12-31T09:49:28.913Z"
             }
           ]
         },
@@ -7338,9 +7338,9 @@
           "args": [
             {
               "failure_count": 0,
-              "last_success_at": "2026-12-31T08:55:41.509Z",
+              "last_success_at": "2026-12-31T09:49:28.928Z",
               "last_failure_message": null,
-              "updated_at": "2026-12-31T08:55:41.509Z"
+              "updated_at": "2026-12-31T09:49:28.928Z"
             }
           ]
         },
@@ -7375,9 +7375,9 @@
             {
               "is_active": false,
               "failure_count": 1,
-              "last_failure_at": "2026-12-31T08:55:41.525Z",
+              "last_failure_at": "2026-12-31T09:49:28.944Z",
               "last_failure_message": "isolated diagnostic",
-              "updated_at": "2026-12-31T08:55:41.525Z"
+              "updated_at": "2026-12-31T09:49:28.944Z"
             }
           ]
         },
@@ -7414,7 +7414,7 @@
               "delivered_count": 1,
               "failed_count": 0,
               "last_error": null,
-              "completed_at": "2026-12-31T08:55:41.540Z"
+              "completed_at": "2026-12-31T09:49:28.959Z"
             }
           ]
         },
@@ -82041,6 +82041,10 @@
       "sha256": "8f9e8d0a129c1b728840f3972ef82205783630097c05680c596b2447052fb292"
     },
     {
+      "file": "supabase/functions/_shared/owner-telegram-messages.ts",
+      "sha256": "33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372"
+    },
+    {
       "file": "supabase/functions/admin-ai-assistant/index.ts",
       "sha256": "b7663a899b5fbf868066716d5f3431fb9947dd04688b52878b2967276cd5dc5f"
     },
@@ -82054,7 +82058,7 @@
     },
     {
       "file": "supabase/functions/owner-telegram-dispatch/handler.ts",
-      "sha256": "93bea2151e8f7e488c64ee5242d9fb0bec178eedc6933152a903eaf1ef648e98"
+      "sha256": "aa0b71b0633c1fe57b1eff6d45cda42cfed858046a086246150f3612d4af0226"
     },
     {
       "file": "supabase/functions/owner-telegram-dispatch/index.ts",
@@ -82082,13 +82086,13 @@
     }
   ],
   "fixture": {
-    "orderId": "86880287-fb8c-4738-b393-2ed2da6a02bb",
-    "operationId": "06df5aa0-37d5-4479-bdfe-9ca6f421bd93",
-    "receiptId": "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5",
-    "poId": "82c85b29-85e0-485d-aab6-76e4fcff23b2",
+    "orderId": "84805580-02b6-44af-9f98-a655ff44e9e8",
+    "operationId": "a568476c-bbd9-46ed-afcd-391c0238174b",
+    "receiptId": "46ea732b-7e24-412a-a047-a7b4dfdfe5c3",
+    "poId": "ac774f34-a648-45df-8bad-8cf84c10a7c1",
     "subscriptionId": "92600000-0000-4000-8000-000000000701",
     "instances": [
-      "d8dda5e0-2925-4477-87db-c1df8cf16dfc"
+      "8a94f0cd-e6a7-4f37-8fd0-72861ff3cf41"
     ]
   },
   "access": [
@@ -88013,5 +88017,5 @@
     "zero_rows": 15,
     "other_error": 0
   },
-  "endedAt": "2026-12-31T08:56:40.516Z"
+  "endedAt": "2026-12-31T09:50:41.746Z"
 }

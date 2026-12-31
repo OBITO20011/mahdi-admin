@@ -1808,6 +1808,10 @@
       "sha256": "8f9e8d0a129c1b728840f3972ef82205783630097c05680c596b2447052fb292"
     },
     {
+      "file": "supabase/functions/_shared/owner-telegram-messages.ts",
+      "sha256": "33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372"
+    },
+    {
       "file": "supabase/functions/admin-ai-assistant/index.ts",
       "sha256": "b7663a899b5fbf868066716d5f3431fb9947dd04688b52878b2967276cd5dc5f"
     },
@@ -1821,7 +1825,7 @@
     },
     {
       "file": "supabase/functions/owner-telegram-dispatch/handler.ts",
-      "sha256": "93bea2151e8f7e488c64ee5242d9fb0bec178eedc6933152a903eaf1ef648e98"
+      "sha256": "aa0b71b0633c1fe57b1eff6d45cda42cfed858046a086246150f3612d4af0226"
     },
     {
       "file": "supabase/functions/owner-telegram-dispatch/index.ts",
@@ -5468,9 +5472,9 @@
       "source": "supabase.rpc('complete_automation_delivery', {\n      p_event_id: body.eventId,\n      p_channel: body.channel,\n      p_success: body.success,\n      p_error:\n        typeof body.error === 'string' ? body.error.slice(0, 1000) : null,\n    })"
     },
     {
-      "id": "supabase/functions/owner-telegram-dispatch/handler.ts:64",
+      "id": "supabase/functions/owner-telegram-dispatch/handler.ts:65",
       "file": "supabase/functions/owner-telegram-dispatch/handler.ts",
-      "line": 64,
+      "line": 65,
       "role": "service_role",
       "receiver": "client",
       "function": "rpc",
@@ -5483,22 +5487,22 @@
       "resolutions": [
         {
           "name": "claim_owner_telegram_deliveries_v1",
-          "callsite": "supabase/functions/owner-telegram-dispatch/handler.ts:67",
+          "callsite": "supabase/functions/owner-telegram-dispatch/handler.ts:68",
           "source": "rpc('claim_owner_telegram_deliveries_v1',{p_run_id:runId})"
         },
         {
           "name": "owner_telegram_dispatch_lease_valid_v1",
-          "callsite": "supabase/functions/owner-telegram-dispatch/handler.ts:81",
+          "callsite": "supabase/functions/owner-telegram-dispatch/handler.ts:82",
           "source": "rpc('owner_telegram_dispatch_lease_valid_v1',{p_run_id:runId})"
         },
         {
           "name": "complete_owner_telegram_delivery_v1",
-          "callsite": "supabase/functions/owner-telegram-dispatch/handler.ts:84",
+          "callsite": "supabase/functions/owner-telegram-dispatch/handler.ts:85",
           "source": "rpc('complete_owner_telegram_delivery_v1',{p_run_id:runId,p_event_id:item.eventId,p_success:success,p_error:error})"
         },
         {
           "name": "release_owner_telegram_dispatch_v1",
-          "callsite": "supabase/functions/owner-telegram-dispatch/handler.ts:90",
+          "callsite": "supabase/functions/owner-telegram-dispatch/handler.ts:91",
           "source": "rpc('release_owner_telegram_dispatch_v1',{p_run_id:runId})"
         }
       ]
@@ -5890,7 +5894,7 @@
     },
     {
       "file": "supabase/functions/owner-telegram-dispatch/handler.ts",
-      "line": 67,
+      "line": 68,
       "role": "service_role",
       "wrapper": "rpc",
       "name": "claim_owner_telegram_deliveries_v1",
@@ -5899,7 +5903,7 @@
     },
     {
       "file": "supabase/functions/owner-telegram-dispatch/handler.ts",
-      "line": 81,
+      "line": 82,
       "role": "service_role",
       "wrapper": "rpc",
       "name": "owner_telegram_dispatch_lease_valid_v1",
@@ -5908,7 +5912,7 @@
     },
     {
       "file": "supabase/functions/owner-telegram-dispatch/handler.ts",
-      "line": 84,
+      "line": 85,
       "role": "service_role",
       "wrapper": "rpc",
       "name": "complete_owner_telegram_delivery_v1",
@@ -5917,7 +5921,7 @@
     },
     {
       "file": "supabase/functions/owner-telegram-dispatch/handler.ts",
-      "line": 90,
+      "line": 91,
       "role": "service_role",
       "wrapper": "rpc",
       "name": "release_owner_telegram_dispatch_v1",

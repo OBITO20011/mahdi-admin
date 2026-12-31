@@ -14,7 +14,7 @@ assert.equal(index.baseline, storefrontSearchBaseline);
 export const storefrontSearchPins = index.entries;
 const mediaPins = index.heroMedia ?? {};
 for (const [file, pin] of Object.entries(mediaPins)) {
-  assert.match(file, /^customer-web\/public\/nawasrah-hero-(?:desktop-1080p|mobile)\.mp4$/u);
+  assert.match(file, /^customer-web\/public\/nawasrah-hero-(?:(?:desktop-1080p|mobile)\.mp4|poster\.webp)$/u);
   assert.match(pin.before, /^[0-9a-f]{64}$/u);
   assert.match(pin.after, /^[0-9a-f]{64}$/u);
   assert.notEqual(pin.before, pin.after);
