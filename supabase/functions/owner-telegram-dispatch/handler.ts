@@ -1,4 +1,5 @@
-import {formatOwnerMessage, ownerInlineKeyboard, ownerTestMessage, type OwnerEvent} from '../_shared/owner-telegram-format.ts';
+import {ownerTestMessage, type OwnerEvent} from '../_shared/owner-telegram-format.ts';
+import {formatOwnerBusinessMessage, ownerBusinessKeyboard} from '../_shared/owner-telegram-messages.ts';
 
 type Json = Record<string, unknown>;
 export type DispatchConfig = {
@@ -39,7 +40,7 @@ export function ownerTelegramHandler(deps:DispatchDependencies) {
       ||!config.ownerChatId||! /^[1-9]\d{0,19}$/.test(config.ownerChatId)
       ||!config.developerChatIdForComparison||! /^-?[1-9]\d{0,19}$/.test(config.developerChatIdForComparison)
       ||config.ownerChatId===config.developerChatIdForComparison)return response('OWNER_TELEGRAM_NOT_CONFIGURED',503);
-    const send=async(text:string,keyboard:ReturnType<typeof ownerInlineKeyboard>):Promise<boolean>=>{
+    const send=async(text:string,keyboard:ReturnType<typeof ownerBusinessKeyboard>):Promise<boolean>=>{
       try{
         const sent=await deps.fetch('https://api.telegram.org/bot'+config.botToken+'/sendMessage',{
           method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(4000),
@@ -75,7 +76,7 @@ export function ownerTelegramHandler(deps:DispatchDependencies) {
         let success=false,error:string|null=null;
         try{
           const event:OwnerEvent={eventType:typeof item.eventType==='string'?item.eventType:'',entityId:typeof item.entityId==='string'?item.entityId:undefined,payload:record(item.payload)?item.payload:{}};
-          const text=formatOwnerMessage(event),keyboard=ownerInlineKeyboard(event);
+          const text=formatOwnerBusinessMessage(event),keyboard=ownerBusinessKeyboard(event);
           // Revalidate after formatting/before EACH external side effect. A
           // suspended/expired invocation cannot send on another run's lease.
           if(await rpc('owner_telegram_dispatch_lease_valid_v1',{p_run_id:runId})!==true)return response('OWNER_TELEGRAM_LEASE_LOST',409);

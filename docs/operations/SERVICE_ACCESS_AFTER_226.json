@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-31T08:53:32.075Z",
+  "startedAt": "2026-12-31T09:45:42.237Z",
   "migrationCeiling": 226,
   "managedAccess": false,
-  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-service-access-TAfbO2",
+  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-service-access-qilhxA",
   "sourceHashes": [
     {
       "file": "src/App.tsx",
@@ -1810,6 +1810,10 @@
       "sha256": "8f9e8d0a129c1b728840f3972ef82205783630097c05680c596b2447052fb292"
     },
     {
+      "file": "supabase/functions/_shared/owner-telegram-messages.ts",
+      "sha256": "33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372"
+    },
+    {
       "file": "supabase/functions/admin-ai-assistant/index.ts",
       "sha256": "b7663a899b5fbf868066716d5f3431fb9947dd04688b52878b2967276cd5dc5f"
     },
@@ -1823,7 +1827,7 @@
     },
     {
       "file": "supabase/functions/owner-telegram-dispatch/handler.ts",
-      "sha256": "93bea2151e8f7e488c64ee5242d9fb0bec178eedc6933152a903eaf1ef648e98"
+      "sha256": "aa0b71b0633c1fe57b1eff6d45cda42cfed858046a086246150f3612d4af0226"
     },
     {
       "file": "supabase/functions/owner-telegram-dispatch/index.ts",
@@ -30413,7 +30417,7 @@
       "command": "SELECT public.\"complete_automation_delivery\"(NULL::uuid,NULL::text,false,NULL::text)"
     },
     {
-      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:64",
+      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:65",
       "name": "claim_owner_telegram_deliveries_v1",
       "role": "service_role",
       "actor": "92600000-0000-4000-8000-000000000001",
@@ -30425,7 +30429,7 @@
       "command": "SELECT public.\"claim_owner_telegram_deliveries_v1\"(NULL::uuid)"
     },
     {
-      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:64",
+      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:65",
       "name": "owner_telegram_dispatch_lease_valid_v1",
       "role": "service_role",
       "actor": "92600000-0000-4000-8000-000000000001",
@@ -30437,7 +30441,7 @@
       "command": "SELECT public.\"owner_telegram_dispatch_lease_valid_v1\"(NULL::uuid)"
     },
     {
-      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:64",
+      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:65",
       "name": "complete_owner_telegram_delivery_v1",
       "role": "service_role",
       "actor": "92600000-0000-4000-8000-000000000001",
@@ -30452,7 +30456,7 @@
       "command": "SELECT public.\"complete_owner_telegram_delivery_v1\"(NULL::uuid,NULL::uuid,false,NULL::text)"
     },
     {
-      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:64",
+      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:65",
       "name": "release_owner_telegram_dispatch_v1",
       "role": "service_role",
       "actor": "92600000-0000-4000-8000-000000000001",
@@ -45441,7 +45445,7 @@
       "sqlstate": "P0001"
     },
     {
-      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:64",
+      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:65",
       "name": "claim_owner_telegram_deliveries_v1",
       "role": "service_role",
       "actor": "92600000-0000-4000-8000-000000000001",
@@ -45457,7 +45461,7 @@
       "sqlstate": "P0001"
     },
     {
-      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:64",
+      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:65",
       "name": "owner_telegram_dispatch_lease_valid_v1",
       "role": "service_role",
       "actor": "92600000-0000-4000-8000-000000000001",
@@ -45473,7 +45477,7 @@
       "sqlstate": null
     },
     {
-      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:64",
+      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:65",
       "name": "complete_owner_telegram_delivery_v1",
       "role": "service_role",
       "actor": "92600000-0000-4000-8000-000000000001",
@@ -45492,7 +45496,7 @@
       "sqlstate": "P0001"
     },
     {
-      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:64",
+      "site": "supabase/functions/owner-telegram-dispatch/handler.ts:65",
       "name": "release_owner_telegram_dispatch_v1",
       "role": "service_role",
       "actor": "92600000-0000-4000-8000-000000000001",
@@ -56394,5 +56398,5 @@
   ],
   "currentOldRefFunctions": [],
   "ok": true,
-  "endedAt": "2026-12-31T08:54:39.596Z"
+  "endedAt": "2026-12-31T09:48:10.845Z"
 }

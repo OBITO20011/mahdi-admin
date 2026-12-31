@@ -3,7 +3,8 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {once} from 'node:events';
-import {formatOwnerMessage,formatOwnerKeyboard,ownerInlineKeyboard,ownerTestMessage,type OwnerEvent} from '../supabase/functions/_shared/owner-telegram-format.ts';
+import {formatOwnerMessage,formatOwnerKeyboard,ownerTestMessage,type OwnerEvent} from '../supabase/functions/_shared/owner-telegram-format.ts';
+import {formatOwnerBusinessMessage,ownerBusinessKeyboard} from '../supabase/functions/_shared/owner-telegram-messages.ts';
 import {ownerTelegramHandler,type DispatchDependencies} from '../supabase/functions/owner-telegram-dispatch/handler.ts';
 
 const goldens=JSON.parse(readFileSync('tests/fixtures/owner-telegram-messages.golden.json','utf8')) as {cases:Array<{event:OwnerEvent;html:string;keyboard:unknown}>;testMessage:string};
@@ -91,7 +92,7 @@ test('217 real loopback Telegram stub receives identical text/buttons; transport
   server.listen(0,'127.0.0.1');await once(server,'listening');const address=server.address();assert.ok(address&&typeof address!=='string');
   try{
     const f=fixture({fetch:async(url,init)=>{assert.equal(String(url),'https://api.telegram.org/bot'+token+'/sendMessage');return fetch('http://127.0.0.1:'+address.port+'/sendMessage',init);}});
-    const result=await(await f.handler(request())).json();assert.equal(result.delivered,1);assert.equal(bodies.length,1);assert.equal(bodies[0].text,goldens.cases[2].html);assert.deepEqual(bodies[0].reply_markup,ownerInlineKeyboard(goldens.cases[2].event));
+    const result=await(await f.handler(request())).json();assert.equal(result.delivered,1);assert.equal(bodies.length,1);assert.equal(bodies[0].text,formatOwnerBusinessMessage(goldens.cases[2].event));assert.deepEqual(bodies[0].reply_markup,ownerBusinessKeyboard(goldens.cases[2].event));
     const bad=fixture({fetch:async()=>{throw new Error('https://api.telegram.org/bot'+token+'/sendMessage RAW');}});assert.equal((await(await bad.handler(request())).json()).failed,1);assert.equal(bad.calls.find(c=>c.name==='complete_owner_telegram_delivery_v1')?.args.p_error,'OWNER_TELEGRAM_DELIVERY_FAILED');
   }finally{await new Promise<void>(resolve=>server.close(()=>resolve()));}
 });

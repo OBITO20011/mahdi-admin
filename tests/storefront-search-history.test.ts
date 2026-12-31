@@ -7,7 +7,7 @@ import {pathsBeforeStorefrontSearch,storefrontHeroPriorHash} from '../scripts/au
 
 test('historical text checks recognize only exact reviewed hero transcodes', () => {
   const base = 'e5e922892a9f89e2adf526e7c362bccc331395a5';
-  const paths = ['desktop-1080p', 'mobile'].map(name => 'customer-web/public/nawasrah-hero-' + name + '.mp4');
+  const paths = ['desktop-1080p', 'mobile'].map(name => 'customer-web/public/nawasrah-hero-' + name + '.mp4').concat('customer-web/public/nawasrah-hero-poster.webp');
   for (const file of paths) {
     const bytes = readFileSync(file);
     const original = execFileSync('git', ['show', base + ':' + file], {maxBuffer: 8 * 1024 ** 2});
