@@ -6272,7 +6272,7 @@
     },
     "scripts/testing/product-workbook-runtime-view.mjs": {
       "before": "f47a7e3748ba03153e4e58bbdee984813be922a66bfe489bd930b8e6694e9563",
-      "after": "ce7d89aebe3350caead33c61c0325bbb91e998f662b9395108b6d057c12b4d9c",
+      "after": "5dc498418f6271646a0798312f8c5acb6aa1da3be3252c07c89d19eedcbe506f",
       "inverse": [
         {
           "start": 3,
@@ -6289,14 +6289,19 @@
           ]
         },
         {
-          "start": 93,
+          "start": 56,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 95,
           "afterCount": 1,
           "beforeLines": [
             " const status=git(['status','--porcelain','-z']).toString('utf8').split('\\0').filter(Boolean);assert.ok(status.every(line=>['docs/agent/ACTIVE_TASK.json','docs/agent/ACTIVE_TASK_FILES.json'].includes(line.slice(3))),'HISTORICAL_VIEW_REQUIRES_COMMITTED_SOURCES');assert.deepEqual(pathsBeforeD1Kit(pathsBeforeSalesOnlyPhase3(git(['diff','--name-only',baseline,'HEAD','--','supabase']).toString('utf8').trim().split('\\n').filter(Boolean),baseline),baseline),[],'HISTORICAL_VIEW_SQL_CHANGED');"
           ]
         },
         {
-          "start": 100,
+          "start": 102,
           "afterCount": 11,
           "beforeLines": []
         }
