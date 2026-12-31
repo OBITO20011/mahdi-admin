@@ -3,6 +3,7 @@ import {sourceBeforeOnPrices225,onPrices225Pins} from '../audit/source-before-on
 import {sourceBeforeOn225OwnerFixes,on225OwnerFixesPins} from '../audit/source-before-on225-owner-fixes.mjs';
 import {sourceBeforeStorefrontSearch,storefrontSearchPins,storefrontSearchBaseline} from '../audit/source-before-storefront-search.mjs';
 import {sourceBeforeParcel226,parcel226Pins,parcel226Baseline} from '../audit/source-before-parcel226.mjs';
+import {sourceBeforeMessages227,messages227Pins,messages227Baseline} from '../audit/source-before-messages227.mjs';
 import {sourceBeforeInventory224,inventory224SourcePins,inventory224SourceBase} from '../audit/source-before-inventory224.mjs';
 import {sourceBeforeLatinDigits,latinDigitsSourcePins,latinDigitsSourceBase} from '../audit/source-before-latin-digits.mjs';
 import {sourceBeforeFinalCatalog,finalCatalogSourcePins,finalCatalogSourceBase} from '../audit/source-before-final-catalog.mjs';
@@ -98,6 +99,17 @@ export async function prepareWorkbookRuntimeView({schemaOnly=false}={}){
   git(['clone','--shared','--no-checkout',root,dir]);git(['update-ref','--no-deref','HEAD',head],dir);git(['read-tree',head],dir);await writeFile(path.join(dir,'.git/info/exclude'),'\n/node_modules\n/.workbook-runtime-view.json\n',{flag:'a'});assert.equal(git(['rev-parse','HEAD'],dir).toString('utf8').trim(),head);
   // Git materializes raw objects without buffering a full archive or tar filename conversion.
   git(['config','core.autocrlf','false'],dir);git(['checkout-index','--all'],dir);await noLinks(dir);await writeFile(path.join(dir,'.workbook-runtime-view.json'),JSON.stringify(marker));
+  const migration227='supabase/migrations/227_owner_message_details.sql';
+  for(const [file,pin] of Object.entries(messages227Pins)){
+   if(!sourceScope(file)&&file!==migration227)continue;
+   const target=path.join(dir,file),raw=await readFile(target,'utf8');
+   assert.equal(hash(raw.replaceAll('\r\n','\n')),pin.after,'HISTORICAL_MESSAGES227_UNREVIEWED_SOURCE:'+file);
+   const before=sourceBeforeMessages227(file,raw);
+   assert.equal(before,historicalText(messages227Baseline,file),'HISTORICAL_MESSAGES227_NOT_EXACT_GIT:'+file);
+   if(before===null)await unlink(target);else await writeFile(target,before);
+   if(file===migration227){assert.equal(before,null);removedOnlyReviewedMigrations.push(227);}
+   changed.push({file,after:pin.after,before:pin.before});
+  }
   for (const [file, pin] of Object.entries(storefrontSearchPins)) {
    if (!sourceScope(file)) continue;
    const target = path.join(dir, file);

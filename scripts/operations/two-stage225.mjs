@@ -9,7 +9,7 @@ const sha=value=>createHash('sha256').update(value).digest('hex');
 const q=value=>"'"+String(value).replaceAll("'","''")+"'";
 const qi=value=>'"'+String(value).replaceAll('"','""')+'"';
 const hash=/^[a-f0-9]{64}$/u;
-const historyFiles=Object.freeze({225:185,226:186});
+const historyFiles=Object.freeze({225:185,226:186,227:187});
 function assertCutoverHistory(history,ceiling,code){
  assert.ok(Object.hasOwn(historyFiles,ceiling)&&Array.isArray(history)&&history.length===historyFiles[ceiling]
   &&history.at(-1)===String(ceiling)&&!history.includes('221')

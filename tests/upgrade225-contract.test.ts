@@ -17,7 +17,7 @@ test('225 admits only the closed222/223/224 upgrade sequence under its exact com
  assert.deepEqual(supportedPriorUpgrades225,[222,223,224]);
  const schema={ceiling:225,upgradeCommand:'frankfurt-owner-upgrade225',legacyArchiveCeilings:[220,222,223,224]};
  for(const version of [222,223,224])assert.doesNotThrow(()=>assertSupportedUpgrade225(version,schema));
- for(const version of [219,220,221,225,226])assert.throws(()=>assertSupportedUpgrade225(version,schema),/UPGRADE_ADAPTER_NOT_CURRENT/u);
+ for(const version of [219,220,221,225,226,227])assert.throws(()=>assertSupportedUpgrade225(version,schema),/UPGRADE_ADAPTER_NOT_CURRENT/u);
  for(const bad of [{...schema,ceiling:226},{...schema,upgradeCommand:'other'},{...schema,legacyArchiveCeilings:[222,223]}])
   assert.throws(()=>assertSupportedUpgrade225(224,bad),/UPGRADE_ADAPTER_NOT_CURRENT/u);
 });

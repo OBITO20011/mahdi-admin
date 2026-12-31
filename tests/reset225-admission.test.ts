@@ -42,11 +42,11 @@ test('versioned225 protection starts from exact reviewed224 sources without chan
  }
 });
 
-test('RESET225 and RESET226 keep the exact reviewed storage policy on the same versioned allowlist',()=>{
+test('RESET225, RESET226 and RESET227 keep the exact reviewed storage policy on the same versioned allowlist',()=>{
  const metadata={class:'pg_policy',schema:'storage',relation:'storage.objects',policy:'ERP staff can read own product image metadata',description:'reviewed metadata policy'};
- for(const version of [225,226]){
+ for(const version of [225,226,227]){
   assert.doesNotThrow(()=>assertExternalDependents([metadata],version));
   assert.throws(()=>assertExternalDependents([{...metadata,policy:'unknown'}],version),/UNREVIEWED_EXTERNAL_DROP_DEPENDENT/u);
  }
- assert.throws(()=>assertExternalDependents([metadata],227),/UNREVIEWED_EXTERNAL_DROP_DEPENDENT/u);
+ assert.throws(()=>assertExternalDependents([metadata],228),/UNREVIEWED_EXTERNAL_DROP_DEPENDENT/u);
 });

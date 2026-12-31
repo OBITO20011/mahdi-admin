@@ -25,14 +25,14 @@
 
 المرجع المحلي السابق للمسار المتصل: 17.65 دقيقة من التجميد حتى الفتح، منها الاستيراد 5.38 دقيقة و9438 طلباً. فرانكفورت أبطأ؛ تقديرها من قياس شبكة المالك، لا من الزمن المحلي. [أداة القياس القرائية](IMPORT225_BROWSER_LATENCY_READ_ONLY_AR.md). أوامر النسخ الرسمية تعمل بـpowershell.exe كما هي؛ أي سكربت تشغيل خارجي يُشغّل بـpwsh 7 أو يصرّح UTF8.
 
-1. ثبّت SHA main و CI الكامل و Gitleaks والنسخ. ابنِ مراجع 222/223/224/225/226 الخمسة من **الرأس نفسه** واعتمد بصماتها، ثم اختبر أوامر dry-run. مرجع 226 فيه 186 migration من دون 221، و707 دوال عامة و13 عضواً في Realtime. جهّز D−1/226 قبل نافذة أ بواسطة `scripts/operations/d1-reference226-kit.ps1`. اعتمد البصمة وثبّتها بالمسار الرسمي فقط بعد إذن المالك، وأعد مطابقتها بعد حماية 226. لا تغيّر الرأس بين المرحلتين؛ أي تغيير يوقف ب لمراجعة أثره والمرجع، ولا يعني إعادة RESET تلقائياً.
+1. ثبّت SHA main و CI الكامل و Gitleaks والنسخ. ابنِ مراجع 222/223/224/225/226/227 الستة من **الرأس نفسه** واعتمد بصماتها، ثم اختبر أوامر dry-run. مرجع 227 فيه 187 migration من دون 221، و708 دوال عامة و13 عضواً في Realtime. جهّز D−1/227 قبل نافذة أ بواسطة `scripts/operations/d1-reference227-kit.ps1`. اعتمد البصمة وثبّتها بالمسار الرسمي فقط بعد إذن المالك، وأعد مطابقتها بعد حماية 227. لا تغيّر الرأس بين المرحلتين؛ أي تغيير يوقف ب لمراجعة أثره والمرجع، ولا يعني إعادة RESET تلقائياً.
 2. صاحب المحل يعبّئ **التكلفة ووحدة طرد الشراء ومحتواه قبل أ** في [ورقة تعبئة ON](ON225_OPENING_WORKBOOK_AR.md). الكميات الفعلية تُعبّأ ليلة ب فقط. أصل الكتالوج `المنتجات-lite-نهائي.xlsx` ببصمة `3310da575b28e763fed079bf775f4010ac0a32ad23118b7216d18ca8de608e6c` لا يُعدَّل. المطلوب 748 أساسياً و 108 عائلات و 444 نكهة و 1192 سجلاً و 1084 قابلاً للبيع و 15 قسماً. لا ديون قديمة ولا شيكات افتتاحية. الدرج 0 دينار.
 3. أخرج ملف المنتجات من المحوّل؛ لا تنفّذ ملف الجرد الناتج في أ. ضع صفراً صريحاً في كميات نسخة التحضير فقط، دون الادعاء أنه الجرد الفعلي. تأكد من وجود تكلفة صحيحة لكل بضاعة ستُعد لاحقاً. جهّز عدّ الكميات قبل الليلة حتى لا يستهلك إدخالها نافذة القطع. أجور التوصيل والحد الأدنى من إعدادات المحل، ورقم واتساب يُبدّل قبل الفتح حسب بوابات الجاهزية أعلاه. قرار الإبقاء على صنف كندر بوينو واحد يُنفّذ من الإدارة بعد المطابقة، دون تعديل الأصل.
 4. أزمنة التخطيط على فرانكفورت: **أ نحو 45–60 دقيقة** و**ب نحو 10–15 دقيقة عدا إدخال الجرد**. تقديرات وليست ضمانات. قياس المالك من شبكته: المتوسط 122.43 ms و p50=106.9 و p95=163.4؛ تقدير GET لـ9438 طلباً19.26 دقيقة، ولا يشمل كلفة SQL والكتابات والواجهة والمراجعة. البروفة المحلية السابقة 17.65 دقيقة من التجميد حتى الفتح، والاستيراد 5.38 دقيقة والجرد 3.25 ثانية؛ لا يُنقل هذا الزمن إلى فرانكفورت، المتوقع أبطأ. [أداة القياس](IMPORT225_BROWSER_LATENCY_READ_ONLY_AR.md) يشغّلها المالك وحده. [دراسة اللقطات](IMPORT225_FRESH_SNAPSHOT_REUSE_STUDY_AR.md) مرجع مؤجل؛ قرار المالك **لا تنفيذ لإعادة استعمال اللقطات**.
 
 التخطيط الحالي: **75 دقيقة مغلقة ليلاً** للاستيراد ثم المخزون الافتتاحي والقبول والهامش؛ ليست ضماناً للمدة. تقدير أ 45–60 دقيقة وب 10–15 دقيقة عدا إدخال الجرد يوضح ضيق الهامش، لذلك تُجهّز المراجع والتعبئة وقرارات الجاهزية قبل النافذة. سجّل وقت التجميد........ والموعد المستهدف للفتح........؛ إذا لم يكتمل القبول تبقى الطلبات مغلقة ويُرجع القرار للمالك، ولا يُحذف فحص لتلحق بالموعد.
 
-بالنسبة لخلل المسح قرب 00:00 UTC (03:00 عمّان): الإصلاح `4639aa10` موجود، وRESET226 يستعمل مقارنة حرفية للكتالوج داخل القاعدة نفسها؛ اختبار `tests/reset-catalog-midnight.test.ts` يغطي العبور ورفض التغييرات الحقيقية. توقيت محافظ مقترح لنافذة 75 دقيقة: **00:30–01:45 عمّان**، أي **21:30–22:45 UTC من اليوم السابق**. ليس هذا شرطاً جديداً للحارس أو ضماناً لزمن فرانكفورت؛ أي اختلاف حقيقي يظل سبباً للتوقف.
+بالنسبة لخلل المسح قرب 00:00 UTC (03:00 عمّان): الإصلاح `4639aa10` موجود، وRESET227 يستعمل مقارنة حرفية للكتالوج داخل القاعدة نفسها؛ اختبار `tests/reset-catalog-midnight.test.ts` يغطي العبور ورفض التغييرات الحقيقية. توقيت محافظ مقترح لنافذة 75 دقيقة: **00:30–01:45 عمّان**، أي **21:30–22:45 UTC من اليوم السابق**. ليس هذا شرطاً جديداً للحارس أو ضماناً لزمن فرانكفورت؛ أي اختلاف حقيقي يظل سبباً للتوقف.
 
 ## المرحلة أ — التجهيز والاستيراد، والطلبات مغلقة
 
@@ -54,7 +54,7 @@ node scripts/operations/frankfurt-owner-cutover-hold225.mjs --hold-upgrade --ver
 8. [223/183 إلى 224/184](UPGRADE224_AR.md):--preflight-registration قبل Backup223، ثم الترقية وحمايتها حتى complete:true.
 9. [224/184 إلى 225/185](UPGRADE225_AR.md):--preflight-registration قبل Backup224، ثم الترقية وحمايتها حتى complete:true. عند انقطاع 225 اتبع [نقاط توقف تسجيل 225](UPGRADE225_AR.md#نقاط-توقف-تسجيل-225) قبل أي إعادة. الاستئناف الرسمي متاح فقط بملف حالة معلّق مطابق وبقاء السجل الدقيق عند 224/184. أبقِ حجز الترقية سارياً وخذ نسخة 225 المحمية كنقطة رجوع لهذه الترقية.
 
-9أ. **225/185 إلى 226/186.** الترتيب هو المعاينة، فحص التسجيل القرائي، Backup225 مع Restore مطابق، ثم apply. بعدها Backup226 وRestore صارم وverify-only. تأكد من `ok:true` و`complete:true`، و186 migration وآخرها 226 وغياب 221، وتحقق من سحب صلاحية التنفيذ المباشر عن v4 وv5 من `authenticated` و`anon` و`PUBLIC`. يظل كاتب هويات النكهات 226 متاحاً للمالك في الإعداد المفتوح. أعد مطابقة مرجع D−1/226 مع الرأس والبصمة. توقيع التحقق........ SHA النسخة........
+9أ. **225/185 إلى 226/186.** الترتيب هو المعاينة، فحص التسجيل القرائي، Backup225 مع Restore مطابق، ثم apply. بعدها Backup226 وRestore صارم وverify-only. تأكد من `ok:true` و`complete:true`، و186 migration وآخرها 226 وغياب 221، وتحقق من سحب صلاحية التنفيذ المباشر عن v4 وv5 من `authenticated` و`anon` و`PUBLIC`. يظل كاتب هويات النكهات 226 متاحاً للمالك في الإعداد المفتوح. توقيع التحقق........ SHA النسخة........
 
 ```powershell
 node scripts/operations/frankfurt-owner-upgrade226.mjs --dry-run --workdir '<مجلد العمل المعتمد>'
@@ -73,20 +73,37 @@ node scripts/operations/frankfurt-owner-upgrade226.mjs --resume-registration --w
 
 إذا غاب الملف المعلّق أو صار السجل 226 أو فشل الفحص بعد اكتمال التسجيل، أبقِ الكتابات والطلبات مغلقة واحفظ قراءات السجل والكتالوج وتقارير النسخ. لا تُعد SQL أو التسجيل. نقطة الرجوع هي Backup225 قبل هذه الخطوة. أثبت استعادتها المعزولة أولاً، وأوقف التنفيذ إلى أن يقرر المالك مسار الاستعادة المعتمد للمشروع الحي. أداة Restore الواردة في هذه الورقة تعمل في بيئة تحقق معزولة.
 
-### أ 2. فحص Storage والنسخة الفاصلة و RESET226
+9ب. **226/186 إلى 227/187.** تفاصيل رسائل صاحب المحل: عدد الأصناف النافدة بلا مجموعات النكهات، وقائمة النقص الصباحية، واسم فاتح الوردية ووقتها، وعدد أصناف الطلب، وتنبيه الطلب الجديد بعد 10 دقائق، والشيك قبل يوم. لا تغيّر أي صف محفوظ ولا سعراً أو رصيداً أو صلاحية. الترتيب هو المعاينة، فحص التسجيل القرائي، Backup226 مع Restore مطابق، ثم apply. بعدها Backup227 وRestore صارم وverify-only. تأكد من `ok:true` و`complete:true`، و187 migration وآخرها 227 وغياب 221. أعد مطابقة مرجع D−1/227 مع الرأس والبصمة. توقيع التحقق........ SHA النسخة........
 
-10. شغّل [RESET224_STORAGE_CAPABILITY_READ_ONLY.sql](RESET224_STORAGE_CAPABILITY_READ_ONLY.sql) بدور تنفيذ RESET. النتيجة الآمنة:actor=postgres و session_actor=postgres و policy_configuration_allows=true. أي اختلاف يوقف التصفير. حراس RESET226 تبقى كما هي.
+```powershell
+node scripts/operations/frankfurt-owner-upgrade227.mjs --dry-run --workdir '<مجلد العمل المعتمد>'
+node scripts/operations/frankfurt-owner-upgrade227.mjs --preflight-registration --workdir '<مجلد العمل المعتمد>'
+node scripts/operations/frankfurt-owner-upgrade227.mjs --apply --workdir '<مجلد العمل المعتمد>' --backup-evidence '<تقرير Backup226 قبل التطبيق>'
+node scripts/operations/frankfurt-owner-upgrade227.mjs --verify-only --workdir '<مجلد العمل المعتمد>' --backup-evidence '<تقرير Backup227 بعد التطبيق>' --restore-evidence '<تقرير Restore227 المطابق>' --upgrade-report '<تقرير تطبيق 227>'
+```
+
+إذا وقع انقطاع بعد SQL وقبل تسجيل 227، يستأنف الأمر أدناه **فقط** إذا ظهرت حالة `SQL_APPLIED_REGISTRATION_PENDING` في الملف المحفوظ وبقي سجل 226 كاملاً وطابقت البصمات. بعدها أتمّ Backup227 وRestore وverify-only.
+
+```powershell
+node scripts/operations/frankfurt-owner-upgrade227.mjs --resume-registration --workdir '<مجلد العمل المعتمد>' --backup-evidence '<تقرير Backup226 قبل التطبيق>' --registration-state '<ملف registration-state.json المعلّق>'
+```
+
+إذا غاب الملف المعلّق أو صار السجل 227 أو فشل الفحص بعد اكتمال التسجيل، أبقِ الكتابات والطلبات مغلقة ولا تُعد SQL أو التسجيل. نقطة الرجوع هي Backup226 قبل هذه الخطوة، وتُثبت استعادتها المعزولة أولاً كما في 9أ.
+
+### أ 2. فحص Storage والنسخة الفاصلة و RESET227
+
+10. شغّل [RESET224_STORAGE_CAPABILITY_READ_ONLY.sql](RESET224_STORAGE_CAPABILITY_READ_ONLY.sql) بدور تنفيذ RESET. النتيجة الآمنة:actor=postgres و session_actor=postgres و policy_configuration_allows=true. أي اختلاف يوقف التصفير. حراس RESET227 تبقى كما هي.
 
 ```powershell
 node scripts/operations/frankfurt-owner-cutover-hold225.mjs --hold-reset --plan --workdir '<مجلد العمل المعتمد>'
-node scripts/operations/frankfurt-owner-cutover-hold225.mjs --hold-reset --dry-run --workdir '<مجلد العمل المعتمد>' --verify-report '<تقرير verify-only226>' --backup-evidence '<تقرير Backup226 المطابق>'
-node scripts/operations/frankfurt-owner-cutover-hold225.mjs --hold-reset --apply --workdir '<مجلد العمل المعتمد>' --verify-report '<تقرير verify-only226>' --backup-evidence '<تقرير Backup226 المطابق>'
+node scripts/operations/frankfurt-owner-cutover-hold225.mjs --hold-reset --dry-run --workdir '<مجلد العمل المعتمد>' --verify-report '<تقرير verify-only227>' --backup-evidence '<تقرير Backup227 المطابق>'
+node scripts/operations/frankfurt-owner-cutover-hold225.mjs --hold-reset --apply --workdir '<مجلد العمل المعتمد>' --verify-report '<تقرير verify-only227>' --backup-evidence '<تقرير Backup227 المطابق>'
 node scripts/operations/frankfurt-owner-cutover-hold225.mjs --hold-reset --verify --workdir '<مجلد العمل المعتمد>'
 ```
 
-الحجز على رأس 226 يرفض سجل 225 وكل سجل ناقص أو زائد. تقرير التحقق والنسخة يجب أن يطابقا بعضهما وحالة المصدر عند بدء الحجز.
+الحجز على رأس 227 يرفض سجل 226 وكل سجل ناقص أو زائد. تقرير التحقق والنسخة يجب أن يطابقا بعضهما وحالة المصدر عند بدء الحجز.
 
-11. cleanup وحدها نشطة والطلبات مغلقة. أثبت آخر كتابة، ثم خذ Backup226 فاصلة واسترجعها مع تطابق صارم، واحفظ بصمتها مستقلة. كتابة جديدة أو فشل الحماية يوقف RESET.
+11. cleanup وحدها نشطة والطلبات مغلقة. أثبت آخر كتابة، ثم خذ Backup227 فاصلة واسترجعها مع تطابق صارم، واحفظ بصمتها مستقلة. كتابة جديدة أو فشل الحماية يوقف RESET.
 
 ```powershell
 powershell.exe -NoProfile -File scripts/operations/frankfurt-backup-owner.ps1 -Mode Status
@@ -98,12 +115,12 @@ powershell.exe -NoProfile -File scripts/operations/frankfurt-backup-owner.ps1 -M
 
 أوامر النسخ الرسمية تعمل بـ`powershell.exe` كما هي؛ أي سكربت تشغيل خارجي يُشغّل بـ`pwsh` 7 أو يصرّح `UTF8` عند قراءة JSON والمسارات العربية. لا تضع كلمة سر أو عبارة أرشيف في سطر أمر أو تقرير.
 
-12. نفّذ RESET226 بالترتيب المبين أدناه. قارن أعداد dry-run ومعرّف المالك مع النسخة الفاصلة قبل توقيع apply. يلزم ok:true و complete:true و226/186. عند توقف جزئي احفظ العلامة واتبع الاستئناف الرسمي فقط. بعده وقّع **«الوضع ON مُثبت»**؛ لا تمرّ بـOFF. النشر له إذن مستقل؛ عند الإذن يبقى المتجر مغلقاً وواجهات المعاينة معزولة.
+12. نفّذ RESET227 بالترتيب المبين أدناه. قارن أعداد dry-run ومعرّف المالك مع النسخة الفاصلة قبل توقيع apply. يلزم ok:true و complete:true و227/187. عند توقف جزئي احفظ العلامة واتبع الاستئناف الرسمي فقط. بعده وقّع **«الوضع ON مُثبت»**؛ لا تمرّ بـOFF. النشر له إذن مستقل؛ عند الإذن يبقى المتجر مغلقاً وواجهات المعاينة معزولة.
 
 ```powershell
-node scripts/operations/frankfurt-owner-reset226.mjs --plan --workdir '<مجلد العمل المعتمد>' --reference '<مسار local-reference-through226-ready.json>'
-node scripts/operations/frankfurt-owner-reset226.mjs --dry-run --workdir '<مجلد العمل المعتمد>' --reference '<مسار local-reference-through226-ready.json>' --owner-id '<UUID المالك>'
-node scripts/operations/frankfurt-owner-reset226.mjs --apply --workdir '<مجلد العمل المعتمد>' --reference '<مسار local-reference-through226-ready.json>' --owner-id '<UUID المالك>'
+node scripts/operations/frankfurt-owner-reset227.mjs --plan --workdir '<مجلد العمل المعتمد>' --reference '<مسار local-reference-through227-ready.json>'
+node scripts/operations/frankfurt-owner-reset227.mjs --dry-run --workdir '<مجلد العمل المعتمد>' --reference '<مسار local-reference-through227-ready.json>' --owner-id '<UUID المالك>'
+node scripts/operations/frankfurt-owner-reset227.mjs --apply --workdir '<مجلد العمل المعتمد>' --reference '<مسار local-reference-through227-ready.json>' --owner-id '<UUID المالك>'
 ```
 
 للاستئناف بعد توقف جزئي استخدم الأمر نفسه مع `--resume` بدل `--apply` على المجلد والمرجع ومعرّف المالك أنفسهم، فقط إذا قبله الحارس.

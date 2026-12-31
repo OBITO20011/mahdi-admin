@@ -1,0 +1,1267 @@
+{
+  "format": 1,
+  "baseline": "8293c6d0ea89807e39e49cdb9e75843a358eb0c2",
+  "entries": {
+    "docs/agent/project-state.json": {
+      "before": "0629de03e570de5ab47342a618828e9ee45f4394542d1ec097b77f2c390c82ba",
+      "after": "112c012b27032bfe84fd1b8619b9d76b1cfbdfbc208a6fd70722ada07840ed1d",
+      "inverse": [
+        {
+          "start": 3,
+          "afterCount": 1,
+          "beforeLines": [
+            "  \"branch\": \"claude/telegram-video-20261231\","
+          ]
+        },
+        {
+          "start": 16,
+          "afterCount": 1,
+          "beforeLines": [
+            "  \"currentPhase\": \"ON226_PARCEL_INTEGRITY\","
+          ]
+        },
+        {
+          "start": 95,
+          "afterCount": 1,
+          "beforeLines": [
+            "  \"migrationCeiling\": 226,"
+          ]
+        },
+        {
+          "start": 240,
+          "afterCount": 1,
+          "beforeLines": [
+            "  \"currentTableReadinessEvidence\": \"docs/operations/TABLE_ACCESS_AFTER_226.json\","
+          ]
+        },
+        {
+          "start": 263,
+          "afterCount": 1,
+          "beforeLines": [
+            "    \"manifestSha256\": \"1631bb5e7169ec46ee50fb51cbddf7d18959737662729be6e675b2d91d4e1169\","
+          ]
+        },
+        {
+          "start": 275,
+          "afterCount": 2,
+          "beforeLines": [
+            "      225"
+          ]
+        },
+        {
+          "start": 278,
+          "afterCount": 3,
+          "beforeLines": [
+            "    \"resetCommand\": \"frankfurt-owner-reset226\",",
+            "    \"upgradeCommand\": \"frankfurt-owner-upgrade226\",",
+            "    \"readyReferenceName\": \"local-reference-through226-ready.json\""
+          ]
+        },
+        {
+          "start": 328,
+          "afterCount": 3,
+          "beforeLines": [
+            "  \"phaseON226_PARCEL_INTEGRITYImplementationAllowed\": true"
+          ]
+        }
+      ]
+    },
+    "docs/operations/GO_LIVE_CUTOVER_AR.md": {
+      "before": "7d56989193c9619a58d223af42267e934382919aaa92abb65e4dfd02e80ad569",
+      "after": "4e506784b8791ead97594b2f318d774213e446f417b75cc95aec1798bb3b184b",
+      "inverse": [
+        {
+          "start": 27,
+          "afterCount": 1,
+          "beforeLines": [
+            "1. ثبّت SHA main و CI الكامل و Gitleaks والنسخ. ابنِ مراجع 222/223/224/225/226 الخمسة من **الرأس نفسه** واعتمد بصماتها، ثم اختبر أوامر dry-run. مرجع 226 فيه 186 migration من دون 221، و707 دوال عامة و13 عضواً في Realtime. جهّز D−1/226 قبل نافذة أ بواسطة `scripts/operations/d1-reference226-kit.ps1`. اعتمد البصمة وثبّتها بالمسار الرسمي فقط بعد إذن المالك، وأعد مطابقتها بعد حماية 226. لا تغيّر الرأس بين المرحلتين؛ أي تغيير يوقف ب لمراجعة أثره والمرجع، ولا يعني إعادة RESET تلقائياً."
+          ]
+        },
+        {
+          "start": 34,
+          "afterCount": 1,
+          "beforeLines": [
+            "بالنسبة لخلل المسح قرب 00:00 UTC (03:00 عمّان): الإصلاح `4639aa10` موجود، وRESET226 يستعمل مقارنة حرفية للكتالوج داخل القاعدة نفسها؛ اختبار `tests/reset-catalog-midnight.test.ts` يغطي العبور ورفض التغييرات الحقيقية. توقيت محافظ مقترح لنافذة 75 دقيقة: **00:30–01:45 عمّان**، أي **21:30–22:45 UTC من اليوم السابق**. ليس هذا شرطاً جديداً للحارس أو ضماناً لزمن فرانكفورت؛ أي اختلاف حقيقي يظل سبباً للتوقف."
+          ]
+        },
+        {
+          "start": 56,
+          "afterCount": 1,
+          "beforeLines": [
+            "9أ. **225/185 إلى 226/186.** الترتيب هو المعاينة، فحص التسجيل القرائي، Backup225 مع Restore مطابق، ثم apply. بعدها Backup226 وRestore صارم وverify-only. تأكد من `ok:true` و`complete:true`، و186 migration وآخرها 226 وغياب 221، وتحقق من سحب صلاحية التنفيذ المباشر عن v4 وv5 من `authenticated` و`anon` و`PUBLIC`. يظل كاتب هويات النكهات 226 متاحاً للمالك في الإعداد المفتوح. أعد مطابقة مرجع D−1/226 مع الرأس والبصمة. توقيع التحقق........ SHA النسخة........"
+          ]
+        },
+        {
+          "start": 75,
+          "afterCount": 1,
+          "beforeLines": [
+            "### أ 2. فحص Storage والنسخة الفاصلة و RESET226"
+          ]
+        },
+        {
+          "start": 77,
+          "afterCount": 18,
+          "beforeLines": [
+            "10. شغّل [RESET224_STORAGE_CAPABILITY_READ_ONLY.sql](RESET224_STORAGE_CAPABILITY_READ_ONLY.sql) بدور تنفيذ RESET. النتيجة الآمنة:actor=postgres و session_actor=postgres و policy_configuration_allows=true. أي اختلاف يوقف التصفير. حراس RESET226 تبقى كما هي."
+          ]
+        },
+        {
+          "start": 98,
+          "afterCount": 2,
+          "beforeLines": [
+            "node scripts/operations/frankfurt-owner-cutover-hold225.mjs --hold-reset --dry-run --workdir '<مجلد العمل المعتمد>' --verify-report '<تقرير verify-only226>' --backup-evidence '<تقرير Backup226 المطابق>'",
+            "node scripts/operations/frankfurt-owner-cutover-hold225.mjs --hold-reset --apply --workdir '<مجلد العمل المعتمد>' --verify-report '<تقرير verify-only226>' --backup-evidence '<تقرير Backup226 المطابق>'"
+          ]
+        },
+        {
+          "start": 103,
+          "afterCount": 1,
+          "beforeLines": [
+            "الحجز على رأس 226 يرفض سجل 225 وكل سجل ناقص أو زائد. تقرير التحقق والنسخة يجب أن يطابقا بعضهما وحالة المصدر عند بدء الحجز."
+          ]
+        },
+        {
+          "start": 105,
+          "afterCount": 1,
+          "beforeLines": [
+            "11. cleanup وحدها نشطة والطلبات مغلقة. أثبت آخر كتابة، ثم خذ Backup226 فاصلة واسترجعها مع تطابق صارم، واحفظ بصمتها مستقلة. كتابة جديدة أو فشل الحماية يوقف RESET."
+          ]
+        },
+        {
+          "start": 117,
+          "afterCount": 1,
+          "beforeLines": [
+            "12. نفّذ RESET226 بالترتيب المبين أدناه. قارن أعداد dry-run ومعرّف المالك مع النسخة الفاصلة قبل توقيع apply. يلزم ok:true و complete:true و226/186. عند توقف جزئي احفظ العلامة واتبع الاستئناف الرسمي فقط. بعده وقّع **«الوضع ON مُثبت»**؛ لا تمرّ بـOFF. النشر له إذن مستقل؛ عند الإذن يبقى المتجر مغلقاً وواجهات المعاينة معزولة."
+          ]
+        },
+        {
+          "start": 120,
+          "afterCount": 3,
+          "beforeLines": [
+            "node scripts/operations/frankfurt-owner-reset226.mjs --plan --workdir '<مجلد العمل المعتمد>' --reference '<مسار local-reference-through226-ready.json>'",
+            "node scripts/operations/frankfurt-owner-reset226.mjs --dry-run --workdir '<مجلد العمل المعتمد>' --reference '<مسار local-reference-through226-ready.json>' --owner-id '<UUID المالك>'",
+            "node scripts/operations/frankfurt-owner-reset226.mjs --apply --workdir '<مجلد العمل المعتمد>' --reference '<مسار local-reference-through226-ready.json>' --owner-id '<UUID المالك>'"
+          ]
+        }
+      ]
+    },
+    "scripts/agent/lib.mjs": {
+      "before": "521776471e940c4b641003b21ba6ddc8df59bbfc38f550d179c32afc57253782",
+      "after": "013d400706a3bfd5e9daf2358399ce06b429d74e8c7b62b27953284ea83d3ae2",
+      "inverse": [
+        {
+          "start": 111,
+          "afterCount": 1,
+          "beforeLines": [
+            "    integrationPins: Object.fromEntries([160,161,162,163,164,170,171,180,181,182,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,219,220,222,223,224,225,226].map(number => {"
+          ]
+        }
+      ]
+    },
+    "scripts/agent/preflight.mjs": {
+      "before": "4fd1d80ec61fa9cfaeb7b269d2a5ecde3692ad610f84a8d833d61da642daa174",
+      "after": "ba15d0ec2a50047cad2519d1387f38a55a0a234d6fb105a31774cd61fe7508c9",
+      "inverse": [
+        {
+          "start": 13,
+          "afterCount": 1,
+          "beforeLines": [
+            "for(const number of [160,161,162,163,164,170,171,180,181,182,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,219,220,222,223,224,225,226]) {"
+          ]
+        }
+      ]
+    },
+    "scripts/audit/run-service-access-diagnostic.mjs": {
+      "before": "d9519cceea6901d1340dfa876efd3918e94b003d63625b9e2283c6ff53df123f",
+      "after": "731e6caaeeccb9a779c6e60480b5f01b5834cd8084e1025e62765f471a102489",
+      "inverse": [
+        {
+          "start": 30,
+          "afterCount": 1,
+          "beforeLines": [
+            "assert.ok([198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,219,220,222,223,224,225,226].includes(migrationCeiling),'APPROVED_SERVICE_AUDIT_CEILING_REQUIRED');"
+          ]
+        }
+      ]
+    },
+    "scripts/audit/run-table-access-diagnostic.mjs": {
+      "before": "8d3ba5fb4ecffb21e341561e17d7f588b06855335cb3b898da77e0dd0a2a670c",
+      "after": "3361d460729fb568010dd5de89e3b4adddf9337d4d70d305a89eee588f63b315",
+      "inverse": [
+        {
+          "start": 26,
+          "afterCount": 1,
+          "beforeLines": [
+            "assert.ok([138,150,164,171,182,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,219,220,222,223,224,225,226].includes(ceiling),'ONLY_APPROVED_AUDIT_CEILINGS');"
+          ]
+        }
+      ]
+    },
+    "scripts/audit/source-before-storefront-search.mjs": {
+      "before": "4374e350a7c08a34823d3e1601de4457adf4e9d2a0036095dc5efd955bcc49f2",
+      "after": "ebf481b331e15aaa9a89b915f2fbbd32bbd00309ab65a5022483501512b30b6b",
+      "inverse": [
+        {
+          "start": 4,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 32,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 52,
+          "afterCount": 1,
+          "beforeLines": [
+            "  return rows.flatMap(row => {"
+          ]
+        },
+        {
+          "start": 55,
+          "afterCount": 1,
+          "beforeLines": [
+            "    assert.equal(sha256(current(row.file)), pin.after, 'STOREFRONT_SEARCH_HISTORY_SOURCE_CHANGED:' + row.file);"
+          ]
+        },
+        {
+          "start": 69,
+          "afterCount": 1,
+          "beforeLines": [
+            "  return files.filter(file => {"
+          ]
+        },
+        {
+          "start": 87,
+          "afterCount": 1,
+          "beforeLines": [
+            "    const raw = current(file);"
+          ]
+        }
+      ]
+    },
+    "scripts/backup/complete-backup.mjs": {
+      "before": "8ae398310f9fd5754ea736e3213e95dc372be5eaa6534a5df43cc0b00f08e61f",
+      "after": "ce9cc9dbd7c223b940ef87b429876d49ad158756cb6505608443c9de669f6d28",
+      "inverse": [
+        {
+          "start": 58,
+          "afterCount": 1,
+          "beforeLines": [
+            "  if(['223','224','225','226'].includes(history.at(-1)))schemas.push('sales_lite3');"
+          ]
+        },
+        {
+          "start": 60,
+          "afterCount": 1,
+          "beforeLines": [
+            "  assert.equal(hasCounterSchema,['223','224','225','226'].includes(history.at(-1)),'BACKUP_COUNTER_SCHEMA_HISTORY_MISMATCH');"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/build-acl-reference224.mjs": {
+      "before": "e2d39cde8fcf0a26242862a79ecb623642d325f8a6ac0e1e59e841a4c506495c",
+      "after": "3e94da912a3d41f1dba232cccdb81596adbdb310c7e3242a947e3fce32dd866f",
+      "inverse": [
+        {
+          "start": 43,
+          "afterCount": 1,
+          "beforeLines": [
+            " if([225,226].includes(operationalSchema.ceiling)){assertSupportedUpgrade225(224);manifest=manifest.filter(unit=>Number(unit.name.slice(0,3))<=224);}"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/build-acl-reference226.mjs": {
+      "before": "3c2e79cefe3901f1e8d74470939833017a67c40e253c045987833cc7ef8cad59",
+      "after": "bad1b54a2aa6b958d63981b182d9d733c1f81755d320a8931c11af9b4892cf32",
+      "inverse": [
+        {
+          "start": 7,
+          "afterCount": 2,
+          "beforeLines": [
+            "import {operationalManifest} from './operational-schema.mjs';"
+          ]
+        },
+        {
+          "start": 41,
+          "afterCount": 1,
+          "beforeLines": [
+            " const manifest=await operationalManifest();"
+          ]
+        },
+        {
+          "start": 50,
+          "afterCount": 1,
+          "beforeLines": [
+            " const proof=JSON.parse(proofText),source=await inventory(),final=prefixes[226];"
+          ]
+        },
+        {
+          "start": 52,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.equal(canonicalLf(await readFile(path.join(output,'DB_FUNCTIONS226.md'),'utf8')),functionText,'EXACT226_FUNCTION_REFERENCE');"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/frankfurt-owner-cutover-hold225.mjs": {
+      "before": "f07662a1774312291a55d772354e643669a9b3ee151b21f03ae8085104fb9184",
+      "after": "461e11fae448cd7518419694a370aa3c4a36790e2a75639b9ed6c4e799404a59",
+      "inverse": [
+        {
+          "start": 11,
+          "afterCount": 1,
+          "beforeLines": [
+            "import {read226BackupEvidence} from './upgrade225-protection.mjs';"
+          ]
+        },
+        {
+          "start": 16,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 22,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 65,
+          "afterCount": 2,
+          "beforeLines": [
+            " assert.equal(Boolean(options.backupEvidence),transitioning&&operationalSchema.ceiling===226,",
+            "  'CUTOVER_HOLD_RESET_BACKUP226_EVIDENCE_REQUIRED');"
+          ]
+        },
+        {
+          "start": 76,
+          "afterCount": 1,
+          "beforeLines": [
+            " const files={220:181,225:185,226:186}[ceiling];"
+          ]
+        },
+        {
+          "start": 140,
+          "afterCount": 5,
+          "beforeLines": [
+            " if(ceiling===226){",
+            "  assert.ok(backupEvidence,'CUTOVER_HOLD_RESET_BACKUP226_EVIDENCE_REQUIRED');",
+            "  const backup=await read226BackupEvidence(backupEvidence,226);",
+            "  assert.equal(backup.sha256,verified.protection.afterArchiveSha256,'CUTOVER_HOLD_BACKUP226_ARCHIVE_CHANGED');",
+            "  assert.equal(backup.sourceEvidenceSha256,verified.protection.afterSourceEvidenceSha256,'CUTOVER_HOLD_BACKUP226_SOURCE_CHANGED');"
+          ]
+        },
+        {
+          "start": 189,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.ok([225,226].includes(resetCeiling),'CUTOVER_HOLD_RESET_CEILING_UNSUPPORTED');"
+          ]
+        },
+        {
+          "start": 223,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.ok([225,226].includes(resetCeiling),'CUTOVER_HOLD_RESET_CEILING_UNSUPPORTED');"
+          ]
+        },
+        {
+          "start": 233,
+          "afterCount": 2,
+          "beforeLines": []
+        }
+      ]
+    },
+    "scripts/operations/frankfurt-owner-upgrade224.mjs": {
+      "before": "62bc6d95a857a9bbeb1c7800ff9b2669c6c06e930841cb269c82d49b7023f848",
+      "after": "a6a7d51794a2ec249bca3f4b3ea5cde1077e32b8240b301fe39e08387055897e",
+      "inverse": [
+        {
+          "start": 150,
+          "afterCount": 1,
+          "beforeLines": [
+            " if([225,226].includes(operationalSchema.ceiling))assertSupportedUpgrade225(224);"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/frankfurt-owner-upgrade225.mjs": {
+      "before": "171fb8218ec5e1a1e1245bd7c186f256fc513ab52e2615843e66618927a2bfe3",
+      "after": "097f0714cb017fda409b52ef386ccda17a547b1153877617340715c07e00858a",
+      "inverse": [
+        {
+          "start": 19,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 153,
+          "afterCount": 2,
+          "beforeLines": [
+            " if(operationalSchema.ceiling===226)assertSupportedUpgrade226(225);"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/frankfurt-owner-upgrade226.mjs": {
+      "before": "52cee913761c1d7b90b5c369de8abcbd83dd9744399cb4c4695529e3b885888b",
+      "after": "a5f6f9081eb548cac43e53306da9c7425d5fb57e1e236c427e5c7061bc5e8037",
+      "inverse": [
+        {
+          "start": 17,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 142,
+          "afterCount": 3,
+          "beforeLines": [
+            " await manifest();assert.equal(operationalSchema.upgradeCommand,'frankfurt-owner-upgrade226','UPGRADE_ADAPTER_NOT_CURRENT');"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/frankfurt-reference224.mjs": {
+      "before": "71f21c5fdbdd618c4cd9a41b75f49d29aea4d98fe5d43c4bf81693cf26a952ac",
+      "after": "fe43ef1d3346f83c7d9332eb3c69c561c1df2c0e890e048f128300a30ac95e98",
+      "inverse": [
+        {
+          "start": 72,
+          "afterCount": 1,
+          "beforeLines": [
+            " if([225,226].includes(operationalSchema.ceiling)){assertSupportedUpgrade225(224);manifest=manifest.filter(unit=>Number(unit.name.slice(0,3))<=224);}"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/frankfurt-reference226.mjs": {
+      "before": "c81ad6f39915bce351657d7a4860f7481ca750119887c5057c6465a17eb74b06",
+      "after": "9eb2bd44c3d5551e510b673e2fcde72a33e9b7505b87438796b9782e293f6162",
+      "inverse": [
+        {
+          "start": 5,
+          "afterCount": 2,
+          "beforeLines": [
+            "import {operationalManifest,operationalSchema} from './operational-schema.mjs';"
+          ]
+        },
+        {
+          "start": 76,
+          "afterCount": 2,
+          "beforeLines": [
+            " assert.equal(operationalSchema.ceiling,226,'PARCEL226_CEILING_REQUIRED');",
+            " return assertReady226Reference(JSON.parse(await readFile(filename,'utf8')),await operationalManifest(),",
+            "  await readFile(path.join(root,parcel226ReadinessPath),'utf8'),await inventory());"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/function-reference225.mjs": {
+      "before": "098b0b1f7bc983e419f2b83e723a1aa85f170446b50e323b8dcd135e0f9b8269",
+      "after": "5b3a65040ed7bdeedb8daea8b9d9e04b8caf4b5831fd811ce43e8d45fc2cdb80",
+      "inverse": [
+        {
+          "start": 9,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 16,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 28,
+          "afterCount": 1,
+          "beforeLines": [
+            " const expected=ceiling===225?sourceBeforeParcel226(file,current):current;"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/reset225-foundation.mjs": {
+      "before": "4cfa98d7f2ce195c682754e71d8b4ad906595679a3621ab293752c01d7b4591e",
+      "after": "7585e507bcea0d8600e5eb61b58b1fae9c7453e2dadef7a97488b70c76ba77bf",
+      "inverse": [
+        {
+          "start": 143,
+          "afterCount": 1,
+          "beforeLines": [
+            " if([213,214,215,216,217,220,225,226].includes(migrationCeiling))allowed.push('ERP staff can read own product image metadata');"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/reset225-pg-cron-guard.mjs": {
+      "before": "16b79aeffc110e9e39054c0808e4643c942a2b9df2f238fa48a3e6abca134003",
+      "after": "c05ad78d1ba9e108252325580fefe23d45f3e44a4b0e9e98d19af44d6554901e",
+      "inverse": [
+        {
+          "start": 12,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.ok([225,226].includes(reference.migrationCeiling),'RESET225_CRON_SCOPE_REQUIRED');"
+          ]
+        },
+        {
+          "start": 54,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.ok([225,226].includes(reference.migrationCeiling),'RESET225_CRON_SCOPE_REQUIRED');"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/reset225-session.mjs": {
+      "before": "6076b7d6ed2d755968684a11c4290542162523c80d08acc3e04ddffceee3df7d",
+      "after": "b207e422799190f9177de9aae5d5822a163a3d616977faaae3c838c898edcc9f",
+      "inverse": [
+        {
+          "start": 24,
+          "afterCount": 2,
+          "beforeLines": [
+            "const markers=Object.freeze({214:reset214Marker,215:reset215Marker,216:reset216Marker,217:reset217Marker,219:reset219Marker,220:reset220Marker,222:reset222Marker,223:reset223Marker,224:reset224Marker,225:reset225Marker,226:reset226Marker});"
+          ]
+        },
+        {
+          "start": 110,
+          "afterCount": 1,
+          "beforeLines": [
+            " if([225,226].includes(session.reference.migrationCeiling))await verifyReset225DdlCapability(executor);"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/supported-upgrades224.mjs": {
+      "before": "68e6941b867ff5e33802f48f23adf7ec4af820cd45055ac8ff4524c11ba87f1b",
+      "after": "58968ba0e2fa6ef52a2b795f8d056f8f71b9269c5db1b27e5be0bf9f47948a00",
+      "inverse": [
+        {
+          "start": 5,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 10,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "scripts/operations/supported-upgrades225.mjs": {
+      "before": "e47b7e4f76cf3758be66948ecabbe1be7e6faad834073dc91a4c633943288fa2",
+      "after": "681b59a9bb776287e50063278d570defc7f2d3fcdfc98e1dbc6e7529ca849002",
+      "inverse": [
+        {
+          "start": 5,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 10,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "scripts/operations/supported-upgrades226.mjs": {
+      "before": "c1cf6d30ae56ffdea0f66a66bfa3f8763bfb188fe88c65610e2720296174a591",
+      "after": "725097768357c3ae4840cfb9f6e78ad2697ed573dcad15b4165006d4c15f4254",
+      "inverse": [
+        {
+          "start": 2,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 7,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "scripts/operations/trial-reset225-core.mjs": {
+      "before": "eca0e8d3f68c24d7fbc0efa307f361a0fce5446d2bbbcb12b7a0ec737b6ff309",
+      "after": "75f0c649d8a477c5e71bec23b2e3be247ef7a508ef14f9e4bb05ae97202ef077",
+      "inverse": [
+        {
+          "start": 18,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 43,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 45,
+          "afterCount": 2,
+          "beforeLines": [
+            "export const captureReset226=options=>{assertCurrentResetReference(options.reference);return captureRetainedReset(options,policy226);};"
+          ]
+        },
+        {
+          "start": 92,
+          "afterCount": 2,
+          "beforeLines": [
+            "export const reset226WithExecutor=options=>{assertCurrentResetReference(options.reference);return runRetainedReset(options,policy226);};"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/two-stage225.mjs": {
+      "before": "46c6363f8f11eea4dc89422b7dc336caa50904226754e92f00e6546eb0497b4b",
+      "after": "806d0c068b3bd2a94a944730cdd491f813a77ea14606a436de23e97e6818d115",
+      "inverse": [
+        {
+          "start": 11,
+          "afterCount": 1,
+          "beforeLines": [
+            "const historyFiles=Object.freeze({225:185,226:186});"
+          ]
+        }
+      ]
+    },
+    "scripts/operations/upgrade225-protection.mjs": {
+      "before": "5d2e095dcf5713eedf65236bb18440fe0a32c19f5ec2668c7f1209373d435af6",
+      "after": "04cc48891b1338669b63932df41e3e5283d38aceba614e2e49280b95453d8dce",
+      "inverse": [
+        {
+          "start": 7,
+          "afterCount": 1,
+          "beforeLines": [
+            "const historyFiles=Object.freeze({224:184,225:185,226:186});"
+          ]
+        },
+        {
+          "start": 10,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 25,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "scripts/operations/upgrade225-registration.mjs": {
+      "before": "b182c4bee350fa6c86a8c643caae3e3df2eeab312ff4aae73ce4f295f98cf2ab",
+      "after": "d77f544bca26c18af38068ecea02419d3e1afe98e7c64dd5621e947054cf61da",
+      "inverse": [
+        {
+          "start": 41,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 62,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 100,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "scripts/testing/capture-inventory226-catalog.mjs": {
+      "before": "3df46b216556fe3e5f23c8deed851d2d749aadbc927857b394eba2e9ff8a10d6",
+      "after": "2605793c0b494e13d0ef19cce69fb8db8064a3b5b2986f164e8888d3f62664d2",
+      "inverse": [
+        {
+          "start": 13,
+          "afterCount": 1,
+          "beforeLines": [
+            "import {operationalManifest} from '../operations/operational-schema.mjs';"
+          ]
+        },
+        {
+          "start": 27,
+          "afterCount": 1,
+          "beforeLines": [
+            " const manifest=await operationalManifest();"
+          ]
+        }
+      ]
+    },
+    "scripts/testing/generate-independent-prices222-catalog.mjs": {
+      "before": "341e5be633e2aeb857c98be43bc164377747051194885653ba54f972c1732e0d",
+      "after": "6e4f70bd806366d5436200ce6de8ceacbfef9fb48bcb99165502c50b149bbc20",
+      "inverse": [
+        {
+          "start": 15,
+          "afterCount": 1,
+          "beforeLines": [
+            "assert.ok([222,223,224,225,226].includes(Number(currentManifest.at(-1).name.slice(0,3))),'CATALOG222_UNKNOWN_SOURCE_CEILING');"
+          ]
+        }
+      ]
+    },
+    "scripts/testing/inventory225-local.mjs": {
+      "before": "758f3f7f6c21696025da4b96886eebedf30b1b5e37392167973f7ead5e31ddf5",
+      "after": "2d8caf4115c7ae1dc78fd15583721fad9e4b32c06142da01a35e4b1cc6899d96",
+      "inverse": [
+        {
+          "start": 30,
+          "afterCount": 2,
+          "beforeLines": [
+            " assert.ok([224,225,226].includes(ceiling),'INVENTORY225_LOCAL_CEILING');",
+            " const projects={reference:'nawasrah-inv225-reference-test',tables:'nawasrah-table-audit-c225-test',services:'nawasrah-service-audit-c225-test',upgrade:'nawasrah-owner-upgrade225-test',upgrade226:'nawasrah-owner-upgrade226-test',reset:'nawasrah-reset225-resume-test'};"
+          ]
+        },
+        {
+          "start": 35,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.equal(manifest.length,{224:184,225:185,226:186}[ceiling]);"
+          ]
+        },
+        {
+          "start": 46,
+          "afterCount": 1,
+          "beforeLines": [
+            " const offset={reference:8000,tables:9000,services:7000,upgrade:10000,upgrade226:10000,reset:11000}[purpose];"
+          ]
+        }
+      ]
+    },
+    "scripts/testing/legacy219-restore-lifecycle220.mjs": {
+      "before": "b7b8613d666b181de02bcd0393a85019bca54d1b802a323212d74a1d589871f7",
+      "after": "2f0a5cdba26b2b809f4cb3123cd89eea0588ba91b2725e1a47b2654cac1a5d23",
+      "inverse": [
+        {
+          "start": 6,
+          "afterCount": 1,
+          "beforeLines": [
+            "export async function proveRehearsal219Lifecycle(options){const root=path.resolve(import.meta.dirname,'../..'),state=JSON.parse(await readFile(path.join(root,'docs/agent/project-state.json'),'utf8'));if(![220,222,223,224,225,226].includes(state.migrationCeiling))return original(options);const view=await prepareWorkbookRuntimeView({schemaOnly:true});try{const legacy=await import(pathToFileURL(path.join(view.root,'scripts/testing/rehearsal219-lifecycle.mjs')).href);return{...await legacy.proveRehearsal219Lifecycle(options),contractFixture:{sourceHead:view.head,ceiling:219,removedOnlyReviewedMigrations:view.removedOnlyReviewedMigrations,originalOwnerToolsUnchanged:true,currentBackupRestoreBeforeAfterUnchanged:true}};}finally{await cleanupWorkbookRuntimeView(view.root);}}"
+          ]
+        }
+      ]
+    },
+    "scripts/testing/product-workbook-runtime-view.mjs": {
+      "before": "74864187a978f9bb208aacab8117401426b328471c8ec2150863371f9a8c0771",
+      "after": "db0ed6eb7cd466806db0973f4def256a676229615052ba061913befe3c2ce216",
+      "inverse": [
+        {
+          "start": 5,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 101,
+          "afterCount": 11,
+          "beforeLines": []
+        }
+      ]
+    },
+    "scripts/testing/run-home219-operations-gates.mjs": {
+      "before": "733ab4965a0e7c99c6c0b65839da26fcff9c9700c62648298156fb56feb2d08e",
+      "after": "eacdba48a20e1619be28b001e4c917fe2adcf53f316bdf9286eaac26e18dc9d1",
+      "inverse": [
+        {
+          "start": 7,
+          "afterCount": 1,
+          "beforeLines": [
+            "if([220,222,223,224,225,226].includes(JSON.parse(await readFile(path.join(root,'docs/agent/project-state.json'),'utf8')).migrationCeiling)){const view=await prepareWorkbookRuntimeView({schemaOnly:true});try{const result=await exec(process.execPath,['scripts/testing/run-home219-operations-gates.mjs',...process.argv.slice(2)],{cwd:view.root,windowsHide:true,maxBuffer:32*1024**2});process.stdout.write(result.stdout);process.stderr.write(result.stderr);}finally{await cleanupWorkbookRuntimeView(view.root);}process.exit(0);}"
+          ]
+        }
+      ]
+    },
+    "scripts/testing/run-owner-upgrade220-runtime.mjs": {
+      "before": "bde7d6f29f9f1d47520baaf38819f1a9f80ffa8d83efd16b4518f3cc9cae341c",
+      "after": "eda19db980e0e5329e1beba90b4768e9419512bbea1018e0a599163eab7695b8",
+      "inverse": [
+        {
+          "start": 85,
+          "afterCount": 1,
+          "beforeLines": [
+            " if([225,226].includes(operationalSchema.ceiling))await withLegacy224OwnerTools(root,async checkout=>{"
+          ]
+        }
+      ]
+    },
+    "scripts/testing/run-reset220-cli-contract.mjs": {
+      "before": "7b84752baec3fe12dd92b50eb91e9a94bb9cc23e2d6f05994c736bdbfd9fccb4",
+      "after": "ee22cf5f12e9e1e412afacb407936251b793b43abcd0f3b021d918f035bd5828",
+      "inverse": [
+        {
+          "start": 11,
+          "afterCount": 1,
+          "beforeLines": [
+            "const r=[225,226].includes(operationalSchema.ceiling)?await withLegacy224OwnerTools(root,runPlan):await runPlan(root);"
+          ]
+        }
+      ]
+    },
+    "scripts/testing/run-reset224-runtime.mjs": {
+      "before": "fde4d8524c6535a0c93f0c710c584904a422a4e7c907c2b40ecda9e169cd5369",
+      "after": "398627ac3ab2c047085cafc573eb7557d5af74b2d698d4803422208147a95ef7",
+      "inverse": [
+        {
+          "start": 30,
+          "afterCount": 1,
+          "beforeLines": [
+            "if([225,226].includes(operationalSchema.ceiling)){"
+          ]
+        }
+      ]
+    },
+    "scripts/testing/run-supported-upgrades224-proof.mjs": {
+      "before": "b93a6a5e2778f7acab73359da523af852f6dc4e2063312e734aa5e39387b5976",
+      "after": "9efc1f3d85248c481476a3ab5efa936dac97ead8975ea803eaf64c26f831de78",
+      "inverse": [
+        {
+          "start": 65,
+          "afterCount": 1,
+          "beforeLines": [
+            "    const historicalReset=[225,226].includes(operationalSchema.ceiling)&&row.script==='scripts/operations/frankfurt-owner-reset224.mjs';"
+          ]
+        }
+      ]
+    },
+    "supabase/functions/_shared/owner-telegram-messages.ts": {
+      "before": "33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372",
+      "after": "acaff4b658db266a3dee323617d4d51b52f22a017525fd971a5256279a728f55",
+      "inverse": [
+        {
+          "start": 2,
+          "afterCount": 1,
+          "beforeLines": [
+            "// Owner-approved wording (2026-12-31) for the five messages he reads most."
+          ]
+        },
+        {
+          "start": 150,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 154,
+          "afterCount": 2,
+          "beforeLines": [
+            "    `🔖 رقم الوردية: ${safe(p.shiftNumber)}\\n🕐 وقت الإغلاق: ${dateParts(p.closedAt)?.time ?? missing}`,"
+          ]
+        },
+        {
+          "start": 165,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 169,
+          "afterCount": 1,
+          "beforeLines": [
+            "    `🔖 رقم الطلب: ${safe(p.orderNumber)}\\n📍 المنطقة: ${zone}\\n💳 الدفع: ${payment}`,"
+          ]
+        },
+        {
+          "start": 187,
+          "afterCount": 22,
+          "beforeLines": []
+        },
+        {
+          "start": 218,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 235,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "tests/bulk-product-images-contracts.test.ts": {
+      "before": "7207106519ef86feb5c33da103c2f32fb51b447fa285b1ae36457e2245bb1654",
+      "after": "a452508e2d2390d5e1716508d32580266c7c58e89c0948cad30dc2a2c3084a5e",
+      "inverse": [
+        {
+          "start": 29,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.equal(proof.migrationCeiling,226);assert.equal(proof.migrationCeiling,state.migrationCeiling);assert.equal(table.migrationCeiling,state.migrationCeiling);assert.equal(proof.applicationReady,true);assert.equal(proof.infrastructureOk,true);assert.equal(proof.managedAccess,false);assert.deepEqual(proof.sourceHashes,table.sources);assert.deepEqual(proof.coverage,verifyProbeCoverage(table,proof.results));"
+          ]
+        }
+      ]
+    },
+    "tests/cutover-hold226.test.ts": {
+      "before": "e436777e8057da632394c2e8b8e83d6ab10814f7669c754b660e958124955141",
+      "after": "6d20e937b70856e8e638d709b9210b8c6ad41c177c29387025c9253b24f43e35",
+      "inverse": [
+        {
+          "start": 7,
+          "afterCount": 1,
+          "beforeLines": [
+            "import {cutoverHoldJobs,cutoverHoldWithExecutor,parseCutoverHoldArgs,runCutoverHold225} from '../scripts/operations/frankfurt-owner-cutover-hold225.mjs';"
+          ]
+        },
+        {
+          "start": 9,
+          "afterCount": 1,
+          "beforeLines": [
+            "import {operationalManifest} from '../scripts/operations/operational-schema.mjs';"
+          ]
+        },
+        {
+          "start": 11,
+          "afterCount": 0,
+          "beforeLines": [
+            "import {documentedCutoverCommands} from '../scripts/testing/cutover-command-contract.mjs';"
+          ]
+        },
+        {
+          "start": 14,
+          "afterCount": 1,
+          "beforeLines": [
+            "const manifest=await operationalManifest();"
+          ]
+        },
+        {
+          "start": 18,
+          "afterCount": 1,
+          "beforeLines": [
+            "test('the current owner command requires 226 and both protection files for RESET transition',async()=>{",
+            " const plan=await runCutoverHold225(['--hold-reset','--plan']);",
+            " assert.ok('historyCeiling' in plan&&'networkAccess' in plan);",
+            " assert.equal(plan.historyCeiling,226);",
+            " assert.equal(plan.networkAccess,false);",
+            " const upgradePlan=await runCutoverHold225(['--hold-upgrade','--plan']);",
+            " assert.ok('historyCeiling' in upgradePlan);",
+            " assert.equal(upgradePlan.historyCeiling,220);",
+            " assert.throws(()=>parseCutoverHoldArgs(['--hold-reset','--apply','--verify-report','proof']),/RESET_BACKUP226_EVIDENCE_REQUIRED/u);",
+            " assert.throws(()=>parseCutoverHoldArgs(['--hold-reset','--verify','--backup-evidence','backup']),/RESET_BACKUP226_EVIDENCE_REQUIRED/u);",
+            " assert.equal(parseCutoverHoldArgs(['--hold-reset','--dry-run','--verify-report','proof','--backup-evidence','backup']).mode,'dry-run');",
+            " assert.throws(()=>parseCutoverHoldArgs(['--hold-reset','--plan','--ceiling','225']),/CUTOVER_HOLD_UNKNOWN_OPTION/u);",
+            "});",
+            "",
+            "test('current RESET hold accepts exact 226 and refuses older, missing, duplicate and extra migrations before any write',async()=>{"
+          ]
+        },
+        {
+          "start": 97,
+          "afterCount": 0,
+          "beforeLines": [
+            "",
+            "test('current cutover runbook orders 226 protection before RESET hold and leaves a bounded recovery path',()=>{",
+            " const raw=readFileSync('docs/operations/GO_LIVE_CUTOVER_AR.md','utf8');",
+            " const commands=documentedCutoverCommands({GO_LIVE_CUTOVER_AR:raw});",
+            " const relevant=commands.map(x=>x.command).filter(x=>/upgrade226|--hold-reset|reset226/u.test(x));",
+            " let earlier=-1;",
+            " for(const marker of ['upgrade226.mjs --dry-run','upgrade226.mjs --preflight-registration','upgrade226.mjs --apply',",
+            "  'upgrade226.mjs --verify-only','upgrade226.mjs --resume-registration','--hold-reset --plan','--hold-reset --dry-run',",
+            "  '--hold-reset --apply','--hold-reset --verify','reset226.mjs --plan','reset226.mjs --dry-run','reset226.mjs --apply']){",
+            "  const after=relevant.findIndex(line=>line.includes(marker));assert.ok(after>earlier,marker);earlier=after;",
+            " }",
+            " for(const line of relevant.filter(x=>/--hold-reset --(?:apply|dry-run)/u.test(x)))parseCutoverHoldArgs(line.split(' ').slice(2).join(' ').match(/'[^']*'|\\S+/gu)!);",
+            " assert.match(raw,/SQL_APPLIED_REGISTRATION_PENDING[\\s\\S]*نقطة الرجوع هي Backup225/u);",
+            " assert.doesNotMatch(raw,/frankfurt-owner-reset225\\.mjs/u);",
+            "});"
+          ]
+        }
+      ]
+    },
+    "tests/independent-prices222-projection.test.ts": {
+      "before": "632d4f99c865309e109269a659d132126b0bc9f8355748d8d7a61ce130b3348a",
+      "after": "561881e0fadb04018d8c3260022134ec77691c4b1684ea40bb46aeb145b53a2b",
+      "inverse": [
+        {
+          "start": 18,
+          "afterCount": 1,
+          "beforeLines": [
+            "test('226 retains the explicit221 reservation, never arbitrary gaps or a221 backfill',()=>{"
+          ]
+        },
+        {
+          "start": 21,
+          "afterCount": 2,
+          "beforeLines": [
+            " assert.equal(state.migrationCeiling,226);assert.deepEqual(state.ownerDeferredAccountingMigrationNumbers,[221]);",
+            " assert.equal(assertMigrationNumbering(manifest,state).ceiling,226);"
+          ]
+        },
+        {
+          "start": 25,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.throws(()=>assertMigrationNumbering([...manifest,'227_unknown.sql'],state),/MIGRATION_GAP_OR_ABOVE_CEILING/);"
+          ]
+        }
+      ]
+    },
+    "tests/lite220-historical-test-view.test.ts": {
+      "before": "4198d9abba83d0abb9e791f2eabbe2215c1d49fd24e07a665d0e20e04a5d8ece",
+      "after": "d09fd04d96d7c30395d5d942d8e7acba662d0feb44a43353331f9c42d08d4f3f",
+      "inverse": [
+        {
+          "start": 1,
+          "afterCount": 2,
+          "beforeLines": [
+            "test('legacy metadata view requires exact full-state hash and never hides unknown query sites or source bytes',()=>{const raw=readFileSync('docs/agent/project-state.json','utf8'),sources=[{file:'src/UNKNOWN.ts',sha256:'unknown'}],entries=[{id:'UNKNOWN_QUERY'}],current={migrationCeiling:226,sources,entries};const old=historical220InventoryMetadata(current,raw);assert.equal(old.migrationCeiling,219);assert.equal(old.sources,sources);assert.equal(old.entries,entries);const changed=JSON.parse(raw);changed.UNKNOWN_AUTHORITY=true;assert.equal(historical220InventoryMetadata(current,JSON.stringify(changed)).migrationCeiling,226);assert.throws(()=>historical220InventoryMetadata({...current,migrationCeiling:219},raw));assert.equal(historical220Text('src/UNKNOWN.ts','UNKNOWN_BODY'),'UNKNOWN_BODY');const script='scripts/testing/maintenance-db-contract.mjs',known=readFileSync(script,'utf8');assert.equal(historical220Text(script,known+'\\nUNKNOWN_BYTE'),known+'\\nUNKNOWN_BYTE');});",
+            "test('actual226 unprojected table source/role evidence covers all193 real HTTP probes with zero errors',async()=>{const source=await inventory(),stored=JSON.parse(readFileSync('docs/operations/TABLE_ACCESS_INVENTORY.json','utf8')),proof=JSON.parse(readFileSync('docs/operations/TABLE_ACCESS_AFTER_226.json','utf8'));assert.equal(source.migrationCeiling,226);assert.deepEqual(stored,source);assert.equal(proof.migrationCeiling,226);assert.equal(proof.managedAccess,false);assert.equal(proof.results.length,193);assert.equal(proof.applicationReady,true);assert.deepEqual(proof.sourceHashes,source.sources);assert.deepEqual(verifyProbeCoverage(source,proof.results),proof.coverage);assert.equal(proof.results.filter((r:any)=>r.outcome==='error').length,0);});"
+          ]
+        }
+      ]
+    },
+    "tests/literal220-catalog-manifest.test.ts": {
+      "before": "395783f5ae14d65c7d670cdb236d42ece23bc2295fe6bd832b9e4bb928b0c72e",
+      "after": "ac1b41002281ebcafc40496996d42afbae664702a520efc194320887aaf42d0e",
+      "inverse": [
+        {
+          "start": 4,
+          "afterCount": 1,
+          "beforeLines": [
+            "test('actual220 capture admits its exact181-file prefix only after validating the complete226 source,including unchanged222/223/224/225',async()=>{"
+          ]
+        },
+        {
+          "start": 6,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.equal(current.length,186);assert.equal(current.at(-1)!.name,'226_parcel_price_integrity.sql');"
+          ]
+        },
+        {
+          "start": 8,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.deepEqual(prefix.map(m=>m.name),current.slice(0,-5).map(m=>m.name));"
+          ]
+        },
+        {
+          "start": 15,
+          "afterCount": 2,
+          "beforeLines": [
+            " assert.throws(()=>reviewed220CatalogManifest([...current,{name:'227_unknown.sql',sha256:'a'.repeat(64)}]));"
+          ]
+        }
+      ]
+    },
+    "tests/migration-integrity.test.ts": {
+      "before": "45906d5ee89769e68aa48d10f26607bd4cfa114a821baca04824520bc37afeda",
+      "after": "92802f5ca27b91a402cdfa12cda58edcda913fda2f20f0ef4bec49b575b4b44c",
+      "inverse": [
+        {
+          "start": 126,
+          "afterCount": 1,
+          "beforeLines": [
+            "  assert.equal(state.migrationCeiling,226);assert.ok(!numbers.includes(221),'221 remains reserved for separately approved accounting work');"
+          ]
+        }
+      ]
+    },
+    "tests/migration-lf.test.ts": {
+      "before": "5af2bd7222b5fcfab14470930a89c94f4238e02d40d78c46b1bf64e455933662",
+      "after": "6b7f756e9674a5bb24d552f67446f72cc17b019fc63ba3198028e952a2315b76",
+      "inverse": [
+        {
+          "start": 25,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.deepEqual(migrationLfEvidence(process.cwd()),{ok:true,checkedFiles:186,invalid:[],code:null});"
+          ]
+        }
+      ]
+    },
+    "tests/operational-schema.test.ts": {
+      "before": "010c4cfcab7255e552c798c5d17a859cf9fe881b267de6f9cc04d59f06d3dc32",
+      "after": "c8722872c49ac2b886d43333773d1eadd65eff6afe431426655f540633b58701",
+      "inverse": [
+        {
+          "start": 3,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 43,
+          "afterCount": 3,
+          "beforeLines": [
+            " assert.equal(state.migrationCeiling,226);assert.equal(manifest.length,186);",
+            " assert.equal(reset226Arguments([]).reference.split(/[\\\\/]/u).at(-1),operationalSchema.readyReferenceName);"
+          ]
+        },
+        {
+          "start": 62,
+          "afterCount": 2,
+          "beforeLines": [
+            " assert.throws(()=>assertReset225Ceiling({migrationCeiling:226,manifest,manifestDigest:'0'.repeat(64)}),/RESET_CURRENT_MANIFEST_UNREVIEWED/);",
+            " const prefix225=manifest.slice(0,-1),reference225={migrationCeiling:225,manifest:prefix225,manifestDigest:manifestDigest(prefix225)};"
+          ]
+        },
+        {
+          "start": 65,
+          "afterCount": 1,
+          "beforeLines": [
+            " const prefix224=manifest.slice(0,-2),reference224={migrationCeiling:224,manifest:prefix224,manifestDigest:manifestDigest(prefix224)};"
+          ]
+        }
+      ]
+    },
+    "tests/owner-telegram-messages.test.ts": {
+      "before": "c64b8af76b49200ce82812314a821624d9dde4323635e64672fabf551941f483",
+      "after": "f8961a5b7e732f01b8d8144e8fc09241ffa63f7a82996f042ebb59dd14131226",
+      "inverse": [
+        {
+          "start": 157,
+          "afterCount": 1,
+          "beforeLines": [
+            "  for (const [eventType, payload] of [['order_unprocessed', {orderNumber: 'ORD-2'}], ['cheque_due', {trackingNumber: 'C', amountInMinorUnits: 1, dueDate: '2026-12-29'}], ['business_alert_recovery', {resolvedAlertType: 'low_stock'}]] as const) {"
+          ]
+        },
+        {
+          "start": 173,
+          "afterCount": 22,
+          "beforeLines": []
+        }
+      ]
+    },
+    "tests/reset225-admission.test.ts": {
+      "before": "4b6dc71d90f8cec99057b2f2e3840623ea0522766623ed34f711d7faed2c0b15",
+      "after": "bf56f6a6d4784568359bffb3606c5ef6ed22540c28c79b9c42d9bfcba51e71cb",
+      "inverse": [
+        {
+          "start": 44,
+          "afterCount": 1,
+          "beforeLines": [
+            "test('RESET225 and RESET226 keep the exact reviewed storage policy on the same versioned allowlist',()=>{"
+          ]
+        },
+        {
+          "start": 46,
+          "afterCount": 1,
+          "beforeLines": [
+            " for(const version of [225,226]){"
+          ]
+        },
+        {
+          "start": 50,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.throws(()=>assertExternalDependents([metadata],227),/UNREVIEWED_EXTERNAL_DROP_DEPENDENT/u);"
+          ]
+        }
+      ]
+    },
+    "tests/sales-only-phase1.test.ts": {
+      "before": "bba0e62402eb5994d4f829a2fca97ac87211450c14cbf7be5ce624233e7c9236",
+      "after": "307daf65c92508b13d358a368c8d61d3bf99a2bc74bf68d6e5ae2f0769a6d5c9",
+      "inverse": [
+        {
+          "start": 14,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.equal(currentMigrations.length,186);assert.equal(pathsBeforeSalesOnlyPhase3(currentMigrations).length,180);"
+          ]
+        }
+      ]
+    },
+    "tests/service-access-inventory.test.ts": {
+      "before": "934ed97282eef753e17258ffc679c541dfca9fb3820ea67a382850293c61039a",
+      "after": "4351025ff3770fe2528c8a1c618cb7ff9fbe173e00a0c3ca40abd1031a64cf12",
+      "inverse": [
+        {
+          "start": 58,
+          "afterCount": 1,
+          "beforeLines": [
+            " assert.match(source,/\\[198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,219,220,222,223,224,225,226\\]\\.includes\\(migrationCeiling\\)/u);"
+          ]
+        }
+      ]
+    },
+    "tests/upgrade225-contract.test.ts": {
+      "before": "4a92b5fb1616bd3e5e2ced28695b938e6d4f25e1fa63af09a581a0c3b49d65df",
+      "after": "bc3abb445d384b9198518a4a462cafa1887c765a68e5d8f2b3a8341a1bb34a98",
+      "inverse": [
+        {
+          "start": 19,
+          "afterCount": 1,
+          "beforeLines": [
+            " for(const version of [219,220,221,225,226])assert.throws(()=>assertSupportedUpgrade225(version,schema),/UPGRADE_ADAPTER_NOT_CURRENT/u);"
+          ]
+        }
+      ]
+    },
+    ".github/workflows/messages227.yml": {
+      "before": null,
+      "after": "91c80dd3aa2b02095c2ea261039d52100d6d3f6fa7c366f5fee38b3c4eb58c45"
+    },
+    "scripts/audit/source-before-messages227.mjs": {
+      "before": null,
+      "after": "0aa6903f773de4e3eafc1fca5965be07f92694057f1ed30654a3af16d7ea075e"
+    },
+    "scripts/operations/build-acl-reference227.mjs": {
+      "before": null,
+      "after": "799c46bec3066e3f602d1ef2e870922e53a3d7cc79dcafbba9b5a02205737810"
+    },
+    "scripts/operations/d1-reference227-ci.mjs": {
+      "before": null,
+      "after": "af696af47ab304fa0c275936610e1bc9634ca4b237bfdb8b5f7fbec985c27a2c"
+    },
+    "scripts/operations/d1-reference227-install.ps1": {
+      "before": null,
+      "after": "6ec3a82c949e815f5eccd4aabc330e3fa2b625dba6c64a6d7b9f5c782124269e"
+    },
+    "scripts/operations/d1-reference227-kit.mjs": {
+      "before": null,
+      "after": "cadb9ba1e54e0368403c49c2c1ce2877927c278de2e8ecf956a9b749b75c4eef"
+    },
+    "scripts/operations/d1-reference227-kit.ps1": {
+      "before": null,
+      "after": "9ab5fec7caf05a4bf185360facb298307a920969dbc8b56e8b44087efe163a1d"
+    },
+    "scripts/operations/d1-reference227-state.mjs": {
+      "before": null,
+      "after": "71fcd216b48cb69e36726abcc10c03fcdbad41618d4074f752787674909a93b7"
+    },
+    "scripts/operations/frankfurt-owner-reset227.mjs": {
+      "before": null,
+      "after": "3748dde588cc473875602296feb061ca46a6927b6eaf0a90f9cde7dec7550ff9"
+    },
+    "scripts/operations/frankfurt-owner-upgrade227.mjs": {
+      "before": null,
+      "after": "e5261066e6b92a08af59d6a7bfc2437148ccc8282fd331ca9521e39c39286d0e"
+    },
+    "scripts/operations/frankfurt-reference227.mjs": {
+      "before": null,
+      "after": "dabb52936078fe3f29df123087c586f64094541e4fe9540906d9a9bbbbaf990f"
+    },
+    "scripts/operations/messages227-catalog.mjs": {
+      "before": null,
+      "after": "233e24cd3f28abf5ac68ff262c713a7109ef4288e49bebc7ec6088c7048f7423"
+    },
+    "scripts/operations/supported-upgrades227.mjs": {
+      "before": null,
+      "after": "9a2940d4f033014486f8dcbb424ba31c90b9666f1f8c09b0050b6bf503adaf40"
+    },
+    "scripts/testing/capture-inventory227-catalog.mjs": {
+      "before": null,
+      "after": "7f8bba6361a60a34c03c41ebb3fc3deb9b3753bafde069070180365a918c2970"
+    },
+    "scripts/testing/messages227-runtime.sql": {
+      "before": null,
+      "after": "2772e86d09919cfe6213ce27063e1416db7e569d51cf985d74d13d379d2fdadd"
+    },
+    "scripts/testing/run-owner-upgrade227-runtime.mjs": {
+      "before": null,
+      "after": "e2186fc8bf25e1f0921b9165183fdb1053be739c28c9e08474580c4a0e90f03d"
+    },
+    "scripts/testing/run-reset227-runtime.mjs": {
+      "before": null,
+      "after": "ea32695edc92d00efab437dd058a40db223877817e42997daf9796848e1bbaeb"
+    },
+    "supabase/migrations/227_owner_message_details.sql": {
+      "before": null,
+      "after": "ac15cc9693ecdaf5e11cc544608d2f4078045eab4dd218e05f6ee78f9dd0ffa6"
+    },
+    "tests/cutover-hold227.test.ts": {
+      "before": null,
+      "after": "a0d021cdf1ae4059fd88552951bec2f995cc093f4b4b907cc0f47c03dfb21bf5"
+    }
+  }
+}

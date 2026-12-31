@@ -39,6 +39,7 @@ function parseRemoteHistory(stdout){
 
 export const checkRegistration225=options=>checkRegistration(options,225,185);
 export const checkRegistration226=options=>checkRegistration(options,226,186);
+export const checkRegistration227=options=>checkRegistration(options,227,187);
 async function checkRegistration({cli,reference,mode},ceiling,files){
  try{
   const high=mode==='--verify-only',target=String(high?ceiling:ceiling-1);
@@ -59,6 +60,7 @@ export function saveRegistration225(file,state){
 
 export const readPendingRegistration225=(file,workdir)=>readPendingRegistration(file,workdir,225);
 export const readPendingRegistration226=(file,workdir)=>readPendingRegistration(file,workdir,226);
+export const readPendingRegistration227=(file,workdir)=>readPendingRegistration(file,workdir,227);
 async function readPendingRegistration(file,workdir,ceiling){
  try{
   const real=await realpath(file);
@@ -96,6 +98,7 @@ async function checkWorkspaceMigrations(workdir,reference,inputsFor,mode){
 // one 225 session and the original owner confirmation and hidden prompt.
 export const runUpgrade225Owner=(args,configuration)=>runVersionedUpgradeOwner(args,configuration,225);
 export const runUpgrade226Owner=(args,configuration)=>runVersionedUpgradeOwner(args,configuration,226);
+export const runUpgrade227Owner=(args,configuration)=>runVersionedUpgradeOwner(args,configuration,227);
 async function runVersionedUpgradeOwner(args,configuration,ceiling){
  const at=args.indexOf('--workdir');
  const modes=at<0?args:args.filter((_arg,index)=>index!==at&&index!==at+1);

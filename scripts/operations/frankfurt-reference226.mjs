@@ -3,7 +3,8 @@ import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {assertReady225Catalog} from './frankfurt-reference225.mjs';
 import {assertParcel226CatalogDelta} from './parcel226-catalog.mjs';
-import {operationalManifest,operationalSchema} from './operational-schema.mjs';
+import {operationalManifestThrough} from './operational-schema.mjs';
+import {sourceBeforeMessages227} from '../audit/source-before-messages227.mjs';
 import {manifestDigest,canonicalLf,sha256} from '../testing/maintenance-db-contract.mjs';
 import {schemaCatalogSql} from '../testing/schema-catalog.mjs';
 import {realtimePublicationSql,realtime151Tables} from '../testing/realtime151-contract.mjs';
@@ -73,7 +74,6 @@ export function assertReady226Reference(reference,manifest,proofText,source){
 }
 
 export async function readReady226Reference(root,filename){
- assert.equal(operationalSchema.ceiling,226,'PARCEL226_CEILING_REQUIRED');
- return assertReady226Reference(JSON.parse(await readFile(filename,'utf8')),await operationalManifest(),
-  await readFile(path.join(root,parcel226ReadinessPath),'utf8'),await inventory());
+ return assertReady226Reference(JSON.parse(await readFile(filename,'utf8')),await operationalManifestThrough(226),
+  await readFile(path.join(root,parcel226ReadinessPath),'utf8'),await inventory({projectSource:sourceBeforeMessages227}));
 }

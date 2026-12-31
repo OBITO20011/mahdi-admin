@@ -9,16 +9,18 @@ import {executeInput} from './build-empty-supabase.mjs';
 import {DEFAULT_WORKDIR,OLD_REF,TARGET,assertOutsideRepository,connectionFromLink,ownerPassword} from './frankfurt-owner-build.mjs';
 import {historySql,holdUpgradeGuard} from './frankfurt-owner-upgrade.mjs';
 import {read225SourceEvidence} from './frankfurt-owner-upgrade225.mjs';
-import {read226BackupEvidence} from './upgrade225-protection.mjs';
+import {read226BackupEvidence,read227BackupEvidence} from './upgrade225-protection.mjs';
 import {operationalSchema} from './operational-schema.mjs';
 import {readReady222Reference,ready222ReferenceName} from './frankfurt-reference222.mjs';
 import {readReady225Reference,ready225ReferenceName} from './frankfurt-reference225.mjs';
 import {readReady226Reference,ready226ReferenceName} from './frankfurt-reference226.mjs';
+import {readReady227Reference,ready227ReferenceName} from './frankfurt-reference227.mjs';
 import {heldJobNames,notificationSnapshotSql} from './frankfurt-notification-hold.mjs';
 import {ownerTelegramJob} from './owner-telegram217-notifications.mjs';
 import {assert220Notifications,upgrade220ServerBindingSql} from './upgrade220-runtime-state.mjs';
 
 const root=path.resolve(import.meta.dirname,'../..');
+const resetBackup=Object.freeze({226:read226BackupEvidence,227:read227BackupEvidence});
 const evidenceName='cutover-hold225-original.json';
 const cleanupJob='cleanup-guest-order-gateway-requests';
 export const cutoverHoldJobs=Object.freeze([cleanupJob,...heldJobNames,ownerTelegramJob.name]);
@@ -61,8 +63,8 @@ export function parseCutoverHoldArgs(args){
  assert.ok(modes.filter(flag=>flags.has(flag)).length<=1,'CUTOVER_HOLD_ONE_MODE_REQUIRED');
  const transitioning=options.phase==='reset'&&['apply','dry-run'].includes(options.mode);
  assert.equal(Boolean(options.verification),transitioning,'CUTOVER_HOLD_RESET_VERIFY_REPORT_REQUIRED');
- assert.equal(Boolean(options.backupEvidence),transitioning&&operationalSchema.ceiling===226,
-  'CUTOVER_HOLD_RESET_BACKUP226_EVIDENCE_REQUIRED');
+ assert.equal(Boolean(options.backupEvidence),transitioning&&Object.hasOwn(resetBackup,operationalSchema.ceiling),
+  'CUTOVER_HOLD_RESET_BACKUP'+operationalSchema.ceiling+'_EVIDENCE_REQUIRED');
  return options;
 }
 
@@ -72,7 +74,7 @@ async function readState(executor,reference,phase,resetCeiling){
  const state=JSON.parse(result.stdout.trim());
  const expected=phase==='upgrade'?reference.appliedVersions.filter(v=>Number(v)<=220):reference.appliedVersions;
  const ceiling=phase==='upgrade'?220:resetCeiling;
- const files={220:181,225:185,226:186}[ceiling];
+ const files={220:181,225:185,226:186,227:187}[ceiling];
  assert.ok(expected.length===files&&expected.at(-1)===String(ceiling)&&!expected.includes('221'),
   'CUTOVER_HOLD_REFERENCE_HISTORY_INVALID');
  assert.deepEqual(state.history,expected,'CUTOVER_HOLD_HISTORY_MISMATCH');
@@ -136,11 +138,11 @@ async function assertVerifiedReset(file,executor,reference,ceiling,backupEvidenc
   &&verified.protection?.strictIsolatedRestore===true&&verified.protection?.complete===true
   &&hash.test(verified.protection.afterArchiveSha256)&&hash.test(verified.protection.afterSourceEvidenceSha256),
  'CUTOVER_HOLD_VERIFIED_'+ceiling+'_REQUIRED');
- if(ceiling===226){
-  assert.ok(backupEvidence,'CUTOVER_HOLD_RESET_BACKUP226_EVIDENCE_REQUIRED');
-  const backup=await read226BackupEvidence(backupEvidence,226);
-  assert.equal(backup.sha256,verified.protection.afterArchiveSha256,'CUTOVER_HOLD_BACKUP226_ARCHIVE_CHANGED');
-  assert.equal(backup.sourceEvidenceSha256,verified.protection.afterSourceEvidenceSha256,'CUTOVER_HOLD_BACKUP226_SOURCE_CHANGED');
+ if(Object.hasOwn(resetBackup,ceiling)){
+  assert.ok(backupEvidence,'CUTOVER_HOLD_RESET_BACKUP'+ceiling+'_EVIDENCE_REQUIRED');
+  const backup=await resetBackup[ceiling](backupEvidence,ceiling);
+  assert.equal(backup.sha256,verified.protection.afterArchiveSha256,'CUTOVER_HOLD_BACKUP'+ceiling+'_ARCHIVE_CHANGED');
+  assert.equal(backup.sourceEvidenceSha256,verified.protection.afterSourceEvidenceSha256,'CUTOVER_HOLD_BACKUP'+ceiling+'_SOURCE_CHANGED');
  }
  if(!checkSource)return;
  const evidence=await read225SourceEvidence(executor);
@@ -185,7 +187,7 @@ function transitionSql(before,phase){
 /** @param {{executor: Parameters<typeof executeInput>[0], reference: any, phase: string, mode: string,
  * evidenceFile: string, verification?: string|null, backupEvidence?: string|null, resetCeiling?: number}} options */
 export async function cutoverHoldWithExecutor({executor,reference,phase,mode,evidenceFile,verification=null,backupEvidence=null,resetCeiling=225}){
- assert.ok([225,226].includes(resetCeiling),'CUTOVER_HOLD_RESET_CEILING_UNSUPPORTED');
+ assert.ok([225,226,227].includes(resetCeiling),'CUTOVER_HOLD_RESET_CEILING_UNSUPPORTED');
  assert.ok(['upgrade','reset'].includes(phase)&&['dry-run','apply','verify'].includes(mode),'CUTOVER_HOLD_INVALID_MODE');
  const before=await readState(executor,reference,phase,resetCeiling);
  if(mode==='verify'){
@@ -219,7 +221,7 @@ export async function cutoverHoldWithExecutor({executor,reference,phase,mode,evi
 
 export async function runCutoverHold225(args){
  const options=parseCutoverHoldArgs(args),resetCeiling=operationalSchema.ceiling;
- assert.ok([225,226].includes(resetCeiling),'CUTOVER_HOLD_RESET_CEILING_UNSUPPORTED');
+ assert.ok([225,226,227].includes(resetCeiling),'CUTOVER_HOLD_RESET_CEILING_UNSUPPORTED');
  if(options.mode==='plan')return {ok:true,phase:options.phase,mode:'plan',networkAccess:false,
   remoteWriteAttempted:false,dryRunDefault:true,applyRequiresOwner:true,historyCeiling:options.phase==='upgrade'?220:resetCeiling};
  const workdir=await realpath(options.workdir);
@@ -229,6 +231,8 @@ export async function runCutoverHold225(args){
  assert.equal((await readFile(path.join(workdir,'supabase/.temp/project-ref'),'utf8')).trim(),TARGET.id,'CUTOVER_HOLD_TARGET_LINK_MISMATCH');
  const reference=options.phase==='upgrade'
   ?await readReady222Reference(root,path.join(workdir,ready222ReferenceName))
+  :resetCeiling===227
+   ?await readReady227Reference(root,path.join(workdir,ready227ReferenceName))
   :resetCeiling===226
    ?await readReady226Reference(root,path.join(workdir,ready226ReferenceName))
    :await readReady225Reference(root,path.join(workdir,ready225ReferenceName));

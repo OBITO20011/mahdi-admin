@@ -16,6 +16,7 @@ import {compareApplicationAcl} from './application-acl-verification.mjs';
 import {expectedHeld217Notifications,ownerTelegramJob,assertOwner217HeldSettings} from './owner-telegram217-notifications.mjs';
 import {assertCurrentResetReference,assertSupportedResetReference} from './operational-schema.mjs';
 import {assertHeld226Catalog} from './frankfurt-reference226.mjs';
+import {assertHeld227Catalog} from './frankfurt-reference227.mjs';
 import {readRealtimePublication} from '../testing/realtime151-contract.mjs';
 import {retainedSessionState,assertNoForeignWrites,withoutResetGuard,attachGuardSql,removeGuardSql,saveGuardRemovalProof} from './reset225-session.mjs';
 import {lockAndCheckGuardSql,publicFingerprint} from './reset225-write-guard.mjs';
@@ -40,8 +41,10 @@ export const reset214RetentionRawSql=id=>`WITH retained(v) AS (${reset214Retenti
 const fingerprints=raw=>Object.fromEntries(Object.entries(raw).map(([name,text])=>[name,{rows:JSON.parse(text).length,sha256:sha256(text)}]));
 const policy225={ceiling:225,files:185,assertCatalog:catalog=>assertReady225Catalog(catalog,{notificationTriggerEnabled:'D'})};
 const policy226={ceiling:226,files:186,assertCatalog:assertHeld226Catalog};
+const policy227={ceiling:227,files:187,assertCatalog:assertHeld227Catalog};
 export const captureReset225=options=>{assertSupportedResetReference(options.reference);return captureRetainedReset(options,policy225);};
-export const captureReset226=options=>{assertCurrentResetReference(options.reference);return captureRetainedReset(options,policy226);};
+export const captureReset226=options=>{assertSupportedResetReference(options.reference);return captureRetainedReset(options,policy226);};
+export const captureReset227=options=>{assertCurrentResetReference(options.reference);return captureRetainedReset(options,policy227);};
 async function captureRetainedReset({executor,ownerId,reference},policy){
  await verifyReset225DdlCapability(executor);
  assert.equal(reference.migrationCeiling,policy.ceiling,'RESET_REFERENCE_REQUIRED');assert.equal(reference.manifest.length,policy.files);
@@ -87,7 +90,8 @@ export function restoreReset214Sql(rawTables){
 // A failed destructive attempt requires restoration of the pre-reset archive,
 // not replay against a partial schema. This is NOT a cross-API transaction.
 export const reset225WithExecutor=options=>{assertSupportedResetReference(options.reference);return runRetainedReset(options,policy225);};
-export const reset226WithExecutor=options=>{assertCurrentResetReference(options.reference);return runRetainedReset(options,policy226);};
+export const reset226WithExecutor=options=>{assertSupportedResetReference(options.reference);return runRetainedReset(options,policy226);};
+export const reset227WithExecutor=options=>{assertCurrentResetReference(options.reference);return runRetainedReset(options,policy227);};
 async function runRetainedReset(options,policy){
  const {executor,reference,ownerId,output}=options;
  await verifyReset225DdlCapability(executor);

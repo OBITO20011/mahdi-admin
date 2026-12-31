@@ -5,7 +5,8 @@ import {mkdir,readFile,realpath,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {assertReady226Reference,ready226ReferenceName,parcel226ReadinessPath} from './frankfurt-reference226.mjs';
-import {operationalManifest} from './operational-schema.mjs';
+import {operationalManifestThrough} from './operational-schema.mjs';
+import {sourceBeforeMessages227} from '../audit/source-before-messages227.mjs';
 import {assertOutsideRepository} from './frankfurt-owner-build.mjs';
 import {inventory} from '../audit/table-access-inventory.mjs';
 import {manifestDigest,canonicalLf,sha256} from '../testing/maintenance-db-contract.mjs';
@@ -38,7 +39,7 @@ export async function buildReady226Reference(args){
  assert.equal(capture.hostedAccess,false);
  const output=capture.output,read=name=>readFile(path.join(output,name+'.json'),'utf8').then(JSON.parse);
  assert.deepEqual(await read('fresh-incremental-differences'),[]);
- const manifest=await operationalManifest();
+ const manifest=await operationalManifestThrough(226);
  assert.equal(capture.manifestSha256,manifestDigest(manifest));
  const appliedVersions=manifest.map(row=>row.name.slice(0,3));
  const prefix=(value,versions)=>({...value,catalogSha256:sha256(JSON.stringify(value.catalog)),appliedVersions:versions});
@@ -47,9 +48,9 @@ export async function buildReady226Reference(args){
   226:prefix(await read('catalog226-incremental'),appliedVersions),
  };
  const proofText=canonicalLf(await readFile(path.join(root,parcel226ReadinessPath),'utf8'));
- const proof=JSON.parse(proofText),source=await inventory(),final=prefixes[226];
+ const proof=JSON.parse(proofText),source=await inventory({projectSource:sourceBeforeMessages227}),final=prefixes[226];
  const functionText=canonicalLf(await readFile(path.join(root,'docs/generated/DB_FUNCTIONS.md'),'utf8'));
- assert.equal(canonicalLf(await readFile(path.join(output,'DB_FUNCTIONS226.md'),'utf8')),functionText,'EXACT226_FUNCTION_REFERENCE');
+ assert.equal(canonicalLf(await readFile(path.join(output,'DB_FUNCTIONS226.md'),'utf8')),sourceBeforeMessages227('docs/generated/DB_FUNCTIONS.md',functionText),'EXACT226_FUNCTION_REFERENCE');
  const reference={
   format:36,migrationCeiling:226,manifest,manifestDigest:manifestDigest(manifest),...final,prefixes,
   functions:capture.publicFunctions,postgresVersion:capture.postgresVersion,catalogQuerySha256:sha256(schemaCatalogSql),

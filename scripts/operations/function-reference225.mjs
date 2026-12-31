@@ -7,12 +7,14 @@ import {frozen220TriggerAclProfile,hasFrankfurt220TriggerAcl} from './frozen220-
 import {operationalManifestThrough} from './operational-schema.mjs';
 import {canonicalLf,canonicalDefinitionLf,renderFunctionReference} from '../testing/maintenance-db-contract.mjs';
 import {sourceBeforeParcel226} from '../audit/source-before-parcel226.mjs';
+import {sourceBeforeMessages227} from '../audit/source-before-messages227.mjs';
 
 const root=path.resolve(import.meta.dirname,'../..');
 const publicFunctions=catalog=>catalog.functions.filter(row=>row.schema==='public');
 
 export const functionReference225=(executor,reference,beforeCatalog)=>functionReference(executor,reference,beforeCatalog,225,705);
 export const functionReference226=(executor,reference,beforeCatalog)=>functionReference(executor,reference,beforeCatalog,226,707);
+export const functionReference227=(executor,reference,beforeCatalog)=>functionReference(executor,reference,beforeCatalog,227,708);
 async function functionReference(executor,reference,beforeCatalog,ceiling,count){
  const reset='RESET'+ceiling;
  const changed='CURRENT'+ceiling+'_FUNCTION_REFERENCE_CHANGED';
@@ -24,7 +26,7 @@ async function functionReference(executor,reference,beforeCatalog,ceiling,count)
  const functions=JSON.parse(response.stdout.trim()).map(row=>({...row,definition:canonicalDefinitionLf(row.definition)}));
  assert.equal(functions.length,count,'EXACT'+ceiling+'_PUBLIC_FUNCTIONS_REQUIRED');
  const file='docs/generated/DB_FUNCTIONS.md',current=await readFile(path.join(root,file),'utf8');
- const expected=ceiling===225?sourceBeforeParcel226(file,current):current;
+ const expected=ceiling===225?sourceBeforeParcel226(file,current):ceiling===226?sourceBeforeMessages227(file,current):current;
  const preservedFunctions=publicFunctions(beforeCatalog);
  const preservedByIdentity=new Map(preservedFunctions.map(row=>[row.identity,row]));
  const referenceAcls=new Map(publicFunctions(reference.catalog).map(row=>[row.identity,row.acl]));
