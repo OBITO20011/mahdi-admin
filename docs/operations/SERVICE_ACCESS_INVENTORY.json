@@ -1549,7 +1549,7 @@
     },
     {
       "file": "customer-web/src/components/ProductDetailsModal.tsx",
-      "sha256": "0e993752295eef2a0c44380d5687049693c1fea9d96b5770732b5951581cfccf"
+      "sha256": "20e72c617ba2d6ef832fbfa8d417956ca04377b618468894877202a6ff754794"
     },
     {
       "file": "customer-web/src/components/ProductImage.tsx",

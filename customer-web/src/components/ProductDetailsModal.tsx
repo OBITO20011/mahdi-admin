@@ -205,7 +205,7 @@ export function ProductDetailsModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="product-details-title"
-        className="absolute inset-0 flex flex-col overflow-hidden bg-white shadow-2xl sm:inset-x-6 sm:top-1/2 sm:mx-auto sm:h-auto sm:max-h-[94vh] sm:max-w-5xl sm:-translate-y-1/2 sm:rounded-[2rem]"
+        className="absolute inset-0 flex flex-col overflow-hidden bg-white shadow-2xl sm:inset-x-6 sm:bottom-auto sm:top-1/2 sm:mx-auto sm:h-auto sm:max-h-[94vh] sm:max-w-5xl sm:-translate-y-1/2 sm:rounded-[2rem]"
       >
         <header className="z-10 flex shrink-0 items-center justify-between border-b border-slate-100 bg-white/95 px-4 py-3 backdrop-blur sm:px-6 sm:py-4">
           <div className="min-w-0">
@@ -269,7 +269,7 @@ export function ProductDetailsModal({
 
         <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="grid sm:grid-cols-[0.9fr_1.1fr]">
-            <div className="bg-gradient-to-br from-slate-50 via-white to-blue-50 p-4 sm:p-7">
+            <div className="min-w-0 bg-gradient-to-br from-slate-50 via-white to-blue-50 p-4 sm:p-7">
               <button type="button" onClick={() => setImageZoomed((value) => !value)} aria-label={imageZoomed ? 'تصغير صورة المنتج' : 'تكبير صورة المنتج'} className="relative mx-auto block aspect-[4/3] max-h-[46vh] w-full overflow-hidden rounded-[2rem] border border-white bg-white shadow-[0_24px_70px_-44px_rgba(15,23,42,0.7)] sm:aspect-square sm:max-h-[440px]">
                 <ProductImage
                   useThumbnail={!imageZoomed}
@@ -288,7 +288,7 @@ export function ProductDetailsModal({
               </button>
             </div>
 
-            <div className="p-5 sm:border-r sm:border-slate-100 sm:p-7">
+            <div className="min-w-0 p-5 sm:border-r sm:border-slate-100 sm:p-7">
               <div className="flex flex-wrap items-center gap-2">
                 {product.brandNameAr && (
                   <span className="rounded-full bg-blue-50 px-3 py-1.5 text-[10px] font-black text-blue-700">
