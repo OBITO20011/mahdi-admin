@@ -2,41 +2,39 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "claude",
-  "objective": "Owner-friendly Telegram wording for the five business messages and the new store hero video (draft only)",
-  "baselineSha": "270048f1d042d6a4dc1bc668eb306b5f116970e7",
-  "branch": "claude/telegram-video-20261231",
-  "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-31T09:51:57.062Z",
-  "checkpointedAt": "2026-12-31T10:03:30.703Z",
+  "objective": "One database batch before go-live: details of the shop owner's messages (draft only)",
+  "baselineSha": "8f0433d1bd0786613205da000eab2151af551a66",
+  "branch": "claude/owner-messages-227-20261231",
+  "phase": "ON227_OWNER_MESSAGES",
+  "startedAt": "2026-12-31T10:41:49.702Z",
+  "checkpointedAt": "2026-12-31T10:41:50.103Z",
   "inProgress": [],
   "completed": [
-    "Owner-approved wording for the daily, weekly, shift-close, new-order and stock messages; other events keep the reviewed format.",
-    "The dispatcher uses the new wording and links; nothing was published and no message was sent.",
-    "New store hero video (desktop, phone and poster) at the existing file names; the phone file stays under its 1 MB limit.",
-    "Access diagnostics rerun on fresh isolated 226 stacks: 769 service probes with the same 18 expected denials, 193 table probes without errors, no grant or role change."
+    "Migration 227: out-of-stock count without flavor families, one low-stock message each morning, opener name and time in the shift message, item count in a new order, late order after 10 minutes, cheque reminder one day before.",
+    "227 changes no saved row, price, stock quantity, grant or schedule; one private function is added.",
+    "Reference, upgrade, reset, backup and cutover tools moved from 226 to 227; the go-live sheet has the new step.",
+    "Access diagnostics on fresh isolated 227 databases: 769 service probes with the same 18 expected denials, 193 table probes without errors."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "Admin unit tests: 2348 of 2350, then the two remaining history checks fixed and passed with their neighbours (36 of 36).",
-    "Store hero browser checks on Chromium and WebKit: 23 passed, 1 skipped.",
-    "Type checks and lint: no errors."
+    "Permanent 227 proof passed on an isolated copy inside a rolled-back transaction.",
+    "Unit tests: 2342 of 2353 before the evidence was renewed; the rest depended on it or on the task sheet.",
+    "Type check and lint: no errors."
   ],
   "testsRemaining": [
-    "GitHub checks on the draft pull request."
+    "Reference build, upgrade rehearsal and reset rehearsal for 227 run on GitHub; they cannot run on this PC while the trial is open."
   ],
-  "findings": [
-    "The daily summary counts flavor families as out of stock (109 instead of 1 in the trial). The fix needs a migration and is planned as 227."
-  ],
+  "findings": [],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
-    "No migration, hosted access or deploy. The owner approved the merge on 2026-12-31 only if every check is green at the exact head."
+    "Draft only. No merge, Frankfurt or live database change, message to the shop owner, or deploy without a new owner decision."
   ],
-  "nextExactAction": "Owner reviews the draft pull request; merge and publish need separate approval.",
-  "workingTreeFingerprint": "D5053C6019874FC18F0C2C940BBFEAE4CFC57A123CAC3371DD934494F6FD25B3",
-  "filesTouchedCount": 22,
-  "filesTouchedManifestSha256": "75695b9a68040095798bd98f3d59e61574324014acacc1969adacdb934891a1f"
+  "nextExactAction": "Owner reviews the draft pull request for migration 227; merge needs separate approval.",
+  "workingTreeFingerprint": "AA7E1BEB9E33AF6D66638C52C546101F72793A005AEECF061D58701DF90BBB38",
+  "filesTouchedCount": 0,
+  "filesTouchedManifestSha256": "b6429e7d08029a34589e9c8956ef86dffab2fb6dd9ee37c08d5e9204e14cdbe6"
 }

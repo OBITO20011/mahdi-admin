@@ -1,6 +1,6 @@
 import {formatOwnerMessage, ownerInlineKeyboard, type OwnerEvent} from './owner-telegram-format.ts';
 
-// Owner-approved wording (2026-12-31) for the five messages he reads most.
+// Owner-approved wording (2026-12-31) for the messages he reads most.
 // Display only: every figure comes from the saved event. Other events keep the
 // reviewed format. A value the event does not carry is never guessed.
 type InlineKeyboard = ReturnType<typeof ownerInlineKeyboard>;
@@ -148,9 +148,12 @@ function closedShift(p: Json): string {
   const result = difference === null ? 'تعذرت قراءة فرق الصندوق. يرجى مراجعة الوردية.'
     : difference === zero ? '✅ الصندوق مطابق بالكامل'
       : `<b>${shortage ? '🔴 يوجد عجز' : surplus ? '🟠 توجد زيادة' : '🟠 يوجد فرق'} في الصندوق بمقدار ${money(difference)}</b>\nيرجى مراجعة حركات الوردية.`;
+  // Shifts closed before the name and opening time were saved show the closing time only.
+  const opened = dateParts(p.openedAt)?.time, closed = dateParts(p.closedAt)?.time ?? missing;
   return [
     '<b>🔐 تم إغلاق الوردية</b>',
-    `🔖 رقم الوردية: ${safe(p.shiftNumber)}\n🕐 وقت الإغلاق: ${dateParts(p.closedAt)?.time ?? missing}`,
+    [`🔖 رقم الوردية: ${safe(p.shiftNumber)}`, ...(p.openedByName ? [`👤 المسؤول: ${safe(p.openedByName)}`] : []),
+      opened ? `🕐 من ${opened} إلى ${closed}` : `🕐 وقت الإغلاق: ${closed}`].join('\n'),
     block('💵 مطابقة الصندوق', row('المتوقع', money(p.expectedCashInMinorUnits)), row('الفعلي', money(p.actualCashInMinorUnits)), row('الفرق', money(difference))),
     result,
   ].join('\n\n');
@@ -160,10 +163,11 @@ function newOrder(p: Json): string {
   const total = integer(p.totalInMinorUnits), delivery = integer(p.deliveryFeeInMinorUnits);
   const goods = total !== null && delivery !== null && delivery >= zero && total >= delivery ? total - delivery : null;
   const zone = p.deliveryZone === 'inside_ramtha' ? 'داخل الرمثا' : p.deliveryZone === 'outside_ramtha' ? 'خارج الرمثا' : missing;
+  const count = integer(p.itemCount);
   const payment = p.paymentMethod === 'cliq' ? 'كليك' : p.paymentMethod === 'cash_on_delivery' ? 'نقدًا عند الاستلام' : missing;
   return [
     '<b>🛍️ وصلك طلب جديد</b>',
-    `🔖 رقم الطلب: ${safe(p.orderNumber)}\n📍 المنطقة: ${zone}\n💳 الدفع: ${payment}`,
+    `🔖 رقم الطلب: ${safe(p.orderNumber)}\n📍 المنطقة: ${zone}\n${count !== null && count > zero ? `📦 عدد الأصناف: ${count}\n` : ''}💳 الدفع: ${payment}`,
     ...(goods === null ? [] : [`🧾 المنتجات: ${money(goods)}\n🚚 التوصيل: ${money(delivery)}`]),
     `<b>💰 الإجمالي: ${money(total)}</b>`,
     '🟠 بانتظار التأكيد',
@@ -181,6 +185,28 @@ function stockAlert(p: Json, out: boolean): string {
   ].join('\n\n');
 }
 
+function lowStockDigest(p: Json, limit = 15): string {
+  const items = Array.isArray(p.items) ? p.items.slice(0, limit).map(record) : [], total = integer(p.totalCount), day = dateParts(p.date);
+  const more = total === null ? zero : total - BigInt(items.length);
+  const message = [
+    `<b>🟠 أصناف قاربت على النفاد</b>\n📅 ${day ? `${day.weekday}، ${day.day} ${day.month} ${day.year}` : missing}`,
+    items.map(item => `▪️ ${safe(item.productName)}\n     المتبقي: ${quantity(item.availableQuantity, item.baseUnitName)} | الحد: ${quantity(item.thresholdQuantity, item.baseUnitName)}`).join('\n') || missing,
+    ...(more > zero ? [`وأيضًا ${products(more)}. القائمة كاملة في شاشة المخزون.`] : []),
+    'يرجى مراجعة الكميات قبل نفادها.',
+  ].join('\n\n');
+  // Long names list fewer products; the rest are counted in the line above.
+  return message.length >= 4096 && limit > 1 ? lowStockDigest(p, limit - 1) : message;
+}
+
+function lateOrder(p: Json): string {
+  const minutes = integer(p.thresholdMinutes);
+  return [
+    '<b>⏳ طلب بانتظار المتابعة</b>',
+    `🔖 رقم الطلب: ${safe(p.orderNumber)}\n🕐 وقت الطلب: ${dateParts(p.createdAt)?.time ?? missing}`,
+    p.status === 'new' && minutes !== null && minutes > zero ? `لم يتم تأكيده منذ أكثر من ${minutes} دقائق.` : 'لم يكتمل الطلب حتى الآن. يرجى متابعته.',
+  ].join('\n\n');
+}
+
 export function formatOwnerBusinessMessage(event: OwnerEvent): string {
   const p = record(event.payload);
   let text: string;
@@ -190,6 +216,8 @@ export function formatOwnerBusinessMessage(event: OwnerEvent): string {
     case 'shift_closed': text = closedShift(p); break;
     case 'new_order': text = newOrder(p); break;
     case 'low_stock': case 'out_of_stock': text = stockAlert(p, event.eventType === 'out_of_stock'); break;
+    case 'low_stock_digest': text = lowStockDigest(p); break;
+    case 'order_unprocessed': text = lateOrder(p); break;
     default: return formatOwnerMessage(event); // also refuses unknown and technical events
   }
   if (text.length >= 4096) throw new Error('OWNER_MESSAGE_TOO_LONG');
@@ -205,6 +233,7 @@ export function ownerBusinessKeyboard(event: OwnerEvent): InlineKeyboard {
     case 'business_weekly_summary': return {inline_keyboard: entity ? [button('📈 فتح التقارير', '?screen=reports')] : []};
     case 'shift_closed': return {inline_keyboard: entity ? [button('🔐 عرض الورديات', '?screen=shifts')] : []};
     case 'new_order': return {inline_keyboard: entity ? [button('🛍️ فتح الطلب', '?screen=orders&order=' + encodeURIComponent(String(event.entityId)))] : []};
+    case 'low_stock_digest': return {inline_keyboard: entity ? [button('📦 فتح المخزون', '?screen=inventory')] : []};
     case 'low_stock': case 'out_of_stock':
       if (!isUuid(p.productId)) return {inline_keyboard: []};
       return {inline_keyboard: [p.quantitySource === 'sales_only_counter' && p.accountingTracked === false

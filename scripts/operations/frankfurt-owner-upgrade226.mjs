@@ -15,6 +15,7 @@ import {compareApplicationAcl} from './application-acl-verification.mjs';
 import {persistCatalogComparison} from './frankfurt-catalog-verification.mjs';
 import {registeredBackupPreflight} from './backup-task-preflight.mjs';
 import {operationalManifest,operationalSchema} from './operational-schema.mjs';
+import {assertSupportedUpgrade227} from './supported-upgrades227.mjs';
 import {read226BackupEvidence,assert226ProtectionComplete} from './upgrade225-protection.mjs';
 import {capture220RuntimeState as capture226RuntimeState,bind220CatalogTrigger as bind226CatalogTrigger} from './upgrade220-runtime-state.mjs';
 import {assert224SourceRowsPreserved as assert226SourceRowsPreserved} from './upgrade224-data.mjs';
@@ -139,7 +140,9 @@ export async function run226(args,{preflight=registeredBackupPreflight,manifest=
  const {forward,extra}=upgrade226Arguments(args);let protection;
  if(forward.includes('--apply')||forward.includes('--resume-registration'))await preflight(root);
  if(forward.includes('--verify-only'))protection=await assert226ProtectionComplete({backupFile:extra['--backup-evidence'],restoreFile:extra['--restore-evidence'],upgradeFile:extra['--upgrade-report']});
- await manifest();assert.equal(operationalSchema.upgradeCommand,'frankfurt-owner-upgrade226','UPGRADE_ADAPTER_NOT_CURRENT');
+ await manifest();
+ if(operationalSchema.ceiling===227)assertSupportedUpgrade227(226);
+ else assert.equal(operationalSchema.upgradeCommand,'frankfurt-owner-upgrade226','UPGRADE_ADAPTER_NOT_CURRENT');
  const loadBeforeBackup=()=>read226BackupEvidence(extra['--backup-evidence'],225);
  return runOwner(forward,{loadReference:readReady226Reference,referenceName:ready226ReferenceName,
   pipeline:async options=>upgrade226WithExecutor({...options,backupEvidence:await loadBeforeBackup()}),

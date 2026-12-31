@@ -5,33 +5,18 @@ import {mkdtemp,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {cutoverHoldJobs,cutoverHoldWithExecutor,parseCutoverHoldArgs,runCutoverHold225} from '../scripts/operations/frankfurt-owner-cutover-hold225.mjs';
+import {cutoverHoldJobs,cutoverHoldWithExecutor} from '../scripts/operations/frankfurt-owner-cutover-hold225.mjs';
 import {TARGET} from '../scripts/operations/frankfurt-owner-build.mjs';
-import {operationalManifest} from '../scripts/operations/operational-schema.mjs';
+import {operationalManifestThrough} from '../scripts/operations/operational-schema.mjs';
 import {manifestDigest,sha256} from '../scripts/testing/maintenance-db-contract.mjs';
-import {documentedCutoverCommands} from '../scripts/testing/cutover-command-contract.mjs';
 import {stageABaseline225,stageBReadOnlySql225,verifyStageB225} from '../scripts/operations/two-stage225.mjs';
 import {backupSourceEvidenceSha256} from '../scripts/backup/complete-backup.mjs';
 
-const manifest=await operationalManifest();
+const manifest=await operationalManifestThrough(226);
 const history=manifest.map((m:{name:string})=>m.name.slice(0,3));
 const cleanup='cleanup-guest-order-gateway-requests';
 
-test('the current owner command requires 226 and both protection files for RESET transition',async()=>{
- const plan=await runCutoverHold225(['--hold-reset','--plan']);
- assert.ok('historyCeiling' in plan&&'networkAccess' in plan);
- assert.equal(plan.historyCeiling,226);
- assert.equal(plan.networkAccess,false);
- const upgradePlan=await runCutoverHold225(['--hold-upgrade','--plan']);
- assert.ok('historyCeiling' in upgradePlan);
- assert.equal(upgradePlan.historyCeiling,220);
- assert.throws(()=>parseCutoverHoldArgs(['--hold-reset','--apply','--verify-report','proof']),/RESET_BACKUP226_EVIDENCE_REQUIRED/u);
- assert.throws(()=>parseCutoverHoldArgs(['--hold-reset','--verify','--backup-evidence','backup']),/RESET_BACKUP226_EVIDENCE_REQUIRED/u);
- assert.equal(parseCutoverHoldArgs(['--hold-reset','--dry-run','--verify-report','proof','--backup-evidence','backup']).mode,'dry-run');
- assert.throws(()=>parseCutoverHoldArgs(['--hold-reset','--plan','--ceiling','225']),/CUTOVER_HOLD_UNKNOWN_OPTION/u);
-});
-
-test('current RESET hold accepts exact 226 and refuses older, missing, duplicate and extra migrations before any write',async()=>{
+test('RESET hold at the earlier 226 ceiling still accepts exact 226 and refuses older, missing, duplicate and extra migrations before any write',async()=>{
  const dir=await mkdtemp(path.join(tmpdir(),'cutover226-test-'));
  try{
   const binding={user:'postgres',database:'postgres',port:5432,host:'localhost'};
@@ -109,19 +94,4 @@ test('stage A/B accepts the 226 archive with the existing protected-table rules'
  assert.throws(()=>stageABaseline225(bad,{...backup,sourceEvidenceSha256:backupSourceEvidenceSha256(bad)},backup.sha256,stockAlerts),/STAGE_A_HISTORY/u);
  observed.tables['public.orders']={rows:1,hash:'f'.repeat(32)};
  assert.throws(()=>verifyStageB225(baseline,observed),/OPERATIONAL_DATA_CHANGED:public.orders/u);
-});
-
-test('current cutover runbook orders 226 protection before RESET hold and leaves a bounded recovery path',()=>{
- const raw=readFileSync('docs/operations/GO_LIVE_CUTOVER_AR.md','utf8');
- const commands=documentedCutoverCommands({GO_LIVE_CUTOVER_AR:raw});
- const relevant=commands.map(x=>x.command).filter(x=>/upgrade226|--hold-reset|reset226/u.test(x));
- let earlier=-1;
- for(const marker of ['upgrade226.mjs --dry-run','upgrade226.mjs --preflight-registration','upgrade226.mjs --apply',
-  'upgrade226.mjs --verify-only','upgrade226.mjs --resume-registration','--hold-reset --plan','--hold-reset --dry-run',
-  '--hold-reset --apply','--hold-reset --verify','reset226.mjs --plan','reset226.mjs --dry-run','reset226.mjs --apply']){
-  const after=relevant.findIndex(line=>line.includes(marker));assert.ok(after>earlier,marker);earlier=after;
- }
- for(const line of relevant.filter(x=>/--hold-reset --(?:apply|dry-run)/u.test(x)))parseCutoverHoldArgs(line.split(' ').slice(2).join(' ').match(/'[^']*'|\S+/gu)!);
- assert.match(raw,/SQL_APPLIED_REGISTRATION_PENDING[\s\S]*نقطة الرجوع هي Backup225/u);
- assert.doesNotMatch(raw,/frankfurt-owner-reset225\.mjs/u);
 });

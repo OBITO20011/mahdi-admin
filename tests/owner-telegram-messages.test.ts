@@ -155,7 +155,7 @@ test('buttons open only the known screens of the fixed admin site', () => {
 });
 
 test('other events keep the reviewed format and unsafe input stays bounded', () => {
-  for (const [eventType, payload] of [['order_unprocessed', {orderNumber: 'ORD-2'}], ['cheque_due', {trackingNumber: 'C', amountInMinorUnits: 1, dueDate: '2026-12-29'}], ['business_alert_recovery', {resolvedAlertType: 'low_stock'}]] as const) {
+  for (const [eventType, payload] of [['order_expired', {orderNumber: 'ORD-2'}], ['cheque_due', {trackingNumber: 'C', amountInMinorUnits: 1, dueDate: '2026-12-29'}], ['business_alert_recovery', {resolvedAlertType: 'low_stock'}]] as const) {
     const event: OwnerEvent = {eventType, entityId: id, payload};
     assert.equal(formatOwnerBusinessMessage(event), formatOwnerMessage(event)); assert.deepEqual(ownerBusinessKeyboard(event), ownerInlineKeyboard(event));
   }
@@ -170,4 +170,26 @@ test('other events keep the reviewed format and unsafe input stays bounded', () 
     });
     assert.ok(message.length < 4096, type); assert.doesNotMatch(message, /HIDDEN|&(?!amp;|lt;|gt;|quot;|#39;)/u);
   }
+});
+
+test('step 227 details: opener and times, item count, morning list and the untouched order', () => {
+  const shift = text('shift_closed', {shiftNumber: 'S-1', openedByName: 'صاحب <المحل>', openedAt: '2026-12-29T05:00:00Z', closedAt: '2026-12-29T19:30:00Z',
+    expectedCashInMinorUnits: 850000, actualCashInMinorUnits: 850000, cashDiscrepancyInMinorUnits: 0});
+  assert.match(shift, /🔖 رقم الوردية: S-1\n👤 المسؤول: صاحب &lt;المحل&gt;\n🕐 من 08:00 صباحًا إلى 10:30 مساءً/u);
+  assert.match(text('shift_closed', {shiftNumber: 'S-1', closedAt: '2026-12-29T19:30:00Z'}), /رقم الوردية: S-1\n🕐 وقت الإغلاق: 10:30 مساءً/u);
+  const order = {orderNumber: 'ORD-1', deliveryZone: 'inside_ramtha', paymentMethod: 'cash_on_delivery', totalInMinorUnits: 25500, deliveryFeeInMinorUnits: 1000};
+  assert.match(text('new_order', {...order, itemCount: 6}), /📍 المنطقة: داخل الرمثا\n📦 عدد الأصناف: 6\n💳 الدفع/u);
+  for (const itemCount of [undefined, 0, 'x']) assert.doesNotMatch(text('new_order', {...order, itemCount}), /عدد الأصناف/u);
+
+  const items = Array.from({length: 15}, (_, index) => ({productName: 'صنف ' + index, availableQuantity: 5, thresholdQuantity: 12, baseUnitName: 'باكيت'}));
+  const list = text('low_stock_digest', {date: '2026-12-29', totalCount: 18, items});
+  assert.match(list, /أصناف قاربت على النفاد<\/b>\n📅 الثلاثاء، 29 ديسمبر 2026/u); assert.match(list, /▪️ صنف 0\n {5}المتبقي: 5 باكيت \| الحد: 12 باكيت/u);
+  assert.match(list, /وأيضًا 3 أصناف\. القائمة كاملة/u); assert.doesNotMatch(text('low_stock_digest', {date: '2026-12-29', totalCount: 15, items}), /وأيضًا/u);
+  const long = text('low_stock_digest', {date: '2026-12-29', totalCount: 15, items: items.map(item => ({...item, productName: '&'.repeat(80)}))});
+  const shown = long.split('▪️').length - 1;
+  assert.ok(long.length < 4096 && shown > 1 && shown < 15); assert.match(long, new RegExp(`وأيضًا (?:${15 - shown} |صنف|صنفان)`, 'u'));
+  assert.deepEqual(ownerBusinessKeyboard({eventType: 'low_stock_digest', entityId: id, payload: {}}).inline_keyboard.flat().map(button => button.url), ['https://admin.alnawasreh.com/?screen=inventory']);
+
+  assert.match(text('order_unprocessed', {orderNumber: 'ORD-1', createdAt: '2026-12-29T10:00:00Z', status: 'new', thresholdMinutes: 10}), /🔖 رقم الطلب: ORD-1\n🕐 وقت الطلب: 01:00 مساءً\n\nلم يتم تأكيده منذ أكثر من 10 دقائق\./u);
+  assert.match(text('order_unprocessed', {orderNumber: 'ORD-1', status: 'preparing', thresholdMinutes: 120}), /لم يكتمل الطلب حتى الآن/u);
 });

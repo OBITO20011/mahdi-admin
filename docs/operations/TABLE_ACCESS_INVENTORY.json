@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "migrationCeiling": 226,
+  "migrationCeiling": 227,
   "managedAccess": false,
   "sources": [
     {
@@ -1809,7 +1809,7 @@
     },
     {
       "file": "supabase/functions/_shared/owner-telegram-messages.ts",
-      "sha256": "33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372"
+      "sha256": "acaff4b658db266a3dee323617d4d51b52f22a017525fd971a5256279a728f55"
     },
     {
       "file": "supabase/functions/admin-ai-assistant/index.ts",

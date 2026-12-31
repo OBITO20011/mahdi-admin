@@ -11,7 +11,7 @@ import {assessOwner217Cron,assertOwner217HeldSettings} from '../operations/owner
 import {assertReady225Catalog} from '../operations/frankfurt-reference225.mjs';
 import {assertParcel226CatalogDelta} from '../operations/parcel226-catalog.mjs';
 import {parcel226Migration} from '../operations/frankfurt-reference226.mjs';
-import {operationalManifest} from '../operations/operational-schema.mjs';
+import {operationalManifestThrough} from '../operations/operational-schema.mjs';
 import {readVerificationSourceFreeze,assertVerificationSourceFreeze} from './verification-source-freeze.mjs';
 
 assert.equal(process.argv.length,2,'PARCEL226_CAPTURE_NO_TARGET_ARGUMENTS');
@@ -25,7 +25,7 @@ const capture=async()=>({catalog:JSON.parse(await local.sql(schemaCatalogSql)),
  realtimePublication:await readRealtimePublication(local.executor)});
 try{
  const freeze=await readVerificationSourceFreeze(root);
- const manifest=await operationalManifest();
+ const manifest=await operationalManifestThrough(226);
  const migration=await readFile(path.join(root,'supabase/migrations',parcel226Migration));
  assert.equal(sha256(migration),manifest.at(-1).sha256);
  local=await startInventory225Local(225);

@@ -28,12 +28,12 @@ async function cliLease(project){
  return async()=>{assert.deepEqual(JSON.parse(await readFile(file,'utf8')),lease,'INVENTORY225_CLI_LEASE_CHANGED');await unlink(file);await rmdir(folder);};
 }
 export async function startInventory225Local(ceiling,purpose='reference'){
- assert.ok([224,225,226].includes(ceiling),'INVENTORY225_LOCAL_CEILING');
- const projects={reference:'nawasrah-inv225-reference-test',tables:'nawasrah-table-audit-c225-test',services:'nawasrah-service-audit-c225-test',upgrade:'nawasrah-owner-upgrade225-test',upgrade226:'nawasrah-owner-upgrade226-test',reset:'nawasrah-reset225-resume-test'};
+ assert.ok([224,225,226,227].includes(ceiling),'INVENTORY225_LOCAL_CEILING');
+ const projects={reference:'nawasrah-inv225-reference-test',tables:'nawasrah-table-audit-c225-test',services:'nawasrah-service-audit-c225-test',upgrade:'nawasrah-owner-upgrade225-test',upgrade226:'nawasrah-owner-upgrade226-test',upgrade227:'nawasrah-owner-upgrade227-test',reset:'nawasrah-reset225-resume-test'};
  assert.ok(Object.hasOwn(projects,purpose),'INVENTORY225_FIXED_TEST_PURPOSE');
  const project=projects[purpose],container='supabase_db_'+project;
  const manifest=(await operationalManifest()).filter(m=>Number(m.name.slice(0,3))<=ceiling);
- assert.equal(manifest.length,{224:184,225:185,226:186}[ceiling]);
+ assert.equal(manifest.length,{224:184,225:185,226:186,227:187}[ceiling]);
  const names=(await docker('ps','-a','--format','{{.Names}}')).stdout.split(/\r?\n/u);
  assert.ok(!names.some(n=>n.endsWith('_'+project)),'INVENTORY225_OWN_STACK_ALREADY_EXISTS');
  const volumes=(await docker('volume','ls','--format','{{.Name}}')).stdout.split(/\r?\n/u);
@@ -44,7 +44,7 @@ export async function startInventory225Local(ceiling,purpose='reference'){
  await mkdir(path.join(local,'supabase'));
  let config=withIsolatedSupabasePorts(await readFile(path.join(root,'supabase/config.toml'),'utf8'));
  config=config.replace(/^project_id\s*=.*$/mu,'project_id = "'+project+'"');
- const offset={reference:8000,tables:9000,services:7000,upgrade:10000,upgrade226:10000,reset:11000}[purpose];
+ const offset={reference:8000,tables:9000,services:7000,upgrade:10000,upgrade226:10000,upgrade227:10000,reset:11000}[purpose];
  for(const setting of isolatedSupabasePortSettings)config=config.replaceAll(String(setting.port),String(setting.port-offset));
  await waitForDatabasePorts(databasePortsFromConfig(config));
  await writeFile(path.join(local,'supabase/config.toml'),config);

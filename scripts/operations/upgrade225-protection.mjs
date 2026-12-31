@@ -5,9 +5,10 @@ import path from 'node:path';
 import {sha256 as fileSha256} from '../offsite-backup/offsite-core.mjs';
 import {TARGET,assertOutsideRepository} from './frankfurt-owner-build.mjs';
 const hash=/^[a-f0-9]{64}$/u;
-const historyFiles=Object.freeze({224:184,225:185,226:186});
+const historyFiles=Object.freeze({224:184,225:185,226:186,227:187});
 export const read225BackupEvidence=(filename,ceiling,options)=>readBackupEvidence(filename,ceiling,225,options);
 export const read226BackupEvidence=(filename,ceiling,options)=>readBackupEvidence(filename,ceiling,226,options);
+export const read227BackupEvidence=(filename,ceiling,options)=>readBackupEvidence(filename,ceiling,227,options);
 async function readBackupEvidence(filename,ceiling,target,{now=Date.now(),notBefore=0}={}){
  assert.ok([target-1,target].includes(ceiling),'UPGRADE'+target+'_EXACT_HISTORY_REQUIRED');
  assertOutsideRepository(path.resolve(filename));
@@ -22,6 +23,7 @@ async function readBackupEvidence(filename,ceiling,target,{now=Date.now(),notBef
 }
 export const assert225ProtectionComplete=options=>assertProtectionComplete(options,225);
 export const assert226ProtectionComplete=options=>assertProtectionComplete(options,226);
+export const assert227ProtectionComplete=options=>assertProtectionComplete(options,227);
 async function assertProtectionComplete({backupFile,restoreFile,upgradeFile,now=Date.now()},target){
  for(const file of [backupFile,restoreFile,upgradeFile])assertOutsideRepository(path.resolve(file));
  const upgrade=JSON.parse(await readFile(upgradeFile,'utf8'));

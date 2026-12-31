@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {canonicalLf, sha256} from '../testing/maintenance-db-contract.mjs';
+import {sourceBeforeMessages227, restoreMessages227Hashes, pathsBeforeMessages227} from './source-before-messages227.mjs';
 
 // Only historical tests and reference projections use these exact source versions.
 export const storefrontSearchBaseline = '16a5f18db1df96f4e63bfd38ed68ed0ff439b98f';
@@ -29,6 +30,7 @@ const fromGit = (reference, file) => canonicalLf(execFileSync('git', ['show', re
 }));
 
 export function sourceBeforeStorefrontSearch(file, text) {
+  text = sourceBeforeMessages227(file, text);
   if (text === null) return null;
   if (file === indexFile && canonicalLf(text) === indexText) return null;
   const pin = storefrontSearchPins[file];
@@ -48,10 +50,10 @@ export function sourceBeforeStorefrontSearch(file, text) {
 }
 
 export function restoreStorefrontSearchHashes(rows) {
-  return rows.flatMap(row => {
+  return restoreMessages227Hashes(rows).flatMap(row => {
     const pin = storefrontSearchPins[row.file];
     if (!pin || row.sha256 !== pin.after) return [row];
-    assert.equal(sha256(current(row.file)), pin.after, 'STOREFRONT_SEARCH_HISTORY_SOURCE_CHANGED:' + row.file);
+    assert.equal(sha256(sourceBeforeMessages227(row.file, current(row.file))), pin.after, 'STOREFRONT_SEARCH_HISTORY_SOURCE_CHANGED:' + row.file);
     return pin.before === null ? [] : [{...row, sha256: pin.before}];
   });
 }
@@ -65,7 +67,7 @@ export function storefrontHeroPriorHash(file, bytes) {
 }
 
 export function pathsBeforeStorefrontSearch(files, reference) {
-  return files.filter(file => {
+  return pathsBeforeMessages227(files, reference).filter(file => {
     if (Object.hasOwn(mediaPins, file)) {
       const before = storefrontHeroPriorHash(file, readFileSync(new URL('../../' + file, import.meta.url)));
       if (before === null) return true;
@@ -83,7 +85,7 @@ export function pathsBeforeStorefrontSearch(files, reference) {
       }
     }
     if (file !== indexFile && !storefrontSearchPins[file]) return true;
-    const raw = current(file);
+    const raw = sourceBeforeMessages227(file, current(file));
     const before = sourceBeforeStorefrontSearch(file, raw);
     if (before === null) return false;
     if (before === raw || !reference) return true;
