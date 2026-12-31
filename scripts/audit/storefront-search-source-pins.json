@@ -9937,10 +9937,6 @@
       "before": null,
       "after": "0c5843421b288af0d59667c955fe27ab5bda35df6e57b3f4e3589ab8e7a1285c"
     },
-    "src/8e1f9a00-4359-4f98-b86d-5df5a85fe752.pem": {
-      "before": null,
-      "after": "0c5843421b288af0d59667c955fe27ab5bda35df6e57b3f4e3589ab8e7a1285c"
-    },
     "tests/d1-reference-kit.test.ts": {
       "before": "d4dcc114c6c9d940c2554654bbc940ce3de9eb05a7dcea798a9015b81088fcd4",
       "after": "e0b00b3bf1a77ce3b89c02d343be4a7e7b136251980a07cffab03c289879e2d8",
