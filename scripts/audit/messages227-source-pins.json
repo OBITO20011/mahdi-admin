@@ -1,10 +1,23 @@
 {
   "format": 1,
-  "baseline": "685dfa8a0a0ca75b10108285a0bc13c183865c2d",
+  "baseline": "4c4f2a7bf9ee81c7c1fa2efea59dbe28370c9c3e",
   "entries": {
     ".github/workflows/messages227.yml": {
       "before": null,
       "after": "91c80dd3aa2b02095c2ea261039d52100d6d3f6fa7c366f5fee38b3c4eb58c45"
+    },
+    "docs/MAINTAINER_GUIDE_AR.md": {
+      "before": "94f3e073bb97807d15a07370f21997a6c9f0ab532eae05777610ab6bba5fffad",
+      "after": "fd30a60b68bf3762330b1e439845c32fc264417963b993512bef206ca0d24120",
+      "inverse": [
+        {
+          "start": 6,
+          "afterCount": 1,
+          "beforeLines": [
+            "مدخل العمل الحالي، مستخرج من `main@4f3c3304`؛ سقف المسودة **226 / 186 ملف migration** لاختبار حماية سعر الطرد. لا يثبت حالة خدمة مستضافة الآن ولا يمنح إذناً بالاتصال أو النشر. ابدأ هنا بدل قراءة أرشيف الأدلة؛ الدليل الأقدم `MAINTENANCE_GUIDE_AR.md` و`HANDOFF.md` سياق تاريخي، وليسا تعليمات تشغيل حالية. عند العودة لاحقاً: الكود و[السقف الواحد](agent/project-state.json) وقرار المالك الأحدث يتقدمان على هذا الوصف."
+          ]
+        }
+      ]
     },
     "docs/agent/project-state.json": {
       "before": "0629de03e570de5ab47342a618828e9ee45f4394542d1ec097b77f2c390c82ba",
@@ -4614,6 +4627,99 @@
         }
       ]
     },
+    "docs/operations/SERVICE_ACCESS_AFTER_227.json": {
+      "before": null,
+      "after": "612d4d8c2694fc25d5d8ed1b4154c8b6f753c0e8f340a47210e3b21e890e7a8e"
+    },
+    "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
+      "before": "88394623e50ebc9bf77c56881a0fa5cb103fc485f0999af4a682f8aea9407dfd",
+      "after": "022ff327c974ade1ffc985fd22be204ee6532d4abc8b38ddb76a876bcc853475",
+      "inverse": [
+        {
+          "start": 2,
+          "afterCount": 2,
+          "beforeLines": [
+            "  \"startedAt\": \"2026-12-31T09:45:42.237Z\",",
+            "  \"migrationCeiling\": 226,"
+          ]
+        },
+        {
+          "start": 5,
+          "afterCount": 1,
+          "beforeLines": [
+            "  \"output\": \"C:\\\\Users\\\\TOP\\\\AppData\\\\Local\\\\Temp\\\\nawasrah-service-access-qilhxA\","
+          ]
+        },
+        {
+          "start": 1813,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372\""
+          ]
+        },
+        {
+          "start": 6310,
+          "afterCount": 19,
+          "beforeLines": []
+        },
+        {
+          "start": 48213,
+          "afterCount": 15,
+          "beforeLines": []
+        },
+        {
+          "start": 56434,
+          "afterCount": 1,
+          "beforeLines": [
+            "  \"endedAt\": \"2026-12-31T09:48:10.845Z\","
+          ]
+        }
+      ]
+    },
+    "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
+      "before": "b4dd04541bd4f35eba30960394bbce3cdb9864e8bbe69f806586002c7735035e",
+      "after": "9d55e377f5d71069e5006111b268eed9c80b1f135a2e065b073ff631b604562d",
+      "inverse": [
+        {
+          "start": 2,
+          "afterCount": 1,
+          "beforeLines": [
+            "  \"migrationCeiling\": 226,"
+          ]
+        },
+        {
+          "start": 1811,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372\""
+          ]
+        }
+      ]
+    },
+    "docs/operations/TABLE_ACCESS_AFTER_227.json": {
+      "before": null,
+      "after": "27c7a6ce2ead856a6fa6c9e3b2ab08077f7048ec10240c7f3d725e4f13f63710"
+    },
+    "docs/operations/TABLE_ACCESS_INVENTORY.json": {
+      "before": "efb798e6f2080dbfa653c78d212c779ebc280e2102ded5cb61a7bcc60145f2f1",
+      "after": "42bd4bf3d88f715112f50386bc76664e2460cf37d4f5c96a8ae62f60448ccf1f",
+      "inverse": [
+        {
+          "start": 2,
+          "afterCount": 1,
+          "beforeLines": [
+            "  \"migrationCeiling\": 226,"
+          ]
+        },
+        {
+          "start": 1811,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372\""
+          ]
+        }
+      ]
+    },
     "scripts/agent/lib.mjs": {
       "before": "521776471e940c4b641003b21ba6ddc8df59bbfc38f550d179c32afc57253782",
       "after": "013d400706a3bfd5e9daf2358399ce06b429d74e8c7b62b27953284ea83d3ae2",
@@ -4668,7 +4774,7 @@
     },
     "scripts/audit/source-before-messages227.mjs": {
       "before": null,
-      "after": "00f347d4ee4cec8a86b867a6bf81c2574582dc1ee2f871722fc997a99d562677"
+      "after": "f9288322ec6dce0d9b1bbcbfd159519d0a0d97d224a92d83931d0e61cf6da384"
     },
     "scripts/audit/source-before-storefront-search.mjs": {
       "before": "4374e350a7c08a34823d3e1601de4457adf4e9d2a0036095dc5efd955bcc49f2",
@@ -5266,13 +5372,31 @@
         }
       ]
     },
+    "scripts/testing/maintenance-db-contract.mjs": {
+      "before": "322db3339488354d2d0b11d2489eee5c836945fce6e876c0087a31350217acda",
+      "after": "4e0f9fe313d22dfe5c50eecce2e37728681f0d6c8a7c3b9867c6cdb00eccea8b",
+      "inverse": [
+        {
+          "start": 59,
+          "afterCount": 3,
+          "beforeLines": []
+        },
+        {
+          "start": 64,
+          "afterCount": 2,
+          "beforeLines": [
+            "    && !((reviewed215 || reviewed216) && match[1] === 'public._get_cash_shift_closing_report_before_snapshot' && /^create\\s+or\\s+replace\\b/iu.test(match[0])) && !(reviewed219 && ['public.phase6_financial_facts_before208_internal','public._get_home_dashboard_before133'].includes(match[1]) && /^create\\s+or\\s+replace\\b/iu.test(match[0])) && !(reviewed220 && ['public.phase6_financial_facts_before208_internal','public._get_cash_shift_closing_report_before_snapshot'].includes(match[1]) && /^create\\s+or\\s+replace\\b/iu.test(match[0]))) errors.push('NEW_BEFORE_FUNCTION');"
+          ]
+        }
+      ]
+    },
     "scripts/testing/messages227-runtime.sql": {
       "before": null,
       "after": "2772e86d09919cfe6213ce27063e1416db7e569d51cf985d74d13d379d2fdadd"
     },
     "scripts/testing/product-workbook-runtime-view.mjs": {
-      "before": "ce7d89aebe3350caead33c61c0325bbb91e998f662b9395108b6d057c12b4d9c",
-      "after": "63e37f7596c05221843ede3243fb2ec7eaffbe0f0d7833d39ff2cf9e685ce9dd",
+      "before": "5dc498418f6271646a0798312f8c5acb6aa1da3be3252c07c89d19eedcbe506f",
+      "after": "53ee07bebb25bb9afadcae866601c5311e47214d0f540704e74ce7246ddb8f3e",
       "inverse": [
         {
           "start": 5,
@@ -5280,7 +5404,7 @@
           "beforeLines": []
         },
         {
-          "start": 101,
+          "start": 103,
           "afterCount": 11,
           "beforeLines": []
         }
@@ -5644,6 +5768,10 @@
         }
       ]
     },
+    "tests/owner-message-details227.test.ts": {
+      "before": null,
+      "after": "e907538e29f0b0f006e0d045d8de72bcf5feaa5b3e1f12a787c76c97b25c5e9e"
+    },
     "tests/owner-telegram-messages.test.ts": {
       "before": "c64b8af76b49200ce82812314a821624d9dde4323635e64672fabf551941f483",
       "after": "f8961a5b7e732f01b8d8144e8fc09241ffa63f7a82996f042ebb59dd14131226",
@@ -5727,134 +5855,6 @@
           ]
         }
       ]
-    },
-    "docs/MAINTAINER_GUIDE_AR.md": {
-      "before": "94f3e073bb97807d15a07370f21997a6c9f0ab532eae05777610ab6bba5fffad",
-      "after": "fd30a60b68bf3762330b1e439845c32fc264417963b993512bef206ca0d24120",
-      "inverse": [
-        {
-          "start": 6,
-          "afterCount": 1,
-          "beforeLines": [
-            "مدخل العمل الحالي، مستخرج من `main@4f3c3304`؛ سقف المسودة **226 / 186 ملف migration** لاختبار حماية سعر الطرد. لا يثبت حالة خدمة مستضافة الآن ولا يمنح إذناً بالاتصال أو النشر. ابدأ هنا بدل قراءة أرشيف الأدلة؛ الدليل الأقدم `MAINTENANCE_GUIDE_AR.md` و`HANDOFF.md` سياق تاريخي، وليسا تعليمات تشغيل حالية. عند العودة لاحقاً: الكود و[السقف الواحد](agent/project-state.json) وقرار المالك الأحدث يتقدمان على هذا الوصف."
-          ]
-        }
-      ]
-    },
-    "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
-      "before": "88394623e50ebc9bf77c56881a0fa5cb103fc485f0999af4a682f8aea9407dfd",
-      "after": "022ff327c974ade1ffc985fd22be204ee6532d4abc8b38ddb76a876bcc853475",
-      "inverse": [
-        {
-          "start": 2,
-          "afterCount": 2,
-          "beforeLines": [
-            "  \"startedAt\": \"2026-12-31T09:45:42.237Z\",",
-            "  \"migrationCeiling\": 226,"
-          ]
-        },
-        {
-          "start": 5,
-          "afterCount": 1,
-          "beforeLines": [
-            "  \"output\": \"C:\\\\Users\\\\TOP\\\\AppData\\\\Local\\\\Temp\\\\nawasrah-service-access-qilhxA\","
-          ]
-        },
-        {
-          "start": 1813,
-          "afterCount": 1,
-          "beforeLines": [
-            "      \"sha256\": \"33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372\""
-          ]
-        },
-        {
-          "start": 6310,
-          "afterCount": 19,
-          "beforeLines": []
-        },
-        {
-          "start": 48213,
-          "afterCount": 15,
-          "beforeLines": []
-        },
-        {
-          "start": 56434,
-          "afterCount": 1,
-          "beforeLines": [
-            "  \"endedAt\": \"2026-12-31T09:48:10.845Z\","
-          ]
-        }
-      ]
-    },
-    "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
-      "before": "b4dd04541bd4f35eba30960394bbce3cdb9864e8bbe69f806586002c7735035e",
-      "after": "9d55e377f5d71069e5006111b268eed9c80b1f135a2e065b073ff631b604562d",
-      "inverse": [
-        {
-          "start": 2,
-          "afterCount": 1,
-          "beforeLines": [
-            "  \"migrationCeiling\": 226,"
-          ]
-        },
-        {
-          "start": 1811,
-          "afterCount": 1,
-          "beforeLines": [
-            "      \"sha256\": \"33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372\""
-          ]
-        }
-      ]
-    },
-    "docs/operations/TABLE_ACCESS_INVENTORY.json": {
-      "before": "efb798e6f2080dbfa653c78d212c779ebc280e2102ded5cb61a7bcc60145f2f1",
-      "after": "42bd4bf3d88f715112f50386bc76664e2460cf37d4f5c96a8ae62f60448ccf1f",
-      "inverse": [
-        {
-          "start": 2,
-          "afterCount": 1,
-          "beforeLines": [
-            "  \"migrationCeiling\": 226,"
-          ]
-        },
-        {
-          "start": 1811,
-          "afterCount": 1,
-          "beforeLines": [
-            "      \"sha256\": \"33a5decbec39a1aa98a0edaa509ecdd11106f3634f61a7f1bf3e2ed379194372\""
-          ]
-        }
-      ]
-    },
-    "scripts/testing/maintenance-db-contract.mjs": {
-      "before": "322db3339488354d2d0b11d2489eee5c836945fce6e876c0087a31350217acda",
-      "after": "4e0f9fe313d22dfe5c50eecce2e37728681f0d6c8a7c3b9867c6cdb00eccea8b",
-      "inverse": [
-        {
-          "start": 59,
-          "afterCount": 3,
-          "beforeLines": []
-        },
-        {
-          "start": 64,
-          "afterCount": 2,
-          "beforeLines": [
-            "    && !((reviewed215 || reviewed216) && match[1] === 'public._get_cash_shift_closing_report_before_snapshot' && /^create\\s+or\\s+replace\\b/iu.test(match[0])) && !(reviewed219 && ['public.phase6_financial_facts_before208_internal','public._get_home_dashboard_before133'].includes(match[1]) && /^create\\s+or\\s+replace\\b/iu.test(match[0])) && !(reviewed220 && ['public.phase6_financial_facts_before208_internal','public._get_cash_shift_closing_report_before_snapshot'].includes(match[1]) && /^create\\s+or\\s+replace\\b/iu.test(match[0]))) errors.push('NEW_BEFORE_FUNCTION');"
-          ]
-        }
-      ]
-    },
-    "docs/operations/SERVICE_ACCESS_AFTER_227.json": {
-      "before": null,
-      "after": "612d4d8c2694fc25d5d8ed1b4154c8b6f753c0e8f340a47210e3b21e890e7a8e"
-    },
-    "docs/operations/TABLE_ACCESS_AFTER_227.json": {
-      "before": null,
-      "after": "27c7a6ce2ead856a6fa6c9e3b2ab08077f7048ec10240c7f3d725e4f13f63710"
-    },
-    "tests/owner-message-details227.test.ts": {
-      "before": null,
-      "after": "e907538e29f0b0f006e0d045d8de72bcf5feaa5b3e1f12a787c76c97b25c5e9e"
     }
   }
 }

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {canonicalLf, sha256} from '../testing/maintenance-db-contract.mjs';
 
 // Only historical tests and reference projections use these exact source versions.
-export const messages227Baseline = '685dfa8a0a0ca75b10108285a0bc13c183865c2d';
+export const messages227Baseline = '4c4f2a7bf9ee81c7c1fa2efea59dbe28370c9c3e';
 const indexFile = 'scripts/audit/messages227-source-pins.json';
 const current = file => canonicalLf(readFileSync(new URL('../../' + file, import.meta.url), 'utf8'));
 const indexText = current(indexFile);

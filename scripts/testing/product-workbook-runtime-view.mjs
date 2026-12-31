@@ -103,7 +103,7 @@ export async function prepareWorkbookRuntimeView({schemaOnly=false}={}){
   git(['config','core.autocrlf','false'],dir);git(['checkout-index','--all'],dir);await noLinks(dir);await writeFile(path.join(dir,'.workbook-runtime-view.json'),JSON.stringify(marker));
   const migration227='supabase/migrations/227_owner_message_details.sql';
   for(const [file,pin] of Object.entries(messages227Pins)){
-   if(!sourceScope(file)&&!file.startsWith('supabase/functions/')&&file!==migration227)continue;
+   if(!sourceScope(file)&&!telegramScope(file)&&file!==migration227)continue;
    const target=path.join(dir,file),raw=await readFile(target,'utf8');
    assert.equal(hash(raw.replaceAll('\r\n','\n')),pin.after,'HISTORICAL_MESSAGES227_UNREVIEWED_SOURCE:'+file);
    const before=sourceBeforeMessages227(file,raw);
