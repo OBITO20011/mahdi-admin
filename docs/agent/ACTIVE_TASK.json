@@ -7,7 +7,7 @@
   "branch": "claude/final-check-fixes-20261231",
   "phase": "ON226_PARCEL_INTEGRITY",
   "startedAt": "2026-12-31T08:33:47.451Z",
-  "checkpointedAt": "2026-12-31T08:35:56.808Z",
+  "checkpointedAt": "2026-12-31T08:49:32.534Z",
   "inProgress": [],
   "completed": [
     "Percentage discount codes: the field minimum now matches its 0.01 step, so whole percentages such as 10 can be saved.",
@@ -20,10 +20,12 @@
   ],
   "testsPassed": [
     "Typecheck and strict ESLint.",
-    "The three fixes checked on the real screens of an isolated copy of the local trial."
+    "53 affected desktop Chromium specs, including new cases for each fix.",
+    "The three fixes checked on the real screens of an isolated copy of the local trial.",
+    "Admin unit tests: every test except the eight that compare the checked-in access evidence with the current source hashes."
   ],
   "testsRemaining": [
-    "Rerun the service and table access diagnostics on a fresh isolated 226 stack; the checked-in evidence still names the previous source hashes.",
+    "Rerun the service and table access diagnostics on a fresh isolated 226 stack. The eight failing unit tests need it: query counts are unchanged, only four source hashes differ.",
     "Full exact-head GitHub PR CI."
   ],
   "findings": [
@@ -35,7 +37,7 @@
     "No migration, hosted access or deploy. Draft pull request only; merge needs a new owner approval."
   ],
   "nextExactAction": "Rerun both access diagnostics on a fresh 226 stack once the owner frees the local trial, then wait for exact-head PR CI. No merge or deploy without a new owner approval.",
-  "workingTreeFingerprint": "34B9FAB06F531B1D9188D07DFE4CB681D8DD0A8A32ACB3AB6411257DC742DCCF",
-  "filesTouchedCount": 12,
-  "filesTouchedManifestSha256": "713a8a78e45c0f51a1bc72fcd7ca99ee98451a8f6cdc066491c17a5a5933c5d1"
+  "workingTreeFingerprint": "A5E177BEE355D3E4F3819E5DE9379285FB2FA42425FCA0FBB4744ABD6C0411B4",
+  "filesTouchedCount": 1,
+  "filesTouchedManifestSha256": "8574ec6fc127b98e9519644c6175fb43511ae96db2faa0a490ed14a4f890fc1d"
 }

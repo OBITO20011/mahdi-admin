@@ -3,51 +3,7 @@
   "files": [
     {
       "code": " M",
-      "path": "docs/agent/project-state.json"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-administration.spec.ts"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-home.spec.ts"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-pos-harness.tsx"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-read-extensions.spec.ts"
-    },
-    {
-      "code": " M",
       "path": "scripts/audit/storefront-search-source-pins.json"
-    },
-    {
-      "code": " M",
-      "path": "scripts/testing/package-f-administration-ui-contract.mjs"
-    },
-    {
-      "code": " M",
-      "path": "src/features/dashboard/DashboardHome.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/dashboard/DashboardView.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/more/PromotionCodesModal.tsx"
-    },
-    {
-      "code": " M",
-      "path": "src/features/pos/PosView.tsx"
-    },
-    {
-      "code": " M",
-      "path": "tests/package-f-home.test.ts"
     }
   ]
 }
