@@ -7,7 +7,7 @@
   "branch": "claude/final-check-fixes-20261231",
   "phase": "ON226_PARCEL_INTEGRITY",
   "startedAt": "2026-12-31T08:33:47.451Z",
-  "checkpointedAt": "2026-12-31T08:57:55.287Z",
+  "checkpointedAt": "2026-12-31T09:12:27.499Z",
   "inProgress": [],
   "completed": [
     "Percentage discount codes: the field minimum now matches its 0.01 step, so whole percentages such as 10 can be saved.",
@@ -21,7 +21,9 @@
   ],
   "testsPassed": [
     "Typecheck and strict ESLint.",
+    "Admin unit tests: 2342 of 2342.",
     "53 affected desktop Chromium specs, including new cases for each fix.",
+    "Every spec that opens Home: 56 of 56 on desktop Chromium and mobile WebKit.",
     "The three fixes checked on the real screens of an isolated copy of the local trial.",
     "Service diagnostic: 769 probes, 18 expected denials. Table diagnostic: 193 probes, no denial or error."
   ],
@@ -37,7 +39,7 @@
     "No migration, hosted access or deploy. The owner approved the merge on 2026-12-31 only if every check is green at the exact head."
   ],
   "nextExactAction": "Wait for exact-head PR CI, then merge under the owner's 2026-12-31 approval if every check is green. No deploy.",
-  "workingTreeFingerprint": "C3CC60060F584CFD630A8211247B1DE180A701297BF69BAE7C114A85EDD641F5",
-  "filesTouchedCount": 5,
-  "filesTouchedManifestSha256": "b5e686fb8bfa49cc8d1a8b45385939c57b794436f39e11f075c86a49a1116f8a"
+  "workingTreeFingerprint": "CB132E7D3AB3904F089A0F8EC5FF51184C025047F73F4FDA761622569F7565F7",
+  "filesTouchedCount": 1,
+  "filesTouchedManifestSha256": "b28b9aecf78e2b73316c18e8668a58418b92c428fceacce43bbc040d1ec4ff72"
 }

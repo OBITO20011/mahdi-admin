@@ -8039,7 +8039,7 @@
     },
     "e2e/package-f-sales-history204.spec.ts": {
       "before": "05891ca7f7d99a640dd88e49fe21f730b801b377c708322bb5fd1c9e80ccd361",
-      "after": "cb2b0e0e532d4ade966c78195d526e0872362f3a2cc6c362238f6cbdf829f9d7",
+      "after": "35b68b93309f62328063b342d4913b2d7628c34f6e9fd5a2e359b2bcbfd2d7f5",
       "inverse": [
         {
           "start": 9,
@@ -8049,7 +8049,12 @@
           ]
         },
         {
-          "start": 112,
+          "start": 30,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 113,
           "afterCount": 8,
           "beforeLines": []
         }
