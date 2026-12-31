@@ -3,15 +3,7 @@
   "files": [
     {
       "code": " M",
-      "path": "customer-web/public/nawasrah-hero-desktop-1080p.mp4"
-    },
-    {
-      "code": " M",
-      "path": "customer-web/public/nawasrah-hero-mobile.mp4"
-    },
-    {
-      "code": " M",
-      "path": "customer-web/public/nawasrah-hero-poster.webp"
+      "path": "customer-web/src/components/ProductDetailsModal.tsx"
     },
     {
       "code": " M",
@@ -38,56 +30,8 @@
       "path": "docs/operations/TABLE_ACCESS_INVENTORY.json"
     },
     {
-      "code": " M",
-      "path": "scripts/audit/source-before-storefront-search.mjs"
-    },
-    {
-      "code": " M",
-      "path": "scripts/audit/storefront-search-source-pins.json"
-    },
-    {
-      "code": " M",
-      "path": "supabase/functions/owner-telegram-dispatch/handler.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/core-webkit-ci-shards.test.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/d1-reference-kit.test.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/go-live-files-offline.test.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/owner-telegram-dispatch217.test.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/product-workbook-history.test.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/storefront-search-history.test.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/trial-brand-identity.test.ts"
-    },
-    {
-      "code": " M",
-      "path": "tests/vite-file-access.test.ts"
-    },
-    {
       "code": "??",
-      "path": "supabase/functions/_shared/owner-telegram-messages.ts"
-    },
-    {
-      "code": "??",
-      "path": "tests/owner-telegram-messages.test.ts"
+      "path": "customer-web/tests/product-window-layout.test.ts"
     }
   ]
 }

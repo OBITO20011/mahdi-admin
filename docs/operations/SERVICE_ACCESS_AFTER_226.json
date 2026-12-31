@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-31T09:45:42.237Z",
+  "startedAt": "2026-12-31T14:30:12.182Z",
   "migrationCeiling": 226,
   "managedAccess": false,
-  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-service-access-qilhxA",
+  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-service-access-CE1Lv6",
   "sourceHashes": [
     {
       "file": "src/App.tsx",
@@ -1551,7 +1551,7 @@
     },
     {
       "file": "customer-web/src/components/ProductDetailsModal.tsx",
-      "sha256": "0e993752295eef2a0c44380d5687049693c1fea9d96b5770732b5951581cfccf"
+      "sha256": "20e72c617ba2d6ef832fbfa8d417956ca04377b618468894877202a6ff754794"
     },
     {
       "file": "customer-web/src/components/ProductImage.tsx",
@@ -56398,5 +56398,5 @@
   ],
   "currentOldRefFunctions": [],
   "ok": true,
-  "endedAt": "2026-12-31T09:48:10.845Z"
+  "endedAt": "2026-12-31T14:31:50.288Z"
 }

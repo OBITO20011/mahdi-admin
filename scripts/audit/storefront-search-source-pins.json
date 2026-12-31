@@ -650,7 +650,7 @@
     },
     "docs/agent/project-state.json": {
       "before": "3b07a95ad005e2cc96d83bf729d60d19dfc04cacbf1a4e17d8f1230a0ccc8100",
-      "after": "0629de03e570de5ab47342a618828e9ee45f4394542d1ec097b77f2c390c82ba",
+      "after": "776f4bf9e3f787cbbaf32c7da7203d36cef89672bd5a1bc26e9543bbc7cb8317",
       "inverse": [
         {
           "start": 3,
@@ -663,7 +663,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "a8d68d7b537bf930207f9d4641e55bc63f2ef0ad97d4977c27684b38eb2f0cea",
+      "after": "e2083ae611e36bc75140be3d467d9ee164df63a30a2e84de8cbed2d15ddd8cc6",
       "inverse": [
         {
           "start": 2,
@@ -1103,6 +1103,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
+          ]
+        },
+        {
+          "start": 1553,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"0e993752295eef2a0c44380d5687049693c1fea9d96b5770732b5951581cfccf\""
           ]
         },
         {
@@ -1899,7 +1906,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "88394623e50ebc9bf77c56881a0fa5cb103fc485f0999af4a682f8aea9407dfd",
+      "after": "3887d13f091fac50d4ab9bfe859b4f65a8d9a00ac6962d97887dade41b9f0aa2",
       "inverse": [
         {
           "start": 2,
@@ -2339,6 +2346,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
+          ]
+        },
+        {
+          "start": 1553,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"0e993752295eef2a0c44380d5687049693c1fea9d96b5770732b5951581cfccf\""
           ]
         },
         {
@@ -3135,7 +3149,7 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "b4dd04541bd4f35eba30960394bbce3cdb9864e8bbe69f806586002c7735035e",
+      "after": "ee95efc2b3258030fac2f44da01fe5fcc7e216b2a615b6b5f6bc87d389fc52c5",
       "inverse": [
         {
           "start": 19,
@@ -3561,6 +3575,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
+          ]
+        },
+        {
+          "start": 1551,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"0e993752295eef2a0c44380d5687049693c1fea9d96b5770732b5951581cfccf\""
           ]
         },
         {
@@ -4019,7 +4040,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "7a50aa84c2955d6f1a6e2f0f705a731c7fa9c7e730d401b309fb3c842ef39486",
+      "after": "85d293405141cb3e0e4af869270b2194507962bc1c14ccfa2ff5f76d9861e9d8",
       "inverse": [
         {
           "start": 2,
@@ -5330,6 +5351,13 @@
           ]
         },
         {
+          "start": 81784,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"0e993752295eef2a0c44380d5687049693c1fea9d96b5770732b5951581cfccf\""
+          ]
+        },
+        {
           "start": 81812,
           "afterCount": 1,
           "beforeLines": [
@@ -5442,7 +5470,7 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "efb798e6f2080dbfa653c78d212c779ebc280e2102ded5cb61a7bcc60145f2f1",
+      "after": "fe7c22d8a128062e7f1dd8f35a912f86f455ae792b83b29b0fd701c8cda9a180",
       "inverse": [
         {
           "start": 19,
@@ -5868,6 +5896,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"56c69b8c799da1aac5bf81a81229ed71de6ff32bde164b8a65a47133de4ee1fc\""
+          ]
+        },
+        {
+          "start": 1551,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"0e993752295eef2a0c44380d5687049693c1fea9d96b5770732b5951581cfccf\""
           ]
         },
         {
@@ -10013,6 +10048,37 @@
           ]
         }
       ]
+    },
+    "customer-web/src/components/ProductDetailsModal.tsx": {
+      "before": "0e993752295eef2a0c44380d5687049693c1fea9d96b5770732b5951581cfccf",
+      "after": "20e72c617ba2d6ef832fbfa8d417956ca04377b618468894877202a6ff754794",
+      "inverse": [
+        {
+          "start": 207,
+          "afterCount": 1,
+          "beforeLines": [
+            "        className=\"absolute inset-0 flex flex-col overflow-hidden bg-white shadow-2xl sm:inset-x-6 sm:top-1/2 sm:mx-auto sm:h-auto sm:max-h-[94vh] sm:max-w-5xl sm:-translate-y-1/2 sm:rounded-[2rem]\""
+          ]
+        },
+        {
+          "start": 271,
+          "afterCount": 1,
+          "beforeLines": [
+            "            <div className=\"bg-gradient-to-br from-slate-50 via-white to-blue-50 p-4 sm:p-7\">"
+          ]
+        },
+        {
+          "start": 290,
+          "afterCount": 1,
+          "beforeLines": [
+            "            <div className=\"p-5 sm:border-r sm:border-slate-100 sm:p-7\">"
+          ]
+        }
+      ]
+    },
+    "customer-web/tests/product-window-layout.test.ts": {
+      "before": null,
+      "after": "6b57da16b98914242092476847e007d63ac8c8abc912004c31e9b6768f089069"
     }
   },
   "heroMedia": {

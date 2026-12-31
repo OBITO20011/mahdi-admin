@@ -2,17 +2,16 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "claude",
-  "objective": "Owner-friendly Telegram wording for the five business messages and the new store hero video (draft only)",
-  "baselineSha": "270048f1d042d6a4dc1bc668eb306b5f116970e7",
-  "branch": "claude/telegram-video-20261231",
+  "objective": "Store product window fits its content and long flavor lists stay inside it",
+  "baselineSha": "917fe611839ed051aab647a62351d68d07187581",
+  "branch": "claude/product-window-20261231",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-31T09:51:57.062Z",
-  "checkpointedAt": "2026-12-31T10:03:30.703Z",
+  "startedAt": "2026-12-31T14:29:35.290Z",
+  "checkpointedAt": "2026-12-31T14:35:53.618Z",
   "inProgress": [],
   "completed": [
-    "Owner-approved wording for the daily, weekly, shift-close, new-order and stock messages; other events keep the reviewed format.",
-    "The dispatcher uses the new wording and links; nothing was published and no message was sent.",
-    "New store hero video (desktop, phone and poster) at the existing file names; the phone file stays under its 1 MB limit.",
+    "The store product window grows with its content instead of staying at half the screen on laptops.",
+    "Long flavor lists scroll inside their column on phones and laptops.",
     "Access diagnostics rerun on fresh isolated 226 stacks: 769 service probes with the same 18 expected denials, 193 table probes without errors, no grant or role change."
   ],
   "notStarted": [],
@@ -20,23 +19,20 @@
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "Admin unit tests: 2348 of 2350, then the two remaining history checks fixed and passed with their neighbours (36 of 36).",
-    "Store hero browser checks on Chromium and WebKit: 23 passed, 1 skipped.",
-    "Type checks and lint: no errors."
+    "Measured on the laptop trial at five screen sizes.",
+    "Store type check: no errors."
   ],
   "testsRemaining": [
-    "GitHub checks on the draft pull request."
+    "GitHub checks on the pull request."
   ],
-  "findings": [
-    "The daily summary counts flavor families as out of stock (109 instead of 1 in the trial). The fix needs a migration and is planned as 227."
-  ],
+  "findings": [],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
-    "No migration, hosted access or deploy. The owner approved the merge on 2026-12-31 only if every check is green at the exact head."
+    "No migration, database change or live deploy. The owner approved merge at all green checks and a publish to the protected store preview only."
   ],
-  "nextExactAction": "Owner reviews the draft pull request; merge and publish need separate approval.",
-  "workingTreeFingerprint": "D5053C6019874FC18F0C2C940BBFEAE4CFC57A123CAC3371DD934494F6FD25B3",
-  "filesTouchedCount": 22,
-  "filesTouchedManifestSha256": "75695b9a68040095798bd98f3d59e61574324014acacc1969adacdb934891a1f"
+  "nextExactAction": "Merge when every check is green, then publish the store preview only.",
+  "workingTreeFingerprint": "A892BAEE9331484BDF587CAADE76215E5DC16D493A49BCDB356D965AF5B56F41",
+  "filesTouchedCount": 8,
+  "filesTouchedManifestSha256": "939445df1372e451a49f473cd080d35b677e860c767b536efe9e37418196c21b"
 }
