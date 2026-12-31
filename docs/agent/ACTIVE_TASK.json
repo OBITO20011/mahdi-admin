@@ -2,44 +2,40 @@
   "schemaVersion": 1,
   "status": "IDLE",
   "owner": "claude",
-  "objective": "Fix independent-audit findings that need no database change",
-  "baselineSha": "5e057f12756ff48ac65654c8fc70adbbb94329af",
-  "branch": "claude/audit-fixes-20261223",
+  "objective": "Fix three display and entry errors found in the final check before the shop-owner session",
+  "baselineSha": "05c20db7e289bce3cc730fe6ed90fd4596cd1b16",
+  "branch": "claude/final-check-fixes-20261231",
   "phase": "ON226_PARCEL_INTEGRITY",
-  "startedAt": "2026-12-23T03:33:01.637Z",
-  "checkpointedAt": "2026-12-23T06:50:18.084Z",
+  "startedAt": "2026-12-31T08:33:47.451Z",
+  "checkpointedAt": "2026-12-31T08:35:56.808Z",
   "inProgress": [],
   "completed": [
-    "F-01/F-11/F-20: guest-order gateway limits quantity per order, stock share per product and open website orders in full mode; a changed quote has its own message; the response no longer reveals an existing customer.",
-    "F-02/F-14: a receipt payment is capped by the supplier balance and sends a bank method the database accepts.",
-    "F-03/F-04/F-06: receipt prices are reviewed before saving; receipts paid from a closed shift or a bank account, and shifts with owner withdrawals, cannot be cancelled from the screen.",
-    "F-05/F-08/F-09/F-16: zero-cost stock increases, unconfirmed expenses, changed POS prices and inactive debt customers stop before a write.",
-    "F-10/F-22/F-25: order due after returns, supplier dues and advances shown separately, Arabic error text.",
-    "Access diagnostics rerun on fresh isolated 226 stacks: same roles, grants and RPC names; one more call site of an existing gateway RPC."
+    "Percentage discount codes: the field minimum now matches its 0.01 step, so whole percentages such as 10 can be saved.",
+    "Home stock alert reads the inventory screen low and out-of-stock counts instead of adding single-unit products as configuration issues.",
+    "POS shows a debt limit and the over-limit warning only when the customer has a limit above zero."
   ],
   "notStarted": [],
   "filesTouched": [
     "docs/agent/ACTIVE_TASK_FILES.json"
   ],
   "testsPassed": [
-    "2341 admin and 244 storefront unit tests, typecheck and strict ESLint.",
-    "Affected desktop Chromium specs, including new guard cases.",
-    "Order gateway exercised against the isolated 226 stack."
+    "Typecheck and strict ESLint.",
+    "The three fixes checked on the real screens of an isolated copy of the local trial."
   ],
   "testsRemaining": [
-    "Full exact-head GitHub PR CI.",
-    "Live admin check on the isolated 226 stack."
+    "Rerun the service and table access diagnostics on a fresh isolated 226 stack; the checked-in evidence still names the previous source hashes.",
+    "Full exact-head GitHub PR CI."
   ],
   "findings": [
-    "Limits reduce but do not fully prevent stock reservation by many separate orders. F-07, F-12, F-13, F-15, F-17, F-18, F-19, F-21 and F-23 remain; complete F-02, F-03 and F-04 fixes need a migration after go-live."
+    "Flavor family parents hold no stock of their own, so they are excluded from the out-of-stock count, as on the inventory screen."
   ],
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
-    "No migration, hosted access or deploy. Merge only at a green exact head."
+    "No migration, hosted access or deploy. Draft pull request only; merge needs a new owner approval."
   ],
-  "nextExactAction": "Wait for exact-head PR CI, then merge under the owner's 2026-12-23 approval. No deploy.",
-  "workingTreeFingerprint": "9EB8ADC95381AE02F0D924B52BB250C3123DC86E55CC4B2E4970EE532577DB98",
-  "filesTouchedCount": 3,
-  "filesTouchedManifestSha256": "32d51dcc0e47f0adb53161fd37d247d412353fe060db0480a73939c1e0457845"
+  "nextExactAction": "Rerun both access diagnostics on a fresh 226 stack once the owner frees the local trial, then wait for exact-head PR CI. No merge or deploy without a new owner approval.",
+  "workingTreeFingerprint": "34B9FAB06F531B1D9188D07DFE4CB681D8DD0A8A32ACB3AB6411257DC742DCCF",
+  "filesTouchedCount": 12,
+  "filesTouchedManifestSha256": "713a8a78e45c0f51a1bc72fcd7ca99ee98451a8f6cdc066491c17a5a5933c5d1"
 }

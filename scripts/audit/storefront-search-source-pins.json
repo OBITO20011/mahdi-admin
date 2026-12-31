@@ -650,7 +650,7 @@
     },
     "docs/agent/project-state.json": {
       "before": "3b07a95ad005e2cc96d83bf729d60d19dfc04cacbf1a4e17d8f1230a0ccc8100",
-      "after": "946ec3da583c6ab83d896d09c4f307f1a1fed5f78f74fd25546973c1422e86d3",
+      "after": "dbb97f0135065da875c7c72ddd2540cb2aa285dc7e3b64166f420c1b2ff4e8b8",
       "inverse": [
         {
           "start": 3,
@@ -7751,7 +7751,7 @@
     },
     "src/features/pos/PosView.tsx": {
       "before": "07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4",
-      "after": "487c0d0f7ff7d8a67c6b741dc27680a888668d1285b007da0197f4bc18620779",
+      "after": "30ad282bd23d012a19fd425cc16d34c699249364baf2f9973823c9c0f6a5778d",
       "inverse": [
         {
           "start": 20,
@@ -7808,6 +7808,20 @@
           "afterCount": 1,
           "beforeLines": [
             "          <section className=\"min-w-0 space-y-4\" aria-label=\"منتجات نقطة البيع\">"
+          ]
+        },
+        {
+          "start": 974,
+          "afterCount": 1,
+          "beforeLines": [
+            "                && selectedPosCustomer.currentBalance > selectedPosCustomer.creditLimit"
+          ]
+        },
+        {
+          "start": 979,
+          "afterCount": 1,
+          "beforeLines": [
+            "              {selectedPosCustomer.creditLimit !== undefined && Number.isFinite(selectedPosCustomer.creditLimit) && <>"
           ]
         }
       ]
@@ -9312,6 +9326,265 @@
           "afterCount": 3,
           "beforeLines": [
             "      const result=await submit('create_direct_supplier_receipt_v2',()=>button(page,'حفظ واستلام البضاعة').click());"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-administration.spec.ts": {
+      "before": "69976b0ba6717777320ce2676c5bdaa2b156b19036ef25ff5fedc386fc287dd3",
+      "after": "76ad2e69b1eb80dea33e9f3ecab3fec8e46b5543d32017bd38ad17b7427c45ce",
+      "inverse": [
+        {
+          "start": 83,
+          "afterCount": 2,
+          "beforeLines": [
+            " // Existing min=.001 / step=.01 rejects integer101 natively before onSubmit.",
+            " // Preserve that constraint;use101.001 to also reach the unchanged >100 guard.",
+            " expect(await percentage.evaluate((e:HTMLInputElement)=>e.validity.stepMismatch)).toBe(true);await dialog.getByRole('button',{name:'إنشاء رمز الخصم',exact:true}).click();expect(saved).toEqual([]);",
+            " await percentage.fill('101.001');expect(await dialog.locator('form').evaluate((f:HTMLFormElement)=>f.checkValidity())).toBe(true);await dialog.getByRole('button',{name:'إنشاء رمز الخصم',exact:true}).click();await expect(dialog.getByText('نسبة الخصم لا يمكن أن تتجاوز 100%.')).toBeVisible();expect(saved).toEqual([]);"
+          ]
+        },
+        {
+          "start": 89,
+          "afterCount": 10,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-home.spec.ts": {
+      "before": "d1fb35d85f6c539b504f40a014d83d7db952ab51dd59920dafff55bef09cfec4",
+      "after": "a435286fabb365cf725c689b39aa79fb1d6fd38cbc6ec144cdce2fb4418ac9ba",
+      "inverse": [
+        {
+          "start": 133,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 136,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-pos-harness.tsx": {
+      "before": "4a690061ec21d47b8860a68996b3df286fcf4c031ebedaec52ffb2818bbd9750",
+      "after": "8e897c500efe3a6bd53a26466ec9d4987cc9718458e2dad0c17f329726fddc4e",
+      "inverse": [
+        {
+          "start": 61,
+          "afterCount": 1,
+          "beforeLines": [
+            "    full_name: 'سوبرماركت النور', phone: '0791234567',current_balance_in_minor_units:params.has('zero-debt')?0:45000,credit_limit_in_minor_units:40000 }], page: 1, page_size: 25, total_count: 1, has_more: false });"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-read-extensions.spec.ts": {
+      "before": "c2ff1bcc535b9ec223928d1cceb43e89e42032f8203a7b218edddec5472edf48",
+      "after": "044032facf9e7a6c20233b02866e8a0fda817b9d5bb73ffb46285399d1176e6d",
+      "inverse": [
+        {
+          "start": 27,
+          "afterCount": 7,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/dashboard/DashboardHome.tsx": {
+      "before": "1f33ee065af437ab7a104ffec67fe98528878cc9685d5f810a73527622c39565",
+      "after": "e988dbf9507806e4b2bbbe6c5a570a3a23fd3b989ed72f557660dd0b90268bbd",
+      "inverse": [
+        {
+          "start": 31,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 39,
+          "afterCount": 1,
+          "beforeLines": [
+            "export const DashboardHome: React.FC<DashboardHomeProps> = ({ data, currentUserName, currentShift, loading, error, realtimeConnected, onRefresh, onOrders, onAccounts, onInventory, onProducts, onShift,onCheques,salesHistory,onSalesHistory,onInvoice }) => {"
+          ]
+        },
+        {
+          "start": 54,
+          "afterCount": 0,
+          "beforeLines": [
+            "  const stockIssues = fullData?fullData.summary.lowStockCount+fullData.summary.outOfStockCount+fullData.summary.configurationIssuesCount:null;"
+          ]
+        },
+        {
+          "start": 90,
+          "afterCount": 1,
+          "beforeLines": [
+            "          {fullData&&<button onClick={onInventory} className=\"flex min-h-11 min-w-0 items-center justify-between gap-1 rounded-xl bg-nw-surface px-3 text-right text-nw-primary\"><span>{stockIssues} تنبيه مخزون</span><ChevronLeft className=\"h-4 w-4 shrink-0\" aria-hidden=\"true\"/></button>}"
+          ]
+        }
+      ]
+    },
+    "src/features/dashboard/DashboardView.tsx": {
+      "before": "dd3177b910b42bd48464c59a55ceab576f54c402ca6fc63621ac3641228893a4",
+      "after": "2aecc86fff06fc20828d2d65b8cb941c7797900229e36c0d10e5cdccc9b96a55",
+      "inverse": [
+        {
+          "start": 8,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 32,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 37,
+          "afterCount": 11,
+          "beforeLines": []
+        },
+        {
+          "start": 58,
+          "afterCount": 1,
+          "beforeLines": [
+            "        try{const result=await fetchAccountingHome(branchId);if(!mountedRef.current)return;setData(result);setError(null);}catch{if(!mountedRef.current)return;setData(null);setError('تعذر التحقق من مركز اليوم. أعد القراءة؛ لا تعتمد أرقاماً ناقصة. (REPORTING-01)');}"
+          ]
+        },
+        {
+          "start": 65,
+          "afterCount": 1,
+          "beforeLines": [
+            "  }, [branchId]);"
+          ]
+        },
+        {
+          "start": 81,
+          "afterCount": 1,
+          "beforeLines": [
+            "  return <><DashboardHome salesHistory={canReadSales?salesHistory:undefined} onSalesHistory={()=>setActiveTab('sales_history')} onInvoice={setInvoiceId} data={data} currentUserName={currentUserName} currentShift={currentShift} loading={loading} error={error} realtimeConnected={realtimeConnected}"
+          ]
+        }
+      ]
+    },
+    "src/features/more/PromotionCodesModal.tsx": {
+      "before": "4ccc3939a6e66fc7cd32f595552bc4baceeb0c233dba6c1a27aada85e578889a",
+      "after": "581bb5418053aaa06b2c25ed583e17c7609ad5a0de64e2548c6bb53798d0f7a6",
+      "inverse": [
+        {
+          "start": 320,
+          "afterCount": 2,
+          "beforeLines": [
+            "              min=\"0.001\""
+          ]
+        }
+      ]
+    },
+    "tests/package-f-home.test.ts": {
+      "before": "82b8fb0de69281c32e950ec3de9664903da04539cfb2bef2716727d5251635b4",
+      "after": "1aec4f8b27bf94134c180cc5e02ed0b3e3ff2764d2306ba3f07eeeaff96e08a8",
+      "inverse": [
+        {
+          "start": 26,
+          "afterCount": 11,
+          "beforeLines": []
+        }
+      ]
+    },
+    "scripts/testing/package-f-administration-ui-contract.mjs": {
+      "before": "0c3694f704b7d39fa2da462d460ea20e4601e270e029054c0f0f32ca9a2f94be",
+      "after": "69145e19664f0035544b3c659411f00f88c16d23cb5e07a403c0f8d4a4990da4",
+      "inverse": [
+        {
+          "start": 2,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 8,
+          "afterCount": 1,
+          "beforeLines": [
+            " source=sourceBeforeTrialW(file,source);"
+          ]
+        }
+      ]
+    },
+    "docs/agent/ACTIVE_TASK.json": {
+      "before": "2fcdd37c9abf2ab6758a343dcd77180b47f342d0edfd8b20a9d50b1c2d78d925",
+      "after": "8fab41ce405f603b3ca89f26c6f9e548ef9588bb12158056c506b470aa962053",
+      "inverse": [
+        {
+          "start": 3,
+          "afterCount": 4,
+          "beforeLines": [
+            "  \"owner\": \"codex\",",
+            "  \"objective\": \"Prepare a reviewed draft to require verified 226 for reset hold and rehearse the full isolated cutover.\",",
+            "  \"baselineSha\": \"4a0344a80d728ce70e8a9c9714e5888e4586b1e7\",",
+            "  \"branch\": \"codex/cutover-226-hold\","
+          ]
+        },
+        {
+          "start": 8,
+          "afterCount": 2,
+          "beforeLines": [
+            "  \"startedAt\": \"2026-11-25T15:25:43.921Z\",",
+            "  \"checkpointedAt\": \"2026-11-25T15:25:45.869Z\","
+          ]
+        },
+        {
+          "start": 12,
+          "afterCount": 3,
+          "beforeLines": [
+            "    \"Reproduced the legacy 225 hold refusal after protected 226.\""
+          ]
+        },
+        {
+          "start": 20,
+          "afterCount": 4,
+          "beforeLines": [
+            "  \"testsPassed\": [],"
+          ]
+        },
+        {
+          "start": 25,
+          "afterCount": 5,
+          "beforeLines": [
+            "    \"Exact-head CI, then isolated full archive cutover.\""
+          ]
+        },
+        {
+          "start": 31,
+          "afterCount": 0,
+          "beforeLines": [
+            "  \"findings\": [],"
+          ]
+        },
+        {
+          "start": 34,
+          "afterCount": 1,
+          "beforeLines": [
+            "    \"No hosted ERP access, deployment, merge, demo reset, Docker restart, final freeze or M01 change.\""
+          ]
+        },
+        {
+          "start": 36,
+          "afterCount": 4,
+          "beforeLines": [
+            "  \"nextExactAction\": \"Review exact-head CI and run the local rehearsal; await the owner before merge.\",",
+            "  \"workingTreeFingerprint\": \"AA7E1BEB9E33AF6D66638C52C546101F72793A005AEECF061D58701DF90BBB38\",",
+            "  \"filesTouchedCount\": 0,",
+            "  \"filesTouchedManifestSha256\": \"b6429e7d08029a34589e9c8956ef86dffab2fb6dd9ee37c08d5e9204e14cdbe6\""
+          ]
+        }
+      ]
+    },
+    "docs/agent/ACTIVE_TASK_FILES.json": {
+      "before": "b6429e7d08029a34589e9c8956ef86dffab2fb6dd9ee37c08d5e9204e14cdbe6",
+      "after": "713a8a78e45c0f51a1bc72fcd7ca99ee98451a8f6cdc066491c17a5a5933c5d1",
+      "inverse": [
+        {
+          "start": 2,
+          "afterCount": 50,
+          "beforeLines": [
+            "  \"files\": []"
           ]
         }
       ]

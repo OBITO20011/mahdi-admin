@@ -81,13 +81,21 @@ test('promotion percentage guard,fixed amount save and disable payloads remain u
  await page.route('**/rest/v1/rpc/set_promotion_code_active',route=>{disabled.push(route.request().postDataJSON());return route.fulfill({status:400,json:{message:'ISOLATED_PROBE_REJECTION',code:'P0001'}});});
  await page.goto('/e2e/package-f-administration-harness.html?view=promotions');const dialog=page.getByRole('dialog');await expect(dialog).toHaveAttribute('data-state','open');await expect(dialog.getByText('WELCOME',{exact:true})).toBeVisible();await dialog.getByLabel('الرمز *').fill('NEW10');await dialog.getByLabel('النوع *').selectOption('percentage');
  const percentage=dialog.getByLabel('نسبة الخصم % *');await percentage.fill('101');
- // Existing min=.001 / step=.01 rejects integer101 natively before onSubmit.
- // Preserve that constraint;use101.001 to also reach the unchanged >100 guard.
- expect(await percentage.evaluate((e:HTMLInputElement)=>e.validity.stepMismatch)).toBe(true);await dialog.getByRole('button',{name:'إنشاء رمز الخصم',exact:true}).click();expect(saved).toEqual([]);
- await percentage.fill('101.001');expect(await dialog.locator('form').evaluate((f:HTMLFormElement)=>f.checkValidity())).toBe(true);await dialog.getByRole('button',{name:'إنشاء رمز الخصم',exact:true}).click();await expect(dialog.getByText('نسبة الخصم لا يمكن أن تتجاوز 100%.')).toBeVisible();expect(saved).toEqual([]);
+ // Whole percentages must pass the browser's own step check and reach the >100 guard.
+ expect(await dialog.locator('form').evaluate((f:HTMLFormElement)=>f.checkValidity())).toBe(true);await dialog.getByRole('button',{name:'إنشاء رمز الخصم',exact:true}).click();await expect(dialog.getByText('نسبة الخصم لا يمكن أن تتجاوز 100%.')).toBeVisible();expect(saved).toEqual([]);
  await dialog.getByLabel('النوع *').selectOption('fixed');await dialog.getByLabel('قيمة الخصم (د.أ) *').fill('1.234');await dialog.getByRole('button',{name:'إنشاء رمز الخصم',exact:true}).click();await expect.poll(()=>saved.length).toBe(1);
  expect(saved).toEqual([{p_code:'NEW10',p_discount_type:'fixed',p_discount_value:1234,p_promotion_code_id:null,p_description_ar:null,p_minimum_subtotal_in_minor_units:0,p_maximum_discount_in_minor_units:null,p_starts_at:null,p_expires_at:null,p_maximum_total_redemptions:null,p_maximum_redemptions_per_phone:1,p_is_active:true,p_is_public_offer:true}]);
  await dialog.getByRole('button',{name:'إيقاف',exact:true}).click();await expect.poll(()=>disabled.length).toBe(1);expect(disabled).toEqual([{p_promotion_code_id:promotionRows[0].id,p_is_active:false}]);
+});
+test('whole and two-decimal percentage codes are saved in basis points',async({page})=>{
+ const saved:Array<{p_discount_type:string;p_discount_value:number}>=[];
+ await page.route('**/rest/v1/rpc/upsert_promotion_code',route=>{saved.push(route.request().postDataJSON());return route.fulfill({status:400,json:{message:'ISOLATED_PROBE_REJECTION',code:'P0001'}});});
+ await page.goto('/e2e/package-f-administration-harness.html?view=promotions');const dialog=page.getByRole('dialog');await expect(dialog.getByText('WELCOME',{exact:true})).toBeVisible();
+ await dialog.getByLabel('الرمز *').fill('PCT10');await dialog.getByLabel('النوع *').selectOption('percentage');
+ for(const [index,[typed,stored]] of ([['10',1000],['12.5',1250],['0.01',1]] as const).entries()){
+  await dialog.getByLabel('نسبة الخصم % *').fill(typed);await dialog.getByRole('button',{name:'إنشاء رمز الخصم',exact:true}).click();await expect.poll(()=>saved.length).toBe(index+1);
+  expect(saved[index]).toMatchObject({p_discount_type:'percentage',p_discount_value:stored});
+ }
 });
 test('monitoring read failure retains explicit retry without any repair action',async({page})=>{
  await page.goto('/e2e/package-f-administration-harness.html?view=monitoring&monitoring=error');const dialog=page.getByRole('dialog');await expect(dialog.getByText('تعذر تحميل حالة المراقبة. أعد المحاولة بعد قليل.')).toBeVisible();await expect(dialog.getByRole('button',{name:'إعادة المحاولة',exact:true})).toBeVisible();await audit(page);

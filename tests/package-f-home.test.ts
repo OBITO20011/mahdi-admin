@@ -24,6 +24,17 @@ test('Home distinguishes net from gross and preserves actual shift values', () =
   assert.ok(!html.includes('عدد العملاء المتأخرين'));
 });
 
+test('the stock alert shows only the count it is given, and none while unread', () => {
+  const alert = (stockAlertCount?: number | null) => /<span>([^<]*تنبيه مخزون)<\/span>/u.exec(renderToStaticMarkup(React.createElement(DashboardHome, {
+    data: homeFixture, currentUserName: 'مهدي', currentShift: shiftFixture, loading: false, error: null, realtimeConnected: false, stockAlertCount,
+    onRefresh() {}, onOrders() {}, onAccounts() {}, onInventory() {}, onProducts() {}, onShift() {}, onSell() {}, onReceive() {}, onExpense() {},
+  })))?.[1];
+  assert.equal(alert(9), '9 تنبيه مخزون');
+  assert.equal(alert(0), '0 تنبيه مخزون');
+  assert.equal(alert(null), 'تنبيه مخزون');
+  assert.equal(alert(), 'تنبيه مخزون');
+});
+
 test('unavailable facts never turn money or chart into fabricated zero', () => {
   const data = structuredClone(homeFixture);
   data.financialFactsAvailable = false;

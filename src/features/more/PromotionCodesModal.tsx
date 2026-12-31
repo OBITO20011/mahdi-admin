@@ -318,7 +318,8 @@ export const PromotionCodesModal: React.FC = () => {
             </span>
             <input inputMode="decimal" enterKeyHint="next"
               type="number"
-              min="0.001"
+              // The browser counts steps from min, so the two must match.
+              min={form.discountType === 'fixed' ? '0.001' : '0.01'}
               step={form.discountType === 'fixed' ? '0.001' : '0.01'}
               value={form.discountValue}
               onChange={(event) =>
