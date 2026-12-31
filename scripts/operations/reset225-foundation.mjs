@@ -15,7 +15,7 @@ import {readRealtimePublication} from '../testing/realtime151-contract.mjs';
 import {operationalSchema,assertOperationalManifest,assertSupportedResetReference} from './operational-schema.mjs';
 
 export const resetCeiling=225;
-const resetFileCounts=Object.freeze({182:151,199:161,200:162,201:163,202:164,203:165,204:166,205:167,206:168,207:169,208:170,209:171,210:172,211:173,212:174,213:175,214:176,215:177,216:178,217:179,219:180,220:181,222:182,223:183,224:184,225:185});
+const resetFileCounts=Object.freeze({182:151,199:161,200:162,201:163,202:164,203:165,204:166,205:167,206:168,207:169,208:170,209:171,210:172,211:173,212:174,213:175,214:176,215:177,216:178,217:179,219:180,220:181,222:182,223:183,224:184,225:185,226:186});
 export function assertResetCeiling(reference){
  if(reference.migrationCeiling===operationalSchema.ceiling){assert.equal(reference.manifestDigest,operationalSchema.manifestSha256,'RESET_CURRENT_MANIFEST_UNREVIEWED');return reference.manifest.length;}
  assert.ok(Object.hasOwn(resetFileCounts,reference.migrationCeiling),'RESET_REFERENCE_CEILING');

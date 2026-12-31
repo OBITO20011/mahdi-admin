@@ -112,7 +112,7 @@ try{
  stage='resume227-reject-changed-source';
  const reader='public.enqueue_low_stock_digest227_internal(timestamptz)';
  for(const [name,mutate,undo] of [
-  ['catalog',`ALTER FUNCTION ${reader} RESET search_path;`,`ALTER FUNCTION ${reader} SET search_path=pg_catalog,public;`],
+  ['catalog',`ALTER FUNCTION ${reader} RESET search_path;`,`ALTER FUNCTION ${reader} SET search_path=public,pg_temp;`],
   ['data',`INSERT INTO public.product_sale_pricing_state225(product_id,changed_by) VALUES('${id(103)}','${id(1)}');`,`DELETE FROM public.product_sale_pricing_state225 WHERE product_id='${id(103)}';`],
  ]){
   await sql(mutate);

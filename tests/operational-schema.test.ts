@@ -61,6 +61,8 @@ test('one project-state ceiling binds the full SQL manifest and every operationa
  assert.throws(()=>assertResetCeiling({migrationCeiling:218,manifest}),/RESET_REFERENCE_CEILING/);
  assert.equal(assertResetCeiling({migrationCeiling:219,manifest:manifest.filter((m:{name:string})=>Number(m.name.slice(0,3))<=219)}),180);
  assert.throws(()=>assertReset225Ceiling({migrationCeiling:227,manifest,manifestDigest:'0'.repeat(64)}),/RESET_CURRENT_MANIFEST_UNREVIEWED/);
+ const prefix226=manifest.slice(0,-1),reference226={migrationCeiling:226,manifest:prefix226,manifestDigest:manifestDigest(prefix226)};
+ assert.equal(assertReset225Ceiling(reference226),186);assert.doesNotThrow(()=>assertSupportedResetReference(reference226));
  const prefix225=manifest.slice(0,-2),reference225={migrationCeiling:225,manifest:prefix225,manifestDigest:manifestDigest(prefix225)};
  assert.equal(assertReset225Ceiling(reference225),185);assert.doesNotThrow(()=>assertSupportedResetReference(reference225));
  const prefix224=manifest.slice(0,-3),reference224={migrationCeiling:224,manifest:prefix224,manifestDigest:manifestDigest(prefix224)};

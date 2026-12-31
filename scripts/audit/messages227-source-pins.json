@@ -5104,8 +5104,15 @@
     },
     "scripts/operations/reset225-foundation.mjs": {
       "before": "4cfa98d7f2ce195c682754e71d8b4ad906595679a3621ab293752c01d7b4591e",
-      "after": "7585e507bcea0d8600e5eb61b58b1fae9c7453e2dadef7a97488b70c76ba77bf",
+      "after": "2e2aeb43230d35cdf85b1a11406ef4afcb51cce4b6823a5b547e37f0db4532c5",
       "inverse": [
+        {
+          "start": 17,
+          "afterCount": 1,
+          "beforeLines": [
+            "const resetFileCounts=Object.freeze({182:151,199:161,200:162,201:163,202:164,203:165,204:166,205:167,206:168,207:169,208:170,209:171,210:172,211:173,212:174,213:175,214:176,215:177,216:178,217:179,219:180,220:181,222:182,223:183,224:184,225:185});"
+          ]
+        },
         {
           "start": 143,
           "afterCount": 1,
@@ -5438,7 +5445,7 @@
     },
     "scripts/testing/run-owner-upgrade227-runtime.mjs": {
       "before": null,
-      "after": "e2186fc8bf25e1f0921b9165183fdb1053be739c28c9e08474580c4a0e90f03d"
+      "after": "e457ed576f69f06d3eec20f5829c38a0d67bff6ebac74dbc147095ad9781ab0f"
     },
     "scripts/testing/run-reset220-cli-contract.mjs": {
       "before": "7b84752baec3fe12dd92b50eb91e9a94bb9cc23e2d6f05994c736bdbfd9fccb4",
@@ -5736,7 +5743,7 @@
     },
     "tests/operational-schema.test.ts": {
       "before": "010c4cfcab7255e552c798c5d17a859cf9fe881b267de6f9cc04d59f06d3dc32",
-      "after": "c8722872c49ac2b886d43333773d1eadd65eff6afe431426655f540633b58701",
+      "after": "532b00117055533e4e3ffb6981256eacfec91ad36df87fbe05bb30a079849ead",
       "inverse": [
         {
           "start": 3,
@@ -5753,14 +5760,14 @@
         },
         {
           "start": 62,
-          "afterCount": 2,
+          "afterCount": 4,
           "beforeLines": [
             " assert.throws(()=>assertReset225Ceiling({migrationCeiling:226,manifest,manifestDigest:'0'.repeat(64)}),/RESET_CURRENT_MANIFEST_UNREVIEWED/);",
             " const prefix225=manifest.slice(0,-1),reference225={migrationCeiling:225,manifest:prefix225,manifestDigest:manifestDigest(prefix225)};"
           ]
         },
         {
-          "start": 65,
+          "start": 67,
           "afterCount": 1,
           "beforeLines": [
             " const prefix224=manifest.slice(0,-2),reference224={migrationCeiling:224,manifest:prefix224,manifestDigest:manifestDigest(prefix224)};"
