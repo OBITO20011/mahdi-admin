@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-23T05:32:33.596Z",
+  "startedAt": "2026-12-31T08:53:32.075Z",
   "migrationCeiling": 226,
   "managedAccess": false,
-  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-service-access-FNz1us",
+  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-service-access-TAfbO2",
   "sourceHashes": [
     {
       "file": "src/App.tsx",
@@ -255,11 +255,11 @@
     },
     {
       "file": "src/features/dashboard/DashboardHome.tsx",
-      "sha256": "1f33ee065af437ab7a104ffec67fe98528878cc9685d5f810a73527622c39565"
+      "sha256": "e988dbf9507806e4b2bbbe6c5a570a3a23fd3b989ed72f557660dd0b90268bbd"
     },
     {
       "file": "src/features/dashboard/DashboardView.tsx",
-      "sha256": "dd3177b910b42bd48464c59a55ceab576f54c402ca6fc63621ac3641228893a4"
+      "sha256": "2aecc86fff06fc20828d2d65b8cb941c7797900229e36c0d10e5cdccc9b96a55"
     },
     {
       "file": "src/features/dashboard/KpiCards.tsx",
@@ -427,7 +427,7 @@
     },
     {
       "file": "src/features/more/PromotionCodesModal.tsx",
-      "sha256": "4ccc3939a6e66fc7cd32f595552bc4baceeb0c233dba6c1a27aada85e578889a"
+      "sha256": "581bb5418053aaa06b2c25ed583e17c7609ad5a0de64e2548c6bb53798d0f7a6"
     },
     {
       "file": "src/features/more/PushNotificationControls.tsx",
@@ -571,7 +571,7 @@
     },
     {
       "file": "src/features/pos/PosView.tsx",
-      "sha256": "487c0d0f7ff7d8a67c6b741dc27680a888668d1285b007da0197f4bc18620779"
+      "sha256": "30ad282bd23d012a19fd425cc16d34c699249364baf2f9973823c9c0f6a5778d"
     },
     {
       "file": "src/features/pos/saleMethods.ts",
@@ -56394,5 +56394,5 @@
   ],
   "currentOldRefFunctions": [],
   "ok": true,
-  "endedAt": "2026-12-23T05:34:02.163Z"
+  "endedAt": "2026-12-31T08:54:39.596Z"
 }

@@ -7,12 +7,13 @@
   "branch": "claude/final-check-fixes-20261231",
   "phase": "ON226_PARCEL_INTEGRITY",
   "startedAt": "2026-12-31T08:33:47.451Z",
-  "checkpointedAt": "2026-12-31T08:49:32.534Z",
+  "checkpointedAt": "2026-12-31T08:57:55.287Z",
   "inProgress": [],
   "completed": [
     "Percentage discount codes: the field minimum now matches its 0.01 step, so whole percentages such as 10 can be saved.",
     "Home stock alert reads the inventory screen low and out-of-stock counts instead of adding single-unit products as configuration issues.",
-    "POS shows a debt limit and the over-limit warning only when the customer has a limit above zero."
+    "POS shows a debt limit and the over-limit warning only when the customer has a limit above zero.",
+    "Access diagnostics rerun on fresh isolated 226 stacks: same roles, grants, RPC names and query counts; only the four edited source hashes changed."
   ],
   "notStarted": [],
   "filesTouched": [
@@ -22,10 +23,9 @@
     "Typecheck and strict ESLint.",
     "53 affected desktop Chromium specs, including new cases for each fix.",
     "The three fixes checked on the real screens of an isolated copy of the local trial.",
-    "Admin unit tests: every test except the eight that compare the checked-in access evidence with the current source hashes."
+    "Service diagnostic: 769 probes, 18 expected denials. Table diagnostic: 193 probes, no denial or error."
   ],
   "testsRemaining": [
-    "Rerun the service and table access diagnostics on a fresh isolated 226 stack. The eight failing unit tests need it: query counts are unchanged, only four source hashes differ.",
     "Full exact-head GitHub PR CI."
   ],
   "findings": [
@@ -34,10 +34,10 @@
   "blockers": [],
   "activeProcesses": [],
   "prohibitions": [
-    "No migration, hosted access or deploy. Draft pull request only; merge needs a new owner approval."
+    "No migration, hosted access or deploy. The owner approved the merge on 2026-12-31 only if every check is green at the exact head."
   ],
-  "nextExactAction": "Rerun both access diagnostics on a fresh 226 stack once the owner frees the local trial, then wait for exact-head PR CI. No merge or deploy without a new owner approval.",
-  "workingTreeFingerprint": "A5E177BEE355D3E4F3819E5DE9379285FB2FA42425FCA0FBB4744ABD6C0411B4",
-  "filesTouchedCount": 1,
-  "filesTouchedManifestSha256": "8574ec6fc127b98e9519644c6175fb43511ae96db2faa0a490ed14a4f890fc1d"
+  "nextExactAction": "Wait for exact-head PR CI, then merge under the owner's 2026-12-31 approval if every check is green. No deploy.",
+  "workingTreeFingerprint": "C3CC60060F584CFD630A8211247B1DE180A701297BF69BAE7C114A85EDD641F5",
+  "filesTouchedCount": 5,
+  "filesTouchedManifestSha256": "b5e686fb8bfa49cc8d1a8b45385939c57b794436f39e11f075c86a49a1116f8a"
 }
