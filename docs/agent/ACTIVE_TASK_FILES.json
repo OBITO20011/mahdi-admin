@@ -3,15 +3,7 @@
   "files": [
     {
       "code": " M",
-      "path": "e2e/package-f-phone-polish.spec.ts"
-    },
-    {
-      "code": " M",
-      "path": "e2e/package-f-products.spec.ts"
-    },
-    {
-      "code": " M",
-      "path": "scripts/testing/run-on225-browser-golden.mjs"
+      "path": "e2e/package-f-sales-history204.spec.ts"
     }
   ]
 }

@@ -131,7 +131,10 @@ test('live DashboardView still loads and refreshes the real adapter RPC contract
   let calls = 0;
   const payload = { ...homeFixture, financialFactsStatus: 'available' };
   await page.route('**/rest/v1/rpc/get_home_dashboard', (route) => { calls++; return route.fulfill({ json: payload }); });
+  // The alert follows the inventory screen's low + out counts, not the dashboard's configuration count.
+  await page.route('**/rest/v1/rpc/get_admin_inventory_product_page', (route) => route.fulfill({ json: { products: [], total_count: 0, metrics: { low_stock: 7, out_of_stock: 2 } } }));
   await page.goto(url('theme=light&live'));
+  await expect(page.getByRole('button', { name: '9 تنبيه مخزون', exact: true })).toBeVisible();
   await expect(page.getByTestId('home-kpis')).toContainText('4,100.000');
   await expect(page.getByTestId('home-kpis')).toContainText('8,420.750');
   expect(calls).toBe(1);

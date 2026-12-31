@@ -650,7 +650,7 @@
     },
     "docs/agent/project-state.json": {
       "before": "3b07a95ad005e2cc96d83bf729d60d19dfc04cacbf1a4e17d8f1230a0ccc8100",
-      "after": "946ec3da583c6ab83d896d09c4f307f1a1fed5f78f74fd25546973c1422e86d3",
+      "after": "dbb97f0135065da875c7c72ddd2540cb2aa285dc7e3b64166f420c1b2ff4e8b8",
       "inverse": [
         {
           "start": 3,
@@ -663,7 +663,7 @@
     },
     "docs/operations/SERVICE_ACCESS_AFTER_226.json": {
       "before": "37f0fe979d39181d68e46eb2baf085be46210f97f8c9284dbdc113fcb9e80658",
-      "after": "99b3cb9d60f37a3c8d917b809dd51a8b6feee2d8dfa2d364d942054da58206e9",
+      "after": "fab73a17392d29d7bb9b939116a85dc6862edad6594bda47dc080e61ddbf17db",
       "inverse": [
         {
           "start": 2,
@@ -743,6 +743,20 @@
           ]
         },
         {
+          "start": 257,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1f33ee065af437ab7a104ffec67fe98528878cc9685d5f810a73527622c39565\""
+          ]
+        },
+        {
+          "start": 261,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"dd3177b910b42bd48464c59a55ceab576f54c402ca6fc63621ac3641228893a4\""
+          ]
+        },
+        {
           "start": 281,
           "afterCount": 1,
           "beforeLines": [
@@ -817,6 +831,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"fea0dd76e1964061c889803d01ae80c0304fa81b0bad4de27501b5bfbbc4fd09\""
+          ]
+        },
+        {
+          "start": 429,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4ccc3939a6e66fc7cd32f595552bc4baceeb0c233dba6c1a27aada85e578889a\""
           ]
         },
         {
@@ -1810,7 +1831,7 @@
     },
     "docs/operations/SERVICE_ACCESS_DIAGNOSTIC.json": {
       "before": "f6984c6d991b29819c60d09ee79b01ffd70fe249b1f935878a85cf1865640817",
-      "after": "a66e5334a584d25cc480b73073a7668407bcd7a8f4d7d321fc9cf3b1382da2c1",
+      "after": "52607fc37a0f1fa42fca6a4606c32fd804c38ac8410d04ca8c2b4542f55bf986",
       "inverse": [
         {
           "start": 2,
@@ -1890,6 +1911,20 @@
           ]
         },
         {
+          "start": 257,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1f33ee065af437ab7a104ffec67fe98528878cc9685d5f810a73527622c39565\""
+          ]
+        },
+        {
+          "start": 261,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"dd3177b910b42bd48464c59a55ceab576f54c402ca6fc63621ac3641228893a4\""
+          ]
+        },
+        {
           "start": 281,
           "afterCount": 1,
           "beforeLines": [
@@ -1964,6 +1999,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"fea0dd76e1964061c889803d01ae80c0304fa81b0bad4de27501b5bfbbc4fd09\""
+          ]
+        },
+        {
+          "start": 429,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4ccc3939a6e66fc7cd32f595552bc4baceeb0c233dba6c1a27aada85e578889a\""
           ]
         },
         {
@@ -2957,7 +2999,7 @@
     },
     "docs/operations/SERVICE_ACCESS_INVENTORY.json": {
       "before": "c8ca7b88e9475556aca914c381db6d0b268d9c9956df122dec4e7701a565a5da",
-      "after": "39b9398ba94e90efc3bf998e5b281cdcebed7880b3df7fd2820ca4e70219612a",
+      "after": "9b9103bc6c8fa580d3482a0a3af612a10f484c4a7f153def31c0b80a9828da60",
       "inverse": [
         {
           "start": 19,
@@ -3020,6 +3062,20 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ea21d8dcaa23d424b05ab1807ded05df8e95b53eabcc6f5ad21c78a6c393cdb8\""
+          ]
+        },
+        {
+          "start": 255,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1f33ee065af437ab7a104ffec67fe98528878cc9685d5f810a73527622c39565\""
+          ]
+        },
+        {
+          "start": 259,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"dd3177b910b42bd48464c59a55ceab576f54c402ca6fc63621ac3641228893a4\""
           ]
         },
         {
@@ -3097,6 +3153,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"fea0dd76e1964061c889803d01ae80c0304fa81b0bad4de27501b5bfbbc4fd09\""
+          ]
+        },
+        {
+          "start": 427,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4ccc3939a6e66fc7cd32f595552bc4baceeb0c233dba6c1a27aada85e578889a\""
           ]
         },
         {
@@ -3738,7 +3801,7 @@
     },
     "docs/operations/TABLE_ACCESS_AFTER_226.json": {
       "before": "871ca6e50a5dd9e2807272cf572108e1bea45d8296beddd7fa1e4b73aefdf873",
-      "after": "ede893d34bde1c9a5f1fae63a4bcca2c37f245521ba71a08f1756817866f6bc6",
+      "after": "0386087a54c7d902fcacb95cc6b8caf36584396b31132fe16b168a6c0b442847",
       "inverse": [
         {
           "start": 2,
@@ -4686,6 +4749,20 @@
           ]
         },
         {
+          "start": 80488,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1f33ee065af437ab7a104ffec67fe98528878cc9685d5f810a73527622c39565\""
+          ]
+        },
+        {
+          "start": 80492,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"dd3177b910b42bd48464c59a55ceab576f54c402ca6fc63621ac3641228893a4\""
+          ]
+        },
+        {
           "start": 80512,
           "afterCount": 1,
           "beforeLines": [
@@ -4760,6 +4837,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"fea0dd76e1964061c889803d01ae80c0304fa81b0bad4de27501b5bfbbc4fd09\""
+          ]
+        },
+        {
+          "start": 80660,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4ccc3939a6e66fc7cd32f595552bc4baceeb0c233dba6c1a27aada85e578889a\""
           ]
         },
         {
@@ -5128,7 +5212,7 @@
     },
     "docs/operations/TABLE_ACCESS_INVENTORY.json": {
       "before": "adf4152cff7f14dbd0e9d02f095149df119ea8d979d5158b31d69865552f1077",
-      "after": "38105849f5b7b8b68c467407fa9e90c293b10480eee1ed39639d780d0b372b3c",
+      "after": "0f41f4bd6313b972e01a7e1da988cb8781dec7c769902b38255ae667beb16b0c",
       "inverse": [
         {
           "start": 19,
@@ -5191,6 +5275,20 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"ea21d8dcaa23d424b05ab1807ded05df8e95b53eabcc6f5ad21c78a6c393cdb8\""
+          ]
+        },
+        {
+          "start": 255,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"1f33ee065af437ab7a104ffec67fe98528878cc9685d5f810a73527622c39565\""
+          ]
+        },
+        {
+          "start": 259,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"dd3177b910b42bd48464c59a55ceab576f54c402ca6fc63621ac3641228893a4\""
           ]
         },
         {
@@ -5268,6 +5366,13 @@
           "afterCount": 1,
           "beforeLines": [
             "      \"sha256\": \"fea0dd76e1964061c889803d01ae80c0304fa81b0bad4de27501b5bfbbc4fd09\""
+          ]
+        },
+        {
+          "start": 427,
+          "afterCount": 1,
+          "beforeLines": [
+            "      \"sha256\": \"4ccc3939a6e66fc7cd32f595552bc4baceeb0c233dba6c1a27aada85e578889a\""
           ]
         },
         {
@@ -7751,7 +7856,7 @@
     },
     "src/features/pos/PosView.tsx": {
       "before": "07b15d7e1575ef24a1fcb463ec1238712bc533a160c7f9c741f31721844c29b4",
-      "after": "487c0d0f7ff7d8a67c6b741dc27680a888668d1285b007da0197f4bc18620779",
+      "after": "30ad282bd23d012a19fd425cc16d34c699249364baf2f9973823c9c0f6a5778d",
       "inverse": [
         {
           "start": 20,
@@ -7808,6 +7913,20 @@
           "afterCount": 1,
           "beforeLines": [
             "          <section className=\"min-w-0 space-y-4\" aria-label=\"منتجات نقطة البيع\">"
+          ]
+        },
+        {
+          "start": 974,
+          "afterCount": 1,
+          "beforeLines": [
+            "                && selectedPosCustomer.currentBalance > selectedPosCustomer.creditLimit"
+          ]
+        },
+        {
+          "start": 979,
+          "afterCount": 1,
+          "beforeLines": [
+            "              {selectedPosCustomer.creditLimit !== undefined && Number.isFinite(selectedPosCustomer.creditLimit) && <>"
           ]
         }
       ]
@@ -7920,7 +8039,7 @@
     },
     "e2e/package-f-sales-history204.spec.ts": {
       "before": "05891ca7f7d99a640dd88e49fe21f730b801b377c708322bb5fd1c9e80ccd361",
-      "after": "cb2b0e0e532d4ade966c78195d526e0872362f3a2cc6c362238f6cbdf829f9d7",
+      "after": "35b68b93309f62328063b342d4913b2d7628c34f6e9fd5a2e359b2bcbfd2d7f5",
       "inverse": [
         {
           "start": 9,
@@ -7930,7 +8049,12 @@
           ]
         },
         {
-          "start": 112,
+          "start": 30,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 113,
           "afterCount": 8,
           "beforeLines": []
         }
@@ -9312,6 +9436,183 @@
           "afterCount": 3,
           "beforeLines": [
             "      const result=await submit('create_direct_supplier_receipt_v2',()=>button(page,'حفظ واستلام البضاعة').click());"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-administration.spec.ts": {
+      "before": "69976b0ba6717777320ce2676c5bdaa2b156b19036ef25ff5fedc386fc287dd3",
+      "after": "76ad2e69b1eb80dea33e9f3ecab3fec8e46b5543d32017bd38ad17b7427c45ce",
+      "inverse": [
+        {
+          "start": 83,
+          "afterCount": 2,
+          "beforeLines": [
+            " // Existing min=.001 / step=.01 rejects integer101 natively before onSubmit.",
+            " // Preserve that constraint;use101.001 to also reach the unchanged >100 guard.",
+            " expect(await percentage.evaluate((e:HTMLInputElement)=>e.validity.stepMismatch)).toBe(true);await dialog.getByRole('button',{name:'إنشاء رمز الخصم',exact:true}).click();expect(saved).toEqual([]);",
+            " await percentage.fill('101.001');expect(await dialog.locator('form').evaluate((f:HTMLFormElement)=>f.checkValidity())).toBe(true);await dialog.getByRole('button',{name:'إنشاء رمز الخصم',exact:true}).click();await expect(dialog.getByText('نسبة الخصم لا يمكن أن تتجاوز 100%.')).toBeVisible();expect(saved).toEqual([]);"
+          ]
+        },
+        {
+          "start": 89,
+          "afterCount": 10,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-home.spec.ts": {
+      "before": "d1fb35d85f6c539b504f40a014d83d7db952ab51dd59920dafff55bef09cfec4",
+      "after": "a435286fabb365cf725c689b39aa79fb1d6fd38cbc6ec144cdce2fb4418ac9ba",
+      "inverse": [
+        {
+          "start": 133,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 136,
+          "afterCount": 1,
+          "beforeLines": []
+        }
+      ]
+    },
+    "e2e/package-f-pos-harness.tsx": {
+      "before": "4a690061ec21d47b8860a68996b3df286fcf4c031ebedaec52ffb2818bbd9750",
+      "after": "8e897c500efe3a6bd53a26466ec9d4987cc9718458e2dad0c17f329726fddc4e",
+      "inverse": [
+        {
+          "start": 61,
+          "afterCount": 1,
+          "beforeLines": [
+            "    full_name: 'سوبرماركت النور', phone: '0791234567',current_balance_in_minor_units:params.has('zero-debt')?0:45000,credit_limit_in_minor_units:40000 }], page: 1, page_size: 25, total_count: 1, has_more: false });"
+          ]
+        }
+      ]
+    },
+    "e2e/package-f-read-extensions.spec.ts": {
+      "before": "c2ff1bcc535b9ec223928d1cceb43e89e42032f8203a7b218edddec5472edf48",
+      "after": "044032facf9e7a6c20233b02866e8a0fda817b9d5bb73ffb46285399d1176e6d",
+      "inverse": [
+        {
+          "start": 27,
+          "afterCount": 7,
+          "beforeLines": []
+        }
+      ]
+    },
+    "src/features/dashboard/DashboardHome.tsx": {
+      "before": "1f33ee065af437ab7a104ffec67fe98528878cc9685d5f810a73527622c39565",
+      "after": "e988dbf9507806e4b2bbbe6c5a570a3a23fd3b989ed72f557660dd0b90268bbd",
+      "inverse": [
+        {
+          "start": 31,
+          "afterCount": 2,
+          "beforeLines": []
+        },
+        {
+          "start": 39,
+          "afterCount": 1,
+          "beforeLines": [
+            "export const DashboardHome: React.FC<DashboardHomeProps> = ({ data, currentUserName, currentShift, loading, error, realtimeConnected, onRefresh, onOrders, onAccounts, onInventory, onProducts, onShift,onCheques,salesHistory,onSalesHistory,onInvoice }) => {"
+          ]
+        },
+        {
+          "start": 54,
+          "afterCount": 0,
+          "beforeLines": [
+            "  const stockIssues = fullData?fullData.summary.lowStockCount+fullData.summary.outOfStockCount+fullData.summary.configurationIssuesCount:null;"
+          ]
+        },
+        {
+          "start": 90,
+          "afterCount": 1,
+          "beforeLines": [
+            "          {fullData&&<button onClick={onInventory} className=\"flex min-h-11 min-w-0 items-center justify-between gap-1 rounded-xl bg-nw-surface px-3 text-right text-nw-primary\"><span>{stockIssues} تنبيه مخزون</span><ChevronLeft className=\"h-4 w-4 shrink-0\" aria-hidden=\"true\"/></button>}"
+          ]
+        }
+      ]
+    },
+    "src/features/dashboard/DashboardView.tsx": {
+      "before": "dd3177b910b42bd48464c59a55ceab576f54c402ca6fc63621ac3641228893a4",
+      "after": "2aecc86fff06fc20828d2d65b8cb941c7797900229e36c0d10e5cdccc9b96a55",
+      "inverse": [
+        {
+          "start": 8,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 32,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 37,
+          "afterCount": 11,
+          "beforeLines": []
+        },
+        {
+          "start": 58,
+          "afterCount": 1,
+          "beforeLines": [
+            "        try{const result=await fetchAccountingHome(branchId);if(!mountedRef.current)return;setData(result);setError(null);}catch{if(!mountedRef.current)return;setData(null);setError('تعذر التحقق من مركز اليوم. أعد القراءة؛ لا تعتمد أرقاماً ناقصة. (REPORTING-01)');}"
+          ]
+        },
+        {
+          "start": 65,
+          "afterCount": 1,
+          "beforeLines": [
+            "  }, [branchId]);"
+          ]
+        },
+        {
+          "start": 81,
+          "afterCount": 1,
+          "beforeLines": [
+            "  return <><DashboardHome salesHistory={canReadSales?salesHistory:undefined} onSalesHistory={()=>setActiveTab('sales_history')} onInvoice={setInvoiceId} data={data} currentUserName={currentUserName} currentShift={currentShift} loading={loading} error={error} realtimeConnected={realtimeConnected}"
+          ]
+        }
+      ]
+    },
+    "src/features/more/PromotionCodesModal.tsx": {
+      "before": "4ccc3939a6e66fc7cd32f595552bc4baceeb0c233dba6c1a27aada85e578889a",
+      "after": "581bb5418053aaa06b2c25ed583e17c7609ad5a0de64e2548c6bb53798d0f7a6",
+      "inverse": [
+        {
+          "start": 320,
+          "afterCount": 2,
+          "beforeLines": [
+            "              min=\"0.001\""
+          ]
+        }
+      ]
+    },
+    "tests/package-f-home.test.ts": {
+      "before": "82b8fb0de69281c32e950ec3de9664903da04539cfb2bef2716727d5251635b4",
+      "after": "1aec4f8b27bf94134c180cc5e02ed0b3e3ff2764d2306ba3f07eeeaff96e08a8",
+      "inverse": [
+        {
+          "start": 26,
+          "afterCount": 11,
+          "beforeLines": []
+        }
+      ]
+    },
+    "scripts/testing/package-f-administration-ui-contract.mjs": {
+      "before": "0c3694f704b7d39fa2da462d460ea20e4601e270e029054c0f0f32ca9a2f94be",
+      "after": "69145e19664f0035544b3c659411f00f88c16d23cb5e07a403c0f8d4a4990da4",
+      "inverse": [
+        {
+          "start": 2,
+          "afterCount": 1,
+          "beforeLines": []
+        },
+        {
+          "start": 8,
+          "afterCount": 1,
+          "beforeLines": [
+            " source=sourceBeforeTrialW(file,source);"
           ]
         }
       ]

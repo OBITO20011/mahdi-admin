@@ -29,13 +29,15 @@ interface DashboardHomeProps {
   salesHistory?:SalesHistoryReadState;
   onSalesHistory?:()=>void;
   onInvoice?:(id:string)=>void;
+  /** Low + out-of-stock items as the inventory screen counts them; null until it is read. */
+  stockAlertCount?:number|null;
 }
 
 const money = (minor: number | null | undefined, available: boolean) =>
   available && minor != null ? <MoneyText amount={minor / 1000} currency /> : 'غير متاح';
 
 /** Shared live/harness presentation. Fixtures never enter the live loader. */
-export const DashboardHome: React.FC<DashboardHomeProps> = ({ data, currentUserName, currentShift, loading, error, realtimeConnected, onRefresh, onOrders, onAccounts, onInventory, onProducts, onShift,onCheques,salesHistory,onSalesHistory,onInvoice }) => {
+export const DashboardHome: React.FC<DashboardHomeProps> = ({ data, currentUserName, currentShift, loading, error, realtimeConnected, onRefresh, onOrders, onAccounts, onInventory, onProducts, onShift,onCheques,salesHistory,onSalesHistory,onInvoice,stockAlertCount }) => {
   const [period, setPeriod] = useState<'day' | 'week' | 'month'>('day');
   const fullData:HomeDashboardData|null='accountingTracked' in data?null:data;
   const { summary, financialFactsAvailable: available } = data;
@@ -50,7 +52,6 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({ data, currentUserN
   const date = new Date(data.generatedAt);
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Amman', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
   const actionCount = data.orderStatuses.filter(item => ['new','confirmed','preparing','processing','ready','out_for_delivery'].includes(item.status)).reduce((sum,item)=>sum+item.count,0);
-  const stockIssues = fullData?fullData.summary.lowStockCount+fullData.summary.outOfStockCount+fullData.summary.configurationIssuesCount:null;
   const periodLabel = period === 'day' ? 'مبيعات اليوم' : period === 'week' ? 'مبيعات آخر 7 أيام' : 'مبيعات الشهر';
   const periodSales = period === 'day' ? summary.todaySalesInMinorUnits : period === 'week' ? days.reduce((sum, day) => sum + day.salesInMinorUnits, 0) : summary.monthSalesInMinorUnits;
   const shift = currentShift?.status === 'open' ? currentShift : null;
@@ -87,7 +88,7 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({ data, currentUserN
         </section>
         <div className="grid grid-cols-2 gap-2 text-sm font-semibold">
           <button onClick={onOrders} className="flex min-h-11 min-w-0 items-center justify-between gap-1 rounded-xl bg-nw-surface px-3 text-right text-nw-primary"><span>{actionCount} طلبات تحتاج إجراء</span><ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true"/></button>
-          {fullData&&<button onClick={onInventory} className="flex min-h-11 min-w-0 items-center justify-between gap-1 rounded-xl bg-nw-surface px-3 text-right text-nw-primary"><span>{stockIssues} تنبيه مخزون</span><ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true"/></button>}
+          {fullData&&<button onClick={onInventory} className="flex min-h-11 min-w-0 items-center justify-between gap-1 rounded-xl bg-nw-surface px-3 text-right text-nw-primary"><span>{stockAlertCount==null?'':stockAlertCount+' '}تنبيه مخزون</span><ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true"/></button>}
         </div>
         {data.chequeAlerts&&(data.chequeAlerts.due>0||data.chequeAlerts.overdue>0)&&<Card className="space-y-2" data-testid="home-cheque-alert">
           <SectionHeader title="مواعيد الشيكات" action={onCheques&&<UiButton onClick={onCheques}>فتح الشيكات</UiButton>} />

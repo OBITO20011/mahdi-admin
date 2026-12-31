@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-23T05:34:03.754Z",
+  "startedAt": "2026-12-31T08:54:40.545Z",
   "managedAccess": false,
   "migrationCeiling": 226,
   "manifest": [
@@ -191,7 +191,7 @@
     "225_on_independent_prices.sql",
     "226_parcel_price_integrity.sql"
   ],
-  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-table-access-ePyAoq",
+  "output": "C:\\Users\\TOP\\AppData\\Local\\Temp\\nawasrah-table-access-SqtCzn",
   "stage": "rls-and-acl",
   "results": [
     {
@@ -219,7 +219,7 @@
           "method": "eq",
           "args": [
             "id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -254,7 +254,7 @@
           "method": "eq",
           "args": [
             "id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -289,7 +289,7 @@
           "method": "eq",
           "args": [
             "id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -324,7 +324,7 @@
           "method": "eq",
           "args": [
             "id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -359,7 +359,7 @@
           "method": "eq",
           "args": [
             "id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -394,7 +394,7 @@
           "method": "eq",
           "args": [
             "id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -429,7 +429,7 @@
           "method": "eq",
           "args": [
             "id",
-            "d54307d8-48df-4f93-980c-0108cb30680f"
+            "06df5aa0-37d5-4479-bdfe-9ca6f421bd93"
           ]
         },
         {
@@ -464,7 +464,7 @@
           "method": "eq",
           "args": [
             "id",
-            "d54307d8-48df-4f93-980c-0108cb30680f"
+            "06df5aa0-37d5-4479-bdfe-9ca6f421bd93"
           ]
         },
         {
@@ -499,7 +499,7 @@
           "method": "eq",
           "args": [
             "id",
-            "d54307d8-48df-4f93-980c-0108cb30680f"
+            "06df5aa0-37d5-4479-bdfe-9ca6f421bd93"
           ]
         },
         {
@@ -732,7 +732,7 @@
           "method": "eq",
           "args": [
             "id",
-            "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5"
+            "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5"
           ]
         },
         {
@@ -767,7 +767,7 @@
           "method": "eq",
           "args": [
             "id",
-            "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5"
+            "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5"
           ]
         },
         {
@@ -802,7 +802,7 @@
           "method": "eq",
           "args": [
             "id",
-            "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5"
+            "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5"
           ]
         },
         {
@@ -837,7 +837,7 @@
           "method": "eq",
           "args": [
             "id",
-            "1678e701-f690-46c3-a2ab-51bdd51981f1"
+            "82c85b29-85e0-485d-aab6-76e4fcff23b2"
           ]
         },
         {
@@ -872,7 +872,7 @@
           "method": "eq",
           "args": [
             "id",
-            "1678e701-f690-46c3-a2ab-51bdd51981f1"
+            "82c85b29-85e0-485d-aab6-76e4fcff23b2"
           ]
         },
         {
@@ -907,7 +907,7 @@
           "method": "eq",
           "args": [
             "id",
-            "1678e701-f690-46c3-a2ab-51bdd51981f1"
+            "82c85b29-85e0-485d-aab6-76e4fcff23b2"
           ]
         },
         {
@@ -942,7 +942,7 @@
           "method": "eq",
           "args": [
             "id",
-            "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5"
+            "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5"
           ]
         },
         {
@@ -977,7 +977,7 @@
           "method": "eq",
           "args": [
             "id",
-            "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5"
+            "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5"
           ]
         },
         {
@@ -1012,7 +1012,7 @@
           "method": "eq",
           "args": [
             "id",
-            "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5"
+            "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5"
           ]
         },
         {
@@ -1550,7 +1550,7 @@
           "args": [
             "order_id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         }
@@ -1590,7 +1590,7 @@
           "args": [
             "order_id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         }
@@ -1630,7 +1630,7 @@
           "args": [
             "order_id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         }
@@ -1663,7 +1663,7 @@
           "args": [
             "id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         }
@@ -1696,7 +1696,7 @@
           "args": [
             "id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         }
@@ -1729,7 +1729,7 @@
           "args": [
             "id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         }
@@ -1900,7 +1900,7 @@
           "args": [
             "id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         }
@@ -1933,7 +1933,7 @@
           "args": [
             "id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         }
@@ -1966,7 +1966,7 @@
           "args": [
             "id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         }
@@ -1999,7 +1999,7 @@
           "args": [
             "id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         }
@@ -2032,7 +2032,7 @@
           "args": [
             "id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         }
@@ -2065,7 +2065,7 @@
           "args": [
             "id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         }
@@ -2098,7 +2098,7 @@
           "args": [
             "order_id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         },
@@ -2164,7 +2164,7 @@
           "args": [
             "order_id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         },
@@ -2230,7 +2230,7 @@
           "args": [
             "order_id",
             [
-              "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+              "86880287-fb8c-4738-b393-2ed2da6a02bb"
             ]
           ]
         },
@@ -2295,7 +2295,7 @@
           "method": "eq",
           "args": [
             "id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -2330,7 +2330,7 @@
           "method": "eq",
           "args": [
             "id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -2365,7 +2365,7 @@
           "method": "eq",
           "args": [
             "id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -2400,7 +2400,7 @@
           "method": "eq",
           "args": [
             "order_id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -2437,7 +2437,7 @@
           "method": "eq",
           "args": [
             "order_id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -2474,7 +2474,7 @@
           "method": "eq",
           "args": [
             "order_id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -2512,7 +2512,7 @@
           "args": [
             "parcel_instance_id",
             [
-              "d2f2a32a-69a8-4207-b107-15bddc976a96"
+              "d8dda5e0-2925-4477-87db-c1df8cf16dfc"
             ]
           ]
         }
@@ -2545,7 +2545,7 @@
           "args": [
             "parcel_instance_id",
             [
-              "d2f2a32a-69a8-4207-b107-15bddc976a96"
+              "d8dda5e0-2925-4477-87db-c1df8cf16dfc"
             ]
           ]
         }
@@ -2578,7 +2578,7 @@
           "args": [
             "parcel_instance_id",
             [
-              "d2f2a32a-69a8-4207-b107-15bddc976a96"
+              "d8dda5e0-2925-4477-87db-c1df8cf16dfc"
             ]
           ]
         }
@@ -5439,7 +5439,7 @@
           "method": "eq",
           "args": [
             "id",
-            "1678e701-f690-46c3-a2ab-51bdd51981f1"
+            "82c85b29-85e0-485d-aab6-76e4fcff23b2"
           ]
         },
         {
@@ -5474,7 +5474,7 @@
           "method": "eq",
           "args": [
             "id",
-            "1678e701-f690-46c3-a2ab-51bdd51981f1"
+            "82c85b29-85e0-485d-aab6-76e4fcff23b2"
           ]
         },
         {
@@ -5509,7 +5509,7 @@
           "method": "eq",
           "args": [
             "id",
-            "1678e701-f690-46c3-a2ab-51bdd51981f1"
+            "82c85b29-85e0-485d-aab6-76e4fcff23b2"
           ]
         },
         {
@@ -7196,7 +7196,7 @@
             {
               "event_key": "audit-local-dispatch",
               "event_type": "new_order",
-              "entity_id": "3bf7fe83-4ecd-4d1f-825a-4023293d212d",
+              "entity_id": "86880287-fb8c-4738-b393-2ed2da6a02bb",
               "status": "processing"
             }
           ]
@@ -7229,7 +7229,7 @@
           "method": "eq",
           "args": [
             "id",
-            "3bf7fe83-4ecd-4d1f-825a-4023293d212d"
+            "86880287-fb8c-4738-b393-2ed2da6a02bb"
           ]
         },
         {
@@ -7268,7 +7268,7 @@
               "status": "failed",
               "failed_count": 1,
               "last_error": "isolated diagnostic",
-              "completed_at": "2026-12-23T05:35:22.110Z"
+              "completed_at": "2026-12-31T08:55:41.477Z"
             }
           ]
         },
@@ -7304,7 +7304,7 @@
               "status": "failed",
               "failed_count": 1,
               "last_error": "isolated diagnostic",
-              "completed_at": "2026-12-23T05:35:22.117Z"
+              "completed_at": "2026-12-31T08:55:41.495Z"
             }
           ]
         },
@@ -7338,9 +7338,9 @@
           "args": [
             {
               "failure_count": 0,
-              "last_success_at": "2026-12-23T05:35:22.127Z",
+              "last_success_at": "2026-12-31T08:55:41.509Z",
               "last_failure_message": null,
-              "updated_at": "2026-12-23T05:35:22.127Z"
+              "updated_at": "2026-12-31T08:55:41.509Z"
             }
           ]
         },
@@ -7375,9 +7375,9 @@
             {
               "is_active": false,
               "failure_count": 1,
-              "last_failure_at": "2026-12-23T05:35:22.144Z",
+              "last_failure_at": "2026-12-31T08:55:41.525Z",
               "last_failure_message": "isolated diagnostic",
-              "updated_at": "2026-12-23T05:35:22.144Z"
+              "updated_at": "2026-12-31T08:55:41.525Z"
             }
           ]
         },
@@ -7414,7 +7414,7 @@
               "delivered_count": 1,
               "failed_count": 0,
               "last_error": null,
-              "completed_at": "2026-12-23T05:35:22.159Z"
+              "completed_at": "2026-12-31T08:55:41.540Z"
             }
           ]
         },
@@ -31115,7 +31115,7 @@
         ],
         "rls": false,
         "kind": "r",
-        "name": "messages_2026_12_22",
+        "name": "messages_2026_12_30",
         "view": null,
         "owner": "supabase_realtime_admin",
         "schema": "realtime",
@@ -31228,7 +31228,7 @@
           }
         ],
         "forceRls": false,
-        "partition": "FOR VALUES FROM ('2026-12-22 00:00:00') TO ('2026-12-23 00:00:00')",
+        "partition": "FOR VALUES FROM ('2026-12-30 00:00:00') TO ('2026-12-31 00:00:00')",
         "persistence": "p",
         "replicaIdentity": "d"
       },
@@ -31240,7 +31240,7 @@
         ],
         "rls": false,
         "kind": "r",
-        "name": "messages_2026_12_23",
+        "name": "messages_2026_12_31",
         "view": null,
         "owner": "supabase_realtime_admin",
         "schema": "realtime",
@@ -31353,7 +31353,7 @@
           }
         ],
         "forceRls": false,
-        "partition": "FOR VALUES FROM ('2026-12-23 00:00:00') TO ('2026-12-24 00:00:00')",
+        "partition": "FOR VALUES FROM ('2026-12-31 00:00:00') TO ('2027-01-01 00:00:00')",
         "persistence": "p",
         "replicaIdentity": "d"
       },
@@ -31365,7 +31365,7 @@
         ],
         "rls": false,
         "kind": "r",
-        "name": "messages_2026_12_24",
+        "name": "messages_2027_01_01",
         "view": null,
         "owner": "supabase_realtime_admin",
         "schema": "realtime",
@@ -31478,7 +31478,7 @@
           }
         ],
         "forceRls": false,
-        "partition": "FOR VALUES FROM ('2026-12-24 00:00:00') TO ('2026-12-25 00:00:00')",
+        "partition": "FOR VALUES FROM ('2027-01-01 00:00:00') TO ('2027-01-02 00:00:00')",
         "persistence": "p",
         "replicaIdentity": "d"
       },
@@ -31490,7 +31490,7 @@
         ],
         "rls": false,
         "kind": "r",
-        "name": "messages_2026_12_25",
+        "name": "messages_2027_01_02",
         "view": null,
         "owner": "supabase_realtime_admin",
         "schema": "realtime",
@@ -31603,7 +31603,7 @@
           }
         ],
         "forceRls": false,
-        "partition": "FOR VALUES FROM ('2026-12-25 00:00:00') TO ('2026-12-26 00:00:00')",
+        "partition": "FOR VALUES FROM ('2027-01-02 00:00:00') TO ('2027-01-03 00:00:00')",
         "persistence": "p",
         "replicaIdentity": "d"
       },
@@ -31615,7 +31615,7 @@
         ],
         "rls": false,
         "kind": "r",
-        "name": "messages_2026_12_26",
+        "name": "messages_2027_01_03",
         "view": null,
         "owner": "supabase_realtime_admin",
         "schema": "realtime",
@@ -31728,7 +31728,7 @@
           }
         ],
         "forceRls": false,
-        "partition": "FOR VALUES FROM ('2026-12-26 00:00:00') TO ('2026-12-27 00:00:00')",
+        "partition": "FOR VALUES FROM ('2027-01-03 00:00:00') TO ('2027-01-04 00:00:00')",
         "persistence": "p",
         "replicaIdentity": "d"
       },
@@ -42085,133 +42085,133 @@
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_12_22_inserted_at_topic_idx",
+        "name": "messages_2026_12_30_inserted_at_topic_idx",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_12_22",
+        "table": "messages_2026_12_30",
         "valid": true,
         "schema": "realtime",
         "unique": false,
         "primary": false,
         "clustered": false,
-        "definition": "CREATE INDEX messages_2026_12_22_inserted_at_topic_idx ON realtime.messages_2026_12_22 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
+        "definition": "CREATE INDEX messages_2026_12_30_inserted_at_topic_idx ON realtime.messages_2026_12_30 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_12_22_pkey",
+        "name": "messages_2026_12_30_pkey",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_12_22",
+        "table": "messages_2026_12_30",
         "valid": true,
         "schema": "realtime",
         "unique": true,
         "primary": true,
         "clustered": false,
-        "definition": "CREATE UNIQUE INDEX messages_2026_12_22_pkey ON realtime.messages_2026_12_22 USING btree (id, inserted_at)",
+        "definition": "CREATE UNIQUE INDEX messages_2026_12_30_pkey ON realtime.messages_2026_12_30 USING btree (id, inserted_at)",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_12_23_inserted_at_topic_idx",
+        "name": "messages_2026_12_31_inserted_at_topic_idx",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_12_23",
+        "table": "messages_2026_12_31",
         "valid": true,
         "schema": "realtime",
         "unique": false,
         "primary": false,
         "clustered": false,
-        "definition": "CREATE INDEX messages_2026_12_23_inserted_at_topic_idx ON realtime.messages_2026_12_23 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
+        "definition": "CREATE INDEX messages_2026_12_31_inserted_at_topic_idx ON realtime.messages_2026_12_31 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_12_23_pkey",
+        "name": "messages_2026_12_31_pkey",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_12_23",
+        "table": "messages_2026_12_31",
         "valid": true,
         "schema": "realtime",
         "unique": true,
         "primary": true,
         "clustered": false,
-        "definition": "CREATE UNIQUE INDEX messages_2026_12_23_pkey ON realtime.messages_2026_12_23 USING btree (id, inserted_at)",
+        "definition": "CREATE UNIQUE INDEX messages_2026_12_31_pkey ON realtime.messages_2026_12_31 USING btree (id, inserted_at)",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_12_24_inserted_at_topic_idx",
+        "name": "messages_2027_01_01_inserted_at_topic_idx",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_12_24",
+        "table": "messages_2027_01_01",
         "valid": true,
         "schema": "realtime",
         "unique": false,
         "primary": false,
         "clustered": false,
-        "definition": "CREATE INDEX messages_2026_12_24_inserted_at_topic_idx ON realtime.messages_2026_12_24 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
+        "definition": "CREATE INDEX messages_2027_01_01_inserted_at_topic_idx ON realtime.messages_2027_01_01 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_12_24_pkey",
+        "name": "messages_2027_01_01_pkey",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_12_24",
+        "table": "messages_2027_01_01",
         "valid": true,
         "schema": "realtime",
         "unique": true,
         "primary": true,
         "clustered": false,
-        "definition": "CREATE UNIQUE INDEX messages_2026_12_24_pkey ON realtime.messages_2026_12_24 USING btree (id, inserted_at)",
+        "definition": "CREATE UNIQUE INDEX messages_2027_01_01_pkey ON realtime.messages_2027_01_01 USING btree (id, inserted_at)",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_12_25_inserted_at_topic_idx",
+        "name": "messages_2027_01_02_inserted_at_topic_idx",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_12_25",
+        "table": "messages_2027_01_02",
         "valid": true,
         "schema": "realtime",
         "unique": false,
         "primary": false,
         "clustered": false,
-        "definition": "CREATE INDEX messages_2026_12_25_inserted_at_topic_idx ON realtime.messages_2026_12_25 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
+        "definition": "CREATE INDEX messages_2027_01_02_inserted_at_topic_idx ON realtime.messages_2027_01_02 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_12_25_pkey",
+        "name": "messages_2027_01_02_pkey",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_12_25",
+        "table": "messages_2027_01_02",
         "valid": true,
         "schema": "realtime",
         "unique": true,
         "primary": true,
         "clustered": false,
-        "definition": "CREATE UNIQUE INDEX messages_2026_12_25_pkey ON realtime.messages_2026_12_25 USING btree (id, inserted_at)",
+        "definition": "CREATE UNIQUE INDEX messages_2027_01_02_pkey ON realtime.messages_2027_01_02 USING btree (id, inserted_at)",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_12_26_inserted_at_topic_idx",
+        "name": "messages_2027_01_03_inserted_at_topic_idx",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_12_26",
+        "table": "messages_2027_01_03",
         "valid": true,
         "schema": "realtime",
         "unique": false,
         "primary": false,
         "clustered": false,
-        "definition": "CREATE INDEX messages_2026_12_26_inserted_at_topic_idx ON realtime.messages_2026_12_26 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
+        "definition": "CREATE INDEX messages_2027_01_03_inserted_at_topic_idx ON realtime.messages_2027_01_03 USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))",
         "replicaIdentity": false
       },
       {
-        "name": "messages_2026_12_26_pkey",
+        "name": "messages_2027_01_03_pkey",
         "owner": "supabase_realtime_admin",
         "ready": true,
-        "table": "messages_2026_12_26",
+        "table": "messages_2027_01_03",
         "valid": true,
         "schema": "realtime",
         "unique": true,
         "primary": true,
         "clustered": false,
-        "definition": "CREATE UNIQUE INDEX messages_2026_12_26_pkey ON realtime.messages_2026_12_26 USING btree (id, inserted_at)",
+        "definition": "CREATE UNIQUE INDEX messages_2027_01_03_pkey ON realtime.messages_2027_01_03 USING btree (id, inserted_at)",
         "replicaIdentity": false
       },
       {
@@ -78057,11 +78057,11 @@
         "initiallyDeferred": false
       },
       {
-        "name": "messages_2026_12_22_pkey",
+        "name": "messages_2026_12_30_pkey",
         "type": "p",
         "local": false,
         "match": " ",
-        "table": "messages_2026_12_22",
+        "table": "messages_2026_12_30",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78077,7 +78077,7 @@
         "type": "c",
         "local": false,
         "match": " ",
-        "table": "messages_2026_12_22",
+        "table": "messages_2026_12_30",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78089,11 +78089,11 @@
         "initiallyDeferred": false
       },
       {
-        "name": "messages_2026_12_23_pkey",
+        "name": "messages_2026_12_31_pkey",
         "type": "p",
         "local": false,
         "match": " ",
-        "table": "messages_2026_12_23",
+        "table": "messages_2026_12_31",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78109,7 +78109,7 @@
         "type": "c",
         "local": false,
         "match": " ",
-        "table": "messages_2026_12_23",
+        "table": "messages_2026_12_31",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78121,11 +78121,11 @@
         "initiallyDeferred": false
       },
       {
-        "name": "messages_2026_12_24_pkey",
+        "name": "messages_2027_01_01_pkey",
         "type": "p",
         "local": false,
         "match": " ",
-        "table": "messages_2026_12_24",
+        "table": "messages_2027_01_01",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78141,7 +78141,7 @@
         "type": "c",
         "local": false,
         "match": " ",
-        "table": "messages_2026_12_24",
+        "table": "messages_2027_01_01",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78153,11 +78153,11 @@
         "initiallyDeferred": false
       },
       {
-        "name": "messages_2026_12_25_pkey",
+        "name": "messages_2027_01_02_pkey",
         "type": "p",
         "local": false,
         "match": " ",
-        "table": "messages_2026_12_25",
+        "table": "messages_2027_01_02",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78173,7 +78173,7 @@
         "type": "c",
         "local": false,
         "match": " ",
-        "table": "messages_2026_12_25",
+        "table": "messages_2027_01_02",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78185,11 +78185,11 @@
         "initiallyDeferred": false
       },
       {
-        "name": "messages_2026_12_26_pkey",
+        "name": "messages_2027_01_03_pkey",
         "type": "p",
         "local": false,
         "match": " ",
-        "table": "messages_2026_12_26",
+        "table": "messages_2027_01_03",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -78205,7 +78205,7 @@
         "type": "c",
         "local": false,
         "match": " ",
-        "table": "messages_2026_12_26",
+        "table": "messages_2027_01_03",
         "schema": "realtime",
         "onDelete": " ",
         "onUpdate": " ",
@@ -80486,11 +80486,11 @@
     },
     {
       "file": "src/features/dashboard/DashboardHome.tsx",
-      "sha256": "1f33ee065af437ab7a104ffec67fe98528878cc9685d5f810a73527622c39565"
+      "sha256": "e988dbf9507806e4b2bbbe6c5a570a3a23fd3b989ed72f557660dd0b90268bbd"
     },
     {
       "file": "src/features/dashboard/DashboardView.tsx",
-      "sha256": "dd3177b910b42bd48464c59a55ceab576f54c402ca6fc63621ac3641228893a4"
+      "sha256": "2aecc86fff06fc20828d2d65b8cb941c7797900229e36c0d10e5cdccc9b96a55"
     },
     {
       "file": "src/features/dashboard/KpiCards.tsx",
@@ -80658,7 +80658,7 @@
     },
     {
       "file": "src/features/more/PromotionCodesModal.tsx",
-      "sha256": "4ccc3939a6e66fc7cd32f595552bc4baceeb0c233dba6c1a27aada85e578889a"
+      "sha256": "581bb5418053aaa06b2c25ed583e17c7609ad5a0de64e2548c6bb53798d0f7a6"
     },
     {
       "file": "src/features/more/PushNotificationControls.tsx",
@@ -80802,7 +80802,7 @@
     },
     {
       "file": "src/features/pos/PosView.tsx",
-      "sha256": "487c0d0f7ff7d8a67c6b741dc27680a888668d1285b007da0197f4bc18620779"
+      "sha256": "30ad282bd23d012a19fd425cc16d34c699249364baf2f9973823c9c0f6a5778d"
     },
     {
       "file": "src/features/pos/saleMethods.ts",
@@ -82082,13 +82082,13 @@
     }
   ],
   "fixture": {
-    "orderId": "3bf7fe83-4ecd-4d1f-825a-4023293d212d",
-    "operationId": "d54307d8-48df-4f93-980c-0108cb30680f",
-    "receiptId": "b7f9a38b-0b2f-412d-bed0-afcaa9d7abc5",
-    "poId": "1678e701-f690-46c3-a2ab-51bdd51981f1",
+    "orderId": "86880287-fb8c-4738-b393-2ed2da6a02bb",
+    "operationId": "06df5aa0-37d5-4479-bdfe-9ca6f421bd93",
+    "receiptId": "d7ca075e-bc98-4c24-baf5-d2ec0c8044a5",
+    "poId": "82c85b29-85e0-485d-aab6-76e4fcff23b2",
     "subscriptionId": "92600000-0000-4000-8000-000000000701",
     "instances": [
-      "d2f2a32a-69a8-4207-b107-15bddc976a96"
+      "d8dda5e0-2925-4477-87db-c1df8cf16dfc"
     ]
   },
   "access": [
@@ -88013,5 +88013,5 @@
     "zero_rows": 15,
     "other_error": 0
   },
-  "endedAt": "2026-12-23T05:36:38.127Z"
+  "endedAt": "2026-12-31T08:56:40.516Z"
 }

@@ -28,6 +28,8 @@ async function api(page:Page,mode:{empty?:boolean;failed?:boolean;malformed?:boo
     if(name==='get_admin_sales_aftercare_context_v1')return route.fulfill({json:{contractVersion:403,serverTime:at,supported:false,capability:'legacy_pos_v1_unsupported',baseItems:[],parcelInstances:[],returns:[],replacements:[],order:{id:request.postDataJSON().p_order_id,orderNumber:'INV-001',status:'completed',saleContract:null,source:'pos',branchId:id(200),warehouseId:id(201),completedAt:null,deadlineAt:null,withinWindow:false}}});
     // Owner trial item 9: the gross/returns/net line reads the canonical report (a POST reader, not a write). Failing it here keeps that line hidden.
     if(name==='get_operational_business_report')return route.fulfill({status:503,json:{message:'report not part of sales204 harness'}});
+    // Home reads its stock alert from the inventory screen's reader (POST, STABLE; not a write).
+    if(name==='get_admin_inventory_product_page')return route.fulfill({json:{products:[],total_count:0,metrics:{low_stock:0,out_of_stock:0}}});
     if(request.method()!=='GET'){writes.push(name);return route.fulfill({status:403,json:{message:'Mutations forbidden in sales204 harness'}});}
     if(name==='orders'){
       const orderId=url.searchParams.get('id')?.replace(/^eq\./u,'')??id(1),row=rows.find(r=>r.id===orderId)??rows[0];

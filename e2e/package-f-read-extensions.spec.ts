@@ -25,6 +25,13 @@ test('POS zero debt remains zero and does not show a limit warning',async({page}
   await expect(page.getByTestId('pos-customer-debt')).not.toContainText('تجاوز الحد');
   await checkLayout(page,page.getByTestId('pos-workbench'));
 });
+test('POS customer without a debt limit shows the debt only',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});await page.goto('/e2e/package-f-pos-harness.html?no-limit=1');
+  await page.getByLabel('اختيار العميل',{exact:true}).selectOption('55555555-5555-4555-8555-555555555555');
+  const debt=page.getByTestId('pos-customer-debt');
+  await expect(debt).toContainText('عليه 45.000');await expect(debt).not.toContainText('حد الدين');
+  await expect(debt).not.toContainText('تجاوز الحد');await expect(debt).not.toHaveClass(/text-nw-warn/u);
+});
 test('available stock filter crosses the existing RPC adapter instead of filtering a visible page',async({page})=>{
   await page.setViewportSize({width:1440,height:1000});
   const statuses:string[]=[];
